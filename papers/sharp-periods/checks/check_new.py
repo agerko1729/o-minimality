@@ -110,7 +110,11 @@ def test_arithmetic():
     assert f==s and p==f"({s}+3)*({s}+4)**(1000**5)" and d==2
     assert quantified(6,2,2,1,0,elementary=True)==(s,p,"max("+s+",3)",2)
     assert formula(*affine(1,2,3,1,1,20,2,7),elementary=True)[0]=="iterate(L[0],917504,27922432)"
-    print("Quantified domain formula, including r = 0, passed.")
+    s = "iterate(L[0],630,1048582)"
+    assert formula(6,2,2,1,lean_bound=True)==(s,f"({s}+3)*({s}+4)**(1000**5)",2)
+    assert quantified(6,2,2,1,3,lean_bound=True)==(s,f"({s}+3)*({s}+4)**(1000**8)",f"max({s},6)",2)
+    assert formula(*affine(1,2,3,1,1,20,2,7),lean_bound=True)[0]=="iterate(L[0],630,27922432)"
+    print("Quantified domain formula and both fixed iteration bounds passed.")
     # 4(A+3)(H+2) - [2+2(A+2)H] in AH,A,H,1.
     # Encode independent A, H as X, X^3 (degree in A < 3).
     A=mon(1);H=mon(3)

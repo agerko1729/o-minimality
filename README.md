@@ -7,9 +7,9 @@ complexity of a defining formula bound the number of connected components?
 
 ## Papers and proof status
 
-Four of the five papers have Lean proofs of their main statements.
+Four of the five papers have Lean proofs of their main conclusions
+under the interpretations specified in the linked statements.
 The general theorem on algebraic periods is still open in Lean.
-The linked statements specify the hypotheses and scope of each proof.
 
 | Paper (PDF) | Manuscript on GitHub | Lean verification |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ The linked statements specify the hypotheses and scope of each proof.
 | [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
 | [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Pfaffian Theorem 1.1](docs/SharpPfaffian.md) · [LN-exponential Theorem 1.2](docs/SharpLN.md) |
-| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Graph bounds for direct and diagram periods](papers/sharp-periods/formal/README.md) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Intrinsic periods and the remaining comparison](docs/SharpPeriods.md) · [Proof guide](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
 
@@ -100,19 +100,31 @@ The proposed graph bounds are explicit in the equations of the family,
 the differential form, the coefficient map and the branch domain.
 The optimal graph bound remains open.
 
-**Lean proves the quantitative bounds for all three presentations.**
-[The checked statement](docs/SharpPeriods.md#realized-periods)
-gives one sharp filtration for direct periods in local charts,
-supplied finite diagrams and absolutely convergent semialgebraic
-integrals. Explicit smooth projective periods alone generate this
-language. The remaining gap is the extension to arbitrary algebraic
-Gauss–Manin strata, including singular families with no supplied
-presentation.
+The [intrinsic theorem](docs/SharpPeriods.md#intrinsic-scheme-periods)
+covers algebraic sections represented locally on closed scheme
+pairs, including singular fibers and nonaffine bases. Their
+period graphs define the same sets with real parameters as
+semialgebraic integrals. Lean proves the
+[uniform graph and zero bounds](docs/SharpPeriods.md#realized-periods)
+for all three presentations in Theorem 1.1. Adjoining
+[triangular differential systems](docs/SharpPeriods.md#triangular-systems-over-periods)
+over the intrinsic period language preserves effective sharpness
+and the original period graph bounds.
+
+[Comparison along paths](docs/SharpPeriods.md#comparison-along-paths)
+starts from a cycle in each labeled path component and assumes
+its scalar germ is invariant under based loops. It applies over
+a finite-type affine base, smooth at the points used, with local
+topological products of pairs. The selected class must lie in
+a finitely generated submodule stable under the connection.
+[The remaining gap](docs/SharpPeriods.md#remaining-step) is the
+comparison with the geometric Gauss–Manin bundle of an arbitrary
+algebraic pair, as defined using mixed Hodge modules in the paper.
 
 ## Builds, sources and licenses
 
 The [root Lake project](docs/Verification.md) builds the Dulac,
-LN-exponential, Legendre and partition proofs. The
+LN-exponential, Pfaffian, Legendre and partition proofs. The
 [supplementary checks](docs/Extensions.md) build and audit the additional
 results for each paper.
 [Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and

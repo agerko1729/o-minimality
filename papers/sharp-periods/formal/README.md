@@ -6,7 +6,14 @@ for Legendre ovals have Lean proofs. The bounds cover Legendre families
 with arbitrarily many real parameters and semialgebraic branch restrictions.
 Each of the three languages admits effective sharp cell decomposition
 with its own definable cells. [Theorem 1.1](../paper.tex#L100) for general
-algebraic periods is partially formalized.
+algebraic periods is partially formalized. The strongest closed
+statements are [`LocalPeriods.LocalClass.verified`](PeriodLocalPeriods/Intrinsic.lean),
+[`LocalPeriods.LocalClass.module_verified`](PeriodRestriction/Modules.lean) and
+[`Strata.verified`](PeriodStrata.lean). They include effective
+sharpness and the quantitative bounds for the explicit
+presentations. The
+[comparison with arbitrary geometric Gauss–Manin strata](../../../docs/SharpPeriods.md#remaining-step)
+remains open.
 
 ## What to check first
 
@@ -16,6 +23,20 @@ gives the scope of each construction and the checks on the combined export.
 
 | Additional result | Proof guide |
 | --- | --- |
+| Intrinsic periods of scheme pairs, including singular fibers and nonaffine bases | [Main estimates](PeriodLocalPeriods/README.md) · [Sheaf of modules](PeriodRestriction/README.md) · [Scheme realization](PeriodAffineSphere/README.md) |
+| Effective sharpness after adjoining finite triangular $C^1$ chains over the intrinsic language | [PeriodPfaffian](PeriodPfaffian.lean) · [Estimates](../../../docs/SharpPeriods.md#triangular-systems-over-periods) |
+| Betti transport and horizontal continuation from initial cycles | [Flat connection](PeriodFormalConnection/README.md) · [Betti paths](PeriodBetti/README.md) · [Finite stable modules and scalar germs](PeriodCovariant/README.md) |
+| Reduction to generic presentations on every irreducible closed subset | [Noetherian induction](PeriodStrata.lean) |
+| Arithmetic nilpotence of differential modules and geometric origins | [Mixed systems](PeriodMixed/README.md) · [Relative forms](PeriodCoframe/README.md) · [Logarithmic comparison](PeriodLogComparison/README.md) · [Transverse exponents](PeriodNearby/README.md) |
+| Intrinsic Gauss–Manin equations on any affine cover of singular projective arrangements | [Smooth closed pairs](PeriodClosedProjective/README.md) · [Independent decompositions](PeriodReducible/README.md) · [Arbitrary covers](PeriodGenericCover/README.md) |
+| Relative exact sequences, Mayer–Vietoris, nilpotent reduction and homotopies | [Formal pairs](PeriodFormalPair/README.md) · [Unions](PeriodFormalUnion/README.md) · [Reduction](PeriodThickening/README.md) · [Algebraic homotopies](PeriodFormalMotion/README.md) |
+| Complex points, categorical fibers and intrinsic algebraic classes | [Schemes](PeriodSchemes/README.md) · [Pairs](PeriodAlgebraicPairs/README.md) · [Smooth embeddings](PeriodFormalSmooth/README.md) · [Subcovers](PeriodAffineDescent/README.md) |
+| Finite generation for differential forms and coherent modules on projective charts | [Projective cohomology](PeriodCoherent/README.md) · [Chart rings](PeriodProj/README.md) |
+| Gauss–Manin equations and arbitrary semialgebraic branch restrictions | [Projective families](PeriodProper/README.md) · [Generic fields](PeriodPoint/README.md) · [Continuation](PeriodEtale/README.md) · [Sharpness](PeriodGeneral/README.md) |
+| Equation sizes, coefficient slots and rational maps | [Slots.verified](PeriodSlots/README.md) |
+| Regular real zeros imply sharpness, including unrestricted exponentiation and all reducts | [Criterion.verified](PeriodCriterion/README.md) |
+| Single-valued evaluations of transported germs, including in algebraic frames | [Continuation](PeriodContinuation/README.md) · [Logarithmic bundles](PeriodBundle/README.md) |
+| Completed algebraic classes on singular affine diagrams and their Betti functionals | [Exterior powers](PeriodDeRham/README.md) · [Completed classes](PeriodHartshorne/README.md) · [Complex points](PeriodAffineRings/README.md) |
 | One sharp filtration with the stated bounds for all three presentations and integrals | [Realized.verified](PeriodRealized.lean) · [Scope and estimates](PeriodRealized/README.md) |
 | Two classes of smooth absolute periods that generate the parameter integral language | [Projective periods](PeriodCyclic.lean) · [Affine periods](PeriodSphere.lean) · [Converse.verified](PeriodConverse/Language.lean) |
 | Absolute and relative forms given in local coordinates | [Coordinate and coefficient graphs](PeriodIntrinsic/README.md) · [Rational forms](PeriodForms/README.md) |

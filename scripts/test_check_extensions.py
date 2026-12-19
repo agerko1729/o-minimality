@@ -1,0 +1,126 @@
+"""Regression tests for the supplementary proof replay driver."""
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import check_extensions as checks
+
+
+class ReplayTests(unittest.TestCase):
+    # Small stream fragments for the driver. These are not Lean proofs.
+    header = b'{"in":1,"str":{"pre":0,"str":"example"}}\n'
+    statement = b'{"in":2,"str":{"pre":0,"str":"Claims"}}\n{"const":{"name":2,"us":[]},"ie":11}\n'
+    body = b'{"thm":{"levelParams":[],"name":1,"type":11,"value":12}}\n'
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(checks, "CACHE", self.root))
+        self.export = self.root / "pfaffian.ndjson"
+        self.targets = self.root / "targets.txt"
+        self.targets.write_text("example Claims\n", encoding="utf-8")
+        self.calls = []
+
+    def run_tool(self, args, *, check, stdout=None):
+        self.assertTrue(check)
+        tool = args[0]
+        self.calls.append(tool)
+        if tool == "leanexport":
+            self.assertEqual(args[1:], ["SharpPfaffian", "--", "example"])
+            stdout.write(self.header + self.statement + self.body)
+        elif tool == "nanoda_bin":
+            cfg = json.loads(Path(args[-1]).read_text(encoding="utf-8"))
+            self.assertEqual(cfg["export_file_path"], str(self.export.resolve()))
+            self.assertTrue(cfg["unpermitted_axiom_hard_error"])
+            self.assertEqual(set(cfg["permitted_axioms"]), {"propext", "Classical.choice", "Quot.sound"})
+        elif tool in ("leanchecker", "lean4lean"):
+            self.assertEqual(args[-1], self.export)
+
+    def check(self, run_tool, *, replay=False, three=False):
+        output = io.StringIO()
+        with patch.object(subprocess, "run", side_effect=run_tool), redirect_stdout(output):
+            checks.audit("pfaffian", [], self.root, self.targets, replay, three)
+        return output.getvalue()
+
+    def test_audit_only(self):
+        self.check(self.run_tool)
+        self.assertEqual(self.calls, ["lean"])
+
+    def test_default_replay(self):
+        self.check(self.run_tool, replay=True)
+        self.assertEqual(self.calls, ["lean", "leanexport", "leanchecker"])
+
+    def test_three_kernels(self):
+        output = self.check(self.run_tool, three=True)
+        self.assertEqual(self.calls, ["lean", "leanexport", "leanchecker", "lean4lean", "nanoda_bin"])
+        self.assertIn(checks.export_digest(self.export), output)
+
+    def test_windows_lake_export(self):
+        names = ["Example." + "x" * 28 + str(i) for i in range(790)]
+        env = ["lake", "-f", "example.toml", "env"]
+        with patch.object(checks.sys, "platform", "win32"), patch.object(subprocess, "run") as run:
+            checks.export_targets(env, "Example", names, self.export)
+        args, kwargs = run.call_args
+        self.assertEqual(args[0][:len(env)], env)
+        self.assertEqual(args[0][-1], "Example")
+        self.assertTrue(kwargs["check"])
+        self.assertEqual(json.loads(kwargs["input"]), names)
+        self.assertLess(len(subprocess.list2cmdline(args[0])), 1000)
+
+    def test_failing_kernel(self):
+        def reject(args, **kw):
+            self.run_tool(args, **kw)
+            if args[0] == "lean4lean":
+                raise subprocess.CalledProcessError(1, args)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.check(reject, three=True)
+        self.assertNotIn("nanoda_bin", self.calls)
+
+    def test_changed_export(self):
+        def change(args, **kw):
+            self.run_tool(args, **kw)
+            if args[0] == "leanchecker":
+                self.export.write_bytes(self.header)
+        with self.assertRaisesRegex(SystemExit, "Export changed"):
+            self.check(change, replay=True)
+
+    def test_missing_body(self):
+        self.export.write_bytes(self.header + b'{"thm":{"name":1}}\n')
+        with self.assertRaisesRegex(SystemExit, "Missing exported theorem"):
+            checks.check_export(self.export, ["example"])
+
+    def test_incorrect_exported_type(self):
+        self.export.write_bytes(self.header + self.statement + self.body)
+        with self.assertRaisesRegex(SystemExit, "Unexpected exported type"):
+            checks.check_export(self.export, {"example": "OtherClaims"})
+
+    def test_open_theorem_type(self):
+        body = self.body.replace(b'"levelParams":[]', b'"levelParams":[1]')
+        self.export.write_bytes(self.header + self.statement + body)
+        with self.assertRaisesRegex(SystemExit, "Unexpected exported type"):
+            checks.check_export(self.export, checks.read_targets(self.targets))
+
+    def test_duplicate_target(self):
+        self.targets.write_text("example Claims\nexample\n", encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "Repeated target"):
+            self.check(self.run_tool)
+        self.assertFalse(self.calls)
+
+    def test_name_and_const_key_order(self):
+        header = b' {"str": {"pre":0, "str":"example"}, "in":1}\n'
+        statement = b'{"in":2,"str":{"pre":0,"str":"Claims"}}\n{"ie":11, "const":{"name":2,"us":[]}}\n'
+        self.export.write_bytes(header + statement + self.body)
+        checks.check_export(self.export, checks.read_targets(self.targets))
+
+    def test_unapproved_axiom(self):
+        self.export.write_bytes(self.header + self.body + b' { "axiom" : {"name":1}}\n')
+        with self.assertRaisesRegex(SystemExit, "Unexpected exported axiom"):
+            checks.check_export(self.export, ["example"])
+
+
+if __name__ == "__main__":
+    unittest.main()

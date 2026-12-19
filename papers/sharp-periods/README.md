@@ -4,9 +4,30 @@
 
 This research draft addresses [Dmitry Novikov’s question about periods](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44). It proposes an effectively sharp filtration for the real field expanded by **single-valued algebraic period branches on semialgebraic domains**. The period paper has had internal AI reviews and example checks. External peer review is pending.
 
-The [Lean supplement](formal/README.md) proves sharp cell decomposition in the polydisc and Legendre languages, a stronger bound in Proposition 2.3 and the cylindrical partition lower bound. It proves graph and zero bounds for transported zero-forms and exact relative one-forms with a supplied primitive, as well as a uniform sharp bound for integrals of univariate polynomials over quantified semialgebraic families.
+**Theorem 1.1 is partially formalized.** Start with the
+[scope and verification record](../../docs/SharpPeriods.md).
+Lean proves effective sharp cell decomposition for the
+[intrinsic scheme-period language](../../docs/SharpPeriods.md#intrinsic-scheme-periods),
+including singular pairs, nonaffine bases and locally represented
+algebraic de Rham sections. It proves the stated graph and zero
+bounds for smooth absolute periods, smooth relative periods,
+supplied finite diagrams and semialgebraic parameter integrals
+in one sharp filtration. Explicit smooth projective or affine
+periods already generate the same definable sets with real
+parameters. A [joint result with the Pfaffian paper](../../docs/SharpPeriods.md#triangular-systems-over-periods)
+preserves effective sharpness and the original period graph bounds
+when finite triangular $C^1$ chains are adjoined over this base.
 
-The [verification record](../../docs/SharpPeriods.md#realized-periods) gives the precise scope. Lean proves the numerical bounds of Theorem 1.1 for smooth absolute and relative presentations in local charts, supplied finite diagrams and semialgebraic parameter integrals in every dimension. They share a single sharp filtration. Explicit projective or affine algebraic periods alone generate this language. The extension to all geometric Gauss–Manin strata, including singular families without a presentation, remains open.
+The [Lean supplement](formal/README.md) also proves the polydisc
+and Legendre results, the cylindrical partition lower bound and
+the regular real zero criterion. It proves horizontal continuation
+for classes in finitely generated submodules stable under the
+connection, over smooth points of a finite-type affine base
+with local topological products of pairs. It establishes
+geometric origin for several classes of singular projective pairs. The
+[unrestricted comparison](../../docs/SharpPeriods.md#remaining-step)
+with the mixed Hodge module of an arbitrary algebraic pair on
+each Gauss–Manin stratum remains open.
 
 ## Reading the paper
 
@@ -34,6 +55,7 @@ python checks/check_new.py
 node checks/check_surface.js
 python checks/period_bounds.py template 6 2 2 1
 python checks/period_bounds.py template 6 2 2 1 --elementary
+python checks/period_bounds.py template 6 2 2 1 --lean-bound
 python checks/period_bounds.py elliptic 5
 python checks/period_bounds.py affine 1 2 3 1 1 20 2 7
 python checks/period_bounds.py quantified 8 4 2 3 3
@@ -47,4 +69,15 @@ Use `python checks/period_bounds.py template N D a b` for the size and sign budg
 
 For a rational coefficient map, use `affine h L dx b k skeleton dt domain`. Here `h` includes all real fiber and auxiliary graph coordinates, `L` counts real polynomial occurrences of degree at most `dx`, `k` is the form degree and `skeleton` is the placeholder size. These occurrences must supply all slots. The slot numerators and denominators have degrees at most `dt`. The sum of one plus the degree over distinct domain and subdivision tests is `domain`.
 
-The calculator prints $K(N)=L_1(2^{20}+N)$ symbolically. Add `--elementary` after `template`, `affine` or `quantified` to use exactly 917,504 iterations of $L_0$ instead. This option changes both the format and the degree before rescaling. It does not evaluate periods, compute the zero-count exponent or carry out the geometric construction. For `elliptic 5` the direct bound on format and degree is `(259, 50)`.
+The calculator prints $K(N)=L_1(2^{20}+N)$ symbolically. For
+`template`, `affine` and `quantified` you can choose a smaller bound.
+
+* `--elementary` uses the manuscript's 917,504 iterations of $L_0$.
+* `--lean-bound` uses 630 iterations for the
+  [three explicit presentations and semialgebraic integrals](../../docs/SharpPeriods.md#realized-periods).
+  The input sizes must bound a presentation of the indicated kind.
+
+The choice changes the format and the degree before rescaling.
+The calculator does not check the presentation, run Lean, evaluate
+periods or compute the zero-count exponent. For `elliptic 5` the
+direct bound on format and degree is `(259, 50)`.

@@ -1,4 +1,4 @@
-"""Period graph bounds from the revised manuscript. Standard-library Python.
+"""Period graph bounds from the manuscript and Lean proofs. Standard-library Python.
 
 The output is an exact expression for a uniform bound. L[i] means the
 i-th FUNCTION in the recurrence printed below. No period is evaluated.
@@ -9,6 +9,8 @@ from math import comb
 # Lemma 4.5. All general entry points delegate to formula().
 INDEX = 1
 FIXED_ITERATES = 917504
+# SharpPeriods.Realized.Conclusion and SharpPeriods.Slots.Conclusion.
+LEAN_ITERATES = 630
 FLOOR = 1 << 20
 
 def hierarchy_capped(i,t,limit):
@@ -30,16 +32,21 @@ def affine(h,L,dx,b,k,skeleton,dt,domain):
     D=1+domain+2*a*(dt+2)
     return N,D,a,b
 
-def formula(N,D,a,b,*,elementary=False):
+def formula(N,D,a,b,*,elementary=False,lean_bound=False):
     if a<0 or b<0 or N<a+b+2 or D<1:raise ValueError("need a,b >= 0, N >= a+b+2 and D >= 1")
-    F=(f"iterate(L[0],{FIXED_ITERATES},{FLOOR+N})" if elementary
-       else f"L[{INDEX}]({FLOOR+N})")
+    if elementary and lean_bound:
+        raise ValueError("choose either the manuscript or the Lean iteration bound")
+    if elementary or lean_bound:
+        steps = LEAN_ITERATES if lean_bound else FIXED_ITERATES
+        F = f"iterate(L[0],{steps},{FLOOR+N})"
+    else:
+        F = f"L[{INDEX}]({FLOOR+N})"
     return F,"("+F+"+3)*("+F+"+"+str(D+2)+")**(1000**"+str(a+b+2)+")",D
 
-def quantified(N,D,a,b,r,*,elementary=False):
+def quantified(N,D,a,b,r,*,elementary=False,lean_bound=False):
     """D counts distinct polynomials after renaming. r bounds each prefix."""
     if r < 0:raise ValueError("negative number of bound variables")
-    F,_,_=formula(N,D,a,b,elementary=elementary)
+    F,_,_=formula(N,D,a,b,elementary=elementary,lean_bound=lean_bound)
     H="1000**"+str(a+b+r+2)
     return F,"("+F+"+3)*("+F+"+"+str(D+2)+")**("+H+")","max("+F+","+str(a+b+r)+")",D
 
@@ -55,22 +62,28 @@ def main():
     for cmd,names in fields.items():
         q=sub.add_parser(cmd)
         if cmd!="elliptic":
-            q.add_argument("--elementary",action="store_true",
-                           help="use the fixed number of L[0] iterations in Lemma 4.5")
+            bounds = q.add_mutually_exclusive_group()
+            bounds.add_argument("--elementary", action="store_true",
+                                help="use the fixed number of L[0] iterations in Lemma 4.5")
+            bounds.add_argument("--lean-bound", action="store_true",
+                                help=f"use {LEAN_ITERATES} iterations for the explicit presentations in Lean")
         for n in names:q.add_argument(n,type=int)
     args=p.parse_args();v=[getattr(args,n) for n in fields[args.cmd]]
     if args.cmd=="elliptic":
         print("Direct (format,degree) bound in both filtrations",example(*v));return
     if args.cmd=="affine":v=affine(*v)
     print("L[0](t) = 2**((t+1)**4). L[i+1](t) = t iterations of L[i] starting at t.")
-    if args.elementary: print("iterate(f,k,t) applies f exactly k times starting at t.")
+    if args.lean_bound:
+        print("Applies to the explicit period and integral presentations in SharpPeriods.Realized.")
+    if args.elementary or args.lean_bound:
+        print("iterate(f,k,t) applies f exactly k times starting at t.")
     if args.cmd=="quantified":
-        F,raw,Fnew,d=quantified(*v,elementary=args.elementary)
+        F,raw,Fnew,d=quantified(*v,elementary=args.elementary,lean_bound=args.lean_bound)
         print("Before rescaling, format <=",F,"and degree <=",raw)
         print("After rescaling, format <=",Fnew,"and degree <=",d)
         return
     print("N = %d, D = %d, a = %d, b = %d"%tuple(v))
-    f,dp,d=formula(*v,elementary=args.elementary)
+    f,dp,d=formula(*v,elementary=args.elementary,lean_bound=args.lean_bound)
     print("Uniform format <=",f)
     print("Before rescaling, degree <=",dp)
     print("After rescaling, degree <=",d)

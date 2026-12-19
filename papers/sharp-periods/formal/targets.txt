@@ -243,7 +243,7 @@ SharpPeriods.Alteration.branch
 SharpPeriods.Alteration.Chart.normal_at
 SharpPeriods.Alteration.Chart.order_line
 SharpPeriods.Alteration.bounded_alteration
-SharpPeriods.Alteration.verified
+SharpPeriods.Alteration.verified SharpPeriods.Alteration.Claims
 SharpPeriods.Alteration.Probe.Source.Acts.equation
 SharpPeriods.Alteration.Probe.projection
 SharpPeriods.Alteration.Probe.descend
@@ -260,7 +260,7 @@ SharpPeriods.Alteration.Bounds.solvable
 SharpPeriods.Alteration.compact_bounded
 SharpPeriods.Alteration.uniform_order
 SharpPeriods.Alteration.Projective.atlas_bound
-SharpPeriods.Alteration.order_verified
+SharpPeriods.Alteration.order_verified SharpPeriods.Alteration.OrderClaims
 SharpPeriods.Alteration.Circuit.Point.divide_mon
 SharpPeriods.Alteration.Circuit.lift_estimate
 SharpPeriods.Alteration.Circuit.compress
@@ -275,7 +275,7 @@ SharpPeriods.Alteration.Projective.Window.map_size
 SharpPeriods.Alteration.Projective.effective_atlas
 SharpPeriods.Alteration.Bounds.chartRate_pr
 SharpPeriods.Alteration.Bounds.atlasRate_pr
-SharpPeriods.Alteration.cost_verified
+SharpPeriods.Alteration.cost_verified SharpPeriods.Alteration.CostClaims
 SharpPeriods.Bridge.analytic_volumes SharpPeriods.Bridge.AnalyticVolumes
 SharpPeriods.Bridge.regular_reduction SharpPeriods.Bridge.RegularReduction
 SharpPeriods.Bridge.extend_degree
@@ -572,3 +572,244 @@ SharpPeriods.Realized.scope_iff
 SharpPeriods.Diagram.homology_verified
 SharpPeriods.Diagram.Geometry.tensor_pairing
 SharpPeriods.Diagram.Geometry.agrees_iff
+SharpPeriods.Continuation.verified SharpPeriods.Continuation.Claims
+SharpPeriods.Continuation.enlarged
+SharpPeriods.Continuation.readout
+SharpPeriods.Continuation.joined_signs
+SharpPeriods.Slots.verified SharpPeriods.Slots.Claims
+SharpPeriods.Slots.Priced.union
+SharpPeriods.Criterion.verified SharpPeriods.Criterion.Claims
+SharpPeriods.Criterion.sign_count
+SharpPeriods.Criterion.plain
+SharpPeriods.Criterion.exponential
+SharpPeriods.Bundle.verified SharpPeriods.Bundle.Claims
+SharpPeriods.Bundle.Atlas.Regular.graph
+SharpPeriods.Bundle.Atlas.Regular.flat_graph
+SharpPeriods.Bundle.Extension.circles_of_real
+SharpPeriods.Bundle.Extension.quasi_of_rational
+SharpPeriods.DeRham.verified SharpPeriods.DeRham.Claims
+SharpPeriods.Hartshorne.verified SharpPeriods.Hartshorne.Claims
+SharpPeriods.Hartshorne.Realization.invariant
+SharpPeriods.Hartshorne.functional
+SharpPeriods.AffineRings.verified SharpPeriods.AffineRings.Claims
+SharpPeriods.AffineRings.Layout.uniform
+SharpPeriods.Cech.verified SharpPeriods.Cech.Claims
+SharpPeriods.Cech.comparison_verified SharpPeriods.Cech.ComparisonClaims
+SharpPeriods.Cech.periods_verified SharpPeriods.Cech.PeriodClaims
+SharpPeriods.Cech.Family.Realization.travels
+SharpPeriods.Cech.Refinement.Compatible.same_periods
+SharpPeriods.Cech.ComplexGluing.Bounded.real
+SharpPeriods.Schemes.verified SharpPeriods.Schemes.Claims
+SharpPeriods.Schemes.geometry_verified SharpPeriods.Schemes.GeometryClaims
+SharpPeriods.Schemes.transport_verified SharpPeriods.Schemes.TransportClaims
+SharpPeriods.Schemes.periods_verified SharpPeriods.Schemes.PeriodClaims
+SharpPeriods.Schemes.pullback_map
+SharpPeriods.Schemes.Canonical.rebase_eq
+SharpPeriods.Schemes.local_diagram
+SharpPeriods.Schemes.Regions.travels
+SharpPeriods.Schemes.Frame.bounded
+SharpPeriods.Schemes.sharp_cech
+SharpPeriods.AlgebraicPairs.verified SharpPeriods.AlgebraicPairs.Claims
+SharpPeriods.Embeddings.verified SharpPeriods.Embeddings.Claims
+SharpPeriods.Homotopy.verified SharpPeriods.Homotopy.Claims
+SharpPeriods.FormalSmooth.verified SharpPeriods.FormalSmooth.Claims
+SharpPeriods.Localization.verified
+SharpPeriods.Refinement.verified
+SharpPeriods.AlgebraicPairs.ClosedPair.graph_bound
+SharpPeriods.AlgebraicPairs.Covering.Atlas.comparison
+SharpPeriods.Homotopy.agree
+SharpPeriods.FormalSmooth.poincare
+SharpPeriods.FormalSmooth.natural
+SharpPeriods.Localization.etale
+SharpPeriods.Localization.Sections.restrict
+SharpPeriods.Refinement.Matches.intrinsic_same
+SharpPeriods.Leray.verified
+SharpPeriods.Subcover.verified
+SharpPeriods.Subcover.principal
+SharpPeriods.AffineDescent.verified
+SharpPeriods.AffineDescent.singular
+SharpPeriods.Descent.verified SharpPeriods.Descent.Claims
+SharpPeriods.Gauss.verified SharpPeriods.Gauss.Claims
+SharpPeriods.Cartan.verified SharpPeriods.Cartan.Claims
+SharpPeriods.Spread.verified SharpPeriods.Spread.Claims
+SharpPeriods.General.verified SharpPeriods.General.Claims
+SharpPeriods.General.intermediate
+SharpPeriods.General.selected
+SharpPeriods.Sheaves.Sheaf.cohomology
+SharpPeriods.Sheaves.Space.Modules.cohomology
+SharpPeriods.Sheaves.verified SharpPeriods.Sheaves.Claims
+SharpPeriods.Proper.verified SharpPeriods.Proper.Claims
+SharpPeriods.Proper.Atlas.full
+SharpPeriods.Proper.Origin.arithmetic
+SharpPeriods.Proper.Geometric.admissible
+SharpPeriods.Point.verified SharpPeriods.Point.Claims
+SharpPeriods.Point.Equation.admissible
+SharpPeriods.Point.proper_equation
+SharpPeriods.Point.finite_frame
+SharpPeriods.Point.reduction_iff
+SharpPeriods.Etale.unrestricted
+SharpPeriods.Etale.across
+SharpPeriods.Etale.Atlas.covering
+SharpPeriods.Etale.Atlas.extend
+SharpPeriods.Koszul.completed_affine
+SharpPeriods.Koszul.affine
+SharpPeriods.Koszul.diagram_apply
+SharpPeriods.Coherent.twist_representative
+SharpPeriods.Coherent.Pieces.projective
+SharpPeriods.Proj.projective_forms
+SharpPeriods.Proj.projective_modules
+SharpPeriods.Proj.natural
+SharpPeriods.Proj.degree_zero
+SharpPeriods.Proj.standard
+SharpPeriods.Nearby.periods
+SharpPeriods.Nearby.unrestricted
+SharpPeriods.Nearby.valued_rows
+SharpPeriods.Nearby.extension
+SharpPeriods.Nearby.axis_extension
+SharpPeriods.Nearby.Interval.regular
+SharpPeriods.SmoothProj.geometric
+SharpPeriods.SmoothProj.geometric_cut
+SharpPeriods.SmoothProj.equation
+SharpPeriods.SmoothProj.periods
+SharpPeriods.SmoothProj.arithmetic
+SharpPeriods.SmoothProj.Cover.spec_res
+SharpPeriods.SmoothProj.Cover.covers_proj
+SharpPeriods.SmoothProj.Cover.intersections
+SharpPeriods.SmoothProj.Pair.common_exists
+SharpPeriods.SmoothProj.Pair.Common.origin
+SharpPeriods.SmoothProj.Pair.Common.scheme_pull
+SharpPeriods.SmoothProj.Pair.Common.intrinsic
+SharpPeriods.SmoothProj.Pair.Common.principal
+SharpPeriods.SmoothProj.Pair.Common.unrestricted
+SharpPeriods.SmoothProj.Closed.adapted_exists
+SharpPeriods.SmoothProj.Closed.standard
+SharpPeriods.SmoothProj.Closed.diagram_map
+SharpPeriods.SmoothProj.Closed.intrinsic
+SharpPeriods.SmoothProj.Closed.connecting
+SharpPeriods.SmoothProj.Closed.principal
+SharpPeriods.SmoothProj.Closed.unrestricted
+SharpPeriods.SmoothProj.Closed.projective_space
+SharpPeriods.RelativeBase.verified SharpPeriods.RelativeBase.Claims
+SharpPeriods.RelativeBase.action_verified SharpPeriods.RelativeBase.ActionClaims
+SharpPeriods.RelativeBase.pairing_verified SharpPeriods.RelativeBase.PairingClaims
+SharpPeriods.Schemes.scheme_periods_verified SharpPeriods.Schemes.IntrinsicClaims
+SharpPeriods.Schemes.intrinsic_verified SharpPeriods.Schemes.IntrinsicEvaluation
+SharpPeriods.AlgSphere.verified SharpPeriods.AlgSphere.Conclusions
+SharpPeriods.AlgSphere.realization_verified SharpPeriods.AlgSphere.RealizationClaims
+SharpPeriods.AlgSphere.Single.pairing
+SharpPeriods.AlgSphere.period_language
+SharpPeriods.AlgSphere.scheme_filtration
+SharpPeriods.LocalPeriods.verified SharpPeriods.LocalPeriods.Claims
+SharpPeriods.LocalPeriods.finite_transport
+SharpPeriods.LocalPeriods.Bounds.unquantified
+SharpPeriods.LocalPeriods.Semialgebraic.any_frame
+SharpPeriods.LocalPeriods.Reindex.independent
+SharpPeriods.LocalPeriods.Patch.Map.pull_comp
+SharpPeriods.LocalPeriods.LocalClass.verified SharpPeriods.LocalPeriods.LocalClass.Claims
+SharpPeriods.LocalPeriods.LocalClass.module_verified SharpPeriods.LocalPeriods.LocalClass.ModuleClaims
+SharpPeriods.LocalPeriods.LocalClass.arbitrary_classes
+SharpPeriods.LocalPeriods.LocalClass.any_section
+SharpPeriods.LocalPeriods.LocalClass.any_bound
+SharpPeriods.LocalPeriods.LocalClass.stalk_bijective
+SharpPeriods.LocalPeriods.LocalClass.equal_iff
+SharpPeriods.LocalPeriods.LocalClass.algebraic_gluing_iff
+SharpPeriods.LocalPeriods.LocalClass.generated_eq
+SharpPeriods.LocalPeriods.LocalClass.underlying
+SharpPeriods.LocalPeriods.LocalClass.module_estimates
+SharpPeriods.LocalPeriods.LocalClass.section_of_agreement
+SharpPeriods.LocalPeriods.LocalClass.Universal.bijective
+SharpPeriods.CoverIndependence.verified
+SharpPeriods.CoverIndependence.Refines.canonical
+SharpPeriods.FormalConnection.verified
+SharpPeriods.FormalConnection.natural
+SharpPeriods.FormalConnection.base_change
+SharpPeriods.FormalConnection.every_lift
+SharpPeriods.FormalConnection.intrinsic_system
+SharpPeriods.Connecting.verified
+SharpPeriods.Variation.verified
+SharpPeriods.Variation.finite_horizontal
+SharpPeriods.Variation.transport_matrix
+SharpPeriods.Variation.Concrete.verified
+SharpPeriods.Variation.Concrete.branch
+SharpPeriods.Variation.Concrete.computes_all
+SharpPeriods.Variation.Concrete.all_initial
+SharpPeriods.Variation.SmoothBase.standard_chart
+SharpPeriods.Variation.Paths.verified
+SharpPeriods.Variation.Paths.conjugate
+SharpPeriods.Variation.Paths.travels_iff
+SharpPeriods.Variation.Paths.Scalar.initial_iff
+SharpPeriods.Variation.Paths.Scalar.estimate
+SharpPeriods.Variation.Paths.Scalar.arbitrary
+SharpPeriods.Variation.Covariant.verified SharpPeriods.Variation.Covariant.Claims
+SharpPeriods.Variation.Covariant.duality
+SharpPeriods.Variation.Covariant.Subsystem.corresponds
+SharpPeriods.Variation.Covariant.Subsystem.initial_iff
+SharpPeriods.Variation.Covariant.Subsystem.estimate
+SharpPeriods.Variation.Covariant.Subsystem.arbitrary
+SharpPeriods.Variation.Covariant.Subsystem.finite_germ
+SharpPeriods.Variation.Covariant.Subsystem.price_from_loops
+SharpPeriods.Variation.Covariant.Isomorphism.continuation_iff
+SharpPeriods.Variation.Covariant.Square.transport_eq
+SharpPeriods.Mixed.verified SharpPeriods.Mixed.Claims
+SharpPeriods.Mixed.Origin.arithmetic
+SharpPeriods.Mixed.sections
+SharpPeriods.Mixed.System.branch
+SharpPeriods.Mixed.tensor_origin
+SharpPeriods.Mixed.dual_origin
+SharpPeriods.Filtered.verified SharpPeriods.Filtered.Claims
+SharpPeriods.Filtered.Projective.origin
+SharpPeriods.Filtered.SmoothPair.origin
+SharpPeriods.Filtered.total
+SharpPeriods.Filtered.admissible
+SharpPeriods.Coframe.verified SharpPeriods.Coframe.Claims
+SharpPeriods.Coframe.ordinary_pair
+SharpPeriods.Coframe.Ordinary.connecting
+SharpPeriods.Coframe.unrestricted
+SharpPeriods.Coframe.basis_exists
+SharpPeriods.LogComparison.verified SharpPeriods.LogComparison.Claims
+SharpPeriods.LogComparison.projective
+SharpPeriods.LogComparison.open_graph
+SharpPeriods.FormalComparison.verified SharpPeriods.FormalComparison.Claims
+SharpPeriods.FormalComparison.Pair.presented
+SharpPeriods.FormalComparison.quotient
+SharpPeriods.FormalUnion.verified SharpPeriods.FormalUnion.Claims
+SharpPeriods.FormalUnion.Support.origin
+SharpPeriods.FormalUnion.Support.mayer_vietoris
+SharpPeriods.FormalUnion.Support.horizontal
+SharpPeriods.FormalPair.verified SharpPeriods.FormalPair.Claims
+SharpPeriods.FormalPair.origin
+SharpPeriods.FormalPair.Single.origin
+SharpPeriods.FormalPair.exact_sequence
+SharpPeriods.FormalPair.horizontal
+SharpPeriods.FormalMotion.verified SharpPeriods.FormalMotion.Claims
+SharpPeriods.FormalMotion.Detection.verified SharpPeriods.FormalMotion.Detection.Claims
+SharpPeriods.FormalMotion.Detection.relative
+SharpPeriods.FormalMotion.Detection.union
+SharpPeriods.FormalMotion.Detection.components
+SharpPeriods.Thickening.of_radical
+SharpPeriods.Thickening.horizontal
+SharpPeriods.Thickening.congruent
+SharpPeriods.Thickening.Thick.pairing
+SharpPeriods.Thickening.reduced_origin
+SharpPeriods.Reducible.Member.scheme_map
+SharpPeriods.Reducible.finite
+SharpPeriods.Reducible.geometric
+SharpPeriods.Reducible.principal
+SharpPeriods.Reducible.unrestricted
+SharpPeriods.Reducible.Independent.geometric
+SharpPeriods.GenericCover.comparison
+SharpPeriods.GenericCover.presented
+SharpPeriods.GenericCover.structured
+SharpPeriods.GenericCover.verified SharpPeriods.GenericCover.Claims
+SharpPeriods.GenericCover.origin
+SharpPeriods.GenericCover.intrinsic
+SharpPeriods.GenericCover.independent
+SharpPeriods.GenericCover.vanishes
+SharpPeriods.GenericCover.isolated_intersections
+SharpPeriods.GenericCover.one_pair
+SharpPeriods.GenericCover.zero_pair
+SharpPeriods.Strata.verified SharpPeriods.Strata.Claims
+SharpPeriods.Strata.algebraic
+SharpPeriods.Strata.on_image
+SharpPeriods.Strata.sharp
+SharpPeriods.PfaffianExtension.verified SharpPeriods.PfaffianExtension.Claims

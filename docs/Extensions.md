@@ -1,8 +1,13 @@
 # Supplementary Lean proofs
 
-The original release records describe the proofs available at submission.
-The results below use the same definitions and leave the archived sources
-and their verification records intact.
+The [earlier main branch](https://github.com/agerko1729/o-minimality/tree/8627cd3d7ae71fcc03dc6842a45222d7d98880f3)
+already contained proofs of the main results on Dulac maps,
+correspondence maps and Kneser’s tetration. The LN-exponential
+proof was on a [separate branch](https://github.com/agerko1729/o-minimality/tree/fda4407556d02f19a08ecd7e69783d25ca8f55a1).
+The supplements extended those results, proved the general
+LN–Pfaffian theorem and established the period results listed
+below. The original verification records describe the scope
+of the earlier proofs.
 
 ## Where to start
 
@@ -13,12 +18,18 @@ and their verification records intact.
 | Kneser, §9 | Identification of the translated logarithmic cells, normalized Abel coordinate and inverse with the released function | [Identification](../papers/kneser/formal/KneserHistoryQuestion.lean) · [Proof guide](../papers/kneser/formal/README.md) |
 | LN and Pfaffian structures, Theorem 1.1 | Sharp cell decomposition and component bounds for analytic Pfaffian extensions with simultaneous original charges | [OriginalClaims](../SharpPfaffian/Pfaffian/Original.lean) · [Proof guide and verification](SharpPfaffian.md) |
 | LN and Pfaffian structures, §11.6 | Scalar intersection bound from the full rule graph and failure of a uniform bound from a fixed local restriction | [Charged intersections](../papers/sharp-ln/formal/ChargedCrossings.lean) · [ChargeObstruction](../papers/sharp-ln/formal/PfaffianCharge.lean) |
-| Algebraic periods, §§2, 4 and 5 | Special period families, quantified domains, sharp cell decomposition, integral reductions and flat equations for weighted volumes | [Entry](../papers/sharp-periods/formal/PeriodResults.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) · [Verification](SharpPeriods.md) |
+| Algebraic periods, Theorem 1.1 (partial) | Sharpness for intrinsic scheme periods and exact bounds for the three explicit presentations. Geometric connection criteria for additional strata | [Entry](../papers/sharp-periods/formal/PeriodResults.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) · [Verification](SharpPeriods.md) |
 
 **Theorem 1.1 of the period paper remains open in Lean.** The missing
-part is the reduction of general period data to analytic expressions
-with the specified complexity. The Pfaffian and period proofs both
+part is the qualitative comparison with the mixed Hodge module
+of an arbitrary algebraic pair on each Gauss–Manin stratum.
+The [scope of the period theorem](SharpPeriods.md#remaining-step)
+explains which constructions already suffice and which comparisons
+remain open. The Pfaffian and period proofs both
 use the [LN-exponential theorem](SharpLN.md) in the root Lake project.
+A [joint theorem](SharpPeriods.md#triangular-systems-over-periods)
+adjoins finite triangular systems to the intrinsic period language
+while retaining the graph bounds in the sharp base filtration.
 
 ## Rebuild and replay
 
@@ -47,17 +58,64 @@ Each command builds the entry module and runs the
 [dependency audit](../scripts/AuditAdditions.lean). The audit requires
 every supplementary module for the group to be imported and every named
 target to be a theorem. A second name on a target line specifies the
-exact closed proposition required of the theorem. The audit follows the
-types and bodies of all supplementary declarations, including private
-ones. It permits only `propext`, `Classical.choice` and `Quot.sound`
-as axioms. It also excludes the three final Hilbert16 cycle theorems
-and the two final Dulac cycle bounds.
+name of the closed proposition required as its type. A change
+inside the definition of that proposition would preserve the name.
+The audit follows the types and bodies of all supplementary
+declarations, including private ones. It permits only `propext`,
+`Classical.choice` and `Quot.sound` as axioms. It also excludes the
+three final Hilbert16 cycle theorems and the two final Dulac cycle
+bounds.
 
 With `--replay` the script exports the listed theorems and their
 dependencies to `.lake/<group>.ndjson`. It checks that the stream
-contains all requested proof bodies and only allowed axioms, then
-invokes `leanchecker --from-export`. A failing build, audit or replay
-stops the command. Omit `--replay` to skip the export and kernel replay.
+contains each requested proof body, with the specified closed type
+where one is listed, and only allowed axioms. It then invokes
+`leanchecker --from-export`. A failing build, audit or replay
+stops the command. With no replay option, only the build and audit run.
+
+To reproduce the three-kernel check, install compatible `lean4lean`
+and `nanoda_bin` executables on the search path and run
+
+```sh
+python scripts/check_extensions.py pfaffian --three-kernels
+python scripts/check_extensions.py sharp-periods --three-kernels
+```
+
+This option includes the default Lean replay and runs both external
+checkers on the same file. Both replay options compare the SHA-256
+of the file before and after the checks and print it on success.
+The period export is over a gigabyte. A full rebuild and replay
+can take hours.
+
+After building these two groups, you can also recheck their entire
+compiled environments, including imports outside the selected
+theorems’ dependencies, in a fresh Lean kernel.
+
+```sh
+lake env leanchecker --fresh SharpPfaffian
+lake -f .lake/sharp-periods.toml env leanchecker --fresh PeriodResults
+```
+
+Run the [driver tests](../scripts/test_check_extensions.py) with
+`python -m unittest scripts.test_check_extensions`. They use small
+sample streams to check rejection of missing bodies, changed theorem
+types, unexpected axioms and changes during replay. They also check
+that a kernel failure stops the driver. On Windows the script
+passes the names through standard input to Python inside Lake's
+environment. This keeps the long period target list intact within
+the Windows command-line limit.
+
+### Local verification on Windows
+
+The two large supplements were compiled directly with Lean in
+import order. Git's ownership check prevented Lake from loading
+a shared dependency checkout normally. All 13,350 tracked Lean
+source and configuration files across the 11 dependencies matched
+the pinned Git revisions, allowing for line endings. Using these
+same checkouts as local packages, Lake repeated both audits and
+reproduced both export checksums. The manifest and Git trust
+settings were unchanged. This run reused compiled dependencies.
+The commands above describe a rebuild from the pinned sources.
 
 ## Initial verification at `dd852f7`
 

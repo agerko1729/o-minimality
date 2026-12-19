@@ -57,6 +57,12 @@ The [analytic branch theorem](../SharpPfaffian/Geometry/README.md)
 handles counted analytic extensions locally independent of later
 states. Its family theorem combines these with ordinary prefix rules.
 
+An [application to algebraic periods](SharpPeriods.md#triangular-systems-over-periods)
+uses the relative theorem on a different base. It preserves the
+sharp graph bounds for intrinsic periods while adjoining finite
+triangular $C^1$ systems. The [period audit](SharpPeriods.md#verification)
+covers this application.
+
 ## Proof guide
 
 1. [Restrict the LN-exponential theorem](../SharpPfaffian/Extension/LNBase.lean)
@@ -104,6 +110,9 @@ were permitted. Six negative controls passed, including rejection
 of an unused private axiom and of the wrong closed theorem type.
 
 Lean's default kernel, `lean4lean` and Nanoda all accepted the
-same 567,520,935-byte export. These checks establish the formal
+same 567,520,935-byte export. A second export reproduced the
+recorded checksum. `leanchecker --fresh SharpPfaffian` also
+accepted the module and its imports starting from an empty kernel
+environment. These checks establish the formal
 statements. Identifying them with the intended reading of the
 manuscript is a separate mathematical review.

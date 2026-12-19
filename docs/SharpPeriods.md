@@ -1,14 +1,100 @@
 # Algebraic periods in Lean
 
-[Theorem 1.1 of the manuscript](../papers/sharp-periods/paper.tex#L100)
-is proved for the [language of realized periods](#realized-periods).
-The unrestricted algebraic Gauss–Manin language remains open.
-The graph and zero bounds hold simultaneously for the paper’s
-three types of presentations and for semialgebraic parameter
-integrals. The names below are relative to `SharpPeriods`.
-The [proof guide](../papers/sharp-periods/formal/README.md) also
-covers the polydisc and Legendre languages and the lower bound
-on cylindrical partitions.
+The [sharpness theorem for intrinsic periods](#intrinsic-scheme-periods)
+covers sections of the relative algebraic de Rham sheaf of a scheme
+pair, including singular fibers. The graph and zero bounds of
+[Theorem 1.1](../papers/sharp-periods/paper.tex#L100) hold in a
+single filtration for the [three explicit presentations](#realized-periods)
+and for semialgebraic integrals. The [remaining step](#remaining-step)
+concerns the unrestricted geometric Gauss–Manin language of the
+manuscript. The theorem names below are relative to `SharpPeriods`.
+
+| Check | Lean statement |
+| --- | --- |
+| Stated quantitative bounds for smooth absolute, relative and supplied diagram periods | [`Realized.verified`](../papers/sharp-periods/formal/PeriodRealized.lean) |
+| Sharpness on scheme pairs and arbitrary local algebraic sections | [`LocalPeriods.LocalClass.verified`](../papers/sharp-periods/formal/PeriodLocalPeriods/Intrinsic.lean) and [`LocalPeriods.LocalClass.module_verified`](../papers/sharp-periods/formal/PeriodRestriction/Modules.lean) |
+| Period functions from initial cycles and scalar continuation | [`Variation.Covariant.verified`](../papers/sharp-periods/formal/PeriodCovariant.lean) |
+| Flat rational equations on singular projective arrangements | [`GenericCover.verified`](../papers/sharp-periods/formal/PeriodGenericCover.lean) |
+| Reduction of the remaining comparison to generic presentations | [`Strata.verified`](../papers/sharp-periods/formal/PeriodStrata.lean) |
+
+The [proof guide](../papers/sharp-periods/formal/README.md)
+also covers the polydisc and Legendre languages and the lower
+bound on cylindrical partitions.
+
+## Intrinsic scheme periods
+
+Fix a separated finite-type family over a complex base locally
+of finite type, a closed marking and a degree. Use the
+[intrinsic relative de Rham classes](../papers/sharp-periods/formal/PeriodSchemePeriods/README.md)
+obtained from completed affine intersection diagrams. The families
+may be singular and nonreduced. The base may be nonaffine.
+
+[`LocalPeriods.LocalClass.any_section`](../papers/sharp-periods/formal/PeriodLocalPeriods/README.md)
+allows any section of these classes on a Zariski open. The map
+from the real parameter domain to complex base points is continuous.
+On a finite affine cover of its image, incidence and branch labels
+must be given by semialgebraic tests. The section need not be given
+on those charts. The branch is a single-valued scalar continued
+from Betti classes along the allowed paths. Two endpoint classes
+agree over a path if their images in the relative homology of the
+family pulled back over the path are equal. Under local product
+trivializations, this agrees with parallel transport. The classes
+may have monodromy.
+
+* [Restriction and gluing](../papers/sharp-periods/formal/PeriodRestriction/README.md)
+  give a sheaf of modules over the structure sheaf. Its underlying
+  sheaf of sets has the universal property of sheafification on
+  the affine basis.
+  Evaluation at a complex point specializes regular scalars
+  and gives a linear functional on ordinary relative homology.
+  The local-chart and sheaf languages agree with exactly the
+  same format and degree labels.
+* The resulting language defines the same sets with real
+  parameters as the [explicit projective periods](#realized-periods)
+  and the semialgebraic parameter integrals. For the converse,
+  [`AlgSphere.realization_verified`](../papers/sharp-periods/formal/PeriodAffineSphere/README.md)
+  realizes the affine sphere generators as periods of actual
+  scheme fibers.
+* For a fixed section, parameter map and cuts, `any_bound` gives
+  graph bounds uniform in **all** admissible scalar continuations.
+  It bounds the number of connected components of the polynomial
+  zero locus in parameter space. On adapted charts the
+  sharp degree uses the sum of test budgets. A change from
+  unrelated charts supplies finite budgets, with no estimate of
+  their size in terms of the initial tests.
+* `LocalClass.arbitrary_classes` constructs the branches on a
+  finite sign subdivision with at most one independently chosen
+  initial class per piece.
+  The subdivision gives unique path-independent Betti transport
+  in all degrees on each piece. Continuation across pieces is
+  a separate condition.
+
+### Comparison along paths
+
+The [intrinsic flat connection](../papers/sharp-periods/formal/PeriodFormalConnection/README.md)
+is natural under arbitrary changes of affine cover.
+[Absolute differential forms](../papers/sharp-periods/formal/PeriodConnecting/README.md)
+compute it by the connecting map. Use a finite-type affine complex
+base, smooth at the points under consideration. Suppose the selected
+class belongs to a finitely generated submodule stable under the
+actions of the derivations of the base ring. With local topological
+products of pairs,
+[`Variation.Covariant.verified`](../papers/sharp-periods/formal/PeriodCovariant/README.md)
+identifies horizontal dual continuation with Betti transport
+for every initial cycle. It needs no basis of the module.
+
+In each labeled path component, it suffices for the scalar germ
+to return to itself around every based loop.
+`Subsystem.price_from_loops` constructs the value function and
+bounds the format and degree of its graph in $\Psi$. Applying
+`AlgSphere.Bounds` in `LocalPeriods.FullConclusion` to
+`Subsystem.parameterized` gives the sharp cost and the zero bound.
+`Subsystem.finite_germ`
+tests equality of these germs by a fixed finite list of
+derivatives. The result gives no bound on the length of that list.
+Injectivity and surjectivity of comparison each propagate
+along the paths. Admitting arbitrary initial dual functionals
+uses surjectivity at one point per component.
 
 ## Realized periods
 
@@ -23,13 +109,25 @@ periods are allowed. The result also holds with just the explicit
 as generators. All three expansions define exactly the same sets as
 the parameter integral language, with real parameters.
 
-For the size $N$ and sign budget $D$, the simultaneous bounds are
+Let $N$ bound the size of the fiber and form presentation,
+including any cover, diagram and cocycle. The coefficient map
+supplies $a$ real slots as functions of $b$ real parameters.
+Its graph, including branch cuts, has quantifier-free sign budget
+$D$. Write $\Psi$ for the analytic filtration and $\Omega$ for
+the sharp one. The two formats and degrees satisfy
+
 $$
 F_\Psi,F_\Omega\le A,\qquad
 D_\Psi\le(A+3)(D+A+2)^{1000^{b+a+2}},\qquad
 D_\Omega\le D .
 $$
-Here $A=K(N)$, or $A=L_0^{\circ 630}(2^{20}+N)$.
+Take $A=K(N)$. For the three presentations it also suffices to
+take $A=L_0^{\circ 630}(2^{20}+N)$, where $L_0(t)=2^{(t+1)^4}$.
+The manuscript's [elementary estimate](../papers/sharp-periods/paper.tex#L119)
+uses 917,504 iterations of $L_0$. The
+[calculator](../papers/sharp-periods/README.md#calculate-a-bound)
+prints the 630-iteration formula with `--lean-bound`.
+The optimal bound is unknown.
 For a polynomial of degree at most $d$ the number of components of
 its zero set along a branch is at most $(D+d+2)^{G(A)}$,
 with the same primitive recursive $G$ across all the presentations.
@@ -54,6 +152,90 @@ recover semialgebraic volumes and absolute integrals, including
 their convergence loci, by definable limits. In the other direction,
 triangulation expresses the periods as finite linear combinations of
 integrals on the path components of sign cells.
+
+## Triangular systems over periods
+
+[`PfaffianExtension.verified`](../papers/sharp-periods/formal/PeriodPfaffian.lean)
+applies the [relative Pfaffian theorem](SharpPfaffian.md#other-closed-results)
+to the sharp filtration for intrinsic periods. Adjoin the joint
+graphs of all finite $C^1$ chains on open domains. The domains and
+partial derivative rules must be definable in the base structure.
+Each rule may use the input coordinates and the prefix of the
+chain up to and including the state being differentiated. It need
+only be defined at the attained arguments.
+
+* The expansion has effective sharp cylindrical cell decomposition.
+  It retains every format and degree assigned by the **sharp base
+  filtration**, including the period graph bounds.
+* A joint graph with $p$ inputs and $n$ states costs $(F,D)$
+  if $p+n\le F$, $D>0$, and the domain and each rule graph have
+  cost at most $(F,D)$ in the base filtration. A test at the same
+  cost may also use $r$ free variables if $p+r\le F$ and its base
+  predicate has cost at most $(F,D)$.
+* `minimal` shows that adjoining the joint graphs alone suffices.
+  Using intrinsic periods, explicit projective periods, explicit
+  affine periods or semialgebraic integrals as the base gives the
+  same definable sets with real parameters after this extension.
+  The [stratified language](#remaining-step) also has a sharp extension.
+
+The base periods keep their zero bound with exponent $G$. For new
+chains the extension supplies its own primitive recursive exponents
+for components and cells. This concerns one extension of a fixed
+base. The proof makes no comparison with arbitrary mixed Hodge modules.
+
+For example, take a real period $q$ on an open interval $V$.
+Every $C^1$ solution of $y'=q$ there has graph cost $(F,D)$ in
+the extension if $V$ and the graph of $q$ have that cost in the
+base, $F\ge 2$ and $D>0$. The bound is independent of the
+integration constant. There is no claim that $y$ itself is a period.
+
+<details>
+<summary>Lean example for an antiderivative</summary>
+
+After the [supplementary build](#verification), save this example
+as `.lake/PrimitiveExample.lean` and run
+`lake -f .lake/sharp-periods.toml env lean .lake/PrimitiveExample.lean`.
+Here `B` is the sharp base filtration and `A` is the one
+supplied by `PfaffianExtension.verified.scheme`.
+
+~~~lean
+import PeriodPfaffian
+
+open SharpLN SharpLN.LN SharpLN.Filtration SharpLN.Extension
+open SharpPeriods.PfaffianExtension
+
+theorem primitive_example {L B A : Assignment} {E U : ℕ → ℕ}
+    (h : ExtensionBounds L B A E U)
+    {V : Set (RealSpace 1)} (hv : IsOpen V) (q y : RealSpace 1 → ℝ)
+    (hy : ∀ t ∈ V, ContDiffAt ℝ 1 y t)
+    (ode : ∀ t ∈ V, ∀ u, fderiv ℝ y t u = q t * u 0)
+    {F D : ℕ} (hF : 2 ≤ F) (hD : 0 < D) (hd : B 1 V F D)
+    (hr : B 2 (sectionGraph V q) F D) : A 2 (sectionGraph V y) F D := by
+  let g : Chain.Data 1 1 :=
+    { domain := V, open_set := hv, f := fun x _ => y x
+      solution := fun x hx => contDiffAt_pi.mpr (fun _ => hy x hx)
+      rule := fun _ _ => ⟨1, Sum.inl, (fun _ _ e => nomatch e), V, q⟩
+      defined := fun _ _ _ hx => hx
+      equation := by
+        intro i t ht u
+        rw [Fin.sum_univ_one]
+        exact ode t ht u }
+  have joint := h.joint 1 1 g F D ⟨hF, hD, .atom hd, fun _ _ => .atom hr⟩
+  have he : g.graph = sectionGraph V y := by
+    ext x
+    change Fin.init x ∈ V ∧ _ ↔ Fin.init x ∈ V ∧ _
+    constructor
+    · exact fun hx => ⟨hx.1, congrFun hx.2 0⟩
+    · intro hx
+      refine ⟨hx.1, funext fun i => ?_⟩
+      rw [Fin.eq_zero i]
+      exact hx.2
+  exact he ▸ joint
+
+#print axioms primitive_example
+~~~
+
+</details>
 
 ## Examples and reductions
 
@@ -349,17 +531,207 @@ The degree in the sharp filtration is $D$.
   homology tensored with $\mathbb C$, including the pairing and
   agreement over paths. The smaller format is $U_{630}$ for chart lists.
 
+## Reading the bounds from equations
+
+[`Slots.verified`](../papers/sharp-periods/formal/PeriodSlots/README.md)
+counts $L\binom{h+d_x}{h}$ real coefficients for $L$ polynomials of
+degree at most $d_x$ in $h$ variables and twice as many for complex
+coefficients. The real expansion has written size at most
+$16(s+b+h+a+d_x+k+2)^4$. For a rational parameter map of degree
+at most $d_t$ one can use $D=1+D_U+2a(d_t+2)$. These estimates
+also allow piecewise substitution, with the maximum format and the
+sum of degrees.
+
+The [regular real zero criterion](../papers/sharp-periods/formal/PeriodCriterion/README.md)
+is Theorem 8.1. It applies to any collection of analytic lists on
+open boxes with rational partial derivatives. A polynomial bound
+on regular square systems in independent copies suffices for
+sharp cell decomposition in the expansion with exponentiation
+and in every reduct. Primitive recursive input bounds give
+primitive recursive exponents for the full expression filtration.
+The exponential graph costs $(2,1)$.
+
+## Algebraic classes and continuation
+
+* [`DeRham.verified`](../papers/sharp-periods/formal/PeriodDeRham/README.md)
+  identifies the form modules with exterior powers of Kähler
+  differentials. The exterior differential, its square and its
+  compatibility with pullback are checked on the adic completions.
+* [`Hartshorne.verified`](../papers/sharp-periods/formal/PeriodHartshorne/README.md)
+  constructs the integration pairing for a completed algebraic
+  class on a finite diagram. The functional on Betti cycles is
+  independent of the finite lifts and of the cocycle in the class.
+  The graph bound is $U_{582}$ for the given presentation.
+* [`AffineRings.verified`](../papers/sharp-periods/formal/PeriodAffineRings/README.md)
+  constructs the presentation from finite-type complex algebras,
+  ideals and pullbacks in a finite diagram. The loci may be singular.
+  The bound depends on the algebraic data and the class, uniformly
+  over the domain and the initial homology class.
+* [`Continuation.verified`](../papers/sharp-periods/formal/PeriodContinuation/README.md)
+  allows the transported vector to change after a loop, provided
+  the specified scalar evaluation agrees. For principal equations
+  there are logarithmic, transverse and arithmetic criteria.
+* [`Bundle.verified`](../papers/sharp-periods/formal/PeriodBundle/README.md)
+  handles algebraic frames on a locally embedded stratum and
+  constructs a finite analytic cover from a logarithmic model on
+  a projective compactification. Real residue exponents suffice
+  for definability. Rational exponents give quasi-unipotence.
+
+## Relative periods on algebraic schemes
+
+[`Cech.verified`](../papers/sharp-periods/formal/PeriodCech/README.md)
+identifies the homology of the signed cover diagram with ordinary
+relative singular homology and respects transport.
+[`Schemes.verified`](../papers/sharp-periods/formal/PeriodSchemes/README.md)
+uses the complex points of Mathlib schemes and their categorical fibers.
+In the separated finite-type case the affine intersections and their
+restriction maps give the required relative diagram. The same proof
+works whenever those intersections are affine. On arbitrary overlaps
+a finite list of principal opens gives the changes of coordinates.
+
+For a finite algebraic pair,
+[`AlgebraicPairs.Covering.Atlas.comparison`](../papers/sharp-periods/formal/PeriodAlgebraicPairs/GraphBound.lean)
+constructs the unique integration map from the specialized completed
+de Rham classes to the dual of relative Betti homology. The
+[embedding comparison](../papers/sharp-periods/formal/PeriodHomotopy/README.md)
+and [formal Poincaré lemma](../papers/sharp-periods/formal/PeriodFormalSmooth/README.md)
+remove the choice of compatible polynomial or smooth embedding.
+[`AffineDescent.singular`](../papers/sharp-periods/formal/PeriodAffineDescent/README.md)
+compares subcovers using local principal refinements. Its proof uses
+[exactness on completed affine modules](../papers/sharp-periods/formal/PeriodKoszul/README.md)
+and [localization of Kähler forms](../papers/sharp-periods/formal/PeriodLocalization/README.md).
+The construction of the integration map does not assert that it is an
+isomorphism.
+
+## Geometric differential equations
+
+[`General.intermediate`](../papers/sharp-periods/formal/PeriodGeneral/README.md)
+gives the simultaneous period theorem for languages containing the
+explicit projective graphs and generated within the realized language
+enlarged by certified horizontal pairings. The algebraic tests for
+these additional graphs are qualitative. They require no cost bound
+on the generic frame or on a compactification.
+
+* [Relative Cartan calculus](../papers/sharp-periods/formal/PeriodCartan/README.md)
+  constructs the connection as a connecting map.
+  [Spreading the equations](../papers/sharp-periods/formal/PeriodSpread/README.md)
+  supplies a finitely generated coefficient ring. In the
+  [projective case](../papers/sharp-periods/formal/PeriodProper/README.md),
+  the proof derives finite dimension and arithmetic nilpotence for
+  the full connecting module and its differential subquotients.
+* [Fixed-twist projective cohomology](../papers/sharp-periods/formal/PeriodCoherent/README.md)
+  is finite over a Noetherian base. The proof uses a finite number
+  of successive modules of homogeneous relations. It does not
+  assume a finite free resolution.
+  [Localized modules](../papers/sharp-periods/formal/PeriodSheaves/README.md)
+  give the graded presentation.
+  [Projective charts](../papers/sharp-periods/formal/PeriodProj/README.md)
+  use ordinary coordinate ratios, identified with Mathlib's
+  homogeneous localizations and their restrictions.
+* [The generic point](../papers/sharp-periods/formal/PeriodPoint/README.md)
+  supplies the finite function field and its commuting derivatives
+  from a connected implicit patch. A reduction of relative cocycles
+  checks a proposed equation. For a projective subquotient a
+  regular equation exists on a nonempty principal open.
+* [Restriction of scalars](../papers/sharp-periods/formal/PeriodDescent/README.md)
+  and [continuation across an exceptional locus](../papers/sharp-periods/formal/PeriodEtale/README.md)
+  allow any semialgebraic cut of the patch when the given equation
+  is regular there. The cut can lie entirely inside the exceptional
+  locus of the auxiliary generic basis.
+
+### Which intrinsic systems have geometric origin?
+
+[`Mixed.Origin`](../papers/sharp-periods/formal/PeriodMixed/README.md)
+is an algebraic criterion on differential modules. Projective
+systems and constants generate it under operations including
+subquotients, exact sequences, tensor products and duals.
+Use a finite extension of $\mathbb C(t_1,\ldots,t_n)$ with
+derivations extending the coordinate derivatives. Over this
+field the criterion implies finite rank and arithmetic nilpotence
+in every frame. The supporting ring can depend on the frame.
+[`Nearby.periods`](../papers/sharp-periods/formal/PeriodNearby/README.md)
+provides an independent route using rational exponents of
+transverse Euler operators.
+
+* [Smooth projective schemes](../papers/sharp-periods/formal/PeriodSmoothProjective/README.md)
+  and [closed inclusions](../papers/sharp-periods/formal/PeriodClosedProjective/README.md)
+  yield compatible charts from the schemes and their morphisms.
+  [Formal comparison](../papers/sharp-periods/formal/PeriodFormalComparison/README.md)
+  identifies the smooth-pair module with the completed system.
+  [Logarithmic comparison](../papers/sharp-periods/formal/PeriodLogComparison/README.md)
+  treats the open complement of a supplied normal crossings boundary.
+* The [relative long exact sequence](../papers/sharp-periods/formal/PeriodFormalPair/README.md)
+  and [Mayer–Vietoris sequence](../papers/sharp-periods/formal/PeriodFormalUnion/README.md)
+  are horizontal. [Removing nilpotents](../papers/sharp-periods/formal/PeriodThickening/README.md)
+  preserves the completed cohomology, connection and pairing.
+* [`GenericCover.verified`](../papers/sharp-periods/formal/PeriodGenericCover/README.md)
+  treats singular closed pairs in a smooth projective scheme,
+  on **any** finite affine cover. In degree $k$, smooth closed
+  representatives suffice for intersections of up to $k+1$
+  pieces of the first support and $k$ pieces of the marking.
+  The marking is unrestricted in degree zero. Separate
+  arrangements also work when pairwise intersections are
+  finite unions of members of the same arrangement. The test
+  requires neither transversality nor intersections between
+  the two arrangements. A basis of the full generic module gives
+  a flat rational equation without poles on a nonempty principal
+  open. If independent classes span a differential submodule
+  with a pole-free equation on the original patch, its single-valued
+  horizontal pairings are definable there.
+* [`FormalMotion`](../papers/sharp-periods/formal/PeriodFormalMotion/README.md)
+  proves algebraic homotopy invariance, including singular
+  homogeneous cones. Its detection criterion allows several
+  geometric pullbacks to detect only the subsystem generated
+  by the given classes, modulo incoming geometric images.
+
 ## Remaining step
 
+For arbitrary pairs the [manuscript](../papers/sharp-periods/paper.tex#L1223)
+takes its algebraic flat bundle from the mixed Hodge module of
+the derived direct image on a smooth stratum. Lean has yet to
+identify all its algebraic sections, dual transport and evaluation
+with the intrinsic periods proved above. The existence of that
+identification does not follow solely from the construction of the
+sheaf or the canonical integration map.
+
+[`Strata.verified`](../papers/sharp-periods/formal/PeriodStrata.lean#L504)
+reduces the comparison to a generic presentation on **each
+irreducible closed subset**, including the exceptional loci.
+More precisely, let $X$ be a graph and $u$ its map to a
+finite-type base $S$. For each scheme point $s$, find a
+Zariski neighborhood $V$ of $s$ such that
+
+$$
+u^{-1}\big(\overline{\{s\}}\cap V\big)
+$$
+
+has a [presentation](../papers/sharp-periods/formal/PeriodStrata.lean#L193)
+by intrinsic periods, certified horizontal pairings, sign tests
+or the allowed unions, differences and images. The
+[pointwise condition](../papers/sharp-periods/formal/PeriodStrata.lean#L380)
+includes nonclosed points. Noetherian induction partitions $S$
+into finitely many disjoint locally closed irreducible pieces with
+presentations on their inverse images. A finite affine cover with
+semialgebraic incidence also allows induction on the image of a
+parameter map over a base locally of finite type.
+
+If each generator admits such a presentation and the language
+defines the explicit projective period generators,
+[`Strata.projective`](../papers/sharp-periods/formal/PeriodStrata.lean#L347)
+gives the simultaneous sharpness conclusions. No bound on the
+number of strata is needed.
+
+To apply this to the manuscript's full $\mathbb R_{\mathrm{per}}$,
+it would suffice to construct these generic presentations. For
+example, one could construct algebraic frames satisfying one of the
+arithmetic or logarithmic criteria and verify the pairing and path
+transport. A proof via regular singularities and quasi-unipotence
+would also have to connect them to a criterion formalized here,
+such as local logarithmic gauges on a compactification.
 [`Realized.intermediate`](../papers/sharp-periods/formal/PeriodRealized.lean)
-applies to any first-order language containing the explicit
-projective graphs and contained in the analytic structure.
-It needs no costs for the additional generators. The theorem for the
-specified language discharges both inclusions. For the unrestricted
-$\mathbb R_{\mathrm{per}}$ in the paper, a general algebraic pair
-on a Gauss–Manin stratum need not come with a diagram. Identifying
-its algebraic de Rham section and flat transport with a presentation
-covered by the formalization remains open.
+requires only definability for the additional graphs. The
+quantitative estimates for the three specified presentations
+already have formal proofs.
 
 ## Verification
 
@@ -371,17 +743,28 @@ python scripts/check_extensions.py periods --replay
 python scripts/check_extensions.py sharp-periods --replay
 ~~~
 
+With compatible `lean4lean` and `nanoda_bin` installed, use
+`--three-kernels` in place of `--replay` to run all three checks.
+
 [Combined entry](../papers/sharp-periods/formal/PeriodResults.lean) ·
 [Targets](../papers/sharp-periods/formal/targets.txt) ·
 [Export checksum](periods-export.sha256)
 
-On 19 December 2026, using Lean 4.35.0 on Windows, the audit of the
-915 companion modules checked 574 targets and 21,522 supplementary
-declarations, 120,589 including dependencies. The new modules were
-built directly in import order with `autoImplicit=false` and
-`warningAsError=true`. Only `propext`, `Classical.choice` and
-`Quot.sound` were allowed. Lean's default kernel, `lean4lean`
-and Nanoda all accepted the same 1,106,004,199-byte export. The checks
-certify the stated propositions and their dependencies. Matching the
-formal definitions and hypotheses to the manuscript requires separate
-mathematical review.
+On 19 December 2026 the [Windows verification](Extensions.md#local-verification-on-windows)
+used Lean 4.35.0. The 1,629 companion modules were compiled
+with `autoImplicit=false` and `warningAsError=true`.
+
+| Check | Scope |
+| --- | --- |
+| [Dependency audit](../scripts/AuditAdditions.lean) | 38,769 project declarations, 153,426 including dependencies. The only permitted axioms were `propext`, `Classical.choice` and `Quot.sound`. |
+| Proof export | 815 named theorems, including 113 with explicit closed proposition names. The direct and Lake exports had identical SHA-256 checksums. |
+| Kernel replay | Lean's default kernel, `lean4lean` and Nanoda accepted the same 1,630,773,445-byte export of the targets and their dependencies. |
+| Compiled environment | `leanchecker --fresh PeriodResults` accepted the declarations of the entry and its imports in an initially empty kernel. |
+
+Substituting the wrong proposition for the sheaf theorem failed
+the Lean audit. Substituting the wrong proposition for the
+triangular extension failed the check on the exported types.
+All three kernels also accepted the separate
+[antiderivative example](#triangular-systems-over-periods).
+Matching the formal definitions and hypotheses to the manuscript
+requires separate mathematical review.
