@@ -1,0 +1,7 @@
+# Original classes on an arbitrary Betti stratum
+
+`SharpPeriods.AlgebraicBundleActualBase.verified` starts with a separated morphism of finite type complex schemes and a closed marking. It makes no smoothness or stability assumption on the original base or family. Let an intrinsic section of completed relative cohomology be given on an arbitrary Zariski open of this original base.
+
+After any algebraic base change from a smooth finite type scheme on which the pulled-back Betti family is homologically stable, the original section induces a unique algebraic section of every regular realization of the **pulled-back** direct image. The domain may be any open above the domain of the original class. `Matches` compares every value using the actual base-change identification of fiber homology. `reads` identifies the restriction to any adapted site with the comparison of the termwise pullback of the class.
+
+`all` produces a single frontier partition of the original base for all degrees. It includes existence of a globally nilpotent regular realization on the pieces and applies to further maps whose images lie in a piece. It computes the original integration functional on every fiber. It imposes no atlas support condition and makes no claim of injectivity or surjectivity from the original classes. See `PeriodAlgebraicBundleActualSections` for the corresponding horizontal morphism of algebraic module sheaves.

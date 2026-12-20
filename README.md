@@ -7,9 +7,10 @@ complexity of a defining formula bound the number of connected components?
 
 ## Papers and proof status
 
-Four of the five papers have Lean proofs of their main conclusions
-under the interpretations specified in the linked statements.
-The general theorem on algebraic periods is still open in Lean.
+All five papers have Lean proofs of their main conclusions under
+the interpretations specified in the linked statements. The
+[scope of the geometric period theorem](docs/SharpPeriods.md#mixed-hodge-data)
+explains which part of the mixed Hodge comparison is formalized.
 
 | Paper (PDF) | Manuscript on GitHub | Lean verification |
 | --- | --- | --- |
@@ -17,7 +18,7 @@ The general theorem on algebraic periods is still open in Lean.
 | [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
 | [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
 | [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Pfaffian Theorem 1.1](docs/SharpPfaffian.md) · [LN-exponential Theorem 1.2](docs/SharpLN.md) |
-| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Intrinsic periods and the remaining comparison](docs/SharpPeriods.md) · [Proof guide](papers/sharp-periods/formal/README.md) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Period Theorem 1.1](docs/SharpPeriods.md) · [Proof guide](papers/sharp-periods/formal/README.md) |
 
 ## Dulac maps and first returns
 
@@ -94,32 +95,29 @@ cannot give a uniform bound for an entire family.
 
 [PDF](papers/sharp-periods/paper.pdf) · [LaTeX](papers/sharp-periods/paper.tex) · [Review and examples](papers/sharp-periods/README.md) · [Bounds calculator](papers/sharp-periods/checks/period_bounds.py)
 
-This draft proposes effective sharp o-minimality and cell decomposition for
-single-valued branches of algebraic periods on semialgebraic domains.
-The proposed graph bounds are explicit in the equations of the family,
-the differential form, the coefficient map and the branch domain.
-The optimal graph bound remains open.
+[Theorem 1.1](papers/sharp-periods/formal/PeriodTheorem11.lean)
+proves effective sharp o-minimality and cell decomposition for
+single-valued scalar periods of algebraic pairs on semialgebraic
+domains. The same sharp filtration gives the stated
+[graph and zero bounds](docs/SharpPeriods.md#realized-periods)
+for smooth absolute periods, smooth relative periods, supplied
+diagrams and absolutely convergent parameter integrals of real-valued
+semialgebraic functions.
 
-The [intrinsic theorem](docs/SharpPeriods.md#intrinsic-scheme-periods)
-covers algebraic sections represented locally on closed scheme
-pairs, including singular fibers and nonaffine bases. Their
-period graphs define the same sets with real parameters as
-semialgebraic integrals. Lean proves the
-[uniform graph and zero bounds](docs/SharpPeriods.md#realized-periods)
-for all three presentations in Theorem 1.1. Adjoining
-[triangular differential systems](docs/SharpPeriods.md#triangular-systems-over-periods)
-over the intrinsic period language preserves effective sharpness
-and the original period graph bounds.
+The [geometric comparison](docs/SharpPeriods.md#geometric-periods)
+constructs the regular algebraic Gauss–Manin bundle on each smooth
+Betti stratum, including for singular pairs. All regular realizations
+of the same rational perverse system yield the same scalar graphs.
+For prescribed Betti data, Lean proves an [equivalence of categories](papers/sharp-periods/formal/PeriodMixedEquivalence/README.md)
+and a [criterion on meromorphic arcs](papers/sharp-periods/formal/PeriodHodgeArcs/README.md)
+for constructing the filtered bundle. Constructing the canonical
+filtrations of every pair and formalizing Saito's general category
+of mixed Hodge modules remain outside this formalization.
 
-[Comparison along paths](docs/SharpPeriods.md#comparison-along-paths)
-starts from a cycle in each labeled path component and assumes
-its scalar germ is invariant under based loops. It applies over
-a finite-type affine base, smooth at the points used, with local
-topological products of pairs. The selected class must lie in
-a finitely generated submodule stable under the connection.
-[The remaining gap](docs/SharpPeriods.md#remaining-step) is the
-comparison with the geometric Gauss–Manin bundle of an arbitrary
-algebraic pair, as defined using mixed Hodge modules in the paper.
+[Adjoining triangular differential systems](docs/SharpPeriods.md#triangular-systems-over-periods)
+preserves effective sharpness and the period bounds. The construction
+of strata and diagrams for general singular pairs is qualitative.
+Optimal graph bounds remain open.
 
 ## Builds, sources and licenses
 

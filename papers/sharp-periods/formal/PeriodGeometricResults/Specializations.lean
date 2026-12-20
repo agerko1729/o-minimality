@@ -1,0 +1,140 @@
+module
+
+public import PeriodRelativeMonodromy
+public import PeriodSpecialization
+public import PeriodSpecializationAffine
+public import PeriodSpecializationBaseChange
+public import PeriodSpecializationBoundary
+public import PeriodSpecializationBundle
+public import PeriodSpecializationCanonical
+public import PeriodSpecializationCategory
+public import PeriodSpecializationCenter
+public import PeriodSpecializationComparison
+public import PeriodSpecializationCycles
+public import PeriodSpecializationDimension
+public import PeriodSpecializationDixmier
+public import PeriodSpecializationEtale
+public import PeriodSpecializationEuler
+public import PeriodSpecializationExact
+public import PeriodSpecializationFlags
+public import PeriodSpecializationFree
+public import PeriodSpecializationGraded
+public import PeriodSpecializationGrades
+public import PeriodSpecializationGraph
+public import PeriodSpecializationHolonomic
+public import PeriodSpecializationImage
+public import PeriodSpecializationInitial
+public import PeriodSpecializationKummer
+public import PeriodSpecializationLaurent
+public import PeriodSpecializationModules
+public import PeriodSpecializationMonodromy
+public import PeriodSpecializationNearby
+public import PeriodSpecializationOperators
+public import PeriodSpecializationOrigin
+public import PeriodSpecializationPiece
+public import PeriodSpecializationPush
+public import PeriodSpecializationRelative
+public import PeriodSpecializationRoots
+public import PeriodSpecializationSheaf
+public import PeriodSpecializationSmooth
+public import PeriodSpecializationStrata
+public import PeriodSpecializationTails
+public import PeriodSpecializationTraits
+public import PeriodTransverseBetti
+public import PeriodTransverseSpecialization
+
+@[expose] public section
+
+/-! # Differential modules, specializations and the rational V-filtration -/
+
+namespace SharpPeriods.GeometricResults
+
+structure Specializations : Prop where
+  relativeMonodromy : RelativeMonodromy.Claims
+  specialization : Specialization.Claims
+  specializationAffine : SpecializationAffine.Claims
+  specializationBaseChange : SpecializationBaseChange.Claims
+  specializationBoundary : SpecializationBoundary.Claims
+  specializationBundle : SpecializationBundle.Claims
+  specializationCanonical : SpecializationCanonical.Claims
+  specializationCategory : SpecializationCategory.Claims
+  specializationCenter : SpecializationCenter.Claims
+  specializationComparison : SpecializationComparison.Claims
+  specializationCycles : SpecializationCycles.Claims
+  specializationDimension : SpecializationDimension.Claims
+  specializationDixmier : SpecializationDixmier.Claims
+  specializationEtale : SpecializationEtale.Claims
+  specializationEuler : SpecializationEuler.Claims
+  specializationExact : SpecializationExact.Claims
+  specializationFlags : SpecializationFlags.Claims
+  specializationFree : SpecializationFree.Claims
+  specializationGraded : SpecializationGraded.Claims
+  specializationGrades : SpecializationGrades.Claims
+  specializationGraph : SpecializationGraph.Claims
+  specializationHolonomic : SpecializationHolonomic.Claims
+  specializationImage : SpecializationImage.Claims
+  specializationInitial : SpecializationInitial.Claims
+  specializationKummer : SpecializationKummer.Claims
+  specializationLaurent : SpecializationLaurent.Claims
+  specializationModules : SpecializationModules.Claims
+  specializationMonodromy : SpecializationMonodromy.Claims
+  specializationNearby : SpecializationNearby.Claims
+  specializationOperators : SpecializationOperators.Claims
+  specializationOrigin : SpecializationOrigin.Claims
+  specializationPiece : SpecializationPiece.Claims
+  specializationPush : SpecializationPush.Claims
+  specializationRelative : SpecializationRelative.Claims
+  specializationRoots : SpecializationRoots.Claims
+  specializationSheaf : SpecializationSheaf.Claims
+  specializationSmooth : SpecializationSmooth.Claims
+  specializationStrata : SpecializationStrata.Claims
+  specializationTails : SpecializationTails.Claims
+  specializationTraits : SpecializationTraits.Claims
+  transverseBetti : TransverseBetti.Claims
+  transverseSpecialization : TransverseSpecialization.Claims
+
+theorem specializations : Specializations where
+  relativeMonodromy := RelativeMonodromy.verified
+  specialization := Specialization.verified
+  specializationAffine := SpecializationAffine.verified
+  specializationBaseChange := SpecializationBaseChange.verified
+  specializationBoundary := SpecializationBoundary.verified
+  specializationBundle := SpecializationBundle.verified
+  specializationCanonical := SpecializationCanonical.verified
+  specializationCategory := SpecializationCategory.verified
+  specializationCenter := SpecializationCenter.verified
+  specializationComparison := SpecializationComparison.verified
+  specializationCycles := SpecializationCycles.verified
+  specializationDimension := SpecializationDimension.verified
+  specializationDixmier := SpecializationDixmier.verified
+  specializationEtale := SpecializationEtale.verified
+  specializationEuler := SpecializationEuler.verified
+  specializationExact := SpecializationExact.verified
+  specializationFlags := SpecializationFlags.verified
+  specializationFree := SpecializationFree.verified
+  specializationGraded := SpecializationGraded.verified
+  specializationGrades := SpecializationGrades.verified
+  specializationGraph := SpecializationGraph.verified
+  specializationHolonomic := SpecializationHolonomic.verified
+  specializationImage := SpecializationImage.verified
+  specializationInitial := SpecializationInitial.verified
+  specializationKummer := SpecializationKummer.verified
+  specializationLaurent := SpecializationLaurent.verified
+  specializationModules := SpecializationModules.verified
+  specializationMonodromy := SpecializationMonodromy.verified
+  specializationNearby := SpecializationNearby.verified
+  specializationOperators := SpecializationOperators.verified
+  specializationOrigin := SpecializationOrigin.verified
+  specializationPiece := SpecializationPiece.verified
+  specializationPush := SpecializationPush.verified
+  specializationRelative := SpecializationRelative.verified
+  specializationRoots := SpecializationRoots.verified
+  specializationSheaf := SpecializationSheaf.verified
+  specializationSmooth := SpecializationSmooth.verified
+  specializationStrata := SpecializationStrata.verified
+  specializationTails := SpecializationTails.verified
+  specializationTraits := SpecializationTraits.verified
+  transverseBetti := TransverseBetti.verified
+  transverseSpecialization := TransverseSpecialization.verified
+
+end SharpPeriods.GeometricResults

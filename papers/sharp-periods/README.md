@@ -4,30 +4,38 @@
 
 This research draft addresses [Dmitry Novikov’s question about periods](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44). It proposes an effectively sharp filtration for the real field expanded by **single-valued algebraic period branches on semialgebraic domains**. The period paper has had internal AI reviews and example checks. External peer review is pending.
 
-**Theorem 1.1 is partially formalized.** Start with the
-[scope and verification record](../../docs/SharpPeriods.md).
-Lean proves effective sharp cell decomposition for the
-[intrinsic scheme-period language](../../docs/SharpPeriods.md#intrinsic-scheme-periods),
-including singular pairs, nonaffine bases and locally represented
-algebraic de Rham sections. It proves the stated graph and zero
-bounds for smooth absolute periods, smooth relative periods,
-supplied finite diagrams and semialgebraic parameter integrals
-in one sharp filtration. Explicit smooth projective or affine
-periods already generate the same definable sets with real
-parameters. A [joint result with the Pfaffian paper](../../docs/SharpPeriods.md#triangular-systems-over-periods)
-preserves effective sharpness and the original period graph bounds
-when finite triangular $C^1$ chains are adjoined over this base.
+**[Theorem 1.1 has a Lean proof for geometric periods.](formal/PeriodTheorem11.lean)**
+The closed theorem `SharpPeriods.theorem11` gives effective sharp
+o-minimality and cell decomposition. In that same filtration Lean
+proves the graph and zero bounds for smooth absolute periods, smooth
+relative periods, supplied finite diagrams and absolutely convergent
+parameter integrals of real-valued semialgebraic functions. For
+these explicit inputs the [calculator](#calculate-a-bound) also
+gives a smaller bound.
 
-The [Lean supplement](formal/README.md) also proves the polydisc
-and Legendre results, the cylindrical partition lower bound and
-the regular real zero criterion. It proves horizontal continuation
-for classes in finitely generated submodules stable under the
-connection, over smooth points of a finite-type affine base
-with local topological products of pairs. It establishes
-geometric origin for several classes of singular projective pairs. The
-[unrestricted comparison](../../docs/SharpPeriods.md#remaining-step)
-with the mixed Hodge module of an arbitrary algebraic pair on
-each Gauss–Manin stratum remains open.
+The [geometric comparison](../../docs/SharpPeriods.md#geometric-periods)
+constructs the regular algebraic differential module on the entire
+smooth Betti stratum of an arbitrary pair, using the relative rational
+direct image with the perverse shift by the dimension of the stratum.
+Every regular realization gives exactly the same scalar graphs, even
+when the cycle has monodromy. The proof needs no input of a mixed
+Hodge structure. Intrinsic scalar periods of smooth locally trivial
+affine families already [define all the same sets](formal/PeriodMixedLanguage/README.md).
+
+For [prescribed mixed Hodge data](../../docs/SharpPeriods.md#mixed-hodge-data),
+Lean gives a [necessary and sufficient condition](formal/PeriodHodgeArcs/README.md)
+for algebraization on any regular realization. It proves an
+[equivalence of categories](formal/PeriodMixedEquivalence/README.md)
+on the smooth stratum, with strict comparison of morphisms.
+Constructing the canonical filtrations for all pairs and formalizing
+Saito's general category remain outside this project.
+
+The [Lean supplement](formal/README.md) also proves the polydisc and
+Legendre results, the partition lower bound and the regular real zero
+criterion. [Triangular differential systems](../../docs/SharpPeriods.md#triangular-systems-over-periods)
+can be adjoined over geometric periods while preserving the sharp
+graph bounds. See the [verification record](../../docs/SharpPeriods.md#verification)
+for the dependency audit, kernel checks and export checksum.
 
 ## Reading the paper
 

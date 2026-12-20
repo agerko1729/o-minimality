@@ -18,17 +18,20 @@ of the earlier proofs.
 | Kneser, §9 | Identification of the translated logarithmic cells, normalized Abel coordinate and inverse with the released function | [Identification](../papers/kneser/formal/KneserHistoryQuestion.lean) · [Proof guide](../papers/kneser/formal/README.md) |
 | LN and Pfaffian structures, Theorem 1.1 | Sharp cell decomposition and component bounds for analytic Pfaffian extensions with simultaneous original charges | [OriginalClaims](../SharpPfaffian/Pfaffian/Original.lean) · [Proof guide and verification](SharpPfaffian.md) |
 | LN and Pfaffian structures, §11.6 | Scalar intersection bound from the full rule graph and failure of a uniform bound from a fixed local restriction | [Charged intersections](../papers/sharp-ln/formal/ChargedCrossings.lean) · [ChargeObstruction](../papers/sharp-ln/formal/PfaffianCharge.lean) |
-| Algebraic periods, Theorem 1.1 (partial) | Sharpness for intrinsic scheme periods and exact bounds for the three explicit presentations. Geometric connection criteria for additional strata | [Entry](../papers/sharp-periods/formal/PeriodResults.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) · [Verification](SharpPeriods.md) |
+| Algebraic periods, Theorem 1.1 | Effective sharpness and cell decomposition for geometric scalar periods. Uniform bounds for the three explicit presentations and absolutely convergent integrals of real-valued semialgebraic functions | [Theorem](../papers/sharp-periods/formal/PeriodTheorem11.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) · [Verification](SharpPeriods.md) |
 
-**Theorem 1.1 of the period paper remains open in Lean.** The missing
-part is the qualitative comparison with the mixed Hodge module
-of an arbitrary algebraic pair on each Gauss–Manin stratum.
-The [scope of the period theorem](SharpPeriods.md#remaining-step)
-explains which constructions already suffice and which comparisons
-remain open. The Pfaffian and period proofs both
-use the [LN-exponential theorem](SharpLN.md) in the root Lake project.
-A [joint theorem](SharpPeriods.md#triangular-systems-over-periods)
-adjoins finite triangular systems to the intrinsic period language
+The [period proof](SharpPeriods.md#geometric-periods) constructs a
+regular algebraic realization of the rational perverse system on
+each smooth stratum. It proves independence from the choice of
+regular realization. For [mixed Hodge data](SharpPeriods.md#mixed-hodge-data)
+on the Betti fibers it proves an equivalence of categories and
+characterizes algebraization by a test on meromorphic arcs.
+Saito's general existence and direct-image theorems for mixed
+Hodge modules are outside this formalization.
+
+The Pfaffian and period proofs both use the [LN-exponential theorem](SharpLN.md)
+in the root Lake project. A [joint theorem](SharpPeriods.md#triangular-systems-over-periods)
+adjoins finite triangular systems to the geometric period language
 while retaining the graph bounds in the sharp base filtration.
 
 ## Rebuild and replay
@@ -107,15 +110,17 @@ the Windows command-line limit.
 
 ### Local verification on Windows
 
-The two large supplements were compiled directly with Lean in
-import order. Git's ownership check prevented Lake from loading
-a shared dependency checkout normally. All 13,350 tracked Lean
-source and configuration files across the 11 dependencies matched
-the pinned Git revisions, allowing for line endings. Using these
-same checkouts as local packages, Lake repeated both audits and
-reproduced both export checksums. The manifest and Git trust
-settings were unchanged. This run reused compiled dependencies.
-The commands above describe a rebuild from the pinned sources.
+The [Pfaffian check](SharpPfaffian.md#verification) on 19 December
+2026 and the [period check](SharpPeriods.md#verification) on
+20 December used Lean 4.35.0. Git's ownership check prevented Lake
+from loading a shared dependency checkout normally. All 13,350
+tracked Lean source and configuration files across the 11
+dependencies matched the pinned Git revisions, allowing for line
+endings. Compiled dependencies were reused. Using the same
+checkouts as local packages, Lake repeated the audits and
+reproduced the exports from the direct Lean builds. The manifest
+and Git trust settings were unchanged. The commands above describe
+a rebuild from the pinned sources.
 
 ## Initial verification at `dd852f7`
 

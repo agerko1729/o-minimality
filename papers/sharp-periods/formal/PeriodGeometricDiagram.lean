@@ -1,0 +1,4 @@
+module
+
+public import PeriodGeometricDiagram.Change
+public import PeriodGeometricDiagram.Characters

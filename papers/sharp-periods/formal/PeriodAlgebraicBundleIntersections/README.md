@@ -1,0 +1,7 @@
+# Intrinsic comparison for singular pairs with smooth closed intersections
+
+`SharpPeriods.AlgebraicBundleIntersections.verified` proves a unique isomorphism of genuine algebraic left D-modules from the intrinsic completed relative de Rham sheaf to the constructed Betti realization and to any regular-singular realization of the same degree. Its evaluation on every Zariski open agrees with integration of the original completed classes.
+
+The base is a smooth stratum. The pair has the homological stability of `GeometricPeriods.Pair`, and the source morphism is separated and locally of finite type. Both the source and the marked subscheme must satisfy `Whole` relative to this base. One sufficient condition, `cover`, is a finite closed cover all of whose nonempty collections of pieces intersect on the support of a reduced closed subscheme smooth over the base. Multiplicities do not enter the hypothesis. The more general recursive condition `Parts` permits repeated unions with the same condition on their intersections.
+
+`intersections` derives the algebraic criterion from these geometric assumptions. `chart` applies the full completed comparison on each affine parameter chart. `isomorphism` glues back on the entire given stratum. It requires no further shrinking of the family and no separate lower-degree models. It applies in particular to unions with relative normal crossings having such a closed cover. It does not assert an intrinsic isomorphism for all irreducible singularities.

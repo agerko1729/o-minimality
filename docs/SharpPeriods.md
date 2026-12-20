@@ -1,13 +1,237 @@
 # Algebraic periods in Lean
 
-The [sharpness theorem for intrinsic periods](#intrinsic-scheme-periods)
-covers sections of the relative algebraic de Rham sheaf of a scheme
-pair, including singular fibers. The graph and zero bounds of
-[Theorem 1.1](../papers/sharp-periods/paper.tex#L100) hold in a
-single filtration for the [three explicit presentations](#realized-periods)
-and for semialgebraic integrals. The [remaining step](#remaining-step)
-concerns the unrestricted geometric Gauss–Manin language of the
-manuscript. The theorem names below are relative to `SharpPeriods`.
+[`SharpPeriods.theorem11 : SharpPeriods.Theorem11`](../papers/sharp-periods/formal/PeriodTheorem11.lean)
+is the closed Lean theorem for the [main result](../papers/sharp-periods/paper.tex#L100).
+The real field with geometric scalar period graphs admits an
+effectively sharp filtration and effective sharp cell decomposition.
+In that filtration the [graph and zero bounds](#realized-periods)
+hold for the three period presentations and for absolutely convergent
+parameter integrals of real-valued semialgebraic functions. The
+theorem takes no realization, resolution, nilpotence or mixed
+Hodge hypothesis as input.
+
+The new qualitative step is [comparison on a geometric stratum](#geometric-periods).
+The bounds for explicit inputs and sharpness of the
+[intrinsic scheme language](#intrinsic-scheme-periods) were already
+proved at [`c49f7bb`](https://github.com/agerko1729/o-minimality/blob/c49f7bb62c4cc3e326415cec12039ab5f8fb2c85/docs/SharpPeriods.md).
+For the general language the proof constructs the regular algebraic
+differential module needed for periods. The [scope of mixed Hodge comparison](#mixed-hodge-data)
+distinguishes this result from the construction of all Hodge and
+weight filtrations.
+
+## Geometric periods
+
+Start with a finite-type complex algebraic pair $p:X\to S$,
+$i:Z\hookrightarrow X$, restricted to a smooth stratum of pure
+complex dimension $d$, and fix a degree $k$. Write
+
+$$
+K = Rp_*\operatorname{Cone}(\mathbb Q_X\to i_*\mathbb Q_Z)[-1].
+$$
+
+Lean uses the [rational relative direct image](../papers/sharp-periods/formal/PeriodRelativeBettiRealization/README.md).
+On the smooth stratum, the perverse layer in degree $k+d$ is
+$H^k(K)[d]$. Its stalk in ordinary degree $-d$ is the relative
+cohomology of the fiber. The perverse t-structure here is for
+locally constant cohomology on one stratum. The direct image is
+formed **after** restricting the pair. The proof needs no base
+change assertion for nonproper direct images across strata.
+
+* A [pair on a stratum](../papers/sharp-periods/formal/PeriodGeometricPeriods/Image.lean)
+  carries [Betti stability](../papers/sharp-periods/formal/PeriodRelativeBettiLocal/Stable.lean).
+  Local topological products suffice. The other criterion tests
+  integral relative homology over small neighborhoods and pulled-back
+  paths. Lean constructs a [finite frontier partition](../papers/sharp-periods/formal/PeriodRelativeBettiRealization/Strata.lean)
+  satisfying stability simultaneously for all degrees of any finite
+  list of pairs. The total space and the closed part can be singular.
+* [`PerversePeriods.canonical`](../papers/sharp-periods/formal/PeriodRelativeBettiRealization/Canonical.lean)
+  constructs an algebraic flat bundle with the full left action of
+  differential operators, regular singular also at infinity. Its
+  [analytic de Rham complex](../papers/sharp-periods/formal/PeriodAnalyticDR/README.md),
+  shifted by $d$, realizes the complexification of the rational
+  perverse layer. This works on the **entire given stratum**.
+* A [generator](../papers/sharp-periods/formal/PeriodGeometricScalar/Graphs.lean)
+  evaluates one algebraic section against an initial complex homology
+  class transported along paths in a semialgebraic domain. The value
+  is a single-valued complex scalar. The class can have monodromy.
+  Inputs use real and imaginary parts in an affine chart. The output
+  has two real coordinates. Lean tests path independence of the
+  values on the domain itself. On a lower-dimensional domain this
+  need not test equality as analytic germs in the ambient space.
+  [Flat cycles on cells](../papers/sharp-periods/formal/PeriodGeometricScalar/README.md)
+  already give the same definable sets.
+* [`GeometricLanguage.verified`](../papers/sharp-periods/formal/PeriodGeometricLanguage/Theorem.lean)
+  proves equality of the **individual scalar generators** for the
+  constructed bundle and for all regular realizations. This also
+  holds for any selection of at least one such realization per pair
+  on each allowed stratum. Allowing tuples, semialgebraic parameter
+  maps or the ordinary cohomological shift gives the same
+  **definable sets** with real parameters. The same sharp
+  filtration works in each case.
+
+[Locally trivial smooth affine families](../papers/sharp-periods/formal/PeriodGeometricProducts/README.md)
+alone suffice. Require a topological product of the entire pair over
+each small neighborhood, restrict to smooth affine morphisms with
+affine base, and take the marking empty. The resulting smaller
+language defines exactly the same sets as `Rper`. Any filtration satisfying
+`Common.Sharp` works unchanged in either language, with the same
+rescaled analytic costs. Thus allowing homological
+stability in place of local products does not affect Theorem 1.1.
+
+[Intrinsic sections](../papers/sharp-periods/formal/PeriodMixedLanguage/README.md)
+of the local de Rham sheaf give precisely those smooth absolute
+generators. Keeping them and adding any collection of individual
+regular geometric periods preserves the same definable sets and
+bounds. This includes any selection of mixed realizations with
+specified Betti data, even if some singular pairs have none in the
+selection.
+
+### How the comparison is proved
+
+1. [Finite smooth affine hypercovers](../papers/sharp-periods/formal/PeriodDiagramCover/README.md)
+   resolve the relative diagrams through any prescribed degree.
+   [Descent](../papers/sharp-periods/formal/PeriodDiagramStack/README.md)
+   compares their homology, pairings and transport with those of
+   the actual fibers. For the smooth terms, Stokes' formula gives
+   the [Gauss–Manin equations](../papers/sharp-periods/formal/PeriodAlgebraicBundleTransport/README.md)
+   for periods of algebraic forms.
+2. [Arithmetic of the equations](../papers/sharp-periods/formal/PeriodDiagramKatz/README.md)
+   gives global nilpotence, regularity and rational exponents on
+   curve tests. [Extension and gluing](../papers/sharp-periods/formal/PeriodGeometricGlobal/README.md)
+   produce an algebraic bundle everywhere on the prescribed stratum.
+   Any two regular realizations have a unique algebraic isomorphism
+   that commutes with their Betti comparisons. It matches all periods.
+3. On suitable strata [the cohomology of the smooth diagram](../papers/sharp-periods/formal/PeriodAlgebraicBundleHypercover/README.md)
+   realizes every algebraic section. Lean also treats the [original
+   completed forms](../papers/sharp-periods/formal/PeriodAlgebraicBundleCovariant/README.md)
+   and [smooth pairs](../papers/sharp-periods/formal/PeriodAlgebraicBundleIntrinsic/README.md).
+   [`GeometricIntegrals.verified`](../papers/sharp-periods/formal/PeriodGeometricIntegrals/README.md)
+   expresses scalar periods piecewise by integration on the diagrams.
+   Conversely, explicit [sphere periods](../papers/sharp-periods/formal/PeriodGeometricDirect/Spheres.lean)
+   recover semialgebraic integrals. This proves equality of the
+   definable sets and transfers the single simultaneous filtration.
+
+The construction is qualitative for arbitrary singular input. It
+supplies no numerical estimate for finding a stratification, resolution
+or diagram from the equations of a singular pair. In the quantitative
+statement any diagram, cover, cocycle and cuts are part of the input.
+
+### Base change and the original sections
+
+For [proper maps and open restrictions](../papers/sharp-periods/formal/PeriodRelativeBettiBaseChange/README.md)
+the rational and complex relative direct images commute with base
+change. For proper maps this identifies the perverse layer of the
+restricted original image. For a finite family of general maps there
+is a common dense open with universal comparison. There is also a
+criterion in terms of specialization on stalks. The punctured
+affine line gives a counterexample at the missing point to arbitrary
+base change for a nonproper map. All assertions about perverse
+cohomology here use the t-structure on the smooth stratum.
+
+The [long exact sequence](../papers/sharp-periods/formal/PeriodRelativeBettiExact/README.md)
+compares the relative, ambient and closed-part systems, including
+their connecting maps. On suitable strata it is exact on the
+algebraic bundle stalks and on sections over affine opens.
+
+For a separated projection, the [original completed relative
+cohomology sheaf](../papers/sharp-periods/formal/PeriodAlgebraicBundleActualSections/README.md)
+maps horizontally to the regular realizations on one partition for
+all degrees. Even on a singular or unstable base, the [common
+kernel](../papers/sharp-periods/formal/PeriodAlgebraicBundleActualKernel/README.md)
+consists precisely of the sections whose periods vanish on every
+fiber. Neither the kernel nor the resulting image up to canonical
+isomorphism depends on the partition. On restricted families the
+comparison is an isomorphism for [smooth pairs](../papers/sharp-periods/formal/PeriodAlgebraicBundleIntrinsic/README.md)
+and for families admitting [supported affine covers](../papers/sharp-periods/formal/PeriodAlgebraicBundleSupportedAtlas/README.md),
+including [weighted cone families](../papers/sharp-periods/formal/PeriodAlgebraicBundleTower/README.md).
+For a general singular pair the isomorphism uses a smooth
+hypercover. Bijectivity for the original completed complex of
+every such pair is not asserted.
+
+### Mixed Hodge data
+
+The [manuscript](../papers/sharp-periods/paper.tex#L1226) defines
+the de Rham bundle by the underlying left differential module of
+a smooth mixed Hodge module. Lean constructs the regular realization
+directly. [Full faithfulness](../papers/sharp-periods/formal/PeriodPerverseMorphisms/README.md)
+identifies morphisms of the complexified rational perverse layers
+with algebraic maps linear for the full left actions. Such a map
+descends to the rational layer exactly when it preserves the rational
+Betti spaces at every complex point.
+
+* [Equivalence of categories](../papers/sharp-periods/formal/PeriodMixedEquivalence/README.md)
+  holds on a fixed smooth base with a common shift and weight
+  indexing. On one side are the relative rational Betti systems
+  with the realizable graded-polarized mixed data specified below.
+  On the other are their regular algebraic realizations with the
+  filtered left action and rational data. The inverse constructs
+  both filtrations on the canonical bundle. The unit is the unique
+  filtered isomorphism inducing the identity on the rational
+  system. [Reading back](../papers/sharp-periods/formal/PeriodMixedLanguage/README.md)
+  recovers exactly the prescribed data.
+* **Which flags can be realized?** The increasing [rational weight
+  spaces](../papers/sharp-periods/formal/PeriodHodgeWeights/README.md)
+  must be parallel. On algebraic charts the decreasing [Hodge
+  spaces](../papers/sharp-periods/formal/PeriodHodgeFlags/README.md)
+  must be holomorphic. They must satisfy Griffiths transversality
+  and extend projectively on [every meromorphic arc](../papers/sharp-periods/formal/PeriodHodgeArcs/README.md).
+  For holomorphic subspaces the extension condition is equivalent
+  to definability of the ratios of their Plücker coordinates
+  in the auxiliary structure. The arc test
+  requires no definability input. [Finite ramification](../papers/sharp-periods/formal/PeriodHodgeRoots/README.md)
+  yields all the branches used to prove sufficiency. Given the
+  rational pure Hodge structures on the weight quotients with
+  flat polarizations, these conditions are necessary and sufficient.
+* [Opposedness on the grades](../papers/sharp-periods/formal/PeriodMixedFlags/README.md)
+  forces local constancy of the dimensions of all intersections
+  $W_i\cap F^p$. The steps induced on a quotient have the expected
+  sections on every affine open. The [weight quotients](../papers/sharp-periods/formal/PeriodRationalHodge/README.md)
+  inherit full lattices. Rational maps preserving the two flags
+  have unique algebraic lifts. They are strict on
+  [Betti fibers](../papers/sharp-periods/formal/PeriodMixedStrictness/README.md),
+  [scheme stalks and affine sections](../papers/sharp-periods/formal/PeriodMixedStalks/README.md),
+  also for the intersections and the induced filtration. The
+  [canonical comparison](../papers/sharp-periods/formal/PeriodMixedGlobal/README.md)
+  respects the specified polarizations and the lattice.
+* [At a noncritical zero](../papers/sharp-periods/formal/PeriodTransverseBetti/README.md)
+  of a regular function, normalized analytic nearby cycles for
+  the smooth system agree with restriction shifted by $d-1$.
+  The comparison with the supported algebraic grade detects the
+  specified filtrations. Monodromy is trivial there and the
+  vanishing-cycle cone is zero. Comparison at critical zeros
+  falls outside this result.
+* [Degree zero](../papers/sharp-periods/formal/PeriodFiniteHodge/README.md)
+  has a constructed rational polarized structure of type $(0,0)$ for
+  arbitrary pairs. Finite monodromy also permits a polarized structure
+  of a single type. In higher degrees that construction makes no
+  identification with the geometric Hodge filtration.
+* [Borel monodromy](../papers/sharp-periods/formal/PeriodHodgeDecomposition/README.md)
+  applies to a given integral variation with polarized weight grades.
+  Independently, [geometric monodromy](../papers/sharp-periods/formal/PeriodRelativeBettiMonodromy/README.md)
+  satisfies $(T^{e(r)}-1)^r=0$ at algebraic punctures on the
+  rank-$r$ relative system, where $e(r)$ is the least common multiple
+  of the positive $m$ with $\varphi(m)\le r$. This holds on integral
+  cycles modulo torsion and on rational and complex coefficients.
+  [The disc theorem](../papers/sharp-periods/formal/PeriodRelativeBettiDisc/README.md)
+  also works for a meromorphic germ or a holomorphic disc in
+  the ambient base, after shrinking to the puncture. With
+  torsion subgroup of order $t$, the integral bound uses
+  $t!\,e(r)$ and nilpotence exponent $r+1$.
+
+**Scope.** The comparison needed for scalar periods uses the
+regular left module, the rational object and their analytic
+identification. The existence of canonical weight and Hodge
+filtrations for arbitrary families, Saito's category and its general
+direct-image theorem remain unformalized. The arc criterion
+recognizes algebraic subbundles. Saito’s boundary admissibility
+conditions are a separate question. Constructing canonical
+filtrations is unnecessary for `theorem11`. See
+[Saito on mixed Hodge modules](https://arxiv.org/pdf/1307.2140#page=2)
+for the additional conditions on the filtered objects.
+
+## Earlier results used by the proof
+
+The theorem names below are relative to `SharpPeriods`.
 
 | Check | Lean statement |
 | --- | --- |
@@ -15,7 +239,7 @@ manuscript. The theorem names below are relative to `SharpPeriods`.
 | Sharpness on scheme pairs and arbitrary local algebraic sections | [`LocalPeriods.LocalClass.verified`](../papers/sharp-periods/formal/PeriodLocalPeriods/Intrinsic.lean) and [`LocalPeriods.LocalClass.module_verified`](../papers/sharp-periods/formal/PeriodRestriction/Modules.lean) |
 | Period functions from initial cycles and scalar continuation | [`Variation.Covariant.verified`](../papers/sharp-periods/formal/PeriodCovariant.lean) |
 | Flat rational equations on singular projective arrangements | [`GenericCover.verified`](../papers/sharp-periods/formal/PeriodGenericCover.lean) |
-| Reduction of the remaining comparison to generic presentations | [`Strata.verified`](../papers/sharp-periods/formal/PeriodStrata.lean) |
+| Reduction to generic presentations on every irreducible closed subset | [`Strata.verified`](../papers/sharp-periods/formal/PeriodStrata.lean) |
 
 The [proof guide](../papers/sharp-periods/formal/README.md)
 also covers the polydisc and Legendre languages and the lower
@@ -121,7 +345,9 @@ F_\Psi,F_\Omega\le A,\qquad
 D_\Psi\le(A+3)(D+A+2)^{1000^{b+a+2}},\qquad
 D_\Omega\le D .
 $$
-Take $A=K(N)$. For the three presentations it also suffices to
+These estimates apply to [real-valued semialgebraic integrands](../papers/sharp-periods/formal/PeriodTemplates/Tree.lean)
+on their absolute convergence loci as well as to the three period
+presentations. Take $A=K(N)$. In all four cases it also suffices to
 take $A=L_0^{\circ 630}(2^{20}+N)$, where $L_0(t)=2^{(t+1)^4}$.
 The manuscript's [elementary estimate](../papers/sharp-periods/paper.tex#L119)
 uses 917,504 iterations of $L_0$. The
@@ -155,9 +381,11 @@ integrals on the path components of sign cells.
 
 ## Triangular systems over periods
 
-[`PfaffianExtension.verified`](../papers/sharp-periods/formal/PeriodPfaffian.lean)
+[`GeometricExtension.verified`](../papers/sharp-periods/formal/PeriodGeometricExtension.lean)
 applies the [relative Pfaffian theorem](SharpPfaffian.md#other-closed-results)
-to the sharp filtration for intrinsic periods. Adjoin the joint
+to any sharp filtration for geometric periods, including the one
+from Theorem 1.1. [`PfaffianExtension.verified`](../papers/sharp-periods/formal/PeriodPfaffian.lean)
+gives the intrinsic version. Adjoin the joint
 graphs of all finite $C^1$ chains on open domains. The domains and
 partial derivative rules must be definable in the base structure.
 Each rule may use the input coordinates and the prefix of the
@@ -176,12 +404,12 @@ only be defined at the attained arguments.
   Using intrinsic periods, explicit projective periods, explicit
   affine periods or semialgebraic integrals as the base gives the
   same definable sets with real parameters after this extension.
-  The [stratified language](#remaining-step) also has a sharp extension.
+  The [stratified language](#generic-presentations) also has a sharp extension.
 
 The base periods keep their zero bound with exponent $G$. For new
 chains the extension supplies its own primitive recursive exponents
 for components and cells. This concerns one extension of a fixed
-base. The proof makes no comparison with arbitrary mixed Hodge modules.
+base.
 
 For example, take a real period $q$ on an open interval $V$.
 Every $C^1$ solution of $y'=q$ there has graph cost $(F,D)$ in
@@ -684,15 +912,7 @@ transverse Euler operators.
   geometric pullbacks to detect only the subsystem generated
   by the given classes, modulo incoming geometric images.
 
-## Remaining step
-
-For arbitrary pairs the [manuscript](../papers/sharp-periods/paper.tex#L1223)
-takes its algebraic flat bundle from the mixed Hodge module of
-the derived direct image on a smooth stratum. Lean has yet to
-identify all its algebraic sections, dual transport and evaluation
-with the intrinsic periods proved above. The existence of that
-identification does not follow solely from the construction of the
-sheaf or the canonical integration map.
+## Generic presentations
 
 [`Strata.verified`](../papers/sharp-periods/formal/PeriodStrata.lean#L504)
 reduces the comparison to a generic presentation on **each
@@ -721,17 +941,11 @@ defines the explicit projective period generators,
 gives the simultaneous sharpness conclusions. No bound on the
 number of strata is needed.
 
-To apply this to the manuscript's full $\mathbb R_{\mathrm{per}}$,
-it would suffice to construct these generic presentations. For
-example, one could construct algebraic frames satisfying one of the
-arithmetic or logarithmic criteria and verify the pairing and path
-transport. A proof via regular singularities and quasi-unipotence
-would also have to connect them to a criterion formalized here,
-such as local logarithmic gauges on a compactification.
-[`Realized.intermediate`](../papers/sharp-periods/formal/PeriodRealized.lean)
-requires only definability for the additional graphs. The
-quantitative estimates for the three specified presentations
-already have formal proofs.
+The [geometric construction](#geometric-periods) now proves
+definability on all the required strata and realizes the sphere
+generators. [`Realized.intermediate`](../papers/sharp-periods/formal/PeriodRealized.lean)
+needs only the corresponding qualitative inclusions for the
+simultaneous sharp filtration and quantitative bounds.
 
 ## Verification
 
@@ -750,21 +964,33 @@ With compatible `lean4lean` and `nanoda_bin` installed, use
 [Targets](../papers/sharp-periods/formal/targets.txt) ·
 [Export checksum](periods-export.sha256)
 
-On 19 December 2026 the [Windows verification](Extensions.md#local-verification-on-windows)
-used Lean 4.35.0. The 1,629 companion modules were compiled
-with `autoImplicit=false` and `warningAsError=true`.
+On 20 December 2026 the [Windows verification](Extensions.md#local-verification-on-windows)
+used Lean 4.35.0. All 3,636 modules of this supplement were
+recompiled with `autoImplicit=false` and `warningAsError=true`.
+The 679 other modules of the root project imported by
+`PeriodResults` were recompiled with their respective library
+settings. The [examples](../papers/sharp-periods/formal/README.md#what-to-check-first)
+extracting the bounds from `theorem11` also compiled.
 
 | Check | Scope |
 | --- | --- |
-| [Dependency audit](../scripts/AuditAdditions.lean) | 38,769 project declarations, 153,426 including dependencies. The only permitted axioms were `propext`, `Classical.choice` and `Quot.sound`. |
-| Proof export | 815 named theorems, including 113 with explicit closed proposition names. The direct and Lake exports had identical SHA-256 checksums. |
-| Kernel replay | Lean's default kernel, `lean4lean` and Nanoda accepted the same 1,630,773,445-byte export of the targets and their dependencies. |
-| Compiled environment | `leanchecker --fresh PeriodResults` accepted the declarations of the entry and its imports in an initially empty kernel. |
+| [Dependency audit](../scripts/AuditAdditions.lean) | 74,187 supplement declarations, 209,582 including dependencies. The only permitted axioms were `propext`, `Classical.choice` and `Quot.sound`. |
+| Proof export | 843 named theorem targets, including 141 checked against closed proposition names. Direct export and a separate Lake environment with the rebuilt modules reproduced the [same checksum](periods-export.sha256). |
+| Geometric and mixed results | All 213 individual closed theorems, including those imported through [grouped statements](../papers/sharp-periods/formal/PeriodGeometricResults/README.md), were checked against their expected types in Lean and in the export. |
+| Kernel replay | Lean's default kernel, `lean4lean` and Nanoda accepted the same 2,422,143,602-byte export of the targets and their dependencies. |
+| Compiled environment | `leanchecker --fresh PeriodResults` accepted the entry and its imports in an initially empty kernel. |
 
-Substituting the wrong proposition for the sheaf theorem failed
-the Lean audit. Substituting the wrong proposition for the
-triangular extension failed the check on the exported types.
 All three kernels also accepted the separate
-[antiderivative example](#triangular-systems-over-periods).
-Matching the formal definitions and hypotheses to the manuscript
-requires separate mathematical review.
+[12 root period theorems](period-targets.txt), with the
+[original checksum](extension-exports.sha256) for `periods.ndjson`.
+
+Using `SharpPeriods.MixedLanguage.Claims` as the expected type
+of `SharpPeriods.theorem11` failed both the Lean audit and the
+exported type check. The actual closed type is `SharpPeriods.Theorem11`.
+
+The rebuild changed six unfolding hints in the
+[rate functions](../papers/sharp-periods/formal/PeriodGauges/README.md)
+from the earlier cached build. Comparing both proof streams found
+identical types and proof terms. The linked checksum uses the
+rebuilt modules. Matching the formal definitions and hypotheses to
+the manuscript still requires mathematical review.

@@ -1,0 +1,236 @@
+module
+
+public import PeriodAlgebraicBundle
+public import PeriodAlgebraicBundleAction
+public import PeriodAlgebraicBundleActual
+public import PeriodAlgebraicBundleActualBase
+public import PeriodAlgebraicBundleActualChange
+public import PeriodAlgebraicBundleActualKernel
+public import PeriodAlgebraicBundleActualPairing
+public import PeriodAlgebraicBundleActualPull
+public import PeriodAlgebraicBundleActualSections
+public import PeriodAlgebraicBundleAdic
+public import PeriodAlgebraicBundleApproach
+public import PeriodAlgebraicBundleAxial
+public import PeriodAlgebraicBundleBase
+public import PeriodAlgebraicBundleCech
+public import PeriodAlgebraicBundleClasses
+public import PeriodAlgebraicBundleClosed
+public import PeriodAlgebraicBundleCoherent
+public import PeriodAlgebraicBundleCompare
+public import PeriodAlgebraicBundleCompleted
+public import PeriodAlgebraicBundleCone
+public import PeriodAlgebraicBundleCovariant
+public import PeriodAlgebraicBundleCurve
+public import PeriodAlgebraicBundleCut
+public import PeriodAlgebraicBundleCuts
+public import PeriodAlgebraicBundleDescent
+public import PeriodAlgebraicBundleDiagram
+public import PeriodAlgebraicBundleEnvelope
+public import PeriodAlgebraicBundleExtension
+public import PeriodAlgebraicBundleFaithful
+public import PeriodAlgebraicBundleForms
+public import PeriodAlgebraicBundleFree
+public import PeriodAlgebraicBundleGM
+public import PeriodAlgebraicBundleGrid
+public import PeriodAlgebraicBundleGrowth
+public import PeriodAlgebraicBundleHorizontal
+public import PeriodAlgebraicBundleHypercover
+public import PeriodAlgebraicBundleIntersections
+public import PeriodAlgebraicBundleIntrinsic
+public import PeriodAlgebraicBundleInverse
+public import PeriodAlgebraicBundleLimits
+public import PeriodAlgebraicBundleLine
+public import PeriodAlgebraicBundleLog
+public import PeriodAlgebraicBundleMotion
+public import PeriodAlgebraicBundleNode
+public import PeriodAlgebraicBundleOrdinary
+public import PeriodAlgebraicBundleOrigin
+public import PeriodAlgebraicBundlePeriod
+public import PeriodAlgebraicBundlePush
+public import PeriodAlgebraicBundleRealization
+public import PeriodAlgebraicBundleReduced
+public import PeriodAlgebraicBundleRelative
+public import PeriodAlgebraicBundleResidue
+public import PeriodAlgebraicBundleRestriction
+public import PeriodAlgebraicBundleRestrictionBasis
+public import PeriodAlgebraicBundleSaturated
+public import PeriodAlgebraicBundleSheaf
+public import PeriodAlgebraicBundleShear
+public import PeriodAlgebraicBundleSheet
+public import PeriodAlgebraicBundleSlice
+public import PeriodAlgebraicBundleSmooth
+public import PeriodAlgebraicBundleStokes
+public import PeriodAlgebraicBundleSupport
+public import PeriodAlgebraicBundleSupportChange
+public import PeriodAlgebraicBundleSupportedAffine
+public import PeriodAlgebraicBundleSupportedAtlas
+public import PeriodAlgebraicBundleSupportedPull
+public import PeriodAlgebraicBundleThom
+public import PeriodAlgebraicBundleTower
+public import PeriodAlgebraicBundleTransport
+public import PeriodAlgebraicBundleTruncation
+public import PeriodAlgebraicBundleUnion
+public import PeriodAlgebraicBundleWitness
+public import PeriodFreeConnection
+public import PeriodTensorConnection
+
+@[expose] public section
+
+/-! # Algebraic connections, Gauss–Manin equations and comparison with algebraic forms -/
+
+namespace SharpPeriods.GeometricResults
+
+structure Bundles : Prop where
+  algebraicBundle : AlgebraicBundle.Claims
+  algebraicBundleAction : AlgebraicBundleAction.Claims
+  algebraicBundleActual : AlgebraicBundleActual.Claims
+  algebraicBundleActualBase : AlgebraicBundleActualBase.Claims
+  algebraicBundleActualChange : AlgebraicBundleActualChange.Claims
+  algebraicBundleActualKernel : AlgebraicBundleActualKernel.Claims
+  algebraicBundleActualPairing : AlgebraicBundleActualPairing.Claims
+  algebraicBundleActualPull : AlgebraicBundleActualPull.Claims
+  algebraicBundleActualSections : AlgebraicBundleActualSections.Claims
+  algebraicBundleAdic : AlgebraicBundleAdic.Claims
+  algebraicBundleApproach : AlgebraicBundleApproach.Claims
+  algebraicBundleAxial : AlgebraicBundleAxial.Claims
+  algebraicBundleBase : AlgebraicBundleBase.Claims
+  algebraicBundleCech : AlgebraicBundleCech.Claims
+  algebraicBundleClasses : AlgebraicBundleClasses.Claims
+  algebraicBundleClosed : AlgebraicBundleClosed.Claims
+  algebraicBundleCoherent : AlgebraicBundleCoherent.Claims
+  algebraicBundleCompare : AlgebraicBundleCompare.Claims
+  algebraicBundleCompleted : AlgebraicBundleCompleted.Claims
+  algebraicBundleCone : AlgebraicBundleCone.Claims
+  algebraicBundleCovariant : AlgebraicBundleCovariant.Claims
+  algebraicBundleCurve : AlgebraicBundleCurve.Claims
+  algebraicBundleCut : AlgebraicBundleCut.Claims
+  algebraicBundleCuts : AlgebraicBundleCuts.Claims
+  algebraicBundleDescent : AlgebraicBundleDescent.Claims
+  algebraicBundleDiagram : AlgebraicBundleDiagram.Claims
+  algebraicBundleEnvelope : AlgebraicBundleEnvelope.Claims
+  algebraicBundleExtension : AlgebraicBundleExtension.Claims
+  algebraicBundleFaithful : AlgebraicBundleFaithful.Claims
+  algebraicBundleForms : AlgebraicBundleForms.Claims
+  algebraicBundleFree : AlgebraicBundleFree.Claims
+  algebraicBundleGM : AlgebraicBundleGM.Claims
+  algebraicBundleGrid : AlgebraicBundleGrid.Claims
+  algebraicBundleGrowth : AlgebraicBundleGrowth.Claims
+  algebraicBundleHorizontal : AlgebraicBundleHorizontal.Claims
+  algebraicBundleHypercover : AlgebraicBundleHypercover.Claims
+  algebraicBundleIntersections : AlgebraicBundleIntersections.Claims
+  algebraicBundleIntrinsic : AlgebraicBundleIntrinsic.Claims
+  algebraicBundleInverse : AlgebraicBundleInverse.Claims
+  algebraicBundleLimits : AlgebraicBundleLimits.Claims
+  algebraicBundleLine : AlgebraicBundleLine.Claims
+  algebraicBundleLog : AlgebraicBundleLog.Claims
+  algebraicBundleMotion : AlgebraicBundleMotion.Claims
+  algebraicBundleNode : AlgebraicBundleNode.Claims
+  algebraicBundleOrdinary : AlgebraicBundleOrdinary.Claims
+  algebraicBundleOrigin : AlgebraicBundleOrigin.Claims
+  algebraicBundlePeriod : AlgebraicBundlePeriod.Claims
+  algebraicBundlePush : AlgebraicBundlePush.Claims
+  algebraicBundleRealization : AlgebraicBundleRealization.Claims
+  algebraicBundleReduced : AlgebraicBundleReduced.Claims
+  algebraicBundleRelative : AlgebraicBundleRelative.Claims
+  algebraicBundleResidue : AlgebraicBundleResidue.Claims
+  algebraicBundleRestriction : AlgebraicBundleRestriction.Claims
+  algebraicBundleRestrictionBasis : AlgebraicBundleRestrictionBasis.Claims
+  algebraicBundleSaturated : AlgebraicBundleSaturated.Claims
+  algebraicBundleSheaf : AlgebraicBundleSheaf.Claims
+  algebraicBundleShear : AlgebraicBundleShear.Claims
+  algebraicBundleSheet : AlgebraicBundleSheet.Claims
+  algebraicBundleSlice : AlgebraicBundleSlice.Claims
+  algebraicBundleSmooth : AlgebraicBundleSmooth.Claims
+  algebraicBundleStokes : AlgebraicBundleStokes.Claims
+  algebraicBundleSupport : AlgebraicBundleSupport.Claims
+  algebraicBundleSupportChange : AlgebraicBundleSupportChange.Claims
+  algebraicBundleSupportedAffine : AlgebraicBundleSupportedAffine.Claims
+  algebraicBundleSupportedAtlas : AlgebraicBundleSupportedAtlas.Claims
+  algebraicBundleSupportedPull : AlgebraicBundleSupportedPull.Claims
+  algebraicBundleThom : AlgebraicBundleThom.Claims
+  algebraicBundleTower : AlgebraicBundleTower.Claims
+  algebraicBundleTransport : AlgebraicBundleTransport.Claims
+  algebraicBundleTruncation : AlgebraicBundleTruncation.Claims
+  algebraicBundleUnion : AlgebraicBundleUnion.Claims
+  algebraicBundleWitness : AlgebraicBundleWitness.Claims
+  freeConnection : FreeConnection.Claims
+  tensorConnection : TensorConnection.Claims
+
+theorem bundles : Bundles where
+  algebraicBundle := AlgebraicBundle.verified
+  algebraicBundleAction := AlgebraicBundleAction.verified
+  algebraicBundleActual := AlgebraicBundleActual.verified
+  algebraicBundleActualBase := AlgebraicBundleActualBase.verified
+  algebraicBundleActualChange := AlgebraicBundleActualChange.verified
+  algebraicBundleActualKernel := AlgebraicBundleActualKernel.verified
+  algebraicBundleActualPairing := AlgebraicBundleActualPairing.verified
+  algebraicBundleActualPull := AlgebraicBundleActualPull.verified
+  algebraicBundleActualSections := AlgebraicBundleActualSections.verified
+  algebraicBundleAdic := AlgebraicBundleAdic.verified
+  algebraicBundleApproach := AlgebraicBundleApproach.verified
+  algebraicBundleAxial := AlgebraicBundleAxial.verified
+  algebraicBundleBase := AlgebraicBundleBase.verified
+  algebraicBundleCech := AlgebraicBundleCech.verified
+  algebraicBundleClasses := AlgebraicBundleClasses.verified
+  algebraicBundleClosed := AlgebraicBundleClosed.verified
+  algebraicBundleCoherent := AlgebraicBundleCoherent.verified
+  algebraicBundleCompare := AlgebraicBundleCompare.verified
+  algebraicBundleCompleted := AlgebraicBundleCompleted.verified
+  algebraicBundleCone := AlgebraicBundleCone.verified
+  algebraicBundleCovariant := AlgebraicBundleCovariant.verified
+  algebraicBundleCurve := AlgebraicBundleCurve.verified
+  algebraicBundleCut := AlgebraicBundleCut.verified
+  algebraicBundleCuts := AlgebraicBundleCuts.verified
+  algebraicBundleDescent := AlgebraicBundleDescent.verified
+  algebraicBundleDiagram := AlgebraicBundleDiagram.verified
+  algebraicBundleEnvelope := AlgebraicBundleEnvelope.verified
+  algebraicBundleExtension := AlgebraicBundleExtension.verified
+  algebraicBundleFaithful := AlgebraicBundleFaithful.verified
+  algebraicBundleForms := AlgebraicBundleForms.verified
+  algebraicBundleFree := AlgebraicBundleFree.verified
+  algebraicBundleGM := AlgebraicBundleGM.verified
+  algebraicBundleGrid := AlgebraicBundleGrid.verified
+  algebraicBundleGrowth := AlgebraicBundleGrowth.verified
+  algebraicBundleHorizontal := AlgebraicBundleHorizontal.verified
+  algebraicBundleHypercover := AlgebraicBundleHypercover.verified
+  algebraicBundleIntersections := AlgebraicBundleIntersections.verified
+  algebraicBundleIntrinsic := AlgebraicBundleIntrinsic.verified
+  algebraicBundleInverse := AlgebraicBundleInverse.verified
+  algebraicBundleLimits := AlgebraicBundleLimits.verified
+  algebraicBundleLine := AlgebraicBundleLine.verified
+  algebraicBundleLog := AlgebraicBundleLog.verified
+  algebraicBundleMotion := AlgebraicBundleMotion.verified
+  algebraicBundleNode := AlgebraicBundleNode.verified
+  algebraicBundleOrdinary := AlgebraicBundleOrdinary.verified
+  algebraicBundleOrigin := AlgebraicBundleOrigin.verified
+  algebraicBundlePeriod := AlgebraicBundlePeriod.verified
+  algebraicBundlePush := AlgebraicBundlePush.verified
+  algebraicBundleRealization := AlgebraicBundleRealization.verified
+  algebraicBundleReduced := AlgebraicBundleReduced.verified
+  algebraicBundleRelative := AlgebraicBundleRelative.verified
+  algebraicBundleResidue := AlgebraicBundleResidue.verified
+  algebraicBundleRestriction := AlgebraicBundleRestriction.verified
+  algebraicBundleRestrictionBasis := AlgebraicBundleRestrictionBasis.verified
+  algebraicBundleSaturated := AlgebraicBundleSaturated.verified
+  algebraicBundleSheaf := AlgebraicBundleSheaf.verified
+  algebraicBundleShear := AlgebraicBundleShear.verified
+  algebraicBundleSheet := AlgebraicBundleSheet.verified
+  algebraicBundleSlice := AlgebraicBundleSlice.verified
+  algebraicBundleSmooth := AlgebraicBundleSmooth.verified
+  algebraicBundleStokes := AlgebraicBundleStokes.verified
+  algebraicBundleSupport := AlgebraicBundleSupport.verified
+  algebraicBundleSupportChange := AlgebraicBundleSupportChange.verified
+  algebraicBundleSupportedAffine := AlgebraicBundleSupportedAffine.verified
+  algebraicBundleSupportedAtlas := AlgebraicBundleSupportedAtlas.verified
+  algebraicBundleSupportedPull := AlgebraicBundleSupportedPull.verified
+  algebraicBundleThom := AlgebraicBundleThom.verified
+  algebraicBundleTower := AlgebraicBundleTower.verified
+  algebraicBundleTransport := AlgebraicBundleTransport.verified
+  algebraicBundleTruncation := AlgebraicBundleTruncation.verified
+  algebraicBundleUnion := AlgebraicBundleUnion.verified
+  algebraicBundleWitness := AlgebraicBundleWitness.verified
+  freeConnection := FreeConnection.verified
+  tensorConnection := TensorConnection.verified
+
+end SharpPeriods.GeometricResults

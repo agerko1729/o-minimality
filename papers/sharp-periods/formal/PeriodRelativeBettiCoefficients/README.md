@@ -1,0 +1,10 @@
+# Rational coefficients in the geometric comparison
+
+The closed target is `SharpPeriods.RelativeBetti.Coefficients.verified` in [Theorem.lean](Theorem.lean). It checks that the rational structure of the smooth realization is induced by the original rational relative derived direct image.
+
+1. [Natural.lean](Natural.lean) constructs a natural isomorphism commuting cohomology with complexification on the bounded below derived category of rational sheaves. [Derived.lean](Derived.lean) proves that the cohomology of the original derived comparison is precisely `Rational.compareHigher` after this isomorphism. This calculation needs no stability or smoothness of the base.
+2. On a stable restricted family, [Scheme.lean](Scheme.lean) proves `commutes` and `on_rational`. Restriction to the fibers intertwines the coefficient map with inclusion of flat fields that have rational values on integral cycles. [Perverse.lean](Perverse.lean) gives the corresponding equality of isomorphisms for perverse cohomology on the stratum.
+3. For any smooth realization with its derived comparison, [Stalk.lean](Stalk.lean) evaluates an arbitrary germ of the rational higher direct image in the solution space. The theorem `agrees` identifies the resulting map `toDR` with the image of every representative under the given Riemann–Hilbert comparison.
+4. [Integer.lean](Integer.lean) and [Fiber.lean](Fiber.lean) identify the exact image of the rational stalk and integral relative cohomology. Their images are `MixedComparison.rational` and `MixedComparison.integral`. The integral kernel is torsion, `moduloTorsion` identifies the quotient with the lattice, and `extension` identifies the complexified rational stalk with the algebraic fiber. The integral inclusion factors through the indicated rational stalk map.
+
+Perverse cohomology here uses the t-structure for locally constant cohomology on one smooth stratum. For a general pair the construction on each stratum uses the restricted family. The comparison does not assert base change for a nonproper direct image across the boundary of a stratum.

@@ -1,30 +1,75 @@
 # Lean proofs for the period paper
 
-[Proposition 2.1](../paper.tex#L451) on effective sharp o-minimality of the
-polydisc expansion and the expression bound of [Proposition 2.3](../paper.tex#L553)
-for Legendre ovals have Lean proofs. The bounds cover Legendre families
-with arbitrarily many real parameters and semialgebraic branch restrictions.
-Each of the three languages admits effective sharp cell decomposition
-with its own definable cells. [Theorem 1.1](../paper.tex#L100) for general
-algebraic periods is partially formalized. The strongest closed
-statements are [`LocalPeriods.LocalClass.verified`](PeriodLocalPeriods/Intrinsic.lean),
-[`LocalPeriods.LocalClass.module_verified`](PeriodRestriction/Modules.lean) and
-[`Strata.verified`](PeriodStrata.lean). They include effective
-sharpness and the quantitative bounds for the explicit
-presentations. The
-[comparison with arbitrary geometric Gauss–Manin strata](../../../docs/SharpPeriods.md#remaining-step)
-remains open.
+Start with [`SharpPeriods.theorem11`](PeriodTheorem11.lean), the
+closed statement for [Theorem 1.1](../paper.tex#L100).
+It proves effective sharp o-minimality and cell decomposition for
+the geometric scalar period language. The underlying regular
+algebraic differential module is constructed on each smooth Betti
+stratum. All regular realizations of the relative rational perverse
+system give the same scalar generators. The
+[scope of mixed Hodge comparison](../../../docs/SharpPeriods.md#mixed-hodge-data)
+explains the distinction between constructing the underlying module
+and constructing the weight and Hodge filtrations.
+
+The supplement also proves [Proposition 2.1](../paper.tex#L451)
+on the polydisc expansion and [Proposition 2.3](../paper.tex#L553)
+on Legendre ovals. The bounds cover Legendre families with arbitrarily
+many real parameters and semialgebraic branch restrictions.
 
 ## What to check first
 
 [`PeriodResults`](PeriodResults.lean) imports every result in this
 supplement. The [verification record](../../../docs/SharpPeriods.md)
 gives the scope of each construction and the checks on the combined export.
+The [geometric results](PeriodGeometricResults/README.md) group closed
+statements by subject.
+
+The following Lean examples extract the manuscript's simultaneous
+bounds and then give the result for the language allowing all
+regular realizations. [`Common.Sharp`](PeriodCommon/Restricted.lean#L59)
+requires the filtration to cover exactly the sets definable in the
+expansion.
+[`Realized.Results`](PeriodRealized/Estimates.lean#L39)
+contains the quantitative estimates. The
+[full statement](PeriodLocalPeriods/Results.lean#L235) uses the same
+filtration `B` and exponent `G` for both the manuscript's
+`periodFormat` and the smaller 630-iteration bound.
+
+```lean
+import PeriodTheorem11
+
+open SharpPeriods
+
+#print axioms theorem11
+
+example : ∃ B G, Common.Sharp Rper B G ∧ Realized.Results B G periodFormat := by
+  obtain ⟨B, G, h, bounds, _⟩ := theorem11.1
+  exact ⟨B, G, h, bounds⟩
+
+example : Realized.Conclusion PerversePeriods.periods := by
+  rw [← GeometricLanguage.perverse]
+  exact LocalPeriods.FullConclusion.realized theorem11.1
+```
+
+| Theorem 1.1 | Proof guide |
+| --- | --- |
+| Scalar generators and the simultaneous sharp bounds | [GeometricLanguage](PeriodGeometricLanguage/README.md) · [Realized](PeriodRealized.lean) |
+| The pair, the scalar branch and its domain | [Pair and image](PeriodGeometricPeriods/Image.lean) · [Generators](PeriodGeometricScalar/Graphs.lean) |
+| Construction on any given stratum and comparison for the rational perverse layer | [Global bundle](PeriodGeometricGlobal/README.md) · [Perverse realization](PeriodRelativeBettiRealization/README.md) · [Morphisms](PeriodPerverseMorphisms/README.md) |
+| Algebraic strata and smooth affine hypercovers for singular pairs | [Betti strata](PeriodRelativeBettiGeometric/README.md) · [Cover](PeriodDiagramCover/README.md) · [Comparison on strata](PeriodAlgebraicBundleHypercover/README.md) |
+| Connection equations, arithmetic and local monodromy | [Transport](PeriodAlgebraicBundleTransport/README.md) · [Arithmetic](PeriodDiagramKatz/README.md) · [Integral monodromy](PeriodRelativeBettiMonodromy/README.md) |
+| Recovering algebraic period integrals and proving the converse | [Transport](PeriodDiagramStack/README.md) · [Integral representation](PeriodGeometricIntegrals/README.md) · [Sphere periods](PeriodGeometricSphere/README.md) |
+| Period languages from smooth families or specified mixed realizations | [Locally trivial pairs](PeriodGeometricProducts/README.md) · [Mixed periods](PeriodMixedLanguage/README.md) |
+| Mixed comparison on a smooth stratum | [Equivalence of categories](PeriodMixedEquivalence/README.md) · [Weight subbundles](PeriodHodgeWeights/README.md) · [Hodge flags](PeriodHodgeFlags/README.md) · [Test on arcs](PeriodHodgeArcs/README.md) · [Induced filtrations](PeriodMixedFlags/README.md) |
+| Rational structures and strictness of morphisms | [Canonical comparison](PeriodMixedGlobal/README.md) · [Rational grades](PeriodRationalHodge/README.md) · [Fibers](PeriodMixedStrictness/README.md) · [Stalks and affine sections](PeriodMixedStalks/README.md) |
+| Base change, exactness and specialization | [Proper, open and generic base change](PeriodRelativeBettiBaseChange/README.md) · [Long exact sequence](PeriodRelativeBettiExact/README.md) · [Nearby cycles at noncritical zeros](PeriodTransverseBetti/README.md) |
+| Behavior at punctures | [Arbitrary geometric discs](PeriodRelativeBettiDisc/README.md) · [Borel's lemma for variations](PeriodHodgeDecomposition/README.md) |
 
 | Additional result | Proof guide |
 | --- | --- |
 | Intrinsic periods of scheme pairs, including singular fibers and nonaffine bases | [Main estimates](PeriodLocalPeriods/README.md) · [Sheaf of modules](PeriodRestriction/README.md) · [Scheme realization](PeriodAffineSphere/README.md) |
-| Effective sharpness after adjoining finite triangular $C^1$ chains over the intrinsic language | [PeriodPfaffian](PeriodPfaffian.lean) · [Estimates](../../../docs/SharpPeriods.md#triangular-systems-over-periods) |
+| Original de Rham sheaf on a singular base | [Horizontal comparison](PeriodAlgebraicBundleActualSections/README.md) · [Kernel](PeriodAlgebraicBundleActualKernel/README.md) · [Isomorphism criterion](PeriodAlgebraicBundleSupportedAtlas/README.md) · [Cone families](PeriodAlgebraicBundleTower/README.md) |
+| Effective sharpness after adjoining finite triangular $C^1$ chains | [Geometric periods](PeriodGeometricExtension.lean) · [General extension](PeriodPfaffian.lean) · [Estimates](../../../docs/SharpPeriods.md#triangular-systems-over-periods) |
 | Betti transport and horizontal continuation from initial cycles | [Flat connection](PeriodFormalConnection/README.md) · [Betti paths](PeriodBetti/README.md) · [Finite stable modules and scalar germs](PeriodCovariant/README.md) |
 | Reduction to generic presentations on every irreducible closed subset | [Noetherian induction](PeriodStrata.lean) |
 | Arithmetic nilpotence of differential modules and geometric origins | [Mixed systems](PeriodMixed/README.md) · [Relative forms](PeriodCoframe/README.md) · [Logarithmic comparison](PeriodLogComparison/README.md) · [Transverse exponents](PeriodNearby/README.md) |
@@ -178,7 +223,7 @@ variables $(I,v,q)$ is at most $(15,16)$. This supplies the required
 [`Cellwise`](PeriodAssembly.lean) input, with $A=b+16$, for the
 [expression bound of §4.7](../paper.tex#L2984).
 
-## Partition lower bound and remaining gaps
+## Partition lower bound
 
 For $n=k+2$ slots the $n^2$ node tests use all ordered pairs. The
 diagonal tests impose $x_j=1/2$ and the other tests impose
@@ -198,8 +243,10 @@ partitions from a cylindrical sign refinement.
 
 The [simultaneous theorem](../../../docs/SharpPeriods.md#realized-periods)
 supplies the numerical bounds for the three types of period input
-and semialgebraic integrals. The remaining step is identification
-with the unrestricted algebraic period language in Theorem 1.1.
+and semialgebraic integrals.
+[`GeometricLanguage.verified`](PeriodGeometricLanguage/Theorem.lean)
+proves that the same filtration works for the unrestricted geometric
+period language.
 
 ## Rebuild and replay
 

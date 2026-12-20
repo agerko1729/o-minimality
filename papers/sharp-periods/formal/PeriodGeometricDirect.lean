@@ -1,0 +1,5 @@
+module
+
+public import PeriodGeometricDirect.Degrees
+public import PeriodGeometricDirect.Equation
+public import PeriodGeometricDirect.Spheres

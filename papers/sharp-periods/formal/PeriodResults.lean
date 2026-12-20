@@ -100,6 +100,7 @@ public import PeriodGenericCover
 public import PeriodFormalMotion
 public import PeriodCovariant
 public import PeriodStrata
+public import PeriodGeometricResults
 public import PeriodPfaffian
 
 /-!
