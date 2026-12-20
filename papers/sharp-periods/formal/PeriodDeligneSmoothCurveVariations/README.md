@@ -1,0 +1,3 @@
+# Arbitrary algebraic markings on smooth proper curve families
+
+`SharpPeriods.DeligneSmoothCurveVariations.verified` proves `Claims`. A finite list of separated smooth families with proper integral curve fibers over a finite-type complex affine base admits one finite partition into smooth affine locally closed pieces. On each piece the intrinsic cohomology in every degree has a graded-polarizable variation. Boundary admissibility holds outside degree one, and in all degrees for each smooth-locally isotrivial projection. No condition of finiteness, smoothness or flatness is imposed on the closed markings.

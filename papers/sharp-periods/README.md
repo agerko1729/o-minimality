@@ -27,8 +27,23 @@ Lean gives a [necessary and sufficient condition](formal/PeriodHodgeArcs/README.
 for algebraization on any regular realization. It proves an
 [equivalence of categories](formal/PeriodMixedEquivalence/README.md)
 on the smooth stratum, with strict comparison of morphisms.
-Constructing the canonical filtrations for all pairs and formalizing
-Saito's general category remain outside this project.
+
+**[Canonical filtrations and boundary admissibility](../../docs/SharpPeriods.md#intrinsic-filtrations).**
+Lean constructs the mixed structures of closed curve pairs in all
+degrees. For any separated complex pair of finite type, it constructs
+functorial candidate filtrations on relative H¹, proves that a single
+reduced closed subscheme of dimension at most one computes both
+and gives an exact rank criterion for existence. The criterion holds
+for finite products of path-connected curve pairs with arbitrary
+product markings.
+
+Both disc conditions hold after stratification for families including
+isotrivial curves with moving marks and affine families with rational
+curve fibers. For graded-polarized systems satisfying the
+[smooth-stratum conditions](../../docs/SharpPeriods.md#boundary-admissibility),
+Lean characterizes the tests by the unique limiting mixed structure and the weights
+on the differential extensions. The rank equality for all pairs and
+Saito’s general mixed direct-image theorem remain open in Lean.
 
 The [Lean supplement](formal/README.md) also proves the polydisc and
 Legendre results, the partition lower bound and the regular real zero

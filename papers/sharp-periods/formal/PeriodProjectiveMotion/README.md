@@ -1,0 +1,5 @@
+# A fixed projective curve with moving algebraic points
+
+`SharpPeriods.ProjectiveMotion.verified` constructs the degree-wise regular mixed comparison and proves both boundary tests for the product of a smooth quasi-compact complex base with any smooth integral projective curve. The relative part is the closed union of the graphs of any finite list of morphisms from the base to the curve, pointwise distinct on the base. It also works for every closed subscheme with that same complex locus, including thickenings. The empty list gives absolute cohomology.
+
+No refinement of the smooth base is needed. Stability, comparison of the singular fibers, purity of the ambient curve, the relative Hodge and weight flags, parallel integral graded polarizations, Griffiths transversality and admissibility are conclusions. The mixed part in degree one uses the endpoint kernels and the canonical absolute Hodge basis from [CompactHodge](../PeriodCompactHodge/README.md). The other degrees are pure with dimension at most one. The theorem imposes no disjointness condition on the limiting points. The ambient curve in this theorem is constant.

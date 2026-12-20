@@ -10,7 +10,11 @@ parameter integrals of real-valued semialgebraic functions. The
 theorem takes no realization, resolution, nilpotence or mixed
 Hodge hypothesis as input.
 
-The new qualitative step is [comparison on a geometric stratum](#geometric-periods).
+The [comparison on a geometric stratum](#geometric-periods) and
+the closed scalar theorem were already proved in
+[`a62369b`](https://github.com/agerko1729/o-minimality/blob/a62369b82d50d42cbb6e343c4a259f169886f43f/papers/sharp-periods/formal/PeriodTheorem11.lean).
+The subsequent work concerns [intrinsic filtrations](#intrinsic-filtrations)
+and [boundary admissibility](#boundary-admissibility).
 The bounds for explicit inputs and sharpness of the
 [intrinsic scheme language](#intrinsic-scheme-periods) were already
 proved at [`c49f7bb`](https://github.com/agerko1729/o-minimality/blob/c49f7bb62c4cc3e326415cec12039ab5f8fb2c85/docs/SharpPeriods.md).
@@ -218,16 +222,192 @@ Betti spaces at every complex point.
   torsion subgroup of order $t$, the integral bound uses
   $t!\,e(r)$ and nilpotence exponent $r+1$.
 
-**Scope.** The comparison needed for scalar periods uses the
-regular left module, the rational object and their analytic
-identification. The existence of canonical weight and Hodge
-filtrations for arbitrary families, Saito's category and its general
-direct-image theorem remain unformalized. The arc criterion
-recognizes algebraic subbundles. Saito’s boundary admissibility
-conditions are a separate question. Constructing canonical
-filtrations is unnecessary for `theorem11`. See
-[Saito on mixed Hodge modules](https://arxiv.org/pdf/1307.2140#page=2)
-for the additional conditions on the filtered objects.
+The scalar period theorem uses the rational object, the regular left
+module and their analytic identification. It is independent of the
+additional filtered theory below. In particular, the open existence
+problems in that theory are **not hypotheses of** `SharpPeriods.theorem11`.
+
+### Intrinsic filtrations
+
+The [mixed comparison entry](../papers/sharp-periods/formal/PeriodSaitoResults/README.md)
+collects the closed theorems. Here a pair $(X,Y)$ is a separated
+finite-type complex scheme with an algebraic closed marking. The
+filtrations act on actual relative Betti cohomology. Rationality is
+relative to its integral lattice, and graded polarizability concerns
+the weight quotients.
+
+| Scope | Result in Lean |
+| --- | --- |
+| Degree zero, arbitrary pairs | [Effective structure of weight zero](../papers/sharp-periods/formal/PeriodDeligneDegreeZero/README.md), integral polarization and admissibility over a stable smooth base. |
+| All degrees, $\dim X\le 1$ | [Unique functorial mixed structures](../papers/sharp-periods/formal/PeriodDeligneCurves/README.md). The scheme may be singular, reducible, noncompact or nonreduced. The marking may contain whole components. |
+| Degree one, arbitrary dimension | [Intrinsic candidate flags and exact existence criterion](../papers/sharp-periods/formal/PeriodCurvePullbacks/README.md). The equality below is proved for [products of curves](../papers/sharp-periods/formal/PeriodCurveWeights/README.md) and further classes. |
+| All degrees, a resolving diagram with pure terms and compatible affine covers | [Construction and independence of charts](../papers/sharp-periods/formal/PeriodDeligneCanonical/README.md), [strict naturality and independence under comparison of resolutions](../papers/sharp-periods/formal/PeriodDeligneNatural/README.md). |
+
+On curves, [finite normalization and completion](../papers/sharp-periods/formal/PeriodDeligneCurveSheets/README.md)
+and [excision](../papers/sharp-periods/formal/PeriodDeligneExcision/README.md)
+reduce the calculations to smooth open curves with finitely many extra
+marks. The [pure theory](../papers/sharp-periods/formal/PeriodPureAll/README.md)
+and [logarithmic integrals](../papers/sharp-periods/formal/PeriodDeligneCurvePeriods/README.md)
+determine the flags independently of these choices. In degree one
+$W_0$ is the kernel of absolute restriction to the active smooth
+components, $W_1$ tests extension from their compactifications,
+and $W_2$ is the whole space. [The formula for $F^1$](../papers/sharp-periods/formal/PeriodDeligneCurvePeriods/README.md)
+uses relative periods of logarithmic forms. Outside degree one the
+cohomology is pure Tate or zero.
+
+#### Testing higher-dimensional pairs on curves
+
+In relative degree one, pull back classes along **all** regular
+maps from marked curves to the given pair. Take the intersections
+of the inverse images of the known $W_k$ and $F^p$ on the curves.
+These flags are functorial, $W$ is rational, and one reduced closed
+subscheme of dimension at most one computes every step of both flags.
+Its marking is the inverse image of $Y$. Restriction to it is injective.
+[The detection proof](../papers/sharp-periods/formal/PeriodCurveDetection/README.md)
+uses tame representatives of relative cycles in affine charts and
+[a transcendence degree bound](../papers/sharp-periods/formal/PeriodCurveAlgebraicity/README.md)
+for the algebraic supports of semialgebraic paths.
+
+For $h=\dim_{\mathbb C}H^1(X,Y;\mathbb C)$, set
+
+$$
+D=2h-\dim W_0-\dim W_1-2\dim F^1.
+$$
+
+[Lean proves $D\ge 0$](../papers/sharp-periods/formal/PeriodCurvePullbacks/Rank.lean).
+**Equality holds exactly when** there is a mixed Hodge structure
+compatible with the curve theory. It is then unique, effective and
+graded-polarizable, with exactly the displayed construction of its
+flags. Every functorial theory extending the curve structures agrees
+on its domain. The inequality and uniqueness hold for every pair.
+Proving $D=0$ in general is still open in Lean.
+
+[For nonnegative indices](../papers/sharp-periods/formal/PeriodCurveWeights/README.md)
+the relative weight steps are inverse images of the absolute steps.
+Generation by known structures modulo $W_0$ suffices for equality.
+This includes vanishing absolute $H^1$ and finite products of
+curves with path-connected complex loci and arbitrary product
+markings $Y_1\times\cdots\times Y_n$. The markings need not be
+connected.
+
+The [degree-one family theorem](../papers/sharp-periods/formal/PeriodCurveVariation/README.md)
+uses regular pullbacks that jointly generate the stalk at one point
+of each path component of a smooth base. If the pairs supplying
+the classes have admissible intrinsic variations, this proves
+both the rank equality and admissibility for the new variation.
+For [two factors](../papers/sharp-periods/formal/PeriodCurveProducts/README.md)
+with path-connected complex loci, generation follows from a
+product description at the test point when both markings are empty,
+or both are nonempty and at least one is path connected.
+
+### Boundary admissibility
+
+A graded-polarized system on a stable smooth stratum is
+[**accepted**](../papers/sharp-periods/formal/PeriodMixedFlags/Indexed.lean#L34)
+when its rational weight steps are increasing and parallel and
+its Hodge filtration is algebraic and satisfies Griffiths
+transversality in the regular realization. The following are further conditions on a meromorphic
+punctured disc, in the convention of
+[Saito, §3.1.5–6](https://arxiv.org/pdf/1605.00435#page=13).
+
+1. **C1.** After a finite cover making the monodromy unipotent,
+   the extended flag steps on the Deligne lattice give locally free
+   double grades $\operatorname{Gr}^p_F\operatorname{Gr}^W_k$.
+   [The rank test](../papers/sharp-periods/formal/PeriodBoundaryExtension/README.md)
+   rules out jumps in the ranks of the intersections. Extending
+   the individual steps alone does not suffice.
+2. **C2.** The nilpotent logarithm of the unipotent part of the local
+   monodromy admits a filtration $M$ relative to $W$.
+   For positive transport $T$ on relative cohomology and $e>0$
+   such that $T^e$ is unipotent, set $N=\frac1e\log(T^e)$.
+   [Betti transport](../papers/sharp-periods/formal/PeriodBoundaryTransport/README.md)
+   identifies the action of $N$ in the untwisted row frame with
+   $-2\pi i B/e$, where $B$ is the nilpotent residue on the cover.
+   The [rational test](../papers/sharp-periods/formal/PeriodAdmissibleBetti/README.md)
+   can use $T^e-1$ on the original stalk. When $M$ exists, the
+   unique rational filtration complexifies to $M$ step by step.
+
+[Both conditions](../papers/sharp-periods/formal/PeriodBoundaryMixed/README.md)
+on all discs can be tested on [algebraic arcs](../papers/sharp-periods/formal/PeriodBoundaryDense/README.md)
+lying in any given Zariski dense open near the puncture. The arc
+need not extend into the stratum at the puncture.
+With logarithmic charts and extended flags there is also a
+[normal-crossings criterion](../papers/sharp-periods/formal/PeriodBoundaryOverlap/README.md).
+
+* [The limit theorem](../papers/sharp-periods/formal/PeriodSchmidDisc/README.md)
+  proves that C1 and C2 on a disc are equivalent to the existence of a
+  unique mixed Hodge structure on the rational nearby Betti space.
+  Its Hodge flag is the limit on the Deligne lattice, its weight
+  flag is $M$, and each step of the original $W$ is a substructure.
+  The proof establishes opposition on the pure grades by
+  [the one-variable estimates of Sabbah and Schnell](https://www.math.stonybrook.edu/~cschnell/pdf/papers/VHS-disk.pdf)
+  and passes to the mixed case by
+  [Kashiwara’s three-filtration argument](https://content.ems.press/assets/public/full-texts/serials/prims/22/5/3317/online/10.2977-prims-1195177264.pdf#page=9).
+* [The extension theorem](../papers/sharp-periods/formal/PeriodSaitoCurve/README.md)
+  computes the canonical weights of the localized and intermediate
+  differential modules on the **original** disc. For each module
+  the intrinsic conditions, including compatibility with the Hodge
+  and $V$-filtrations, have a unique solution exactly when both
+  tests hold. [Rational nearby and vanishing data](../papers/sharp-periods/formal/PeriodSaitoInvariant/README.md)
+  account for the exceptional index at eigenvalue one.
+* When both tests hold, [primitive quotients](../papers/sharp-periods/formal/PeriodPrimitiveStructure/README.md)
+  carry polarized Hodge structures. If the Hodge indices lie in
+  $[a,b]$ then the limit has weights in $[2a,2b]$ and
+  $(T^e-1)^{b-a+1}=0$ whenever $T^e$ is unipotent.
+
+#### When both tests are proved
+
+For an accepted system on any pair, both tests hold if each
+stalk has a single weight. More generally, [pointwise rational
+splitting](../papers/sharp-periods/formal/PeriodSaitoSplit/README.md)
+suffices. Each weight step must admit a rational retraction
+preserving the Hodge filtration. The chosen retractions need
+not vary continuously.
+
+The following geometric theorems construct the filtrations and
+verify the tests on the indicated strata. They require no input of
+a limiting mixed Hodge structure.
+
+| Families | Hypotheses and reach |
+| --- | --- |
+| [Isotrivial curves](../papers/sharp-periods/formal/PeriodDeligneGeometricCurves/README.md) | Separated ambient families with fibers of dimension at most one. The families become products after algebraic base changes jointly surjective on scheme points. Any moving closed marking. One finite smooth stratification works in all degrees, with the intrinsic flags on the original fibers. |
+| [Singular quotients](../papers/sharp-periods/formal/PeriodDeligneVariableSources/README.md) | Separated families with fibers of dimension at most one, and finitely many proper maps from isotrivial families. Each point outside the marking and a closed exceptional set has a unique preimage in the disjoint union of the sources. The exceptional set adds finitely many points per fiber. |
+| [Affine families of rational curves](../papers/sharp-periods/formal/PeriodBoundaryCurveLimits/README.md) | Fiber dimension at most one. Reduced components meeting the unmarked locus are rational curves or points. All degrees, with Hodge–Tate limits, $M=W$ and $N^2=0$. The geometric generic version works on a dense principal open. |
+| [Moving punctures](../papers/sharp-periods/formal/PeriodPureLocalCurves/README.md) | Over a finite-type affine base, complements in smooth, locally isotrivial families of integral projective curves. Stratification allows collisions and whole removed fibers. Each open fiber may have empty, singleton or whole marking. For [two disjoint ordered moving lists](../papers/sharp-periods/formal/PeriodPurePairs/README.md) in a fixed smooth integral projective curve, at most one puncture or at most one relative mark suffices in degree one. |
+| [Varying proper curves](../papers/sharp-periods/formal/PeriodDeligneSmoothCurveVariations/README.md) | After finite smooth stratification of a finite-type affine base, separated smooth families of relative dimension one with proper integral fibers and arbitrary closed markings have graded-polarizable variations in all degrees and admissibility outside degree one. [Further fiberwise criteria](../papers/sharp-periods/formal/PeriodSymmetricFamilies/README.md) for finite markings include at most one marked point, vanishing absolute $H^1$ or a suitable symmetry. |
+| [Punctured affine lines](../papers/sharp-periods/formal/PeriodMarkedAdmissibility/README.md) | Relative $H^1$ over a smooth affine base, with disjoint algebraic sections for poles and at least one labeled mark. [The limit](../papers/sharp-periods/formal/PeriodMarkedLimit/README.md) is explicit even when sections collide at the boundary. |
+
+For a general stable pair, [joint presentations](../papers/sharp-periods/formal/PeriodSaitoDiagrams/README.md)
+construct a unique compatible mixed structure on each Betti stalk.
+One family of flat rational maps must jointly span the stalk and
+another must have zero joint kernel. Every composite between the
+known objects must preserve the mixed structures. Graded-polarizable
+variations on either side give a variation with the constructed
+flags, and admissibility on that side transfers to it.
+
+For an **already accepted** system, the
+[admissibility transfer theorem](../papers/sharp-periods/formal/PeriodSaitoJoint/README.md)
+uses a fixed finite family of accepted admissible systems over
+the same base. Rational maps of mixed structures to or from them
+must separate or generate the stalks on a dense open. These maps
+may vary with the point.
+
+#### What remains open
+
+The [manuscript](../papers/sharp-periods/paper.tex#L1229-L1249)
+uses Saito’s direct-image theorem to obtain a smooth mixed Hodge
+module on each stratum. A full comparison would produce the
+filtered mixed direct image of **every** algebraic pair, identify
+its underlying rational complex with the [relative direct
+image](#geometric-periods) $K$, and prove admissibility on its
+smooth strata. The supplement does not yet construct Saito’s general
+category or its direct-image functors. It does not supply a
+resolving diagram of pure schemes, prove the rank equality in
+degree one, or supply admissible presentations for every pair.
+Even on curves, unrestricted degree-one admissibility for varying
+marked families remains open. A limit on nearby cohomology is
+not identified here with the cohomology of an arbitrary singular
+boundary fiber. See [Saito’s definition of mixed Hodge modules](https://arxiv.org/pdf/1307.2140#page=2).
 
 ## Earlier results used by the proof
 
@@ -964,33 +1144,76 @@ With compatible `lean4lean` and `nanoda_bin` installed, use
 [Targets](../papers/sharp-periods/formal/targets.txt) ·
 [Export checksum](periods-export.sha256)
 
-On 20 December 2026 the [Windows verification](Extensions.md#local-verification-on-windows)
-used Lean 4.35.0. All 3,636 modules of this supplement were
-recompiled with `autoImplicit=false` and `warningAsError=true`.
-The 679 other modules of the root project imported by
-`PeriodResults` were recompiled with their respective library
-settings. The [examples](../papers/sharp-periods/formal/README.md#what-to-check-first)
-extracting the bounds from `theorem11` also compiled.
+### Results on 20 December 2026
 
-| Check | Scope |
+The [Windows checks](Extensions.md#local-verification-on-windows)
+used Lean 4.35.0. The combined entry imports **5,597** supplement
+modules and **679** other modules of the root project. For this
+update, Lean recompiled all **1,962 new or changed modules**
+with `autoImplicit=false` and `warningAsError=true`. The source
+and compiled files of the 3,635 unchanged supplement modules and
+679 shared modules were checked against the earlier rebuild.
+All [four examples](../papers/sharp-periods/formal/PeriodSaitoResults/README.md#extracting-the-curve-theorems-in-lean)
+extracting the curve theorems and the two comparison criteria
+compiled with the same strict settings. So did both
+[scalar examples](../papers/sharp-periods/formal/README.md#what-to-check-first)
+extracting consequences of Theorem 1.1.
+
+| Check | Result |
 | --- | --- |
-| [Dependency audit](../scripts/AuditAdditions.lean) | 74,187 supplement declarations, 209,582 including dependencies. The only permitted axioms were `propext`, `Classical.choice` and `Quot.sound`. |
-| Proof export | 843 named theorem targets, including 141 checked against closed proposition names. Direct export and a separate Lake environment with the rebuilt modules reproduced the [same checksum](periods-export.sha256). |
-| Geometric and mixed results | All 213 individual closed theorems, including those imported through [grouped statements](../papers/sharp-periods/formal/PeriodGeometricResults/README.md), were checked against their expected types in Lean and in the export. |
-| Kernel replay | Lean's default kernel, `lean4lean` and Nanoda accepted the same 2,422,143,602-byte export of the targets and their dependencies. |
-| Compiled environment | `leanchecker --fresh PeriodResults` accepted the entry and its imports in an initially empty kernel. |
+| [Dependency audit](../scripts/AuditAdditions.lean) | 111,760 supplement declarations, 250,902 including dependencies. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. |
+| [Manifest](../papers/sharp-periods/formal/targets.txt) | 847 theorem bodies, including 145 checked against named closed propositions. |
+| [Geometric](../papers/sharp-periods/formal/PeriodGeometricResults/README.md) and [mixed](../papers/sharp-periods/formal/PeriodSaitoResults/README.md) groups | Expanding the groups gives 1,542 named theorems, including 840 with checked closed types. All 507 new group theorems and the combined mixed statement were checked individually in Lean and in the export. |
+| Proof export | A direct export and a separate Lake environment of recompiled modules gave byte-identical streams. Lean's default kernel, `lean4lean` and Nanoda accepted the full 2,941,012,348-byte export. |
+| Compiled environment | `leanchecker --fresh PeriodResults` replayed the complete import graph in an initially empty kernel. |
 
-All three kernels also accepted the separate
-[12 root period theorems](period-targets.txt), with the
-[original checksum](extension-exports.sha256) for `periods.ndjson`.
+In the first replay, evaluating a few implicit identifications
+was prohibitively slow. In [the line comparison](../papers/sharp-periods/formal/PeriodDeligneLineBetti.lean),
+[the transport of the lattice](../papers/sharp-periods/formal/PeriodPureTransfer/Polarization.lean)
+and [the inverse maps of closed immersions](../papers/sharp-periods/formal/PeriodPureEmbedded/Kernel.lean),
+the proofs now use explicit intermediate equalities or maps.
+Lean recompiled these files and 787 dependent modules. The
+two independent compilations agreed on all 1,962 new or changed
+modules. The [checksum](periods-export.sha256) and the kernel
+verdicts above use the final proofs.
 
-Using `SharpPeriods.MixedLanguage.Claims` as the expected type
-of `SharpPeriods.theorem11` failed both the Lean audit and the
-exported type check. The actual closed type is `SharpPeriods.Theorem11`.
+`#print axioms` reported exactly the three permitted axioms
+for `SharpPeriods.theorem11` and `SharpPeriods.SaitoResults.verified`.
+Both the Lean audit and the export check rejected
+`SharpPeriods.SaitoCurve.Claims` as the type of
+`SharpPeriods.SaitoResults.verified`. Its type is
+`SharpPeriods.SaitoResults.Claims`. The three kernels also
+accepted the separate [12 period theorems](period-targets.txt)
+with the [original checksum](extension-exports.sha256).
 
-The rebuild changed six unfolding hints in the
-[rate functions](../papers/sharp-periods/formal/PeriodGauges/README.md)
-from the earlier cached build. Comparing both proof streams found
-identical types and proof terms. The linked checksum uses the
-rebuilt modules. Matching the formal definitions and hypotheses to
-the manuscript still requires mathematical review.
+### Checking the individual statements
+
+After running the supplementary checks, run this Python code from
+the repository root to check the individual theorem names and
+closed types in the same export. It gets the additional names
+from the references in the two groups of Lean files.
+
+~~~python
+from pathlib import Path
+import re
+from scripts import check_extensions as checks
+
+root = Path("papers/sharp-periods/formal")
+targets = checks.read_targets(root / "targets.txt")
+for folder in ("PeriodGeometricResults", "PeriodSaitoResults"):
+    for path in sorted((root / folder).glob("*.lean")):
+        text = path.read_text("utf-8")
+        for name in re.findall(r"([\w.]+)\.verified\b", text):
+            prefix = "SharpPeriods." + name
+            theorem = prefix + ".verified"
+            expected = prefix + ".Claims"
+            assert targets.get(theorem) in (None, expected)
+            targets[theorem] = expected
+
+checks.check_export(Path(".lake/sharp-periods.ndjson"), targets)
+print(len(targets), "theorems checked")
+~~~
+
+Kernel replay checks the proofs of the formal statements.
+Whether their definitions and hypotheses match the manuscript also
+requires mathematical review.

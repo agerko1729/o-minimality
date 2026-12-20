@@ -1,0 +1,3 @@
+# The original relative Betti flags and admissible variations
+
+`SharpPeriods.DeligneGeometricCurves.verified` proves `Claims`. `Claims.systems` constructs a common stratification for every separated isotrivial ambient family of dimension at most one with an arbitrary closed marking. In each degree and stratum, `Certified` gives a graded-polarized system accepted in every regular realization and satisfying both boundary conditions. `Geometric` compares its weight and Hodge steps in every integer degree to those of the original scheme fibers under the actual cohomology isomorphism. `Claims.periods` gives the weight and logarithmic integration formulas for those original degree-one steps through any presentation on smooth source curves.

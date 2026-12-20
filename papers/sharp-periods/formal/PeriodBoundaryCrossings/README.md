@@ -1,0 +1,10 @@
+# Simultaneous contact orders on a normal-crossings chart
+
+`SharpPeriods.BoundaryCrossings.verified` proves `Claims`. The chart has a smooth integral coordinate algebra over the complex numbers. A subset of an étale coordinate system marks the divisor. The matrices describe the connection along the marked Euler fields and the remaining coordinate fields.
+
+* `Pullback` proves from flatness that the residual matrices commute at every intersection. If individual residues there are nilpotent, so is their sum weighted by the contact orders. Pulling back along a convergent disc gives a holomorphic Euler matrix with exactly this value at zero.
+* `Contacts` realizes all nonnegative integral contact vectors, with positive entries exactly at the marked coordinates vanishing at the center. A disc can moreover avoid any specified proper principal closed subset off zero. The proof uses the local analytic inverse, density of a principal open, and continuation along a monomial coordinate path.
+* `Rank` constructs a single algebraic pivot witness for the rank of any submodule of a finite free module. A step of full generic rank at the center specializes across every disc to the specified fiber. Joint rank preservation on all discs of one fixed contact vector is equivalent to full generic rank of the sum of the two steps at the center.
+* `Theorem` handles regular Hodge and weight steps for which the separate ranks are locally constant. A horizontal change of basis on the punctured curve identifies the specialized flags and the nilpotent residue, even on a ramified cover. For an accepted realization, C1 is the joint rank test and C2 is existence of the unique relative filtration for the weighted sum. The local criterion on all contacts consists of the rank test for each sum of steps and the relative filtration test for every integral contact vector.
+
+The criterion does not assume a common relative filtration across different contact vectors or assert its existence. Nilpotence of the separate residual matrices and the separate regularity of the flag steps are inputs on this chart.

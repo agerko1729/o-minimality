@@ -1,0 +1,5 @@
+# Simultaneous finite modifications with arbitrary finite exceptional markings
+
+`DeligneReducedModification.verified` applies to a separated family admitting a simultaneous finite modification by a smooth separated family of smooth integral projective curves or projective spaces. The enlarged marking is finite on each complex fiber. Outside this enlargement every complex point must have a unique lift. The source marking is its inverse image. No flatness, reducedness or étaleness of either marking is assumed.
+
+On one finite stratification, the conclusions concern the cohomology of the restricted original pair, with the two filtrations constructed on its original singular fibers. The graded polarizations are integral and parallel. Both boundary conditions are proved outside degree one. In degree one they pass from the source pair, which has the further criterion of `DeligneReducedSystems`. The comparison theorem `independent` assumes fiberwise scheme maps between the modifications commuting over the target.

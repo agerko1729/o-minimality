@@ -841,3 +841,7 @@ SharpPeriods.GeometricResults.betti SharpPeriods.GeometricResults.Betti
 SharpPeriods.GeometricResults.arithmetic SharpPeriods.GeometricResults.Arithmetic
 SharpPeriods.GeometricResults.comparison SharpPeriods.GeometricResults.Comparison
 SharpPeriods.GeometricResults.generators SharpPeriods.GeometricResults.Generators
+SharpPeriods.DeligneCurves.verified SharpPeriods.DeligneCurves.Claims
+SharpPeriods.CurvePullbacks.verified SharpPeriods.CurvePullbacks.Claims
+SharpPeriods.SaitoCurve.verified SharpPeriods.SaitoCurve.Claims
+SharpPeriods.SaitoResults.verified SharpPeriods.SaitoResults.Claims

@@ -1,0 +1,3 @@
+# Normalizing the index range of a polarization
+
+`SharpPeriods.DeligneDepth.verified` takes a polarized pure integral Hodge structure of nonnegative weight `k` whose decreasing filtration vanishes above `k`. It gives a polarization of depth `k` and shift zero with exactly the same bilinear form, real structure, and filtration. The new components are the intrinsic intersections at complementary indices. Hodge opposition excludes every nonzero component outside the new index range. This permits pointwise constructions with different original depths to use a single index range over a whole family.

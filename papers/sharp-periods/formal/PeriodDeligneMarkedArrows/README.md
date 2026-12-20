@@ -1,0 +1,3 @@
+# Transfer to the original pair
+
+Two changes of base and an intervening replacement of the marking give an isomorphic family of topological relative pairs over the final base. The scheme map of the ambient fibers preserves both intrinsic filtrations and is horizontal for actual path transport. `DeligneMarkedArrows.verified` transfers existence of the algebraic mixed system, including parallel integral graded polarizations, from the finite étale model to the original pair on the same final base. It transfers both boundary conditions if they hold for that model. The two support conditions concern topological transport.

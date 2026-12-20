@@ -1,0 +1,5 @@
+# The rational mixed limit and strict morphisms
+
+[The theorem](Theorem.lean) uses the rational derived stalk and the integral lattice of a stable relative pair. Given original rational parallel weights and a bounded transverse candidate for the limiting Hodge flag, it proves the following equivalence. There is a unique mixed Hodge structure with that flag, relative monodromy weights, and all original weight subspaces as mixed substructures if and only if relative monodromy exists and the original grades are opposed for their monodromy weights.
+
+[Reality](Reality.lean) proves that the actual logarithm commutes with the lattice conjugation and that the candidate relative weights are rational. [Logarithm](Logarithm.lean) proves that every power of the logarithm is a strict morphism into the corresponding Tate twist, simultaneously for Hodge and monodromy weights. [Maps](Maps.lean) proves strictness for rational morphisms compatible with the original weights, the limiting Hodge flag and the logarithms.

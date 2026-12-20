@@ -1,0 +1,9 @@
+# Integral cup product polarizations for curves
+
+`SharpPeriods.PurePolar.verified` applies in every genus to every branch polynomial in `PureHyperelliptic.Data`. No symmetry of the cohomology or lattice beyond the specified reciprocal chart presentation is required. The schemes have strict form filtrations and integral polarized Hodge structures in every degree. In degree one the first step equals **all** singular period classes with local holomorphic primitives in algebraic coordinates. The actual weight-one polarization is the singular cup product evaluated on an oriented primitive second integral homology class. The result transfers along isomorphisms of schemes and to geometric fibers with empty marked subscheme.
+
+* `Dimension` computes the scheme-theoretic smooth relative dimension from a free basis of Kähler differentials. It applies this to the two-chart hyperelliptic models.
+* `Curves` constructs the signed cup form on unparameterized complex points and transports it along the integral comparison to the first cohomology of the scheme over the point. `Realized` records both the equality with the holomorphic period subspace for every algebraic conformal atlas and the exact bilinear form of the resulting Hodge structure.
+* The main module gives a criterion for a smooth compact complex algebraic curve with second Betti number one. The weight-one result is equivalent to the first step having half the first Betti number as its dimension. It uses the computed dimensions and strictness of the reciprocal models to prove this result without cohomological hypotheses in that class.
+
+Uniqueness refers to the signed cup form among the orientations making it a Riemann form. The theorem does not assert unimodularity or that every smooth projective curve admits the indicated reciprocal model.

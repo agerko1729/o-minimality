@@ -1,0 +1,3 @@
+# Functoriality of mixed descent
+
+`SharpPeriods.DeligneModificationTheory.verified` proves `Claims`. The weight-zero part of relative degree one is the kernel of pullback to the absolute cohomology of the modifying scheme. Pullback is surjective in degree one and bijective in higher degrees. An arbitrary map of original pairs induces a morphism of the mixed structures when the mapping model is smooth and integral and model-to-model morphisms preserve the given structures. A regular lift is constructed when the image leaves the exceptional set. In the remaining case the positive-degree pullback is zero.

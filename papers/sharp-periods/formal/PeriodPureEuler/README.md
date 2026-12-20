@@ -1,0 +1,7 @@
+# Exterior Euler sequences
+
+`SharpPeriods.PureEuler.verified` gives a short exact sequence on each standard affine intersection in complex projective space. In degree n + 1, its terms are the chart's Kähler forms, the differential forms of weight zero on the homogeneous localization, and the degree n Kähler forms on the chart. The arrows are pullback from the ratio algebra and contraction with the Euler vector field. Both commute with restriction. The result also gives the vanishing of chart forms in degrees greater than the projective dimension.
+
+[Basis](Basis.lean) localizes the basis of polynomial Kähler differentials and identifies the corresponding basis of exterior powers. [Ambient](Ambient.lean) imposes the weight condition separately on each coefficient. In degree n each coefficient has weight −n.
+
+[Retraction](Retraction.lean) normalizes coordinates at a pivot and proves injectivity of pullback. [Contraction](Contraction.lean) identifies the Euler field and proves it annihilates ratio forms. [Logarithm](Logarithm.lean) gives the local section of contraction by wedging with the logarithmic differential of the pivot. [Decomposition](Decomposition.lean) proves that every form of weight zero has a horizontal component and a component coming from that section. [Exact](Exact.lean) and [Restriction](Restriction.lean) assemble the sequence and its compatibility across intersections. The logarithmic section can depend on the pivot. The contraction map is characterized independently of it.

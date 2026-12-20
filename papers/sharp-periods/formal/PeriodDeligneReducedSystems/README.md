@@ -1,0 +1,5 @@
+# Smooth projective curves with arbitrary finite markings
+
+`DeligneReducedSystems.verified` constructs one finite stratification for all degrees up to any given bound. The base is affine of finite type and the separated ambient family is smooth with smooth integral projective curves or projective spaces as geometric fibers. The closed marking need only be finite on each complex fiber. It may be nonreduced, ramified, vertical, or change cardinality.
+
+Each piece gives graded-polarized integral systems on the restricted original pair. Their filtrations are the intrinsic ones on its original complex fibers. The associated algebraic steps are transverse for every regular realization. The assertions in `Conclusion` include both boundary conditions outside degree one. They also hold in degree one if each fiber has at most one marked point or vanishing absolute first cohomology. `OverSite` retains the finite étale model and an implication transferring degree-one admissibility from that model. The theorem by itself does not prove the latter hypothesis for arbitrary moving curves.

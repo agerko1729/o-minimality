@@ -1,0 +1,7 @@
+# Relative points in a family of punctured curves
+
+`SharpPeriods.PurePointed.verified.curve` gives one smooth stratification for both the open and relative family. The hypotheses on the ambient curve and the moving punctures are those of `PeriodPureUnorderedStrata`. The relative marking is a closed immersion into the open family. In each fiber its complex points must be empty, a singleton, or the whole open fiber. `one` verifies this condition if the composite to the base is injective on complex points, as for a section.
+
+The conclusion is about the intrinsic singular cohomology filtrations on each stratum, simultaneously for all degrees. Absolute cohomology detects relative cohomology in positive degrees because there are no endpoint differences. Degree zero is treated separately. Relative supports are included in the choice of strata. Several distinct relative endpoints on the same connected fiber may contribute weight zero in degree one and are outside this argument.
+
+`verified.sub` gives the transfer used here in general. An injective map of stable Betti systems preserving both mixed filtrations and rational classes pulls admissibility back to the source, with no bound on weight by cohomological degree. The proof constructs the ordinary variation through strict inverse images, restricts and integrally normalizes the forms on each graded piece, and transfers both boundary tests.

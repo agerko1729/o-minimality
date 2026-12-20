@@ -110,9 +110,16 @@ Betti stratum, including for singular pairs. All regular realizations
 of the same rational perverse system yield the same scalar graphs.
 For prescribed Betti data, Lean proves an [equivalence of categories](papers/sharp-periods/formal/PeriodMixedEquivalence/README.md)
 and a [criterion on meromorphic arcs](papers/sharp-periods/formal/PeriodHodgeArcs/README.md)
-for constructing the filtered bundle. Constructing the canonical
-filtrations of every pair and formalizing Saito's general category
-of mixed Hodge modules remain outside this formalization.
+for constructing the filtered bundle.
+
+The [mixed Hodge results](docs/SharpPeriods.md#intrinsic-filtrations)
+include all cohomological degrees on algebraic curve pairs and
+a rank criterion for relative degree one in arbitrary dimension.
+Lean proves [boundary admissibility](docs/SharpPeriods.md#boundary-admissibility)
+for several geometric families and characterizes the disc conditions
+for graded-polarized variations satisfying the smooth-stratum
+comparison conditions. Existence of Saito’s canonical mixed direct
+images for arbitrary pairs remains open in Lean.
 
 [Adjoining triangular differential systems](docs/SharpPeriods.md#triangular-systems-over-periods)
 preserves effective sharpness and the period bounds. The construction

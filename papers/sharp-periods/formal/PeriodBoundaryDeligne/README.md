@@ -1,0 +1,9 @@
+# Identification by morphisms of mixed Hodge structures
+
+`SharpPeriods.BoundaryDeligne.verified : SharpPeriods.BoundaryDeligne.Claims` gives existence and uniqueness of the mixed structure on the degree-one Betti cohomology of a finite type affine complex pair whenever every irreducible component off the marking has rational function field in one variable. It also gives uniqueness for any algebraically closed marking whose two probe spaces satisfy `BoundaryRelative.Ready`.
+
+`Functorial` requires that every finite enlargement of the marking admit a rational mixed Hodge structure with two types of morphisms. Forgetting the extra points must map to the proposed structure. Every algebraic map from a punctured affine line with finitely many marked points into the enlarged pair must pull back to the line's mixed structure. That structure is computed from loops and logarithmic differentials in `PeriodDeligneLineHodge`. This test imposes no weight range, Hodge numbers or Tate condition on the proposed structure. It requires no particular diagram of smooth resolutions.
+
+`Enlarging` first specializes the simultaneous geometric theorem over the complex point. It then splits integral singular chains supported on two disjoint closed sets. For an arbitrary closed marking enlarged by a disjoint closed discrete set, the map on integral homology is injective and complex cohomology pulls back surjectively in every positive degree. `Theorem` uses strictness of mixed Hodge morphisms to lift each weight and Hodge step to every finite enlargement. The line tests imply that the steps lie inside the constructed steps. Strictness of the identity gives equality.
+
+The intrinsic structures satisfy the required functoriality. Any independent theory supplying these morphisms and the computed punctured-line structures must give precisely the same filtrations. This criterion does not construct that theory on general schemes.

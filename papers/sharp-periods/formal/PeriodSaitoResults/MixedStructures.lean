@@ -1,0 +1,151 @@
+module
+
+public import PeriodDeligne
+public import PeriodDeligneAdapted
+public import PeriodDeligneArrows
+public import PeriodDeligneAscent
+public import PeriodDeligneBiflag
+public import PeriodDeligneColumns
+public import PeriodDeligneCountable
+public import PeriodDeligneDepth
+public import PeriodDeligneEffective
+public import PeriodDeligneEquations
+public import PeriodDeligneGeneric
+public import PeriodDeligneGeometry
+public import PeriodDeligneGradedImage
+public import PeriodDeligneGradedMap
+public import PeriodDeligneImages
+public import PeriodDeligneInjection
+public import PeriodDeligneLayers
+public import PeriodDeligneLift
+public import PeriodDeligneMinimal
+public import PeriodDeligneMorphism
+public import PeriodDeligneMultisections
+public import PeriodDeligneNormalization
+public import PeriodDeligneOrientation
+public import PeriodDeligneOrthocomplement
+public import PeriodDeligneOrthogonal
+public import PeriodDelignePolarizedSub
+public import PeriodDelignePolarizedSum
+public import PeriodDeligneProportional
+public import PeriodDelignePullback
+public import PeriodDelignePushout
+public import PeriodDeligneRational
+public import PeriodDeligneRationalExistence
+public import PeriodDeligneRelative
+public import PeriodDeligneRelativeCup
+public import PeriodDeligneShift
+public import PeriodDeligneSiteChange
+public import PeriodDeligneSteps
+public import PeriodDeligneSubdiagram
+public import PeriodDeligneSubflags
+public import PeriodDeligneTate
+public import PeriodDeligneTensor
+public import PeriodDeligneTransport
+public import PeriodDeligneUnpointedCover
+public import PeriodDeligneVariableSources
+public import PeriodDeligneVaryingSingularities
+
+@[expose] public section
+
+/-!
+# Mixed structures
+-/
+
+namespace SharpPeriods.SaitoResults
+
+structure MixedStructures : Prop where
+  deligne : Deligne.Claims
+  deligneAdapted : DeligneAdapted.Claims
+  deligneArrows : DeligneArrows.Claims
+  deligneAscent : DeligneAscent.Claims
+  deligneBiflag : DeligneBiflag.Claims
+  deligneColumns : DeligneColumns.Claims
+  deligneCountable : DeligneCountable.Claims
+  deligneDepth : DeligneDepth.Claims
+  deligneEffective : DeligneEffective.Claims
+  deligneEquations : DeligneEquations.Claims
+  deligneGeneric : DeligneGeneric.Claims
+  deligneGeometry : DeligneGeometry.Claims
+  deligneGradedImage : DeligneGradedImage.Claims
+  deligneGradedMap : DeligneGradedMap.Claims
+  deligneImages : DeligneImages.Claims
+  deligneInjection : DeligneInjection.Claims
+  deligneLayers : DeligneLayers.Claims
+  deligneLift : DeligneLift.Claims
+  deligneMinimal : DeligneMinimal.Claims
+  deligneMorphism : DeligneMorphism.Claims
+  deligneMultisections : DeligneMultisections.Claims
+  deligneNormalization : DeligneNormalization.Claims
+  deligneOrientation : DeligneOrientation.Claims
+  deligneOrthocomplement : DeligneOrthocomplement.Claims
+  deligneOrthogonal : DeligneOrthogonal.Claims
+  delignePolarizedSub : DelignePolarizedSub.Claims
+  delignePolarizedSum : DelignePolarizedSum.Claims
+  deligneProportional : DeligneProportional.Claims
+  delignePullback : DelignePullback.Claims
+  delignePushout : DelignePushout.Claims
+  deligneRational : DeligneRational.Claims
+  deligneRationalExistence : DeligneRationalExistence.Claims
+  deligneRelative : DeligneRelative.Claims
+  deligneRelativeCup : DeligneRelativeCup.Claims
+  deligneShift : DeligneShift.Claims
+  deligneSiteChange : DeligneSiteChange.Claims
+  deligneSteps : DeligneSteps.Claims
+  deligneSubdiagram : DeligneSubdiagram.Claims
+  deligneSubflags : DeligneSubflags.Claims
+  deligneTate : DeligneTate.Claims
+  deligneTensor : DeligneTensor.Claims
+  deligneTransport : DeligneTransport.Claims
+  deligneUnpointedCover : DeligneUnpointedCover.Claims
+  deligneVariableSources : DeligneVariableSources.Claims
+  deligneVaryingSingularities : DeligneVaryingSingularities.Claims
+
+theorem mixedStructures : MixedStructures where
+  deligne := Deligne.verified
+  deligneAdapted := DeligneAdapted.verified
+  deligneArrows := DeligneArrows.verified
+  deligneAscent := DeligneAscent.verified
+  deligneBiflag := DeligneBiflag.verified
+  deligneColumns := DeligneColumns.verified
+  deligneCountable := DeligneCountable.verified
+  deligneDepth := DeligneDepth.verified
+  deligneEffective := DeligneEffective.verified
+  deligneEquations := DeligneEquations.verified
+  deligneGeneric := DeligneGeneric.verified
+  deligneGeometry := DeligneGeometry.verified
+  deligneGradedImage := DeligneGradedImage.verified
+  deligneGradedMap := DeligneGradedMap.verified
+  deligneImages := DeligneImages.verified
+  deligneInjection := DeligneInjection.verified
+  deligneLayers := DeligneLayers.verified
+  deligneLift := DeligneLift.verified
+  deligneMinimal := DeligneMinimal.verified
+  deligneMorphism := DeligneMorphism.verified
+  deligneMultisections := DeligneMultisections.verified
+  deligneNormalization := DeligneNormalization.verified
+  deligneOrientation := DeligneOrientation.verified
+  deligneOrthocomplement := DeligneOrthocomplement.verified
+  deligneOrthogonal := DeligneOrthogonal.verified
+  delignePolarizedSub := DelignePolarizedSub.verified
+  delignePolarizedSum := DelignePolarizedSum.verified
+  deligneProportional := DeligneProportional.verified
+  delignePullback := DelignePullback.verified
+  delignePushout := DelignePushout.verified
+  deligneRational := DeligneRational.verified
+  deligneRationalExistence := DeligneRationalExistence.verified
+  deligneRelative := DeligneRelative.verified
+  deligneRelativeCup := DeligneRelativeCup.verified
+  deligneShift := DeligneShift.verified
+  deligneSiteChange := DeligneSiteChange.verified
+  deligneSteps := DeligneSteps.verified
+  deligneSubdiagram := DeligneSubdiagram.verified
+  deligneSubflags := DeligneSubflags.verified
+  deligneTate := DeligneTate.verified
+  deligneTensor := DeligneTensor.verified
+  deligneTransport := DeligneTransport.verified
+  deligneUnpointedCover := DeligneUnpointedCover.verified
+  deligneVariableSources := DeligneVariableSources.verified
+  deligneVaryingSingularities := DeligneVaryingSingularities.verified
+
+end SharpPeriods.SaitoResults

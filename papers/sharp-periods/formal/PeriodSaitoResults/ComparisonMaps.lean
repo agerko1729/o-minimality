@@ -1,0 +1,151 @@
+module
+
+public import PeriodDeligneAnalyticCoordinates
+public import PeriodDeligneAugmentation
+public import PeriodDeligneBasis
+public import PeriodDeligneCanonical
+public import PeriodDeligneCech
+public import PeriodDeligneCechWeights
+public import PeriodDeligneClassical
+public import PeriodDeligneClosedCover
+public import PeriodDeligneCoherence
+public import PeriodDeligneComparison
+public import PeriodDeligneComplex
+public import PeriodDeligneCone
+public import PeriodDeligneCupLine
+public import PeriodDeligneDegreeZero
+public import PeriodDeligneDiagram
+public import PeriodDeligneEndpoints
+public import PeriodDeligneEndpointsForm
+public import PeriodDeligneExamples
+public import PeriodDeligneFiberChange
+public import PeriodDeligneFiberModels
+public import PeriodDeligneGrid
+public import PeriodDeligneGridMap
+public import PeriodDeligneIntegralDerivative
+public import PeriodDeligneIsotrivialPairs
+public import PeriodDeligneKummer
+public import PeriodDeligneLayouts
+public import PeriodDeligneLine
+public import PeriodDeligneLineBase
+public import PeriodDeligneLineBetti
+public import PeriodDeligneLineExtension
+public import PeriodDeligneLineHodge
+public import PeriodDeligneLineLog
+public import PeriodDeligneLinePeriods
+public import PeriodDeligneLinearLog
+public import PeriodDeligneLogBranch
+public import PeriodDeligneLogLimits
+public import PeriodDeligneLogTrace
+public import PeriodDeligneNatural
+public import PeriodDeligneNormalizedLine
+public import PeriodDelignePairWeights
+public import PeriodDelignePairs
+public import PeriodDelignePureAbsolute
+public import PeriodDeligneSpecialize
+public import PeriodDeligneTerms
+public import PeriodDeligneUnpack
+
+@[expose] public section
+
+/-!
+# Comparison maps
+-/
+
+namespace SharpPeriods.SaitoResults
+
+structure ComparisonMaps : Prop where
+  deligneAnalyticCoordinates : DeligneAnalyticCoordinates.Claims
+  deligneAugmentation : DeligneAugmentation.Claims
+  deligneBasis : DeligneBasis.Claims
+  deligneCanonical : DeligneCanonical.Claims
+  deligneCech : DeligneCech.Claims
+  deligneCechWeights : DeligneCechWeights.Claims
+  deligneClassical : DeligneClassical.Claims
+  deligneClosedCover : DeligneClosedCover.Claims
+  deligneCoherence : DeligneCoherence.Claims
+  deligneComparison : DeligneComparison.Claims
+  deligneComplex : DeligneComplex.Claims
+  deligneCone : DeligneCone.Claims
+  deligneCupLine : DeligneCupLine.Claims
+  deligneDegreeZero : DeligneDegreeZero.Claims
+  deligneDiagram : DeligneDiagram.Claims
+  deligneEndpoints : DeligneEndpoints.Claims
+  deligneEndpointsForm : DeligneEndpointsForm.Claims
+  deligneExamples : DeligneExamples.Claims
+  deligneFiberChange : DeligneFiberChange.Claims
+  deligneFiberModels : DeligneFiberModels.Claims
+  deligneGrid : DeligneGrid.Claims
+  deligneGridMap : DeligneGridMap.Claims
+  deligneIntegralDerivative : DeligneIntegralDerivative.Claims
+  deligneIsotrivialPairs : DeligneIsotrivialPairs.Claims
+  deligneKummer : DeligneKummer.Claims
+  deligneLayouts : DeligneLayouts.Claims
+  deligneLine : DeligneLine.Claims
+  deligneLineBase : DeligneLineBase.Claims
+  deligneLineBetti : DeligneLineBetti.Claims
+  deligneLineExtension : DeligneLineExtension.Claims
+  deligneLineHodge : DeligneLineHodge.Claims
+  deligneLineLog : DeligneLineLog.Claims
+  deligneLinePeriods : DeligneLinePeriods.Claims
+  deligneLinearLog : DeligneLinearLog.Claims
+  deligneLogBranch : DeligneLogBranch.Claims
+  deligneLogLimits : DeligneLogLimits.Claims
+  deligneLogTrace : DeligneLogTrace.Claims
+  deligneNatural : DeligneNatural.Claims
+  deligneNormalizedLine : DeligneNormalizedLine.Claims
+  delignePairWeights : DelignePairWeights.Claims
+  delignePairs : DelignePairs.Claims
+  delignePureAbsolute : DelignePureAbsolute.Claims
+  deligneSpecialize : DeligneSpecialize.Claims
+  deligneTerms : DeligneTerms.Claims
+  deligneUnpack : DeligneUnpack.Claims
+
+theorem comparisonMaps : ComparisonMaps where
+  deligneAnalyticCoordinates := DeligneAnalyticCoordinates.verified
+  deligneAugmentation := DeligneAugmentation.verified
+  deligneBasis := DeligneBasis.verified
+  deligneCanonical := DeligneCanonical.verified
+  deligneCech := DeligneCech.verified
+  deligneCechWeights := DeligneCechWeights.verified
+  deligneClassical := DeligneClassical.verified
+  deligneClosedCover := DeligneClosedCover.verified
+  deligneCoherence := DeligneCoherence.verified
+  deligneComparison := DeligneComparison.verified
+  deligneComplex := DeligneComplex.verified
+  deligneCone := DeligneCone.verified
+  deligneCupLine := DeligneCupLine.verified
+  deligneDegreeZero := DeligneDegreeZero.verified
+  deligneDiagram := DeligneDiagram.verified
+  deligneEndpoints := DeligneEndpoints.verified
+  deligneEndpointsForm := DeligneEndpointsForm.verified
+  deligneExamples := DeligneExamples.verified
+  deligneFiberChange := DeligneFiberChange.verified
+  deligneFiberModels := DeligneFiberModels.verified
+  deligneGrid := DeligneGrid.verified
+  deligneGridMap := DeligneGridMap.verified
+  deligneIntegralDerivative := DeligneIntegralDerivative.verified
+  deligneIsotrivialPairs := DeligneIsotrivialPairs.verified
+  deligneKummer := DeligneKummer.verified
+  deligneLayouts := DeligneLayouts.verified
+  deligneLine := DeligneLine.verified
+  deligneLineBase := DeligneLineBase.verified
+  deligneLineBetti := DeligneLineBetti.verified
+  deligneLineExtension := DeligneLineExtension.verified
+  deligneLineHodge := DeligneLineHodge.verified
+  deligneLineLog := DeligneLineLog.verified
+  deligneLinePeriods := DeligneLinePeriods.verified
+  deligneLinearLog := DeligneLinearLog.verified
+  deligneLogBranch := DeligneLogBranch.verified
+  deligneLogLimits := DeligneLogLimits.verified
+  deligneLogTrace := DeligneLogTrace.verified
+  deligneNatural := DeligneNatural.verified
+  deligneNormalizedLine := DeligneNormalizedLine.verified
+  delignePairWeights := DelignePairWeights.verified
+  delignePairs := DelignePairs.verified
+  delignePureAbsolute := DelignePureAbsolute.verified
+  deligneSpecialize := DeligneSpecialize.verified
+  deligneTerms := DeligneTerms.verified
+  deligneUnpack := DeligneUnpack.verified
+
+end SharpPeriods.SaitoResults

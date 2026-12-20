@@ -1,0 +1,5 @@
+# The weight interval is a choice of presentation
+
+`SharpPeriods.SaitoPolarizations.verified : Claims` proves an intrinsic necessary and sufficient criterion for a family of effective mixed structures on any stable geometric pair to have a graded-polarized realization. The chosen consecutive interval must contain all the weights. W must be parallel, F algebraic and transverse, and each intersection algebraic on every regular realization. Each weight grade must admit an integral polarization preserved along every Betti path.
+
+The proof recovers integral polarizations from rational ones. Minimal integral scaling recovers exact path invariance when the forms lie on parallel positive real rays. The vanishing grades outside the given interval have canonical zero forms. Consequently ordinary realization and boundary admissibility are each independent of the effective weight interval chosen. The weights may exceed the cohomological degree, as they do for the first cohomology of a punctured curve.

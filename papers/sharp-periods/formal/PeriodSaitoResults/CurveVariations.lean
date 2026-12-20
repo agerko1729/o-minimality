@@ -1,0 +1,178 @@
+module
+
+public import PeriodDeligneConstantCurves
+public import PeriodDeligneCurveFamilies
+public import PeriodDeligneCurveFamilyDescent
+public import PeriodDeligneCurveSheets
+public import PeriodDeligneCurveStratification
+public import PeriodDeligneCurveVariationRange
+public import PeriodDeligneDescentFlags
+public import PeriodDeligneExceptionalPolarization
+public import PeriodDeligneFamilies
+public import PeriodDeligneFamilyMap
+public import PeriodDeligneFamilyModel
+public import PeriodDeligneFiberSystems
+public import PeriodDeligneGradedPolarization
+public import PeriodDeligneIntegralSystem
+public import PeriodDeligneIntrinsicFamilies
+public import PeriodDeligneJointCurveStrata
+public import PeriodDeligneMarkDichotomy
+public import PeriodDeligneMarkedAdmissibility
+public import PeriodDeligneMarkedMotion
+public import PeriodDeligneMarkedOpenVariation
+public import PeriodDeligneMixedProduct
+public import PeriodDeligneMultipleMarks
+public import PeriodDeligneMultipleModel
+public import PeriodDeligneNaturalFamily
+public import PeriodDeligneOnePuncture
+public import PeriodDeligneOpenCurveProducts
+public import PeriodDeligneOpenCurveStrata
+public import PeriodDeligneOpenCurveSystems
+public import PeriodDeligneOpenFamilies
+public import PeriodDeligneOpenGenerators
+public import PeriodDeligneOpenMarking
+public import PeriodDeligneOpenPeriodRows
+public import PeriodDeligneOpenPolarizations
+public import PeriodDeligneOrderedOpenCurves
+public import PeriodDeligneProductGeometry
+public import PeriodDeligneProductGrades
+public import PeriodDeligneProductSheets
+public import PeriodDeligneProfiles
+public import PeriodDeligneProjectiveCurves
+public import PeriodDeligneProjectiveSources
+public import PeriodDeligneProjectiveVariation
+public import PeriodDeligneProperCurves
+public import PeriodDelignePunctures
+public import PeriodDeligneRealizations
+public import PeriodDeligneReducedSystems
+public import PeriodDeligneSingularVariation
+public import PeriodDeligneSmoothCurveVariations
+public import PeriodDeligneSpread
+public import PeriodDeligneStrata
+public import PeriodDeligneSubquotient
+public import PeriodDeligneSystems
+public import PeriodDeligneTracedMotion
+public import PeriodDeligneUnmarkedDescent
+public import PeriodDeligneVariation
+
+@[expose] public section
+
+/-!
+# Curve variations
+-/
+
+namespace SharpPeriods.SaitoResults
+
+structure CurveVariations : Prop where
+  deligneConstantCurves : DeligneConstantCurves.Claims
+  deligneCurveFamilies : DeligneCurveFamilies.Claims
+  deligneCurveFamilyDescent : DeligneCurveFamilyDescent.Claims
+  deligneCurveSheets : DeligneCurveSheets.Claims
+  deligneCurveStratification : DeligneCurveStratification.Claims
+  deligneCurveVariationRange : DeligneCurveVariationRange.Claims
+  deligneDescentFlags : DeligneDescentFlags.Claims
+  deligneExceptionalPolarization : DeligneExceptionalPolarization.Claims
+  deligneFamilies : DeligneFamilies.Claims
+  deligneFamilyMap : DeligneFamilyMap.Claims
+  deligneFamilyModel : DeligneFamilyModel.Claims
+  deligneFiberSystems : DeligneFiberSystems.Claims
+  deligneGradedPolarization : DeligneGradedPolarization.Claims
+  deligneIntegralSystem : DeligneIntegralSystem.Claims
+  deligneIntrinsicFamilies : DeligneIntrinsicFamilies.Claims
+  deligneJointCurveStrata : DeligneJointCurveStrata.Claims
+  deligneMarkDichotomy : DeligneMarkDichotomy.Claims
+  deligneMarkedAdmissibility : DeligneMarkedAdmissibility.Claims
+  deligneMarkedMotion : DeligneMarkedMotion.Claims
+  deligneMarkedOpenVariation : DeligneMarkedOpenVariation.Claims
+  deligneMixedProduct : DeligneMixedProduct.Claims
+  deligneMultipleMarks : DeligneMultipleMarks.Claims
+  deligneMultipleModel : DeligneMultipleModel.Claims
+  deligneNaturalFamily : DeligneNaturalFamily.Claims
+  deligneOnePuncture : DeligneOnePuncture.Claims
+  deligneOpenCurveProducts : DeligneOpenCurveProducts.Claims
+  deligneOpenCurveStrata : DeligneOpenCurveStrata.Claims
+  deligneOpenCurveSystems : DeligneOpenCurveSystems.Claims
+  deligneOpenFamilies : DeligneOpenFamilies.Claims
+  deligneOpenGenerators : DeligneOpenGenerators.Claims
+  deligneOpenMarking : DeligneOpenMarking.Claims
+  deligneOpenPeriodRows : DeligneOpenPeriodRows.Claims
+  deligneOpenPolarizations : DeligneOpenPolarizations.Claims
+  deligneOrderedOpenCurves : DeligneOrderedOpenCurves.Claims
+  deligneProductGeometry : DeligneProductGeometry.Claims
+  deligneProductGrades : DeligneProductGrades.Claims
+  deligneProductSheets : DeligneProductSheets.Claims
+  deligneProfiles : DeligneProfiles.Claims
+  deligneProjectiveCurves : DeligneProjectiveCurves.Claims
+  deligneProjectiveSources : DeligneProjectiveSources.Claims
+  deligneProjectiveVariation : DeligneProjectiveVariation.Claims
+  deligneProperCurves : DeligneProperCurves.Claims
+  delignePunctures : DelignePunctures.Claims
+  deligneRealizations : DeligneRealizations.Claims
+  deligneReducedSystems : DeligneReducedSystems.Claims
+  deligneSingularVariation : DeligneSingularVariation.Claims
+  deligneSmoothCurveVariations : DeligneSmoothCurveVariations.Claims
+  deligneSpread : DeligneSpread.Claims
+  deligneStrata : DeligneStrata.Claims
+  deligneSubquotient : DeligneSubquotient.Claims
+  deligneSystems : DeligneSystems.Claims
+  deligneTracedMotion : DeligneTracedMotion.Claims
+  deligneUnmarkedDescent : DeligneUnmarkedDescent.Claims
+  deligneVariation : DeligneVariation.Claims
+
+theorem curveVariations : CurveVariations where
+  deligneConstantCurves := DeligneConstantCurves.verified
+  deligneCurveFamilies := DeligneCurveFamilies.verified
+  deligneCurveFamilyDescent := DeligneCurveFamilyDescent.verified
+  deligneCurveSheets := DeligneCurveSheets.verified
+  deligneCurveStratification := DeligneCurveStratification.verified
+  deligneCurveVariationRange := DeligneCurveVariationRange.verified
+  deligneDescentFlags := DeligneDescentFlags.verified
+  deligneExceptionalPolarization := DeligneExceptionalPolarization.verified
+  deligneFamilies := DeligneFamilies.verified
+  deligneFamilyMap := DeligneFamilyMap.verified
+  deligneFamilyModel := DeligneFamilyModel.verified
+  deligneFiberSystems := DeligneFiberSystems.verified
+  deligneGradedPolarization := DeligneGradedPolarization.verified
+  deligneIntegralSystem := DeligneIntegralSystem.verified
+  deligneIntrinsicFamilies := DeligneIntrinsicFamilies.verified
+  deligneJointCurveStrata := DeligneJointCurveStrata.verified
+  deligneMarkDichotomy := DeligneMarkDichotomy.verified
+  deligneMarkedAdmissibility := DeligneMarkedAdmissibility.verified
+  deligneMarkedMotion := DeligneMarkedMotion.verified
+  deligneMarkedOpenVariation := DeligneMarkedOpenVariation.verified
+  deligneMixedProduct := DeligneMixedProduct.verified
+  deligneMultipleMarks := DeligneMultipleMarks.verified
+  deligneMultipleModel := DeligneMultipleModel.verified
+  deligneNaturalFamily := DeligneNaturalFamily.verified
+  deligneOnePuncture := DeligneOnePuncture.verified
+  deligneOpenCurveProducts := DeligneOpenCurveProducts.verified
+  deligneOpenCurveStrata := DeligneOpenCurveStrata.verified
+  deligneOpenCurveSystems := DeligneOpenCurveSystems.verified
+  deligneOpenFamilies := DeligneOpenFamilies.verified
+  deligneOpenGenerators := DeligneOpenGenerators.verified
+  deligneOpenMarking := DeligneOpenMarking.verified
+  deligneOpenPeriodRows := DeligneOpenPeriodRows.verified
+  deligneOpenPolarizations := DeligneOpenPolarizations.verified
+  deligneOrderedOpenCurves := DeligneOrderedOpenCurves.verified
+  deligneProductGeometry := DeligneProductGeometry.verified
+  deligneProductGrades := DeligneProductGrades.verified
+  deligneProductSheets := DeligneProductSheets.verified
+  deligneProfiles := DeligneProfiles.verified
+  deligneProjectiveCurves := DeligneProjectiveCurves.verified
+  deligneProjectiveSources := DeligneProjectiveSources.verified
+  deligneProjectiveVariation := DeligneProjectiveVariation.verified
+  deligneProperCurves := DeligneProperCurves.verified
+  delignePunctures := DelignePunctures.verified
+  deligneRealizations := DeligneRealizations.verified
+  deligneReducedSystems := DeligneReducedSystems.verified
+  deligneSingularVariation := DeligneSingularVariation.verified
+  deligneSmoothCurveVariations := DeligneSmoothCurveVariations.verified
+  deligneSpread := DeligneSpread.verified
+  deligneStrata := DeligneStrata.verified
+  deligneSubquotient := DeligneSubquotient.verified
+  deligneSystems := DeligneSystems.verified
+  deligneTracedMotion := DeligneTracedMotion.verified
+  deligneUnmarkedDescent := DeligneUnmarkedDescent.verified
+  deligneVariation := DeligneVariation.verified
+
+end SharpPeriods.SaitoResults

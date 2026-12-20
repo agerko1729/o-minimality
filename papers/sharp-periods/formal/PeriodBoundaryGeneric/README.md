@@ -1,0 +1,9 @@
+# Generic admissibility for rational affine curve families
+
+[Theorem.lean](Theorem.lean) gives `SharpPeriods.BoundaryGeneric.verified : Claims`. Let `Spec R → Spec A` be a family of complex affine schemes of finite type. Assume `A` is integral and the **reduction of the geometric generic fiber** is integral with one-variable rational function field. Choose finitely many closed markings, none containing the whole geometric generic fiber.
+
+On a single nonempty dense smooth principal open of `Spec A`, absolute degree-one cohomology and all the specified degree-one **relative** cohomologies have canonical Hodge and weight filtrations and flat rational graded polarizations. They pass both disc tests in every regular perverse realization. This holds on every further nonempty principal restriction, and the fiber filtrations agree with the intrinsic ones for every rational normalization chart of the reduced fiber. No smoothness or flatness of the input family, labeling, normalization, covering, geometric variation, or filtration is required.
+
+[Cover.lean](Cover.lean) realizes finitely many prescribed coefficients in an algebraic extension field in a flat affine ring that gives a finite étale surjective cover of a smooth principal open. [Theorem.lean](Theorem.lean) combines [generic normalization](../PeriodBoundaryParameter/README.md), [spreading](../PeriodBoundarySpreading/README.md) and [algebraic descent for curves](../PeriodBoundaryAffine/README.md). The precise conclusion `Holds` uses `BoundaryAffine.Ready` for the actual scheme pair pulled back to each indicated open.
+
+The result allows singularities on every fiber. It requires geometric irreducibility of the reduced generic fiber and concerns a dense open. It does not assert an extension over the rest of the base or construct Saito's entire mixed Hodge module.

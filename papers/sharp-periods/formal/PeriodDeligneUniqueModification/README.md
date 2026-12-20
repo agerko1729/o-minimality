@@ -1,0 +1,5 @@
+# Mixed structures independent of a finite modification
+
+`SharpPeriods.DeligneUniqueModification.verified` proves `Claims` on relative Betti cohomology over the complex numbers. Each modification is finite, has a pure smooth source, and induces unique lifts of complex points outside a finite exceptional set. The original schemes are separated and of finite type, with finite marked sets. The source model of a map of pairs is integral. The target model can have several components.
+
+If the image meets the target beyond the exceptional set, the base change of the finite map over the smooth integral model has a unique algebraic section. Otherwise the original map has finite image on complex points. Its relative pullback in positive degree vanishes by enlarging the target marking and using surjectivity of the forgetful map. Degree zero has trivial Hodge type. Both cases give preservation of the two filtrations. Applying this to the identity gives independence of models when one smooth source is integral. Existence of the modifications is an input.

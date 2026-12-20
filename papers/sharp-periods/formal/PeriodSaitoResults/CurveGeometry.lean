@@ -1,0 +1,226 @@
+module
+
+public import PeriodDeligneBirational
+public import PeriodDeligneClosedSupports
+public import PeriodDeligneCompactification
+public import PeriodDeligneComponentCover
+public import PeriodDeligneComponentMaps
+public import PeriodDeligneCurveBase
+public import PeriodDeligneCurveCompletion
+public import PeriodDeligneCurveComponents
+public import PeriodDeligneCurveConductor
+public import PeriodDeligneCurveCone
+public import PeriodDeligneCurveCoordinates
+public import PeriodDeligneCurveDegrees
+public import PeriodDeligneCurveDimension
+public import PeriodDeligneCurveEquation
+public import PeriodDeligneCurveField
+public import PeriodDeligneCurveFlags
+public import PeriodDeligneCurveGluing
+public import PeriodDeligneCurveLocalization
+public import PeriodDeligneCurveModels
+public import PeriodDeligneCurveMultisections
+public import PeriodDeligneCurveNormalization
+public import PeriodDeligneCurvePeriods
+public import PeriodDeligneCurvePointTests
+public import PeriodDeligneCurveQuotients
+public import PeriodDeligneCurveResidues
+public import PeriodDeligneCurveSources
+public import PeriodDeligneCurveTransfer
+public import PeriodDeligneCurveWeights
+public import PeriodDeligneCurves
+public import PeriodDeligneDimension
+public import PeriodDeligneDimensionBound
+public import PeriodDeligneDimensionOne
+public import PeriodDeligneExceptional
+public import PeriodDeligneExceptionalMaps
+public import PeriodDeligneExcision
+public import PeriodDeligneFiniteExtras
+public import PeriodDeligneFiniteMarks
+public import PeriodDeligneFiniteModification
+public import PeriodDeligneFiniteSection
+public import PeriodDeligneFixedCurves
+public import PeriodDeligneGenericNormalization
+public import PeriodDeligneGeometricCurves
+public import PeriodDeligneIntegralCurves
+public import PeriodDeligneIntegralMarks
+public import PeriodDeligneIntrinsic
+public import PeriodDeligneIrreducibleComponents
+public import PeriodDeligneLocalCurve
+public import PeriodDeligneLocalImmersion
+public import PeriodDeligneMarked
+public import PeriodDeligneMarkedArrows
+public import PeriodDeligneMarkedFaces
+public import PeriodDeligneMarkedFiber
+public import PeriodDeligneMarkedModel
+public import PeriodDeligneMarkedOpenLimits
+public import PeriodDeligneMarkedReduction
+public import PeriodDeligneMarkedSites
+public import PeriodDeligneMarkedSum
+public import PeriodDeligneModification
+public import PeriodDeligneModificationTheory
+public import PeriodDeligneNormalAlgebra
+public import PeriodDeligneNormalCurve
+public import PeriodDelignePinchedCurves
+public import PeriodDeligneProperExtension
+public import PeriodDeligneQuasiFinite
+public import PeriodDeligneRationalCurves
+public import PeriodDeligneReducedModification
+public import PeriodDeligneSmoothComparison
+public import PeriodDeligneSmoothCompletion
+public import PeriodDeligneSmoothCurves
+public import PeriodDeligneUniqueModification
+
+@[expose] public section
+
+/-!
+# Curve geometry
+-/
+
+namespace SharpPeriods.SaitoResults
+
+structure CurveGeometry : Prop where
+  deligneBirational : DeligneBirational.Claims
+  deligneClosedSupports : DeligneClosedSupports.Claims
+  deligneCompactification : DeligneCompactification.Claims
+  deligneComponentCover : DeligneComponentCover.Claims
+  deligneComponentMaps : DeligneComponentMaps.Claims
+  deligneCurveBase : DeligneCurveBase.Claims
+  deligneCurveCompletion : DeligneCurveCompletion.Claims
+  deligneCurveComponents : DeligneCurveComponents.Claims
+  deligneCurveConductor : DeligneCurveConductor.Claims
+  deligneCurveCone : DeligneCurveCone.Claims
+  deligneCurveCoordinates : DeligneCurveCoordinates.Claims
+  deligneCurveDegrees : DeligneCurveDegrees.Claims
+  deligneCurveDimension : DeligneCurveDimension.Claims
+  deligneCurveEquation : DeligneCurveEquation.Claims
+  deligneCurveField : DeligneCurveField.Claims
+  deligneCurveFlags : DeligneCurveFlags.Claims
+  deligneCurveGluing : DeligneCurveGluing.Claims
+  deligneCurveLocalization : DeligneCurveLocalization.Claims
+  deligneCurveModels : DeligneCurveModels.Claims
+  deligneCurveMultisections : DeligneCurveMultisections.Claims
+  deligneCurveNormalization : DeligneCurveNormalization.Claims
+  deligneCurvePeriods : DeligneCurvePeriods.Claims
+  deligneCurvePointTests : DeligneCurvePointTests.Claims
+  deligneCurveQuotients : DeligneCurveQuotients.Claims
+  deligneCurveResidues : DeligneCurveResidues.Claims
+  deligneCurveSources : DeligneCurveSources.Claims
+  deligneCurveTransfer : DeligneCurveTransfer.Claims
+  deligneCurveWeights : DeligneCurveWeights.Claims
+  deligneCurves : DeligneCurves.Claims
+  deligneDimension : DeligneDimension.Claims
+  deligneDimensionBound : DeligneDimensionBound.Claims
+  deligneDimensionOne : DeligneDimensionOne.Claims
+  deligneExceptional : DeligneExceptional.Claims
+  deligneExceptionalMaps : DeligneExceptionalMaps.Claims
+  deligneExcision : DeligneExcision.Claims
+  deligneFiniteExtras : DeligneFiniteExtras.Claims
+  deligneFiniteMarks : DeligneFiniteMarks.Claims
+  deligneFiniteModification : DeligneFiniteModification.Claims
+  deligneFiniteSection : DeligneFiniteSection.Claims
+  deligneFixedCurves : DeligneFixedCurves.Claims
+  deligneGenericNormalization : DeligneGenericNormalization.Claims
+  deligneGeometricCurves : DeligneGeometricCurves.Claims
+  deligneIntegralCurves : DeligneIntegralCurves.Claims
+  deligneIntegralMarks : DeligneIntegralMarks.Claims
+  deligneIntrinsic : DeligneIntrinsic.Claims
+  deligneIrreducibleComponents : DeligneIrreducibleComponents.Claims
+  deligneLocalCurve : DeligneLocalCurve.Claims
+  deligneLocalImmersion : DeligneLocalImmersion.Claims
+  deligneMarked : DeligneMarked.Claims
+  deligneMarkedArrows : DeligneMarkedArrows.Claims
+  deligneMarkedFaces : DeligneMarkedFaces.Claims
+  deligneMarkedFiber : DeligneMarkedFiber.Claims
+  deligneMarkedModel : DeligneMarkedModel.Claims
+  deligneMarkedOpenLimits : DeligneMarkedOpenLimits.Claims
+  deligneMarkedReduction : DeligneMarkedReduction.Claims
+  deligneMarkedSites : DeligneMarkedSites.Claims
+  deligneMarkedSum : DeligneMarkedSum.Claims
+  deligneModification : DeligneModification.Claims
+  deligneModificationTheory : DeligneModificationTheory.Claims
+  deligneNormalAlgebra : DeligneNormalAlgebra.Claims
+  deligneNormalCurve : DeligneNormalCurve.Claims
+  delignePinchedCurves : DelignePinchedCurves.Claims
+  deligneProperExtension : DeligneProperExtension.Claims
+  deligneQuasiFinite : DeligneQuasiFinite.Claims
+  deligneRationalCurves : DeligneRationalCurves.Claims
+  deligneReducedModification : DeligneReducedModification.Claims
+  deligneSmoothComparison : DeligneSmoothComparison.Claims
+  deligneSmoothCompletion : DeligneSmoothCompletion.Claims
+  deligneSmoothCurves : DeligneSmoothCurves.Claims
+  deligneUniqueModification : DeligneUniqueModification.Claims
+
+theorem curveGeometry : CurveGeometry where
+  deligneBirational := DeligneBirational.verified
+  deligneClosedSupports := DeligneClosedSupports.verified
+  deligneCompactification := DeligneCompactification.verified
+  deligneComponentCover := DeligneComponentCover.verified
+  deligneComponentMaps := DeligneComponentMaps.verified
+  deligneCurveBase := DeligneCurveBase.verified
+  deligneCurveCompletion := DeligneCurveCompletion.verified
+  deligneCurveComponents := DeligneCurveComponents.verified
+  deligneCurveConductor := DeligneCurveConductor.verified
+  deligneCurveCone := DeligneCurveCone.verified
+  deligneCurveCoordinates := DeligneCurveCoordinates.verified
+  deligneCurveDegrees := DeligneCurveDegrees.verified
+  deligneCurveDimension := DeligneCurveDimension.verified
+  deligneCurveEquation := DeligneCurveEquation.verified
+  deligneCurveField := DeligneCurveField.verified
+  deligneCurveFlags := DeligneCurveFlags.verified
+  deligneCurveGluing := DeligneCurveGluing.verified
+  deligneCurveLocalization := DeligneCurveLocalization.verified
+  deligneCurveModels := DeligneCurveModels.verified
+  deligneCurveMultisections := DeligneCurveMultisections.verified
+  deligneCurveNormalization := DeligneCurveNormalization.verified
+  deligneCurvePeriods := DeligneCurvePeriods.verified
+  deligneCurvePointTests := DeligneCurvePointTests.verified
+  deligneCurveQuotients := DeligneCurveQuotients.verified
+  deligneCurveResidues := DeligneCurveResidues.verified
+  deligneCurveSources := DeligneCurveSources.verified
+  deligneCurveTransfer := DeligneCurveTransfer.verified
+  deligneCurveWeights := DeligneCurveWeights.verified
+  deligneCurves := DeligneCurves.verified
+  deligneDimension := DeligneDimension.verified
+  deligneDimensionBound := DeligneDimensionBound.verified
+  deligneDimensionOne := DeligneDimensionOne.verified
+  deligneExceptional := DeligneExceptional.verified
+  deligneExceptionalMaps := DeligneExceptionalMaps.verified
+  deligneExcision := DeligneExcision.verified
+  deligneFiniteExtras := DeligneFiniteExtras.verified
+  deligneFiniteMarks := DeligneFiniteMarks.verified
+  deligneFiniteModification := DeligneFiniteModification.verified
+  deligneFiniteSection := DeligneFiniteSection.verified
+  deligneFixedCurves := DeligneFixedCurves.verified
+  deligneGenericNormalization := DeligneGenericNormalization.verified
+  deligneGeometricCurves := DeligneGeometricCurves.verified
+  deligneIntegralCurves := DeligneIntegralCurves.verified
+  deligneIntegralMarks := DeligneIntegralMarks.verified
+  deligneIntrinsic := DeligneIntrinsic.verified
+  deligneIrreducibleComponents := DeligneIrreducibleComponents.verified
+  deligneLocalCurve := DeligneLocalCurve.verified
+  deligneLocalImmersion := DeligneLocalImmersion.verified
+  deligneMarked := DeligneMarked.verified
+  deligneMarkedArrows := DeligneMarkedArrows.verified
+  deligneMarkedFaces := DeligneMarkedFaces.verified
+  deligneMarkedFiber := DeligneMarkedFiber.verified
+  deligneMarkedModel := DeligneMarkedModel.verified
+  deligneMarkedOpenLimits := DeligneMarkedOpenLimits.verified
+  deligneMarkedReduction := DeligneMarkedReduction.verified
+  deligneMarkedSites := DeligneMarkedSites.verified
+  deligneMarkedSum := DeligneMarkedSum.verified
+  deligneModification := DeligneModification.verified
+  deligneModificationTheory := DeligneModificationTheory.verified
+  deligneNormalAlgebra := DeligneNormalAlgebra.verified
+  deligneNormalCurve := DeligneNormalCurve.verified
+  delignePinchedCurves := DelignePinchedCurves.verified
+  deligneProperExtension := DeligneProperExtension.verified
+  deligneQuasiFinite := DeligneQuasiFinite.verified
+  deligneRationalCurves := DeligneRationalCurves.verified
+  deligneReducedModification := DeligneReducedModification.verified
+  deligneSmoothComparison := DeligneSmoothComparison.verified
+  deligneSmoothCompletion := DeligneSmoothCompletion.verified
+  deligneSmoothCurves := DeligneSmoothCurves.verified
+  deligneUniqueModification := DeligneUniqueModification.verified
+
+end SharpPeriods.SaitoResults

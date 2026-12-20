@@ -1,0 +1,7 @@
+# A geometric family with canonical admissible mixed filtrations
+
+[The theorem](Theorem.lean) starts with labeled poles and a nonempty set of labeled marks, all disjoint sections of the affine line over any smooth complex affine base. Infinity is punctured. In relative degree one it constructs the graded-polarizable variation by integration, realizes both flags uniquely as subsheaves of the canonical regular left module, and proves the two boundary conditions on every meromorphic arc. The results hold for every regular realization and shift. Disjointness is required only on the base. The sections may coalesce or escape to infinity at the boundary.
+
+The weight-zero classes annihilate absolute cycles. The upper Hodge step consists of periods of logarithmic forms. The algebraic graded comparison uses these specified intrinsic steps. [Frame](Frame.lean) verifies the exact logarithmic transport law on the scheme pair. [Steps](Steps.lean) identifies both filtrations with coordinate spaces of that frame. [Variation](Variation.lean) proves local freeness of the double grades in the Deligne extension and existence of the relative monodromy filtration. The latter equals the weight filtration even for loops away from the boundary.
+
+There is no Hodge, admissibility, or comparison hypothesis here. The theorem concerns this family on the smooth base. It does not identify the output of Saito's mixed direct-image functors on arbitrary pairs.

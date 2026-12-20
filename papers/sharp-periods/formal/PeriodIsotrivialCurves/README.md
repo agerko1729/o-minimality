@@ -1,0 +1,7 @@
+# Isotrivial projective curve families with finite étale markings
+
+[Theorem](Theorem.lean) proves three geometric boundary comparisons. A stable product with a smooth integral projective complex curve and a finite étale marking of constant fiber size has the intrinsic admissible variation over the whole smooth base. There is no choice of labels. A smooth separated family of curves that is locally a product on jointly surjective smooth quasi-compact base changes has both tests on simultaneous algebraic strata through any specified degree. The ambient curves can differ between charts.
+
+[Dense](Dense.lean) only requires product charts covering a dense open in a smooth stratum if the intrinsic variation has already been realized. The conclusion covers discs outside that open. [Local](Local.lean) proves that the full covering condition persists under arbitrary base change. [Fiber](Fiber.lean) derives projectivity and integrality on the original fibers and [Stratum](Stratum.lean) compares the canonical fiberwise structures with the actual Gauss–Manin realization.
+
+The proofs use the [scheme of orderings](../PeriodOrderedMarks/README.md), [intrinsic comparison](../PeriodIntrinsicFibers/README.md), [marked product calculation](../PeriodProjectiveMotion/README.md) and [boundary descent](../PeriodSaitoDescent/README.md). The product hypotheses concern the ambient family. The marked points may move.

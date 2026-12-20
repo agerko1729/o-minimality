@@ -26,8 +26,13 @@ each smooth stratum. It proves independence from the choice of
 regular realization. For [mixed Hodge data](SharpPeriods.md#mixed-hodge-data)
 on the Betti fibers it proves an equivalence of categories and
 characterizes algebraization by a test on meromorphic arcs.
-Saito's general existence and direct-image theorems for mixed
-Hodge modules are outside this formalization.
+The [intrinsic filtrations](SharpPeriods.md#intrinsic-filtrations)
+are proved to be mixed on every closed curve pair. In relative
+degree one of arbitrary pairs there is an exact rank criterion.
+[Boundary admissibility](SharpPeriods.md#boundary-admissibility)
+is proved for specified families and characterized on meromorphic
+discs for accepted systems on smooth strata. Saito’s general category and mixed direct-image theorem
+remain outside the formalization.
 
 The Pfaffian and period proofs both use the [LN-exponential theorem](SharpLN.md)
 in the root Lake project. A [joint theorem](SharpPeriods.md#triangular-systems-over-periods)

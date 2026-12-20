@@ -1,0 +1,5 @@
+# Intrinsic mixed variations on a finite partition
+
+`SharpPeriods.DeligneStrata.verified` covers a separated smooth scheme family and a closed marked subscheme smooth over a finite-type affine complex base. Both schemes on each fiber must satisfy the absolute purity condition in `DeligneTerms`. The ambient scheme must be of finite type over the complex numbers. For any finite range of degrees, a single partition of the original base supplies smooth affine strata.
+
+On each stratum `comparison` identifies the actual topological fiber pair with that of the original family. `mixed` transfers the canonical two filtrations and integral Betti lattice by this isomorphism. They are independent of the chosen frames and affine covers. In every regular perverse realization they satisfy the joint subbundle and transversality conditions, with parallel weights, simultaneously in every degree in the range. `Variation` states exactly these properties. Parallel graded polarizations and admissibility require additional arguments.

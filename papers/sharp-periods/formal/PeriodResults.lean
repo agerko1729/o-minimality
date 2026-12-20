@@ -101,6 +101,7 @@ public import PeriodFormalMotion
 public import PeriodCovariant
 public import PeriodStrata
 public import PeriodGeometricResults
+public import PeriodSaitoResults
 public import PeriodPfaffian
 
 /-!

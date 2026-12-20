@@ -1,0 +1,7 @@
+# The residue and the actual transport on relative cohomology
+
+`SharpPeriods.BoundaryTransport.verified` realizes the logarithmic fundamental solution along a meromorphic germ as a flat frame of the pullback of the relative Betti system. Local uniqueness of the horizontal differential equation identifies its columns with the solutions in algebraic bundle charts. A sufficiently small disc admits this construction. The rank-dependent exponent from `RelativeBetti.Monodromy` always gives a power cover with nilpotent residue.
+
+`horizontal` identifies rows with cohomology. A positive turn acts by the deck matrix on cycles. On cohomology it acts by right multiplication by the inverse matrix. In a normalized logarithmic chart over a cover of degree `e`, the weight spaces are constant, unchanged under the untwisting exponential and equal to their holomorphic limits.
+
+For a nilpotent residue `B` the normalized logarithm of positive transport on cohomology corresponds to right multiplication by `−(2πi/e)B`. `relative_iff` identifies every relative monodromy filtration for `B` and the limiting weight spaces with the transported complexification of the rational filtration. Existence, or equivalently unique existence, on this boundary fiber is exactly `AdmissibleBetti.All` on the whole original disc. A sufficiently small lifted generator suffices. This comparison does not assume existence of the relative monodromy filtration.

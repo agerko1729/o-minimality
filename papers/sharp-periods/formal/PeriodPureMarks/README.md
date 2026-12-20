@@ -1,0 +1,5 @@
+# Restriction across punctures
+
+`SharpPeriods.PureMarks.verified` applies to a conformal atlas and an arbitrary finite set of points. The map from ordinary singular cohomology in degree one to that of the complement is injective. Its image is the kernel of the simultaneous meridian period evaluations. In that image, integrality is equivalent to integrality in the compactification. All evaluations of integral classes are integers. The evaluations commute with complex conjugation and are independent of the radii for a fixed atlas.
+
+The proof uses local primitives on round disks and the calculation in `PeriodPureMeridian`. At a puncture with period zero the remaining primitive is a function on the punctured disk. Its value at the center may be chosen arbitrarily at the cochain level. On ordinary disks their primitive differences are locally constant. Gluing yields an ambient cocycle, and the same construction with normalized integer-valued primitives extends integral classes. The image of the period map requires a further global argument.

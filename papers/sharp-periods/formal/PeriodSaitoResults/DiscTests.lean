@@ -1,0 +1,163 @@
+module
+
+public import PeriodBoundaryAffine
+public import PeriodBoundaryAgreement
+public import PeriodBoundaryAtlas
+public import PeriodBoundaryCanonical
+public import PeriodBoundaryCompatibility
+public import PeriodBoundaryConnection
+public import PeriodBoundaryCrossings
+public import PeriodBoundaryCycles
+public import PeriodBoundaryDegrees
+public import PeriodBoundaryDeligne
+public import PeriodBoundaryDense
+public import PeriodBoundaryDescent
+public import PeriodBoundaryDiagonal
+public import PeriodBoundaryDisc
+public import PeriodBoundaryDisjoint
+public import PeriodBoundaryDual
+public import PeriodBoundaryDualWeights
+public import PeriodBoundaryEigen
+public import PeriodBoundaryExcision
+public import PeriodBoundaryExtension
+public import PeriodBoundaryFiltered
+public import PeriodBoundaryFlag
+public import PeriodBoundaryIntrinsic
+public import PeriodBoundaryInvariance
+public import PeriodBoundaryLattice
+public import PeriodBoundaryMaps
+public import PeriodBoundaryMinimal
+public import PeriodBoundaryMixed
+public import PeriodBoundaryNearby
+public import PeriodBoundaryOverlap
+public import PeriodBoundaryParameter
+public import PeriodBoundaryProjection
+public import PeriodBoundaryPuiseux
+public import PeriodBoundaryPull
+public import PeriodBoundaryRebase
+public import PeriodBoundaryRegular
+public import PeriodBoundaryRelative
+public import PeriodBoundaryResidue
+public import PeriodBoundaryRestriction
+public import PeriodBoundarySpaces
+public import PeriodBoundarySpan
+public import PeriodBoundarySplitting
+public import PeriodBoundarySum
+public import PeriodBoundarySupport
+public import PeriodBoundaryTate
+public import PeriodBoundaryTesting
+public import PeriodBoundaryTransport
+public import PeriodBoundaryV
+public import PeriodBoundaryVanish
+
+@[expose] public section
+
+/-!
+# Disc tests
+-/
+
+namespace SharpPeriods.SaitoResults
+
+structure DiscTests : Prop where
+  boundaryAffine : BoundaryAffine.Claims
+  boundaryAgreement : BoundaryAgreement.Claims
+  boundaryAtlas : BoundaryAtlas.Claims
+  boundaryCanonical : BoundaryCanonical.Claims
+  boundaryCompatibility : BoundaryCompatibility.Claims
+  boundaryConnection : BoundaryConnection.Claims
+  boundaryCrossings : BoundaryCrossings.Claims
+  boundaryCycles : BoundaryCycles.Claims
+  boundaryDegrees : BoundaryDegrees.Claims
+  boundaryDeligne : BoundaryDeligne.Claims
+  boundaryDense : BoundaryDense.Claims
+  boundaryDescent : BoundaryDescent.Claims
+  boundaryDiagonal : BoundaryDiagonal.Claims
+  boundaryDisc : BoundaryDisc.Claims
+  boundaryDisjoint : BoundaryDisjoint.Claims
+  boundaryDual : BoundaryDual.Claims
+  boundaryDualWeights : BoundaryDualWeights.Claims
+  boundaryEigen : BoundaryEigen.Claims
+  boundaryExcision : BoundaryExcision.Claims
+  boundaryExtension : BoundaryExtension.Claims
+  boundaryFiltered : BoundaryFiltered.Claims
+  boundaryFlag : BoundaryFlag.Claims
+  boundaryIntrinsic : BoundaryIntrinsic.Claims
+  boundaryInvariance : BoundaryInvariance.Claims
+  boundaryLattice : BoundaryLattice.Claims
+  boundaryMaps : BoundaryMaps.Claims
+  boundaryMinimal : BoundaryMinimal.Claims
+  boundaryMixed : BoundaryMixed.Claims
+  boundaryNearby : BoundaryNearby.Claims
+  boundaryOverlap : BoundaryOverlap.Claims
+  boundaryParameter : BoundaryParameter.Claims
+  boundaryProjection : BoundaryProjection.Claims
+  boundaryPuiseux : BoundaryPuiseux.Claims
+  boundaryPull : BoundaryPull.Claims
+  boundaryRebase : BoundaryRebase.Claims
+  boundaryRegular : BoundaryRegular.Claims
+  boundaryRelative : BoundaryRelative.Claims
+  boundaryResidue : BoundaryResidue.Claims
+  boundaryRestriction : BoundaryRestriction.Claims
+  boundarySpaces : BoundarySpaces.Claims
+  boundarySpan : BoundarySpan.Claims
+  boundarySplitting : BoundarySplitting.Claims
+  boundarySum : BoundarySum.Claims
+  boundarySupport : BoundarySupport.Claims
+  boundaryTate : BoundaryTate.Claims
+  boundaryTesting : BoundaryTesting.Claims
+  boundaryTransport : BoundaryTransport.Claims
+  boundaryV : BoundaryV.Claims
+  boundaryVanish : BoundaryVanish.Claims
+
+theorem discTests : DiscTests where
+  boundaryAffine := BoundaryAffine.verified
+  boundaryAgreement := BoundaryAgreement.verified
+  boundaryAtlas := BoundaryAtlas.verified
+  boundaryCanonical := BoundaryCanonical.verified
+  boundaryCompatibility := BoundaryCompatibility.verified
+  boundaryConnection := BoundaryConnection.verified
+  boundaryCrossings := BoundaryCrossings.verified
+  boundaryCycles := BoundaryCycles.verified
+  boundaryDegrees := BoundaryDegrees.verified
+  boundaryDeligne := BoundaryDeligne.verified
+  boundaryDense := BoundaryDense.verified
+  boundaryDescent := BoundaryDescent.verified
+  boundaryDiagonal := BoundaryDiagonal.verified
+  boundaryDisc := BoundaryDisc.verified
+  boundaryDisjoint := BoundaryDisjoint.verified
+  boundaryDual := BoundaryDual.verified
+  boundaryDualWeights := BoundaryDualWeights.verified
+  boundaryEigen := BoundaryEigen.verified
+  boundaryExcision := BoundaryExcision.verified
+  boundaryExtension := BoundaryExtension.verified
+  boundaryFiltered := BoundaryFiltered.verified
+  boundaryFlag := BoundaryFlag.verified
+  boundaryIntrinsic := BoundaryIntrinsic.verified
+  boundaryInvariance := BoundaryInvariance.verified
+  boundaryLattice := BoundaryLattice.verified
+  boundaryMaps := BoundaryMaps.verified
+  boundaryMinimal := BoundaryMinimal.verified
+  boundaryMixed := BoundaryMixed.verified
+  boundaryNearby := BoundaryNearby.verified
+  boundaryOverlap := BoundaryOverlap.verified
+  boundaryParameter := BoundaryParameter.verified
+  boundaryProjection := BoundaryProjection.verified
+  boundaryPuiseux := BoundaryPuiseux.verified
+  boundaryPull := BoundaryPull.verified
+  boundaryRebase := BoundaryRebase.verified
+  boundaryRegular := BoundaryRegular.verified
+  boundaryRelative := BoundaryRelative.verified
+  boundaryResidue := BoundaryResidue.verified
+  boundaryRestriction := BoundaryRestriction.verified
+  boundarySpaces := BoundarySpaces.verified
+  boundarySpan := BoundarySpan.verified
+  boundarySplitting := BoundarySplitting.verified
+  boundarySum := BoundarySum.verified
+  boundarySupport := BoundarySupport.verified
+  boundaryTate := BoundaryTate.verified
+  boundaryTesting := BoundaryTesting.verified
+  boundaryTransport := BoundaryTransport.verified
+  boundaryV := BoundaryV.verified
+  boundaryVanish := BoundaryVanish.verified
+
+end SharpPeriods.SaitoResults

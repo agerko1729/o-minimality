@@ -1,0 +1,5 @@
+# Limiting mixed Hodge structures for a moving marked line
+
+[The checked result](Theorem.lean) applies to every meromorphic punctured disc in the base of the scheme pair. On sufficiently small discs, each marked ratio is a power of the parameter times a nonvanishing holomorphic factor. In a reference Betti stalk, removing the actual monodromy gives a holomorphic family of Hodge graphs. Its value at zero gives a mixed Hodge structure. The relative weight filtration equals the original weight filtration. The monodromy logarithm lowers weights by two and Hodge indices by one.
+
+[Structure](Structure.lean) proves independence of the logarithm branches and compatibility with change of reference stalk by transport on the universal cover. [Leading](Leading.lean) proves that the limit splits over the rationals exactly when every leading coefficient of the marked ratios is a root of unity. These coefficients and the limit refer to the chosen disc parameter. A change of tangent direction can change the coefficients. The underlying period pairing uses integral relative cycles of the actual fiber.

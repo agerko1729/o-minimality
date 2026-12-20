@@ -1,0 +1,5 @@
+# Relative Betti comparison for a marked punctured line
+
+`SharpPeriods.DeligneLineBetti.verified` proves `Claims`. The elementary two-node diagram with one inclusion computes ordinary relative singular homology in all degrees when that inclusion is a topological embedding. The proof works directly on chains and includes the signs at the marks.
+
+For the complex specialization of the moving configuration, the map evaluating the coordinate is a homeomorphism from the complex points of the affine algebra to the punctured complex plane. The marked characters map precisely to the prescribed marked points. `resolution` gives the geometric augmentation, `perfect` composes its dual with the smooth affine diagram integration isomorphism and `comparison` transports the free degree-one frame. The integral lattice is full and the other cohomology groups vanish. All punctures and marks are ordered, pairwise distinct and disjoint, with infinity removed and at least one mark. These results apply to the whole pair with no restriction to a dense open.

@@ -11,6 +11,15 @@ system give the same scalar generators. The
 explains the distinction between constructing the underlying module
 and constructing the weight and Hodge filtrations.
 
+For the mixed results, start with
+[`DeligneCurves.verified`](PeriodDeligneCurves/README.md),
+[`CurvePullbacks.verified`](PeriodCurvePullbacks/README.md) and
+[`SaitoCurve.verified`](PeriodSaitoCurve/README.md).
+[The grouped theorem](PeriodSaitoResults/README.md) includes every new
+closed statement. In arbitrary dimension the rank equality in degree
+one and the existence of canonical mixed direct images in general
+remain open.
+
 The supplement also proves [Proposition 2.1](../paper.tex#L451)
 on the polydisc expansion and [Proposition 2.3](../paper.tex#L553)
 on Legendre ovals. The bounds cover Legendre families with arbitrarily
@@ -61,6 +70,10 @@ example : Realized.Conclusion PerversePeriods.periods := by
 | Recovering algebraic period integrals and proving the converse | [Transport](PeriodDiagramStack/README.md) · [Integral representation](PeriodGeometricIntegrals/README.md) · [Sphere periods](PeriodGeometricSphere/README.md) |
 | Period languages from smooth families or specified mixed realizations | [Locally trivial pairs](PeriodGeometricProducts/README.md) · [Mixed periods](PeriodMixedLanguage/README.md) |
 | Mixed comparison on a smooth stratum | [Equivalence of categories](PeriodMixedEquivalence/README.md) · [Weight subbundles](PeriodHodgeWeights/README.md) · [Hodge flags](PeriodHodgeFlags/README.md) · [Test on arcs](PeriodHodgeArcs/README.md) · [Induced filtrations](PeriodMixedFlags/README.md) |
+| Mixed structures on curves | [All pairs](PeriodDeligneCurves/README.md) · [Weight steps](PeriodDeligneCurveWeights/README.md) · [Logarithmic integrals](PeriodDeligneCurvePeriods/README.md) · [Pure structures](PeriodPureAll/README.md) |
+| Relative degree one and higher-dimensional pairs | [Detection](PeriodCurveDetection/README.md) · [Rank criterion](PeriodCurvePullbacks/README.md) · [Products and relative weights](PeriodCurveWeights/README.md) · [Families](PeriodCurveVariation/README.md) |
+| Admissibility of a graded-polarized variation | [Disc tests](PeriodBoundaryMixed/README.md) · [Limits](PeriodSchmidDisc/README.md) · [Localized and intermediate extensions](PeriodSaitoCurve/README.md) · [Primitive quotients](PeriodPrimitiveStructure/README.md) |
+| Admissibility for geometric pairs | [Isotrivial curves](PeriodDeligneGeometricCurves/README.md) · [Singular quotients](PeriodDeligneVariableSources/README.md) · [Moving punctures](PeriodPureUnorderedStrata/README.md) · [Rational curves](PeriodBoundaryCurveLimits/README.md) · [Mixed presentations](PeriodSaitoDiagrams/README.md) |
 | Rational structures and strictness of morphisms | [Canonical comparison](PeriodMixedGlobal/README.md) · [Rational grades](PeriodRationalHodge/README.md) · [Fibers](PeriodMixedStrictness/README.md) · [Stalks and affine sections](PeriodMixedStalks/README.md) |
 | Base change, exactness and specialization | [Proper, open and generic base change](PeriodRelativeBettiBaseChange/README.md) · [Long exact sequence](PeriodRelativeBettiExact/README.md) · [Nearby cycles at noncritical zeros](PeriodTransverseBetti/README.md) |
 | Behavior at punctures | [Arbitrary geometric discs](PeriodRelativeBettiDisc/README.md) · [Borel's lemma for variations](PeriodHodgeDecomposition/README.md) |

@@ -1,0 +1,9 @@
+# Rational specialization on a meromorphic disc
+
+The closed certificate is `SharpPeriods.BoundaryV.verified : SharpPeriods.BoundaryV.Claims`. The input is the meromorphic Euler matrix of an analytic connection. `Nearby.Regular` means that a finite full lattice is stable under the Euler connection and a product of linear factors with rational roots annihilates its residue. This combines regular singularity with rational exponents.
+
+* `Filtration` constructs the specialization filtration by cyclic descent from a unipotent cover. A `Grid` gives finite full decreasing steps, exact period one under multiplication by \(t\), Euler stability and nilpotence after subtracting the prescribed exponent on each grade. The stepped filtration is unique, even when the denominators differ. Its existence is equivalent to `Nearby.Regular`. The theorem proves exhaustiveness, separation, the differential shift and the exact formulas for \(V^\alpha\) and \(V^{>\alpha}\). The definitions `V` and `higher` take the bottom value outside the specializable case.
+* `Grades` proves strictness of every horizontal meromorphic matrix between two such connections. It constructs finite-dimensional complex vector spaces \(\operatorname{Gr}^\alpha_V=V^\alpha/V^{>\alpha}\) and their nilpotent endomorphisms \(N_\alpha=\partial_t t-\alpha\).
+* `Theorem` constructs multiplication by \(t\) from grade \(\alpha\) to grade \(\alpha+1\) and the reverse differentiation arrow. Their composites are \(N+\alpha\) on the respective spaces. Multiplication is always bijective here. Differentiation is bijective if \(\alpha\ne0\).
+
+The indices follow the left-module convention \(\partial_t t-\alpha\). The corresponding Euler residue windows are \([\alpha-1,\alpha)\) and \((\alpha-1,\alpha]\). This certificate treats the full localized meromorphic module.

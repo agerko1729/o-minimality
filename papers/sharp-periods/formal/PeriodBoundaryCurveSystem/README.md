@@ -1,0 +1,9 @@
+# Admissible variations realizing Deligne's filtrations on the scheme fibers
+
+`SharpPeriods.BoundaryCurveSystem.verified : SharpPeriods.BoundaryCurveSystem.Claims` applies to families of relative affine curves, with no choices of Hodge flags as input to its construction. `affine` assumes only that each irreducible component of each reduced complex fiber is a point or a rational curve. It permits arbitrary closed markings, singularities, disconnected fibers, empty pairs and nonreduced scheme structure. `joint` permits distinct affine parameter maps on a common base. In this version every reached fiber has dimension at most one and the curve components inside its marking can have arbitrary genus.
+
+Both versions give one finite frontier stratification for all the families, all markings in the finite list, and every cohomological degree. On each piece `Concludes` supplies relative Betti stability and a graded-polarizable mixed variation satisfying both meromorphic-disc conditions in every degree. `exact'` says exactly what is identified. The integer-indexed weight and Hodge filtrations agree through the integral Betti comparison with `DeligneCurves.relative` on the original scheme fiber. The identification in degree one uses actual integration, finite modification and the strict morphism theorem. Degree zero has type (0,0) and higher degrees vanish.
+
+`agreement` starts with an accepted system on a smooth base. A link identifies its local system with that of the pair. Agreement with the actual Deligne filtrations and the rational-component condition on a Zariski dense open give both disc conditions on the whole base. This assertion does not require the exceptional fibers to be curves.
+
+The comparison is with the independently constructed mixed structures of `PeriodDeligneCurves`. Neither the local tests nor these comparisons assert a general derived mixed Hodge module direct image theorem.
