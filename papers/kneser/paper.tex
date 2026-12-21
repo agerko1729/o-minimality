@@ -46,9 +46,11 @@
 \begin{abstract}
 We prove that adjoining Kneser's real base-$e$ tetration to the ordered
 real field with restricted analytic functions and the full exponential
-preserves o-minimality. More generally, the same holds for any solution
+preserves o-minimality. More generally, the same holds for any one solution
 of $T(0)=1$ and $T(t+1)=\exp(T(t))$ on $t>-2$ that is analytic with
-positive derivative at every point of $[0,1]$. The proof adapts
+positive derivative at every point of $[0,1]$. No o-minimal expansion
+can define two distinct normalized solutions. The proof of
+preservation adapts
 Artem Chernikov's proof of transexponential o-minimality for
 the shifted exponential $x\mapsto e^x-1$. A
 descent through logarithmic scales reduces the required codimension
@@ -56,10 +58,10 @@ bound to the stabilization of a single polynomial. Separately,
 we construct the normalized holomorphic Abel map by solving a
 contractive integral equation on an edge of Kneser's fundamental
 region. We prove univalence and uniqueness on the region and identify
-the real inverse. The existence and o-minimality theorems are formalized
-in Lean, including a separate geometric specification in Kneser's
-normalization and the full first-order language. We also prove on
-paper that this specification agrees with his 1950 construction.
+the real inverse. Lean proves existence and o-minimality for the
+geometric specification. A separate Lean theorem compares it with
+the linearization and uniformization we extract from Kneser's
+1950 text.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -67,9 +69,9 @@ paper that this specification agrees with his 1950 construction.
 Iteration of the exponential at noninteger heights raises two
 different questions. Which interpolation does one obtain, and how
 complicated are the sets it defines? Real analyticity and the
-functional equation alone leave infinitely many choices. We give
-a common o-minimality proof for a class of these choices and a
-complex-analytic construction that singles out Kneser's.
+functional equation alone leave infinitely many choices. The
+preservation theorem applies to each eligible interpolation
+separately. A complex-analytic construction singles out Kneser's.
 
 Write $\Rae$ for the ordered real field with the unrestricted
 exponential and every real analytic function on a neighborhood of
@@ -98,6 +100,10 @@ Suppose $T\colon(-2,\infty)\to\R$ satisfies
 Suppose $T$ is analytic in a neighborhood of each point of $[0,1]$
 and $T'>0$ there. Then $(\Rae,T)$ is o-minimal.
 \end{theorem}
+
+The two-sided germs of $T$ at $0$ and $1$ are part of the hypothesis.
+Remark~\ref{rem:phase} gives counterexamples for two weakenings of
+the assumptions and explains why we may name only one solution.
 
 Kneser's real-variable conclusions in \cite[Satz 9]{Kneser}
 already give Theorem~\ref{thm:main} from
@@ -153,29 +159,47 @@ half-iteration equation. Both occur here in one structure,
 since $x\mapsto T_K(A_K(x)+1/2)$ squares under composition
 to $\exp$.
 
+Real existence also follows from Bonet and Doma\'nski's
+theorem~\cite[Theorem 4.2]{BD}. Indeed $\exp$ has neither fixed
+nor critical points on $\R$, so it admits a real analytic Abel
+coordinate without critical points. Since $e^x>x$, the Abel
+equation forces the derivative to be positive. This argument
+does not select Kneser's coordinate.
+
 Boshernitzan's theorem~\cite[Theorem 1.4]{Bos} implies that the
 germ at infinity of each solution in Theorem~\ref{thm:preservation}
 belongs to a Hardy field.
-Padgett~\cite[Theorem 1.2]{Padgett} proved eventual ordering
-of one-variable terms in a language with Kneser's solution.
+Padgett~\cite[Theorem 1.2]{Padgett} proved that the germs at
+$+\infty$ of one-variable terms in her language with Kneser's
+solution form a Hardy field closed under composition.
+Ordering these terms does not control projections of zero sets
+in several variables, which arise from existential quantifiers.
 In a seminar abstract~\cite{Leeds} she described joint work with
 Bagayoko and Kaplan on applying Lion's criterion to systems of
-transexponential equations. Fu~\cite{Fu} reduced o-minimality
+transexponential equations. Fu~\cite[Theorems 1.1 and 2.8]{Fu}
+reduced o-minimality
 over $\Rae$ for an analytic Abel function of the ordinary
 exponential to a condition on regular values.
 
 Artem Chernikov~\cite{Chernikov} answered the growth question
 with an Abel function for $x\mapsto e^x-1$. His public Lean
 formalization is the source of our model-theoretic argument.
-It attributes the proof to his manuscript and already handles
-analytic coefficients in the induction on regular zeros. We follow
+His main theorem names $A(1+x^2)$ over the ordered real field,
+where $A$ solves the shifted equation on $(0,\infty)$. The
+formalization already handles analytic coefficients in the
+induction on regular zeros. We follow
 his use of $A(1+x^2)$, adjunction of exponentials and merging of
 pairs of arguments. We also adapt his interpolation, height estimates,
-Lie calculation and passage to first-order definability. We change the dynamics to $x\mapsto e^x$
-and name all restricted analytic functions. In place of an
-iteration of ideals in the jet variables, we stabilize the ideals of
-coefficient relations by Noetherianity and then follow one polynomial
-of nonincreasing weight (Section~\ref{sec:descent}).
+Lie calculation and passage to first-order definability.
+The shifted map fixes $0$, so its Abel equation cannot hold
+there. Here the Abel coordinate is analytic on the whole line.
+We work with $x\mapsto e^x$ and include all restricted analytic
+functions in the language (Section~\ref{sec:criterion}).
+In our descent the ideals of coefficient relations stabilize
+by Noetherianity. We then follow a single polynomial through
+changes of its jet variables (Section~\ref{sec:descent}).
+This comparison concerns the cited public revision of the
+formalization.
 
 For the complex part, Trappmann and Kouznetsov~\cite[Theorems 1 and 5]{TK}
 use the same region and compare Abel maps by continuing their
@@ -185,13 +209,14 @@ the map we construct. For a competing injection real on $[a,R]$ we
 impose no coverage hypothesis. Paulsen and Cowgill~\cite{PC} give
 uniqueness conditions on tetration itself.
 
-Kouznetsov~\cite[(4.5)]{Kouz} computed tetration numerically using a Cauchy
-integral equation on the imaginary axis. He also
-\href{https://www.tetrationforum.org/printthread.php?tid=211}{suggested
-in 2008} a linear integral equation for the inverse of tetration.
-Our unknown in Section~\ref{sec:integral} is a density on the finite
-chord. A contraction estimate for its equation gives an existence
-proof without a uniformization theorem.
+Kouznetsov~\cite[(4.5)]{Kouz} computed tetration numerically using
+a Cauchy integral equation on the imaginary axis. He also
+\href{https://www.tetrationforum.org/printthread.php?tid=211}{suggested}
+a linear integral equation of the second kind for the inverse in
+a forum post of November 24, 2008. In Section~\ref{sec:integral}
+the unknown is a density on the finite chord. The kernel concentrates
+at the omitted endpoints. We bound its integral norm strictly below
+one to prove existence without a uniformization theorem.
 
 \subsection*{Plan of the proof}
 
@@ -204,7 +229,8 @@ height at least $p+m$, where $p$ counts bounded variables and $m$
 counts arguments of $A$ tending to infinity. A descent through
 logarithmic scales gives height strictly less than $p+m$ even for
 the larger ideal of relations vanishing faster than every inverse
-power. Sections~\ref{sec:systems}--\ref{sec:descent} prove these bounds.
+power of the largest argument. Sections~\ref{sec:systems}--\ref{sec:descent}
+prove these bounds.
 
 The construction in Sections~\ref{sec:integral}--\ref{sec:univalence}
 can be read independently. An integral along the chord and arc
@@ -277,7 +303,19 @@ forward gives $T(u)>1+5(u-1)/4$. With $u=t-n$ the right side
 is at least $t$. Apply $E^{\circ n}$ and use $t^2\ge t$.
 \end{proof}
 
-\begin{remark}[Sharpness and simultaneous expansions]\label{rem:phase}
+\begin{remark}[Limits of the preservation theorem]\label{rem:phase}
+\emph{Endpoint germs.}
+Take $T(t)=1+(e-1)t$ on $[0,1]$ and extend by the recurrence
+forwards and backwards to $(-2,\infty)$. The endpoint values
+match, and the two backwards steps use logarithms of positive
+values wherever needed. The restriction to $[0,1]$ has an
+analytic extension with positive derivative. But $T$ itself has
+one-sided derivatives $e-1$ and $e(e-1)$ at $1$. The mismatch
+propagates to every positive integer, and $T$ is analytic between
+integers. The set where $T$ is not differentiable is definable
+from its graph and contains infinitely many isolated points.
+
+\emph{Critical points.}
 Among solutions with the stated normalization and analyticity,
 positivity of the derivative on $[0,1]$ is necessary as well.
 Analyticity propagates as in Lemma~\ref{lem:inverse} even without
@@ -286,17 +324,29 @@ makes it vanish at every positive integer translate of that
 point. Since $T(1)>T(0)$, the analytic derivative has isolated
 zeros. Its zero set is definable by the limit definition of
 the derivative, so o-minimality excludes this possibility.
-With no zeros, $T'$ is positive.
+With no zeros, $T'$ is positive. For example,
+$t\mapsto T_K(t-\sin(2\pi t)/(2\pi))$ is strictly increasing,
+analytic and satisfies the normalized recurrence. Its derivative
+vanishes exactly at the integers in its domain.
 
-Theorem~\ref{thm:preservation} applies to one solution at a time.
-Any two distinct solutions agree at every nonnegative integer,
-and their analytic difference has isolated zeros. Naming both
-thus defines an infinite discrete set. Following Szekeres's
-periodic change of coordinate~\cite[p.~302]{Szekeres}, set
+\emph{Two solutions.}
+Even without regularity, two normalized solutions agree at every
+nonnegative integer. If they differ at any $t>-2$, injectivity of
+$\exp$ makes them differ at every $t+n$, $n\in\N$. Thus both their
+agreement set and its complement are unbounded above. A finite
+union of intervals and points either contains a right ray or is
+bounded above. Since the agreement set is the projection of the
+intersection of the two graphs, no o-minimal expansion can define
+both graphs unless they coincide.
+
+For the freedom of periodic reparametrization, see
+Szekeres~\cite[p.~302]{Szekeres} and
+Bonet and Doma\'nski~\cite[Theorem B]{BD}. For example, set
 $A_\delta=A+\delta\sin(2\pi A)$. For $0<\delta<1/(2\pi)$
 it satisfies \eqref{eq:abel} and has positive derivative,
-giving a continuum of choices. For a related pair whose germs
-are incomparable, see Boshernitzan~\cite[Remark 1.6]{Bos}.
+giving a continuum of choices. Boshernitzan~\cite[Remark 1.6]{Bos}
+uses a sinusoidal change of height to construct solutions whose
+germs are incomparable.
 Adjoining the inverses of $A$ and $A_\delta$ defines
 \[
         \{t>-2\mid A_\delta(T(t))=t\}=\tfrac12\Z\cap(-2,\infty).
@@ -307,8 +357,10 @@ Adjoining the inverses of $A$ and $A_\delta$ defines
 
 A \emph{regular zero} of a differentiable map $f$ between open
 subsets of $\R^n$ is a point $x$ with $f(x)=0$ and $\det Df(x)\ne0$.
-We recall how the criterion of Ambro\.zy~\cite{Ambrozy} lets one
-pass from these isolated points to formulas with quantifiers.
+We use the smooth case of Ambro\.zy's theorem~\cite[p.~1]{Ambrozy}.
+We give the reduction to explain exactly where uniformity and
+closure under complements enter. Neither follows just from
+isolation of the zeros.
 
 \begin{proposition}[Smooth finiteness criterion]\label{prop:criterion}
 For each dimension $n$ let $\mathcal G_n$ be an algebra of smooth
@@ -317,7 +369,8 @@ closed under partial derivatives and reciprocals of nowhere-zero
 members. Require closure of the family under affine substitutions
 between dimensions. If every $n$-tuple from $\mathcal G_n$ has
 finitely many regular zeros, the ordered real field expanded by
-all these functions is o-minimal.
+all these functions is o-minimal. Finiteness is required separately
+for each tuple and in every dimension.
 \end{proposition}
 \begin{proof}
 The family is geometric and regular in the terminology of
@@ -359,7 +412,8 @@ Let $\beta(v)=v/(1+v^2)$ and $\gamma(w)=3w-4w^3$.
 The image of $\beta$ is $[-1/2,1/2]$, and $\gamma$ maps both
 this interval and $[-1,1]$ onto $[-1,1]$. In particular boundary
 values of restricted functions will occur with bounded variables
-strictly inside the larger box.
+strictly inside the larger box. This matters because a restricted
+function extended by zero can be discontinuous at a face of the cube.
 
 Use the algebra generated by polynomials and the functions
 \[
@@ -384,9 +438,10 @@ Take coordinates $(s,w,z)$ on
 \]
 with $B$ a bounded open box in $\R^p$. The variables $s$ are the
 arguments of $A$, the $w$ are bounded, and the $z$ are free.
-Let $\Aa_0$ consist of polynomials in $s,z$ and in finitely many
-expressions $A^{(r)}(s_i+d(w))$, $r\ge0$, with coefficients and
-shifts $d$ analytic near $\overline B$. Successively allow
+Let $\Aa_0$ be the algebra generated, over the functions of $w$
+analytic near $\overline B$, by $s,z$ and all expressions
+$A^{(r)}(s_i+d(w))$ for $r\ge0$ and $d$ analytic near $\overline B$.
+Each element uses only finitely many generators. Successively allow
 $\Aa_j=\Aa_{j-1}[e^{g_j}]$ for any $g_j\in\Aa_{j-1}$. Each algebra
 is closed under partial differentiation. Although the initial
 application has $q=0$, combining two Abel arguments will require
@@ -403,8 +458,9 @@ smooth family and clear its nowhere-zero denominators. Introduce
 coordinates $s=1+\ell(x)^2$ and $(1+\ell_j(x)^2)w=\ell_j(x)$ for
 the finitely many arguments. Append the graph equations and write
 the coefficients as $h\circ\gamma$ (coordinatewise). These are
-analytic near the closed unit box. Take $r_0=0$, $B=(-1,1)^p$
-and let the original variables be free coordinates $z$.
+analytic near the closed unit box. Since each $s_i\ge1$ on the
+graph, take $r_0=1/2$, $B=(-1,1)^p$ and let the original
+variables be free coordinates $z$.
 
 We will use this graph construction several times. If $b(x,y)=0$
 defines $y=\varphi(x)$ locally with $b_y$ invertible, the Jacobian
@@ -414,7 +470,9 @@ determinant of $(f,b)$ factors as
 \]
 The second factor is the determinant for $x\mapsto f(x,\varphi(x))$.
 Multiplication of a row by a nowhere-zero factor also preserves
-regularity at a zero. Here $b_y$ is diagonal and invertible.
+regularity at a zero. Here $b_y$ is diagonal with entries $1$ or
+$1+\ell_j(x)^2$. No inverse of the cube parametrization is needed,
+so its critical points cause no loss of rank.
 Hence distinct regular zeros lift to distinct regular zeros at
 level $q=0$. Propositions~\ref{prop:count} and~\ref{prop:criterion}
 will prove Theorem~\ref{thm:preservation}.
@@ -431,7 +489,8 @@ $w_*\in\R^p$. A germ records a function on an arbitrarily small
 neighborhood of $w_*$. The ring is Noetherian and regular local of
 dimension $p$, with maximal ideal $\mathfrak m=(w-w_*)$ and residue
 field $\R$. These are the usual consequences of Weierstrass division.
-All its polynomial rings are regular \cite{Stacks}.
+Polynomial extensions in finitely many variables are regular
+\cite[Tag 07NF]{Stacks}.
 
 On a sequence $w_\nu\to w_*$ a germ has a well-defined sequence of
 values up to eventual equality. All statements about evaluations below
@@ -451,7 +510,8 @@ $I$ of $D[V]$ to $D$ gives
 \]
 Indeed a prime $\mathfrak q$ over $\mathfrak p=\mathfrak q\cap D$
 has height $\htp\mathfrak p$ plus its height in the fiber
-$\kappa(\mathfrak p)[V]$, by the flat dimension formula \cite{Stacks}.
+$\kappa(\mathfrak p)[V]$, by the flat dimension formula
+\cite[Tag 00ON]{Stacks}.
 The latter height lies between $0$ and $e$ and is $0$ for the extended
 prime. For any $\mathfrak p'\supset I\cap D$, localize at
 $D\setminus\mathfrak p'$. The localized ideal is proper, so some
@@ -506,6 +566,14 @@ it for every $q$ at each $m$. For $m=q=0$ an infinite sequence of
 distinct regular zeros admits a subsequence with $w\to w_*\in\overline B$.
 Lemma~\ref{lem:jac} with $V=z$ gives full height. It forces $w=w_*$
 eventually and each $z_i$ into a finite set, a contradiction.
+
+For the step in $q$ we use the curve argument of the
+Khovanskii--Rolle method \cite[pp.~42--51]{Khovanskii},
+as in the exponential adjunction in \cite{Chernikov}.
+We cut the curve where the determinant vanishes so that
+$y e^{-g}$ has no critical point on what remains. Counting
+the components then reduces to counting minima of a different
+function, using equations one level lower in the tower.
 
 \begin{lemma}\label{lem:adj}
 For each $m$, $P(m,q)$ implies $P(m,q+1)$.
@@ -773,6 +841,17 @@ stage needs to be specified. We will prove
                          \htp H_{I,k}<p+|I|.
 \end{equation}
 
+The gap assumption at \emph{all} fixed depths is essential.
+Take $p=0$, $s_1\to\infty$, $s_2=e^{s_1}$ and exact first jets.
+At depth zero $s_1^N=o(s_2)$ for every $N>0$. Yet $H$ contains
+\[
+                  t_2-t_1-1,\qquad X_2Y_{21}-Y_{11}.
+\]
+These generate an ideal of height two, since the equations
+eliminate $t_2$ and $Y_{11}$. Thus \eqref{eq:upper} fails in
+this example. Already at depths $(0,1)$ the arguments coincide.
+This is precisely a pair combined in Lemma~\ref{lem:sep}.
+
 \begin{lemma}[One logarithm]\label{lem:one}
 Choose $i$ with eventually largest $x_i=M$ and increase $k_i$ by
 one. Let $M'$ and $H'$ denote the new scale and ideal. Then
@@ -858,7 +937,9 @@ stage. The evaluations of $Y$ continue to change. Let $H_j$ be the ideal of negl
 
 We require monotonicity only for the contractions to $D$.
 The coefficient ideals $P_j=H_j\cap D$ increase, since each new
-scale is eventually smaller than the preceding one. They
+scale is eventually smaller than the preceding one and the
+coefficient evaluations are unchanged. No inclusion
+$H_j\subseteq H_{j+1}$ in $D[Y]$ has been proved. The $P_j$
 stabilize at some $P$ by Noetherianity of $D$. In the rest of
 this subsection and the next, take $j$ beyond stabilization.
 We show that
@@ -1014,23 +1095,7 @@ to the induction hypothesis. This argument includes the base
 case since $U$ is nonempty.
 \end{proof}
 
-For example, take $p=0$, $m=1$ and exact Taylor coefficients.
-At depth zero the polynomial ring is a domain, so the height
-bound forces $H=0$. Consequently, for every nonzero real
-polynomial $Q$ in $d+2$ variables there is an integer $N\ge0$
-such that for all sufficiently large $x$,
-\[
-        |Q(x,A(x),A'(x),\ldots,A^{(d)}(x))|\ge x^{-N}.
-\]
-Otherwise choose $x_j\ge j+2$ with the left side less than
-$x_j^{-j}$. After rescaling by factorials this gives a nonzero
-element of $H$. There is no separation condition between indices
-when $m=1$. This one-variable bound also follows by inverse
-differentiation at $x=T(t)$ from Boshernitzan's growth estimates
-for successive logarithmic derivatives of $T$~\cite[(3.13)--(3.18)
-and p.~278]{Bos}.
-
-Return now to the sequence of regular zeros and its interpolation
+Return to the sequence of regular zeros and its interpolation
 coefficients. At depth zero with all $m$ indices, identify $X_i$ with $s_i$.
 Then $H$ contains the ideal
 of exact relations from Proposition~\ref{prop:lower}. Its
@@ -1041,14 +1106,47 @@ of Proposition~\ref{prop:count}. The reduction in
 Section~\ref{sec:criterion} now proves
 Theorem~\ref{thm:preservation}.
 
+\paragraph{Comparison in one variable.}
+Fix $d\ge0$ and take $p=0$, $m=1$, $d_1=\max\{1,d\}$
+and exact Taylor coefficients.
+At depth zero the polynomial ring is a domain, so the height
+bound forces $H=0$. Consequently, for every nonzero real
+polynomial $Q$ in $d+2$ variables there is an integer $N\ge0$
+such that for all sufficiently large $x$,
+\[
+        |Q(x,A(x),A'(x),\ldots,A^{(d)}(x))|\ge x^{-N}.
+\]
+Otherwise choose $x_j\ge j+2$ with the left side less than
+$x_j^{-j}$. After rescaling by factorials this gives a nonzero
+element of $H$. There is no separation condition between indices
+when $m=1$.
+
+This bound can also be deduced from Boshernitzan's estimates
+\cite[(3.13)--(3.18) and p.~278]{Bos}. Put $f_0=T$ and
+$f_{i+1}=f_i'/f_i$. On a tail, each member of
+$f_0,\ldots,f_d,t$ tends to infinity faster than every power
+of the next. For the last comparison use $f_d(t)\ge T(t-d)/2$
+for $d\ge1$ and Corollary~\ref{cor:growth}. At $x=T(t)$
+the jet variables in $Q$ are rational functions of this list.
+The substitution is rationally invertible. Recover the derivatives
+of $T$ from those of $A$ by differentiating $A(T(t))=t$, then
+form the successive logarithmic derivatives. Thus the resulting
+rational function has nonzero numerator. In each of its numerator
+and denominator the lexicographically leading monomial dominates
+in the displayed order. Their ratio in absolute value is bounded
+below by some inverse power of $f_0=x$. Section~\ref{sub:sep}
+explains the extra problem for several independently varying arguments.
+
 \clearpage
 \section{Construction of the holomorphic Abel map}\label{sec:integral}
 
-We turn to Theorem~\ref{thm:complex}. The idea is to integrate the
-same density on both edges, in both cases going upwards. When
-comparing the two boundary values, the singular parts of the
-integrals then give a jump equal to the density. The regular
-parts give an operator of norm less than one.
+We turn to Theorem~\ref{thm:complex}. Integrate the same density
+upwards on both edges. The interior lies to the right of the
+oriented chord and to the left of the oriented arc. Thus when
+subtracting the chord value from the arc value, the two Cauchy
+boundary terms contribute a full jump. The regular parts give
+an operator of norm less than one. We prove the jump identity
+for the solution of the integral equation in Lemma~\ref{lem:edge}.
 
 \subsection{The region and the paired edges}
 
@@ -1247,8 +1345,10 @@ of $g=1+\mathcal K g$ is $g=\sum_{n\ge0}\mathcal K^n1$, and
            g(b)=\frac1{1-m(b)}=\frac{\pi}{b-\ii a}
                                     =\frac{\pi\ii}{\zeta}.
 \]
-The uniform error after the first $N$ terms of the series is
-at most $\lambda^N/(1-\lambda)$ for exact operator iterates.
+The uniform error in the density after the first $N$ terms
+of the series is at most $\lambda^N/(1-\lambda)$ for exact
+operator iterates. This estimate gives no quadrature error
+bound near the singular endpoints.
 Conjugating the equation and reversing
 $t$ and $y$ shows by uniqueness that $g(-t)=\overline{g(t)}$.
 \end{proof}
@@ -1455,7 +1555,10 @@ parametrizes the pairs
           (w,k)\quad(\Re w\ge a),\qquad
           (e^w,k-1)\quad(\Re w<a).
 \]
-The parametrization is one-to-one. In either disk $\Phi$ is the
+For $\Re w<a$, $|e^w|<R$ and $\Re e^w>a$ on a sufficiently
+small disk, since the image of the center lies on the open arc.
+The two halves have different indices and $\exp$ is locally
+injective. In either disk $\Phi$ is the
 holomorphic function $F(w)+k$ by Lemma~\ref{lem:edge}. It is nonconstant
 by the identity theorem, since $F(R)=F(a)+1$. Call $(z,k)$
 regular if $F'(z)\ne0$. In disk parameters this is equivalent
@@ -1591,7 +1694,7 @@ up to the historical identification, to which we now turn.
 
 Kneser~\cite{Kneser} sought a real analytic compositional square
 root of the exponential. His construction uses a linearizing
-coordinate $\chi$ at $\zeta$, a branch $\psi=\log\chi$, and a
+coordinate $\chi$ at $\zeta$ (his $c$), a branch $\psi=\log\chi$, and a
 conformal map of a union of translated cells onto the upper
 half-plane $\HH$. We compare this construction directly with $F$.
 In particular the comparison gives regularity of the composite
@@ -1637,19 +1740,27 @@ and $n\ge0$, the inverse branches used below are fixed by
 
 On the interior of $\Omega^+$ choose the branch
 $\psi=\log\chi$ for which $\psi(z)-\log(z-\zeta)\to0$ at $\zeta$,
-using the principal logarithm of $z-\zeta$.
-It exists by simple connectivity and the normalization of
-$\chi$, and extends locally through both nonreal edges. It is
+using the principal logarithm of $z-\zeta$. Near $\zeta$ the
+desired branch is
+\[
+            \log(z-\zeta)+\log\!\left(\frac{\chi(z)}{z-\zeta}\right),
+\]
+with the second logarithm taken near $1$. Simple connectivity
+and absence of zeros give the branch on the interior. It
+extends locally through both nonreal edges and is
 injective on $\Omega^+$. On the upper chord we have $L(e^z)=z$
 and therefore $\chi(e^z)=\zeta\chi(z)$. The difference
-$\psi(e^z)-\psi(z)$ exponentiates to $\zeta$. Its limit at
+$\psi(e^z)-\psi(z)$ exponentiates to $\zeta$, so it is constant
+on this connected edge. Its limit at
 $\zeta$ is the principal $\log\zeta=\zeta$, since
 $(e^z-\zeta)/(z-\zeta)\to\zeta$ and both displacements are in
 the closed fourth quadrant. Hence
 \begin{equation}\label{eq:histedge}
                         \psi(e^z)=\psi(z)+\zeta
 \end{equation}
-there, as in \cite[Section 5, (15)--(16), p.~64]{Kneser}.
+there, as in \cite[\S5, (15)--(16), p.~64]{Kneser}.
+The scan repeats the label (16) on p.~66 for the unit
+increment of $\Psi$. Satz~9 calls that equation (17).
 
 Kneser includes the real sides in his central cell
 \cite[pp.~62--65]{Kneser}. With the vertex deleted, take
@@ -1743,7 +1854,8 @@ the same for the real sides of every cell. This proves
 \eqref{eq:interior} without any claim about accumulation
 outside the union.
 
-Kneser's uniformization is a conformal bijection
+We take the open domain of uniformization in Kneser's construction
+to be the interior in \eqref{eq:interior}. His map is a conformal bijection
 $\rho\colon U\to\HH$ scaled so $\rho(w+\zeta)=\rho(w)+1$
 \cite[p.~65]{Kneser}. Existence also follows here from
 $B^{-1}$. The automorphism
@@ -1796,12 +1908,13 @@ Lemma~\ref{lem:inverse}, so the preservation theorem applies
 directly to the inverse in \eqref{eq:shift}.
 \end{proof}
 
-\clearpage
 \section{Formal statements and verification}\label{sec:formal}
 
-The ancillary files contain the Lean sources, dependency pins and
-instructions for repeating the checks. The main declarations below
-have closed proposition types. Neither the existence of the
+The arXiv ancillary files contain the original proof and a
+separately specified challenge. The GitHub repository also contains
+the comparison theorem for Section~\ref{sec:history} and a short
+proof about simultaneous expansions. The main conclusions have
+closed proposition types. Neither the existence of the
 holomorphic map nor a finiteness or complement theorem is an
 external hypothesis of the o-minimality result.
 
@@ -1819,11 +1932,17 @@ the graph at every real pair by
 \]
 It also proves $T(t)=0$ for $t\le-2$ and the inverse, analyticity,
 derivative and growth assertions on the natural domain.
-Thus the existence result rules out a vacuously empty graph.
+The older \code{Short.kneser\_graph} on its own would allow
+an empty graph if no such coordinate existed. It is
+\code{realization} that excludes this possibility.
 The declarations \code{tetration\_oMinimal} and
 \code{graph\_oMinimal} give both presentations.
 The general Theorem~\ref{thm:preservation} is
-\code{Short.Full.real\_tetration\_oMinimal}.
+\code{Short.Full.real\_tetration\_oMinimal}. Its input $T$ is
+a total function. Analyticity at each point of $[0,1]$ concerns
+$T$ itself, and the language ignores its values at $t\le-2$
+by returning zero there. Arbitrary values outside the domain
+could encode a discrete subset of the line.
 
 A second statement, \code{KneserChallenge.Statement} in
 \code{CrossCheck/Challenge.lean}, imports only Mathlib. Its
@@ -1867,15 +1986,46 @@ copies of the whole line. This includes the empty union. The theorem
 \code{KneserChallenge.verified} identifies the coordinate and the
 inverse by uniqueness. It proves o-minimality by mapping symbols
 to the original language, checking their interpretations and
-transporting definability with parameters. The separate statement
-checks the meaning of the conclusion while reusing the mathematical
-proof. The comparison with the particular linearization and
-uniformization in Kneser's 1950 text in Section~\ref{sec:history}
-is a proof on paper. The formal characterization is geometric. The additional
-observations in Remark~\ref{rem:phase} and the one-variable
-consequence of Proposition~\ref{prop:upper} are proved on paper.
+transporting definability with parameters. This checks agreement
+of the formal statements. It reuses the mathematical proof.
+
+\subsection{The comparison theorem}
+
+In the GitHub supplement, \code{Short.Kneser.History.identification}
+proves the closed proposition \code{Identification} in
+\code{formal/KneserHistoryQuestion.lean}. It constructs a geometric
+witness $(\zeta,F,A)$ and proves the existence of a normalized
+linearization $\chi$ and branch $\psi$. For every such choice it
+proves the interior identity \eqref{eq:interior} and the existence
+of a conformal uniformizer that gives $A+2$ on the real line.
+For \emph{any} uniformizer satisfying the increment equation,
+the composite equals $F+d$ on $\Omega^+$ for some real $d$.
+The upper boundary limits, including at $1$, and the Abel equation
+determine the real continuation $A+d$. The limit at $-\infty$
+is zero exactly for $d=2$. On $t>-2$ the inverse in
+\eqref{eq:shift} equals \code{Short.Kneser.T}.
+
+Lean uses divided differences of the logarithm to separate the
+translated cells. It bypasses the entire function $P$ and the
+Jordan curve argument in Section~\ref{sec:history}. Comparing the
+specifications of the branch, domain and uniformizer with Kneser's
+printed text still requires reading that text.
+
+The separate \code{KneserScope.simultaneous} proves the
+two-graph obstruction in Remark~\ref{rem:phase} in any
+first-order structure on $\R$ satisfying the unary conclusion
+above. The endpoint and derivative counterexamples and the
+one-variable consequence of Proposition~\ref{prop:upper} are
+arguments on paper.
 
 \subsection{Differences between the proofs}
+
+In \code{Short/Regular.lean} the hypothesis \code{IsAbel}
+concerns only the positive ray. The regular-zero statement
+requires every $s_i+d(w)>0$ throughout $\overline{\mathcal D}$.
+In \code{Short/Analytic.lean} the shifts vanish and $r_0=1/2$
+suffices. Proposition~\ref{prop:count} allows all real arguments
+because we have already extended $A$ to $\R$.
 
 The argument on paper uses published forms of the complement
 and finiteness theorems. The formal development includes their
@@ -1906,7 +2056,6 @@ zero by the identity theorem. Thus $W$ is the identity everywhere.
 The sine-coefficient argument above only uses tiling for the
 constructed map.
 
-\clearpage
 \subsection{Reproducibility}
 
 The \code{AbelFormalization} library has 568 modules. Of these,
@@ -1915,8 +2064,8 @@ and two are additions. The file \code{UPSTREAM.md} lists the
 changes. The \code{Short} library uses this code for the ordinary
 exponential and the analytic language and adds the Kneser construction.
 
-The project pins Lean 4.35.0 and Mathlib revision
-\code{56a005855ea1}. For the verification run the project
+The original project pins Lean 4.35.0 and Mathlib revision
+\code{56a005855ea1}. For the archived verification run the project
 was built in an empty directory from the released source archive,
 using the pinned third-party dependency cache. The statement
 modules were compiled again with the project proof modules
@@ -1930,7 +2079,7 @@ in the export and traverses the dependencies of 49 theorems,
 allowing only \code{propext}, \code{Classical.choice} and
 \code{Quot.sound}.
 Lean's reference kernel, \code{lean4lean} and \code{nanoda}
-each checked the combined export, including the new theorem,
+each checked the combined export, including the challenge theorem,
 with the project and Mathlib removed from the search path.
 
 The \href{https://github.com/agerko1729/o-minimality/tree/main/papers/kneser}{project on GitHub}
@@ -1948,7 +2097,8 @@ Python and the four export and checking tools listed in the guide, run
 The third command also checks the original export hashes.
 The last tests that changing the normalization or interpreting
 every restricted analytic symbol as zero causes comparison to fail.
-Both altered statements were rejected.
+Both altered statements were rejected. These controls check the
+sensitivity of the comparison to two specific edits.
 
 In the arXiv source package's ancillary directory, \code{README.txt}
 explains how to recover the same proof sources and \code{checked.json}
@@ -1958,6 +2108,19 @@ The SHA-256 digest of \code{sources.json} is
 6f58e6171e3f1eda656acb7a15d61bee4bfd69286aa8f64348260cea2b26a11c
 \end{center}
 
+That digest and the 49-target check exclude the GitHub additions.
+To check the comparison and the two-graph obstruction, use the
+root Lake project and run from the repository root
+\begingroup\small
+\begin{verbatim}
+  python scripts/check_extensions.py kneser --replay
+  lake env lean papers/kneser/checks/Simultaneous.lean
+\end{verbatim}
+\endgroup
+The first command requires Python 3.11 or later. It audits and
+replays the comparison export. The second checks the short proof
+and prints its axioms.
+
 \paragraph{Acknowledgment of AI assistance.}
 OpenAI Codex was used in developing the arguments, adapting
 and extending the Lean sources, preparing the manuscript and
@@ -1965,13 +2128,19 @@ reviewing successive drafts. The reviews were performed in
 separate AI sessions. The source package retains the attribution
 and license for the work adapted from \cite{Chernikov}.
 
-\clearpage
 \begin{thebibliography}{99}
 \small
 \bibitem{Ambrozy}
 Z.\ Ambro\.zy,
 \href{https://doi.org/10.4064/ba61-1-1}{A note on a theorem of Lion}.
 \emph{Bull.\ Pol.\ Acad.\ Sci.\ Math.} \textbf{61} (2013), 1--7.
+
+\bibitem{BD}
+J.\ Bonet and P.\ Doma\'nski,
+\href{https://doi.org/10.1007/s00020-014-2175-4}{Abel's functional
+equation and eigenvalues of composition operators on spaces of
+real analytic functions}.
+\emph{Integral Equations Operator Theory} \textbf{81} (2015), 455--482.
 
 \bibitem{Bos}
 M.\ Boshernitzan,
@@ -2012,6 +2181,10 @@ M.\ Karpinski and A.\ Macintyre,
 A generalization of Wilkie's theorem of the complement, and an
 application to Pfaffian closure. \emph{Selecta Math.\ (N.S.)}
 \textbf{5} (1999), 507--516.
+
+\bibitem{Khovanskii}
+A.\ G.\ Khovanskii, \emph{Fewnomials}.
+Transl.\ Math.\ Monogr.\ \textbf{88}, Amer.\ Math.\ Soc., 1991.
 
 \bibitem{Kneser}
 H.\ Kneser,

@@ -1,0 +1,2 @@
+KneserScope.agree_of_finiteUnion
+KneserScope.simultaneous
