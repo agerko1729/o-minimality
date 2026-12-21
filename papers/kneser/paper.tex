@@ -50,15 +50,16 @@ preserves o-minimality. More generally, the same holds for any one solution
 of $T(0)=1$ and $T(t+1)=\exp(T(t))$ on $t>-2$ that is analytic with
 positive derivative at every point of $[0,1]$. No o-minimal expansion
 can define two distinct normalized solutions. The proof of
-preservation adapts
-Artem Chernikov's proof of transexponential o-minimality for
-the shifted exponential $x\mapsto e^x-1$. A
-descent through logarithmic scales reduces the required codimension
-bound to the stabilization of a single polynomial. Separately,
+preservation adapts the argument of Chernikov, Kaplan and
+Padgett for the shifted exponential $x\mapsto e^x-1$.
+We give two proofs of the codimension bound. The shorter one
+uses Boshernitzan's logarithmic derivatives and gives a sharp
+cutoff on the depths to be compared. Separately,
 we construct the normalized holomorphic Abel map by solving a
 contractive integral equation on an edge of Kneser's fundamental
-region. We prove univalence and uniqueness on the region and identify
-the real inverse. Lean proves existence and o-minimality for the
+region. We prove univalence and uniqueness there and show
+by example why a test on the chord alone fails. Lean proves
+existence and o-minimality for the
 geometric specification. A separate Lean theorem compares it with
 the linearization and uniformization we extract from Kneser's
 1950 text.
@@ -105,7 +106,8 @@ The two-sided germs of $T$ at $0$ and $1$ are part of the hypothesis.
 Remark~\ref{rem:phase} gives counterexamples for two weakenings of
 the assumptions and explains why we may name only one solution.
 
-Kneser's real-variable conclusions in \cite[Satz 9]{Kneser}
+Kneser's real-variable conclusions and left-limit normalization
+\cite[p.~66, Satz 9 and the preceding paragraph]{Kneser}
 already give Theorem~\ref{thm:main} from
 Theorem~\ref{thm:preservation}. His Abel function $\Psi$
 has range $(0,\infty)$ and $\Psi(1)=2$, so
@@ -181,42 +183,57 @@ reduced o-minimality
 over $\Rae$ for an analytic Abel function of the ordinary
 exponential to a condition on regular values.
 
-Artem Chernikov~\cite{Chernikov} answered the growth question
-with an Abel function for $x\mapsto e^x-1$. His public Lean
+Artem Chernikov, Elliot Kaplan and Adele Padgett~\cite{Chernikov}
+answered the growth question with an Abel function for
+$x\mapsto e^x-1$. The public Lean
 formalization is the source of our model-theoretic argument.
-His main theorem names $A(1+x^2)$ over the ordered real field,
+Their main theorem names $A(1+x^2)$ over the ordered real field,
 where $A$ solves the shifted equation on $(0,\infty)$. The
 formalization already handles analytic coefficients in the
-induction on regular zeros. We follow
-his use of $A(1+x^2)$, adjunction of exponentials and merging of
-pairs of arguments. We also adapt his interpolation, height estimates,
+induction on regular zeros. We follow their use of $A(1+x^2)$,
+adjunction of exponentials and merging of pairs of arguments.
+We also adapt their interpolation, height estimates,
 Lie calculation and passage to first-order definability.
 The shifted map fixes $0$, so its Abel equation cannot hold
 there. Here the Abel coordinate is analytic on the whole line.
 We work with $x\mapsto e^x$ and include all restricted analytic
 functions in the language (Section~\ref{sec:criterion}).
-In our descent the ideals of coefficient relations stabilize
-by Noetherianity. We then follow a single polynomial through
-changes of its jet variables (Section~\ref{sec:descent}).
-This comparison concerns the cited public revision of the
-formalization.
+Section~\ref{sub:jet} compares the derivative formulas.
+
+The cited formalization groups the arguments by bounded
+differences of Abel values, proves stabilization for an iteration
+on whole ideals and propagates lower bounds back through the
+groups. Our descent takes the largest argument at each step.
+Once the ideals of coefficient relations stabilize by
+Noetherianity, we follow a single polynomial through changes
+of its jet variables (Section~\ref{sec:descent}).
+The September 2026 revision we used credited Chernikov alone.
+The project's December 19, 2026 authorship statement lists all
+three authors and describes the underlying manuscript as
+private~\cite{Chernikov}. Our comparison is with the public
+formalization alone.
 
 For the complex part, Trappmann and Kouznetsov~\cite[Theorems 1 and 5]{TK}
 use the same region and compare Abel maps by continuing their
 transition map across integer translates. Their Criterion 1 requires
-the translates of the image to cover the plane. We prove tiling for
-the map we construct. For a competing injection real on $[a,R]$ we
-impose no coverage hypothesis. Paulsen and Cowgill~\cite{PC} give
+the translates of the image to cover the plane. Their proposed
+tests on the chord alone do not imply injectivity, even for
+the exponential (Proposition~\ref{prop:chord}). We prove
+tiling for the map we construct. For a competing injection real
+on $[a,R]$ we require neither coverage nor growth at the
+vertices. Paulsen and Cowgill~\cite{PC} give
 uniqueness conditions on tetration itself.
 
 Kouznetsov~\cite[(4.5)]{Kouz} computed tetration numerically using
 a Cauchy integral equation on the imaginary axis. He also
 \href{https://www.tetrationforum.org/printthread.php?tid=211}{suggested}
 a linear integral equation of the second kind for the inverse in
-a forum post of November 24, 2008. In Section~\ref{sec:integral}
-the unknown is a density on the finite chord. The kernel concentrates
-at the omitted endpoints. We bound its integral norm strictly below
-one to prove existence without a uniformization theorem.
+a forum post of November 24, 2008. Carleman's kernel for
+paired boundary points~\cite[p.~148]{Carleman} gives that of
+Section~\ref{sub:kernel} after a change of variables. Here the
+unknown is a density on the finite chord. The kernel concentrates
+at the omitted endpoints. We bound its integral norm strictly
+below one to prove existence without a uniformization theorem.
 
 \subsection*{Plan of the proof}
 
@@ -229,8 +246,11 @@ height at least $p+m$, where $p$ counts bounded variables and $m$
 counts arguments of $A$ tending to infinity. A descent through
 logarithmic scales gives height strictly less than $p+m$ even for
 the larger ideal of relations vanishing faster than every inverse
-power of the largest argument. Sections~\ref{sec:systems}--\ref{sec:descent}
-prove these bounds.
+power of the largest argument. For the shorter proof, read
+Sections~\ref{sec:systems}--\ref{sec:jets} and the definitions
+through~\eqref{eq:upper}, then jump to
+Section~\ref{sub:finite}. The intervening proof follows
+the logarithmic descent more closely related to the Lean argument.
 
 The construction in Sections~\ref{sec:integral}--\ref{sec:univalence}
 can be read independently. An integral along the chord and arc
@@ -314,6 +334,13 @@ one-sided derivatives $e-1$ and $e(e-1)$ at $1$. The mismatch
 propagates to every positive integer, and $T$ is analytic between
 integers. The set where $T$ is not differentiable is definable
 from its graph and contains infinitely many isolated points.
+
+Even matching first derivatives is insufficient. On the
+nonnegative ray the choice $T(t)=e^t$ for $0\le t\le1$ gives
+the real example of Krapp and Kuhlmann~\cite[Theorem 3.6]{KK}.
+At $1$ both first derivatives are $e$, but the second derivatives
+from the left and right are $e$ and $2e$. Their proof of
+non-o-minimality uses the propagation of this mismatch.
 
 \emph{Critical points.}
 Among solutions with the stated normalization and analyticity,
@@ -698,7 +725,7 @@ derivatives exactly by polynomials. The logarithmic descent
 will instead need derivatives at the unshifted points. We
 construct polynomial variables that serve both purposes.
 
-\subsection{Taylor coefficients under a logarithm}
+\subsection{Taylor coefficients under a logarithm}\label{sub:jet}
 For a smooth function $f$, its jet of order $d$ at $x$ consists of
 its derivatives through order $d$ there. Use Taylor coefficients
 $a_r(x)=A^{(r)}(x)/r!$. For $r\ge1$ and sufficiently large $x$,
@@ -711,6 +738,19 @@ $A(x+xv)=1+A(L(x)+\log(1+v))$ at $v=0$.
 The linear substitution $S_r=Y_r+\sum_{j<r}s_{rj}Y_j$ is triangular.
 For example, $S_1=Y_1$, $S_2=Y_2-Y_1/2$ and
 $S_3=Y_3-Y_2+Y_1/3$.
+
+For comparison, let $A_-$ solve the shifted Abel equation in
+\cite{Chernikov}, and write $a^-_r=A_-^{(r)}/r!$. For
+$x>0$ and $r\ge1$, expanding $A_-(x+(1+x)v)$ gives
+\[
+  (1+x)^r a^-_r(x)=
+     S_r\big(a^-_1(\log(1+x)),\ldots,a^-_r(\log(1+x))\big).
+\]
+Thus the scale factor and inverse map change, while the
+triangular substitution and its Lie calculation stay the same.
+All iterates of $\log(1+x)$ are defined and positive for $x>0$.
+For $\log x$ we must first fix a depth, then take $x$ large
+enough. This is the order of quantifiers in Lemma~\ref{lem:sep}.
 
 \begin{lemma}\label{lem:est}
 As $x\to+\infty$,
@@ -800,15 +840,14 @@ largest argument lets us remove its size variable and convert
 its derivatives using \eqref{eq:jet}. The gap between the
 old and new scales absorbs the error in \eqref{eq:inter}.
 
-Why might some indices have to be removed first? For a size
-comparison alone, consider $s_1(\nu)=E^{\circ\nu}(\nu)$ and
-$s_2(\nu)=\nu$. At any fixed logarithmic depth the first is
-eventually larger than the second. It could be selected at every
-step. We will remove the indices selected infinitely often and
-restart with the others, allowing the latter to have arbitrary
-finite depths.
+Why remove some indices first? Take $s_i(\nu)=T(i\nu)$ for
+$1\le i\le m$. At any fixed depths the arguments become
+$T(i\nu-k_i)$. Each is eventually at least the exponential
+of its predecessor. Thus $m$ is selected at \emph{every} step.
+We will remove the indices selected infinitely often and
+restart with the others at their current finite depths.
 
-\subsection{One change of scale}
+\subsection{One change of scale}\label{sub:onestep}
 
 The upper bound needs no system of equations. With $A$ as in
 Section~\ref{sec:real}, take any sequence with $w\to w_*$ and
@@ -841,9 +880,16 @@ stage needs to be specified. We will prove
                          \htp H_{I,k}<p+|I|.
 \end{equation}
 
-The gap assumption at \emph{all} fixed depths is essential.
+The example $s_i=T(i\nu)$ attains $p+|I|-1$ at every stage.
+Indeed take $w=w_*$ and exact jets. Fix $h\in I$. Since
+$t_i=i\nu$, the $p$ coordinate germs of $w-w_*$ and the
+$|I|-1$ independent linear forms $h t_i-i t_h$ for $i\ne h$
+belong to $H$. They generate an ideal of height $p+|I|-1$.
+
+Comparing only \emph{equal} depths does not suffice.
 Take $p=0$, $s_1\to\infty$, $s_2=e^{s_1}$ and exact first jets.
-At depth zero $s_1^N=o(s_2)$ for every $N>0$. Yet $H$ contains
+At each equal depth the second argument is the exponential
+of the first. Yet at depth zero $H$ contains
 \[
                   t_2-t_1-1,\qquad X_2Y_{21}-Y_{11}.
 \]
@@ -979,31 +1025,54 @@ of $\sigma_i$. Delete terms with coefficients in $P$ again at every
 step, so that least weights are computed on identical supports.
 This works even if $D/P$ has zero divisors.
 
-Iterate \eqref{eq:move} on this polynomial. The sum over $i\in U$ of its
-\emph{maximum} $i$-weights never increases. Selecting $i$ drops its
-maximum to the old minimum, since $\sigma_i$ preserves the top component
-and only adds lower terms. Other maxima cannot increase. The sum is
-a nonnegative integer, so eventually it stops changing. We now
-use recurrence of the indices to show that the polynomial itself
-stops changing.
+Sum the \emph{maximum} weights of $f$ in the blocks of $U$ to
+get $W^+$, and the \emph{minimum} weights to get $W^-$. Each
+change of polynomial in \eqref{eq:move} decreases the pair
+$(W^+,W^-)$ lexicographically. Indeed, if $f$ is inhomogeneous
+in block $i$, its maximum there drops to its old minimum.
+No other maximum increases.
 
-Thereafter the polynomial is homogeneous in the chosen block before
-each step. Each step is therefore just $\sigma_i$. Until $i$ is chosen
-again, the other substitutions preserve every nonzero $i$-component
-because they are invertible and preserve $i$-weight. If $\sigma_i$
-added a lower component, the next choice of $i$ would drop its
-maximum weight, a contradiction. Hence from this point the polynomial
-stays fixed. As each block recurs, it is homogeneous in each block
-and invariant under every $\sigma_i$.
+If $f$ is homogeneous in that block, the step is just $\sigma_i$.
+In every other block it preserves weights and, being invertible,
+cannot annihilate a nonzero weight component. In block $i$ the
+top component stays exactly $f$. Any change adds a lower
+component, decreasing $W^-$ at fixed $W^+$.
+
+Since $0\le W^-\le W^+$, even the integer
+$W^+(W^++1)/2+W^-$ drops at every change. Its initial value
+bounds the number of changes. Eventually the polynomial
+stays fixed. Each block recurs after that stage, so the
+polynomial is homogeneous in each and fixed by every $\sigma_i$.
 \end{proof}
 
-For example, in one block the polynomial $Y_2+Y_1^2$ has
-weight two. One step gives $Y_2+Y_1^2-Y_1/2$. The next
-step keeps just $-Y_1/2$.
+\paragraph{A cancellation followed through three logarithms.}
+With one argument $x$ and exact jets, suppose $(xA'(x))'$
+were negligible along a sequence $x\to\infty$. Its polynomial
+$2XY_2+Y_1$ becomes $2\tau Z_2$ under \eqref{eq:change}.
+Indeed the two first-derivative terms cancel. Divide by
+$\tau$ and specialize at zero as in Lemma~\ref{lem:one}.
+Renaming the jets at each new depth gives successive
+negligible polynomials
+\[
+  \begin{array}{c|cccc}
+   \text{argument}&x&Lx&L^{\circ 2}x&L^{\circ 3}x\\ \hline
+   \text{polynomial}&2XY_2+Y_1&2Y_2&2Y_2-Y_1&-Y_1 .
+  \end{array}
+\]
+The last step keeps only weight one. At $v=L^{\circ 3}x$
+it asserts $A'(v)=o(v^{-2})$, contradicting
+Lemma~\ref{lem:est}. This example needs no stabilization.
+
+The quotient $D/P$ can have zero divisors. Take one argument $s\to\infty$
+with exact jets and let a bounded coordinate $w$ alternate
+between $0$ and $1/t$, where $t=A(s)\to\infty$.
+Then $w\to0$ and $(wt)(wt-1)\in P$ although neither factor
+belongs to $P$. At every fixed depth each has absolute value
+$1$ infinitely often.
 
 \subsection{Removing higher derivatives}
 
-We specialize Chernikov's Lie calculation~\cite{Chernikov} to a
+We specialize the Lie calculation of~\cite{Chernikov} to a
 single homogeneous invariant.
 
 \begin{lemma}[Invariants]\label{lem:inv}
@@ -1121,21 +1190,198 @@ $x_j^{-j}$. After rescaling by factorials this gives a nonzero
 element of $H$. There is no separation condition between indices
 when $m=1$.
 
-This bound can also be deduced from Boshernitzan's estimates
-\cite[(3.13)--(3.18) and p.~278]{Bos}. Put $f_0=T$ and
-$f_{i+1}=f_i'/f_i$. On a tail, each member of
-$f_0,\ldots,f_d,t$ tends to infinity faster than every power
-of the next. For the last comparison use $f_d(t)\ge T(t-d)/2$
-for $d\ge1$ and Corollary~\ref{cor:growth}. At $x=T(t)$
-the jet variables in $Q$ are rational functions of this list.
-The substitution is rationally invertible. Recover the derivatives
-of $T$ from those of $A$ by differentiating $A(T(t))=t$, then
-form the successive logarithmic derivatives. Thus the resulting
-rational function has nonzero numerator. In each of its numerator
-and denominator the lexicographically leading monomial dominates
-in the displayed order. Their ratio in absolute value is bounded
-below by some inverse power of $f_0=x$. Section~\ref{sub:sep}
-explains the extra problem for several independently varying arguments.
+It also follows from Boshernitzan's estimates
+\cite[(3.13)--(3.18) and p.~278]{Bos}. Indeed in the Laurent
+variables of the next subsection in decreasing order of growth,
+the lexicographically leading monomial dominates and its
+reciprocal grows at most polynomially in $x$. With several
+blocks the Abel values themselves can satisfy exact relations,
+as in the example following \eqref{eq:upper}.
+
+\subsection{A shorter proof and the required depths}\label{sub:finite}
+
+This proof starts from the stage ring defined in
+Section~\ref{sub:onestep}. It uses neither stabilization nor
+the Lie calculation. The idea is to read several growth rates
+out of each jet. In bounded coordinates each rate accounts
+for a fresh unit of codimension.
+
+\begin{proposition}[Finite depth]\label{prop:finite}
+At a fixed stage $(I,k)$ the bound $\htp H_{I,k}<p+|I|$
+of Proposition~\ref{prop:upper} still holds if we require
+eventual order and power gaps only at the depths
+\[
+   D_i=\begin{cases}
+      \{0,\ldots,d_i\},& k_i=0,\\
+      \{k_i,\ldots,k_i+d_i-1\},& k_i>0.
+   \end{cases}
+\]
+That is, compare $L^{\circ j}s_i$ and $L^{\circ j'}s_{i'}$ for
+$i\ne i'$, $j\in D_i$ and $j'\in D_{i'}$.
+\end{proposition}
+\begin{proof}
+Write $R=\mathcal R_{I,k}=\Oa[V_1,\ldots,V_n]$,
+$H=H_{I,k}$ and $M=\max_{i\in I}x_i$.
+We will produce $h=n-|I|+1$ different rates and prove
+$\htp H+h\le p+n$.
+
+\emph{Growth rates inside one block.}
+For $u$ large let $v=A(u)$,
+$u_j=T(v-j)=L^{\circ j}u$, $b_j=T'(v-j)$ and
+$\partial=d/dv$. Define
+\[
+               q_0=b_0,\qquad q_{j+1}=\partial q_j/q_j .
+\]
+For $f_0=T$ and $f_{j+1}=f_j'/f_j$ we have
+$q_j(v)=f_{j+1}(v+1)$ since $T'(v+1)/T(v+1)=T'(v)$.
+Boshernitzan proved $q_j\sim b_j$
+\cite[Proposition~3.12 and (3.13)]{Bos}. Here are the
+estimates, including control of errors in the input jets.
+
+By Lemma~\ref{lem:est}, $b_j=1/A'(u_j)$ satisfies
+$c u_j\le b_j\le C u_j^2$ on a tail, with $c,C>0$.
+Every fixed derivative in $v$ of $b_j$ or $1/b_j$ is bounded
+by a power of $u_j$. Indeed $\partial=b_j\,d/du_j$, so only
+powers of $A'$ occur in the denominators. Also
+\[
+        b_j=u_j b_{j+1},\qquad
+        \partial\log b_j=b_{j+1}+\partial\log b_{j+1}.
+\]
+Write $q_j=b_j+e_j$. We claim that $e_j$ and each of its
+fixed derivatives in $v$ are bounded by powers of $u_{j+1}$.
+Start with $e_0=0$. Since $1/b_j=e^{-u_{j+1}}/b_{j+1}$,
+the claim at $j$ bounds every fixed derivative of $e_j/b_j$
+by $e^{-u_{j+1}}$ times a power of $u_{j+1}$, by the product
+and chain rules. Thus $q_j\sim b_j$, is eventually positive, and
+\[
+       e_{j+1}=\partial\log b_{j+1}+
+                     \partial\log(1+e_j/b_j).
+\]
+The last term and all its fixed derivatives tend to zero.
+The first equals $b_{j+2}+\partial\log b_{j+2}$, giving the
+claimed bounds by powers of $u_{j+2}$.
+
+\emph{Changing variables.}
+Use formal Taylor coefficients $\alpha_r$ for $a_r(u)$.
+Starting with $q_0=1/\alpha_1$, perform the recursion
+with $\partial\alpha_r=(r+1)\alpha_{r+1}/\alpha_1$.
+Thus $q_0,\ldots,q_{d-1}$ are rational in
+$\alpha_1,\ldots,\alpha_d$ alone. For example,
+$q_1=-2\alpha_2/\alpha_1^2$. Conversely
+\[
+   \alpha_1=1/q_0,\qquad
+   \alpha_{r+1}=\alpha_1\,\partial\alpha_r/(r+1),\qquad
+   \partial q_j=q_jq_{j+1}.
+\]
+So $\alpha_r$ is a Laurent polynomial in $q_0,\ldots,q_{r-1}$.
+
+Insert the approximate jets \emph{after} forming these rational
+expressions. An $O(e^{-u})$ error in each
+entry changes each $q_j$ by $O(u^C e^{-u})$ for some $C$.
+Indeed the divisions use only $\alpha_1$ and previously
+formed $q_j$ or their powers. At the exact jet, all intermediate
+values and reciprocals of divisors are polynomially bounded in
+$u$. Induct over the finite arithmetic operations. Each
+perturbed divisor retains at least half its original absolute
+value on a tail. Subtracting the quotients therefore loses
+at most another power of $u$. No error term is differentiated.
+
+If $k_i>0$ take $\alpha_r=Y_{ir}$, the exact jet at $u=x_i$.
+If $k_i=0$ keep $X_i$ and put
+\[
+           \alpha=S^{-1}\big((X_i^rY_{ir})_{r=1}^{d_i}\big).
+\]
+By \eqref{eq:jet} and \eqref{eq:inter}, this is the jet at
+$u=Lx_i$ up to $O(1/x_i)=O(e^{-u})$. In each block replace
+the $d_i$ jets by $q_0,\ldots,q_{d_i-1}$ and retain $t_i$.
+
+The $n$ resulting variables are algebraically independent over
+$\Oa$, since they recover the original $n$ rationally over its
+fraction field. In fact all the old variables are Laurent
+polynomials in the new ones. In the second case above use
+$Y_{ir}=X_i^{-r}S_r(\alpha)$. Let $D$ be the polynomial ring
+over $\Oa$ in the \emph{reciprocals} of the $n$ new variables.
+Its Laurent ring $\Lambda$ is also a localization of $R$.
+Indeed in $R$ invert each $X_i$ present and each $t_i$,
+then $\alpha_1$ and the successive $q_j$ of each block.
+Inverting a fraction with denominator already invertible
+just inverts its numerator. We obtain exactly $\Lambda$
+without inverting arbitrary coefficient germs.
+
+\emph{Counting separated rates.}
+All new variables tend to infinity and grow at most polynomially
+at scale $M$. Hence evaluations in $D$ are bounded and those
+in $\Lambda$ grow at most polynomially at $M$.
+The ideal $H\Lambda$ is still negligible at $M$ and proper.
+The contraction $H\Lambda\cap D$ has height at least $\htp H$.
+Indeed localization preserves the heights of surviving primes
+of $R$, and the minimal primes over the contraction to $D$
+survive localization by saturation.
+
+Each new variable other than a $t_i$ lies between $cU$ and
+$CU^2$ for one of the numbers $U=L^{\circ j}s_i$, $j\in D_i$,
+with one variable per number. The required power gaps
+hold across indices by hypothesis and within each index
+since $(\log u)^N=o(u)$ for all fixed $N>0$. Take the
+eventually smallest such $U$ and include its block's $t_i$
+as one more variable. Since $t_i=A(U)+j=O(\log U)$,
+it is slower than all the others. This gives $h$ variables
+$Z_1,\ldots,Z_h$ with $Z_{j+1}^N=o(Z_j)$, in decreasing order.
+
+In $D$ let $J_j$ consist of the elements whose values are
+negligible at scale $Z_j$. Put $J_{h+1}$ equal to the set
+of elements whose values simply tend to zero. Boundedness
+of all evaluations in $D$ makes these proper ideals.
+We have $H\Lambda\cap D\subseteq J_1$. For $1\le j\le h$,
+writing $B_j=1/Z_j\in D$, we have
+\[
+        J_j\subseteq J_{j+1},\qquad
+        J_j=J_j:B_j^\infty,\qquad B_j\in J_{j+1}.
+\]
+Indeed a fixed power of $Z_j$ preserves negligibility at that
+scale, and $1/Z_j$ is negligible at the next scale, or tends
+to zero at the last step. Thus each prime over $J_{j+1}$
+contains some minimal prime over $J_j$. The inclusion is
+strict since the latter avoids $B_j$. Counting these increases gives
+\[
+    \htp H+h\le\htp J_1+h\le\htp J_{h+1}\le\dim D=p+n,
+\]
+as required.
+\end{proof}
+
+For the contradiction with Proposition~\ref{prop:lower}, take
+all $k_i=0$. In Lemma~\ref{lem:sep} one need order only
+finitely many pairs on a subsequence. Separation two logarithms
+deeper still gives their power gaps.
+
+\paragraph{The cutoff at depth zero is sharp.}
+Take $p=0$, two indices, $k_1=k_2=0$, $d_1=d_2=d$
+and exact jets. For $s_1\to\infty$ and
+$s_2=E^{\circ r}(s_1)$, $r\ge1$, the height is exactly
+\[
+                       \htp H=\max(1,d+2-r).
+\]
+Indeed the growth rates used above, apart from $t_1$, correspond
+to the integer intervals $[-d,0]$ and $[r-d,r]$ of iterates
+of $E$ applied to $s_1$, with negative integers denoting logarithms.
+Keep the full Laurent ring but omit one scale at each overlap.
+The height count gives $\htp H\le 1+\max(0,d+1-r)$.
+
+For the reverse inequality $t_2-t_1-r$ already gives height one.
+Adjoin $r-1$ symbols $P_j$ for $L^{\circ j}s_2$, $1\le j<r$.
+Put $P_0=X_2$ and invert $P_0,\ldots,P_{r-1}$. Start with
+$F_{r,a}=Y_{1a}$ and recursively put
+\[
+       F_{j,a}=P_j^{-a}S_a(F_{j+1,1},\ldots,F_{j+1,a})
+       \quad(0\le j<r,\ 1\le a\le d).
+\]
+By \eqref{eq:jet} the $d$ relations $Y_{2a}-F_{0,a}$ vanish.
+Together with $t_2-t_1-r$ they eliminate $d+1$ variables,
+giving a prime of height $d+1$. Contract out of the
+localization, then eliminate the $r-1$ added symbols.
+Height drops by at most $r-1$ and the resulting relations
+belong to $H$. For $r=d$ the \emph{only} failed comparison
+in the proposition is at depths $(0,d)$, yet $\htp H=2$.
 
 \clearpage
 \section{Construction of the holomorphic Abel map}\label{sec:integral}
@@ -1220,11 +1466,37 @@ the two omitted points, we show that each complex number has a unique
 representation $F(z)+k$ with $z\in\Omega$, $|z|<R$ and $k\in\Z$.
 
 \subsection{A kernel estimate}\label{sub:kernel}
-Define the holomorphic function
-$H(s)=e^s/(e^s-1)-1/s$ on $|\Im s|<2\pi$ with $H(0)=1/2$.
-For $u=u_t$, $w=u_y$ and $|y|<b$ put
+Let $\theta$ exchange the two edges by $\exp$ on the chord
+and the principal $\log$ on the arc. It reverses the contour
+orientation and fixes the vertices. The desired boundary
+difference $F(\theta(z))-F(z)$ is $1$ on the open chord and
+$-1$ on the open arc. This has the form of the inhomogeneous
+Carleman problem~\cite[(3.6)]{ZL}. Here the contour has two
+corners and the data jump at both.
+
+For the homogeneous condition with factor $1$,
+Carleman~\cite[p.~148]{Carleman} integrates the boundary
+values of the unknown function against the kernel
 \[
-   K(u,w)=-H(u-w)+\frac1{e^w-u}+\frac{e^u}{e^u-w},\qquad
+       C_\theta(z,w)=\frac1{z-w}
+                  -\frac{\theta'(z)}{\theta(z)-\theta(w)}.
+\]
+Our unknown is a Cauchy density. On the positively oriented
+contour it is $-g(t)$ on the chord and $g(t)$ on the arc.
+Writing both integrals upwards therefore gives a sum. Set
+$H(s)=e^s/(e^s-1)-1/s$, holomorphic on $|\Im s|<2\pi$ with
+$H(0)=1/2$. For distinct $u=u_t$, $w=u_y$ on the open chord,
+$\theta'(u)=e^u$ and $\theta'(e^u)=e^{-u}$ give
+\[
+    K(u,w)=C_\theta(u,w)+e^u C_\theta(e^u,w)
+          =-H(u-w)+\frac1{e^w-u}+\frac{e^u}{e^u-w}.
+\]
+The last expression extends to $|t|\le b$ for each $|y|<b$.
+On the diagonal it equals $-1/2+(1+e^w)/(e^w-w)$. The
+denominator has simple zeros at the vertices, where the numerator
+is nonzero. Thus even after the diagonal cancellation in
+$C_\theta(u,w)$ the kernel is unbounded. Put
+\[
    (\mathcal K g)(y)=\frac1{2\pi}\int_{-b}^b g(t)K(u_t,u_y)\,dt .
 \]
 We will show that $\mathcal P g(v_y)-\mathcal P g(u_y)=g(y)-(\mathcal K g)(y)$
@@ -1676,7 +1948,9 @@ identity.
 In this argument injectivity of the competing map was used
 only to obtain positivity of its imaginary part above the real
 axis. With the other conditions unchanged, this sign condition
-alone would have sufficed.
+alone suffices. Another sufficient replacement is
+$\Im G(z)\to+\infty$ as $z\to\zeta$ \emph{throughout} $\Omega$,
+by the minimum argument of Lemma~\ref{lem:sign}.
 
 Recall that $E^{\circ n}$ denotes $n$ iterations of $E(x)=e^x$.
 To extend the real restriction of $F$, propagate it from $[a,e^a]$
@@ -1688,7 +1962,127 @@ at all joins by Lemma~\ref{lem:edge} at $a$. The positive derivative
 from Lemma~\ref{lem:sign} stays positive under propagation.
 Now $A_K(1)=0$, and Lemma~\ref{lem:inverse} gives the range and
 the analytic inverse. This proves Theorem~\ref{thm:complex}
-up to the historical identification, to which we now turn.
+up to the historical identification in Section~\ref{sec:history}.
+
+\subsection{Can injectivity be tested on the chord?}\label{sub:chord}
+
+In \cite[p.~71]{TK}, Criterion~3 requires the imaginary part
+on the initial curve to increase strictly from $-\infty$ to
+$+\infty$. This gives Criterion~2 on a rectifiable curve,
+since the image is simple and disjoint from its translate by
+one. The further inference to injectivity on the whole
+region (Criterion~1) fails. The following counterexample
+uses the same exponential, chord and region as in \cite{TK}.
+This subsection is independent of the proof of the main theorems.
+
+\begin{proposition}\label{prop:chord}
+Fix $z_0$ in the interior of $\Omega$ with $\Im z_0>0$,
+and $\lambda\in\R$. There is a holomorphic $G$ on $\Omega$,
+real with $G'>0$ on $[a,R]$, satisfying $G(1)=0$ and
+$G(e^{u_t})=G(u_t)+1$, for which $t\mapsto\Im G(u_t)$
+is a strictly increasing bijection from $(-b,b)$ onto $\R$.
+Yet $G(z_0)=G(\bar z_0)=\lambda$.
+\end{proposition}
+
+\begin{proof}
+Add to $F$ a holomorphic function $h$ of $V=\exp(2\pi\ii F)$.
+The increment is unchanged. We need to prescribe values at
+two interior points, keep the derivative small on the real
+interval and control growth on the entire chord.
+
+\emph{Where to approximate.}
+By Proposition~\ref{prop:tile}, $V$ identifies precisely
+the paired edges and covers $X=\C\setminus\{0\}$.
+Parametrize $\Omega$ by $0\le r\le1$, $-b<t<b$, using
+\[
+     y=(1-r)t+rR\sin t,\qquad
+     x=a+r\big(\sqrt{R^2-y^2}-a\big).
+\]
+Given $x+\ii y$, the second formula determines $r$ and
+the first then determines $t$ continuously, since $b<\pi/2$
+and $R\sin b=b$. At $r=0,1$ the points are $u_t,e^{u_t}$.
+After identifying these sides, $V(x+\ii y)$ maps the cylinder
+homeomorphically onto $X$. Indeed the continuous bijection is
+proper by Proposition~\ref{prop:vertex}, since the approach
+to the vertices as $t\to\pm b$ is uniform in $r$.
+The circle $t=0$ maps to the unit circle. The image $\Gamma$
+of $r=0$ is a closed embedded real analytic curve. Write
+\[
+       w(s)=F(u_{b\tanh s}),\qquad v(s)=e^{2\pi\ii w(s)}
+       \quad(s\in\R).
+\]
+Then $v$ parametrizes $\Gamma$ with $v'\ne0$ by
+Proposition~\ref{prop:tile}. Reflection in the real axis
+induces $J(\xi)=1/\bar\xi$ on $X$ and takes $v(s)$ to $v(-s)$.
+
+\emph{What to approximate.}
+Since $\Im w'(0)=bF'(a)>0$, choose a smooth even
+$\rho:\R\to[0,1]$ zero near zero and equal to one outside a
+small interval on which $\Im w'>0$. Set
+\[
+  \eta(0)=0,\quad \eta'=(1-\rho)\Im w'+\rho,\qquad
+  q(v(s))=\ii\big(\eta(s)-\Im w(s)\big).
+\]
+Then $\eta'\ge c>0$ for some $c$, $\eta$ is odd and
+$q$ vanishes near $v(0)$. Put $p=V(z_0)$.
+Both $p,Jp$ lie off $\Gamma$ and off the unit circle.
+Take an annulus $E_\delta$ given by $|t|\le\delta$,
+so small that it misses both points and $q=0$ near
+$\Gamma\cap E_\delta$ on the curve. On
+$K=E_\delta\cup\{p,Jp\}$ prescribe zero on the annulus,
+$q(p)=\lambda-F(z_0)$ and $q(Jp)=\overline{q(p)}$.
+
+\emph{Approximation with interpolation.}
+We use $C^1$ Carleman approximation on the Stein manifold
+$X$ \cite[Theorem~3.1 (i), (i)$'$, (iv)]{MWO}.
+For the convexity hypotheses take compact subarcs exhausting
+$\Gamma$, and annuli $E_d$ with $d\uparrow b$ exhausting $X$.
+A subarc alone, or joined to an annulus, has no relatively
+compact complementary component in $X$. In the cylinder one
+can move off $r=0$ and escape to an end. Adding two isolated
+points leaves this possible. By Runge's theorem the compact
+sets in these exhaustions coincide with their holomorphic hulls.
+Thus $\Gamma$ and $K\cup\Gamma$ are holomorphically convex
+and $\Gamma$ has bounded exhaustion hulls. Indeed the hull
+of $E_d\cup\Gamma$ adds no points.
+
+The curve is totally real. Extend the data smoothly to $X$,
+locally constant near $K$ and with complex-linear differential
+on $\Gamma$. In the local holomorphic coordinate $s+\ii l$
+inverting the complexification of $v$, extend $g=q\circ v$
+by $g(s)+\ii l g'(s)$. A smooth partition of unity preserves
+the common first jets on the curve.
+
+Now take $h$ holomorphic on $X$, interpolating $q$ at $1,p,Jp$.
+Make $|h|$ uniformly small on $E_\delta$ and
+$|((h-q)\circ v)'|<c/2$ everywhere, using a derivative
+tolerance below $c/(2(1+|v'|))$ along $\Gamma$.
+Averaging $h(\xi)$ with $\overline{h(J\xi)}$ preserves the
+interpolation and smallness on $E_\delta$. Since
+$q(J\xi)=\overline{q(\xi)}$ and $Jv(s)=v(-s)$, the error
+$e=(h-q)\circ v$ becomes $(e(s)+\overline{e(-s)})/2$.
+Its derivative still has modulus less than $c/2$.
+By Cauchy's estimate we may ensure $|h'|<1/(4\pi)$
+on the unit circle in the interior of the annulus.
+
+Set $G=F+h(V)$. It is real on $[a,R]$, where
+$G'/F'=1+2\pi\ii Vh'(V)>1/2$. Interpolation gives the
+normalization and both prescribed values. On the chord
+the derivative in $s$ of the imaginary part exceeds $c/2$,
+so the imaginary part increases onto $\R$.
+\end{proof}
+
+In fact the entire map $H(w)=w+h(e^{2\pi\ii w})$ has
+$H(w+1)=H(w)+1$. Omitting a value would omit all its
+integer translates, impossible by Picard's little theorem.
+Since $G=H\circ F$, the integer translates of $G(\Omega)$
+still cover $\C$. The failed part of Criterion~1 is injectivity.
+
+On $\R$ we have $H(0)=0$ and $H'>1/2$.
+Thus $H\circ A_K$ has range $(-2,\infty)$ and gives the
+real continuation of $G$. Varying $\lambda$ gives distinct
+continuations by the identity theorem. Their inverses qualify
+for Theorem~\ref{thm:preservation} individually.
 
 \section{Identification with Kneser's construction}\label{sec:history}
 
@@ -1737,6 +2131,16 @@ and $n\ge0$, the inverse branches used below are fixed by
 \[
          P(\chi(z)/\zeta^n)=P(\chi(L^{\circ n}z))=L^{\circ n}z .
 \]
+
+The branch in this assertion matters. For $z,e^z\in\HH$,
+the identity $\chi(e^z)=\zeta\chi(z)$ holds exactly when
+$L(e^z)=z$, by injectivity and the equation for $L$. Thus
+it holds for $0<\Im z<\pi$. The sentence before Satz~6
+\cite[pp.~61--62, (11)--(12)]{Kneser} would be false if
+read as imposing (12) whenever both points lie in $\HH$.
+Take $z=\zeta+2\pi\ii$. Then $e^z=\zeta$, so the left
+side vanishes and the right side does not. Satz~6 itself
+uses (11), the equation for $L$.
 
 On the interior of $\Omega^+$ choose the branch
 $\psi=\log\chi$ for which $\psi(z)-\log(z-\zeta)\to0$ at $\zeta$,
@@ -1855,15 +2259,19 @@ the same for the real sides of every cell. This proves
 outside the union.
 
 We take the open domain of uniformization in Kneser's construction
-to be the interior in \eqref{eq:interior}. His map is a conformal bijection
-$\rho\colon U\to\HH$ scaled so $\rho(w+\zeta)=\rho(w)+1$
-\cite[p.~65]{Kneser}. Existence also follows here from
-$B^{-1}$. The automorphism
-$\rho\circ B$ of $\HH$ commutes with translation by $1$.
-It fixes $\infty$, the unique fixed point of that translation
-on the extended real axis. As a real M\"obius transformation
-fixing $\infty$ and commuting with translation by $1$, it is
-itself a real translation. Thus Kneser's composite
+to be the interior in \eqref{eq:interior}. Start with any
+conformal bijection $\rho_0:U\to\HH$, for example $B^{-1}$.
+Then $M=\rho_0\circ B$ is a real M\"obius automorphism of
+$\HH$. In the $\rho_0$ coordinate translation by $\zeta$
+acts as $M\circ(z\mapsto z+1)\circ M^{-1}$. It is parabolic
+with unique fixed point $M(\infty)$ on the extended real
+axis. Changing the half-plane coordinate to move this point
+to $\infty$ makes the new $M$ affine, $z\mapsto\alpha z+\beta$
+with $\alpha>0$. This proves the sign of the increment.
+Scaling by $1/\alpha$ gives Kneser's normalization
+$\rho(w+\zeta)=\rho(w)+1$ \cite[p.~65]{Kneser}.
+For every such $\rho$, the map $\rho\circ B$ is therefore
+a real translation. Thus Kneser's composite
 $\Psi=\rho\circ\psi$ agrees with $F+d$ on $\Omega^+$ for a real
 $d$.
 
@@ -1872,14 +2280,28 @@ an upper point $w$ with $\Re w<a$ has $Ew\in\Omega^+$, since
 $|Ew|<R$ and $Ew$ is close to $R$. Near $R$ an upper point
 with $|w|>R$ has $Lw\in\Omega^+$, since $\Re Lw>a$ and $Lw$
 is close to $a$. Thus the adjacent cells supply the missing
-parts of the half-disks. For $z\in\Omega^+$ their branches are
+parts of the half-disks. Extend $\psi$ to $L(\Omega^+)$ and
+$E(\Omega^+)$ by setting for $z\in\Omega^+$
 \[
                   \psi(Lz)=\psi(z)-\zeta,\qquad
                   \psi(Ez)=\psi(z)+\zeta.
 \]
-Indeed $L(Ez)=z$ on $\Omega^+$ and the branches match as germs
-at the edges by \eqref{eq:histedge}. The composite at $Lz$ and
-$Ez$ thus equals $F(z)+d-1$ and $F(z)+d+1$, respectively.
+The two sets are disjoint since $\Re Lz\le a$ and
+$\Re Ez>R\cos b=a$. They meet $\Omega^+$ only on the chord
+and arc, respectively. Since $L(Ez)=z$, both formulas give
+logarithms of $\chi$ by its functional equation. They agree
+as germs with the central branch at the edges by \eqref{eq:histedge}
+and the identity theorem. Both also have Kneser's
+normalization (15) at $\zeta$. The arguments of $z-\zeta$ lie
+in $[-\pi/2,0]$. Applying $L$ or $E$ rotates these displacements
+by $-b+o(1)$ or $b+o(1)$, respectively, since the derivatives
+at $\zeta$ are $1/\zeta$ and $\zeta$. As $b<\pi/2$, neither
+rotation crosses the principal logarithm's cut. Hence the
+principal logs of the displacements change by $-\zeta+o(1)$
+and $\zeta+o(1)$, respectively.
+
+The composite at $Lz$ and $Ez$ equals $F(z)+d-1$ and
+$F(z)+d+1$, respectively.
 These formulas match the germs of $F+d$ at $a$ and $R$ by
 Lemma~\ref{lem:edge}. Reflection gives the extension $F+d$
 on $\Omega$. The same agreement propagates by the Abel
@@ -1902,7 +2324,8 @@ See also \cite[Section 2]{Padgett} for the inverse convention.
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 By Theorem~\ref{thm:complex} and \eqref{eq:shift},
 $T_K$ satisfies Theorem~\ref{thm:preservation}. Alternatively
-Kneser's Satz 9 alone supplies the analytic real coordinate,
+Satz~9 with Kneser's preceding left-limit normalization
+supplies the analytic real coordinate,
 positive derivative, range and recurrence used by
 Lemma~\ref{lem:inverse}, so the preservation theorem applies
 directly to the inverse in \eqref{eq:shift}.
@@ -2014,9 +2437,22 @@ printed text still requires reading that text.
 The separate \code{KneserScope.simultaneous} proves the
 two-graph obstruction in Remark~\ref{rem:phase} in any
 first-order structure on $\R$ satisfying the unary conclusion
-above. The endpoint and derivative counterexamples and the
-one-variable consequence of Proposition~\ref{prop:upper} are
-arguments on paper.
+above. In the same file \code{forward\_iff\_strip} and
+\code{forward\_fails\_at\_translate} take the logarithm
+equation and injectivity on $\HH$ proved in the comparison.
+They check the precise strip and the failure of the forward
+equation off it. The endpoint and derivative counterexamples,
+the one-variable consequence of Proposition~\ref{prop:upper}
+and the chord counterexample (Proposition~\ref{prop:chord})
+are arguments on paper.
+
+In \code{checks/Simultaneous/Height.lean} the theorem
+\code{localized\_scales\_height} checks the last height count in
+Section~\ref{sub:finite}. Its inputs include the two localizations,
+bounded evaluations in the second ring, negligibility of the
+transported ideal at the fastest scale, the gaps, reciprocal
+identities and an ambient dimension bound. The Laurent substitutions,
+jet estimates and optimality example there are on paper.
 
 \subsection{Differences between the proofs}
 
@@ -2109,17 +2545,17 @@ The SHA-256 digest of \code{sources.json} is
 \end{center}
 
 That digest and the 49-target check exclude the GitHub additions.
-To check the comparison and the two-graph obstruction, use the
-root Lake project and run from the repository root
+To check the comparison, the two-graph obstruction and
+the strip restriction, use Python 3.11 or later and run
+from the repository root
 \begingroup\small
 \begin{verbatim}
   python scripts/check_extensions.py kneser --replay
-  lake env lean papers/kneser/checks/Simultaneous.lean
+  python scripts/check_extensions.py review-kneser --replay
 \end{verbatim}
 \endgroup
-The first command requires Python 3.11 or later. It audits and
-replays the comparison export. The second checks the short proof
-and prints its axioms.
+The commands audit the dependencies and replay the comparison
+and the four shorter proofs in separate exports.
 
 \paragraph{Acknowledgment of AI assistance.}
 OpenAI Codex was used in developing the arguments, adapting
@@ -2128,8 +2564,9 @@ reviewing successive drafts. The reviews were performed in
 separate AI sessions. The source package retains the attribution
 and license for the work adapted from \cite{Chernikov}.
 
+\clearpage
 \begin{thebibliography}{99}
-\small
+\interlinepenalty=10000
 \bibitem{Ambrozy}
 Z.\ Ambro\.zy,
 \href{https://doi.org/10.4064/ba61-1-1}{A note on a theorem of Lion}.
@@ -2148,6 +2585,13 @@ M.\ Boshernitzan,
 of transexponential functions}. \emph{Aequationes Math.} \textbf{30}
 (1986), 258--280.
 
+\bibitem{Carleman}
+T.\ Carleman,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1932.1/ICM1932.1.ocr.pdf\#page=156}{Sur
+la th\'eorie des \'equations int\'egrales et ses applications}.
+\emph{Verhandlungen des Internationalen Mathematiker-Kongresses
+Z\"urich 1932}, vol.~I, 138--151.
+
 \bibitem{Charbonnel}
 J.-Y.\ Charbonnel,
 \href{https://doi.org/10.5802/aif.1270}{Sur certains sous-ensembles
@@ -2155,10 +2599,11 @@ de l'espace euclidien}. \emph{Ann.\ Inst.\ Fourier} \textbf{41}
 (1991), 679--717.
 
 \bibitem{Chernikov}
-A.\ Chernikov,
+A.\ Chernikov, E.\ Kaplan and A.\ Padgett,
 \href{https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6}{A transexponential o-minimal structure}.
-Lean 4 source and proof documentation, revision \texttt{acf1a5a}
-(2026).
+Lean 4 source and proof documentation, revision \texttt{acf1a5a}.
+\href{https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md}{Authorship
+statement}, revision \texttt{8edcec8} (2026).
 
 \bibitem{DMM}
 L.\ van den Dries, A.\ Macintyre and D.\ Marker,
@@ -2174,7 +2619,7 @@ o-minimal structures. \emph{Duke Math.\ J.} \textbf{84}
 \bibitem{Fu}
 Y.\ Fu, Towards trans-exponential o-minimal expansion of
 $(\R,+,\cdot,0,1,<)$.
-\href{https://arxiv.org/abs/2604.03477v2}{arXiv:2604.03477v2} (2026).
+Preprint, \href{https://arxiv.org/abs/2604.03477v2}{arXiv:2604.03477v2} (2026).
 
 \bibitem{KM}
 M.\ Karpinski and A.\ Macintyre,
@@ -2199,6 +2644,10 @@ D.\ Kouznetsov,
 \href{https://doi.org/10.1090/S0025-5718-09-02188-7}{Solution of
 $F(z+1)=\exp(F(z))$ in complex $z$-plane}.
 \emph{Math.\ Comp.} \textbf{78} (2009), 1647--1670.
+
+\bibitem{KK}
+L.\ S.\ Krapp and S.\ Kuhlmann, Ordered transexponential fields.
+\href{https://arxiv.org/abs/2305.04607v2}{arXiv:2305.04607v2} (2023).
 
 \bibitem{Lion}
 J.-M.\ Lion, Finitude simple et structures o-minimales.
@@ -2227,6 +2676,13 @@ solutions of systems of transexponential-polynomial equations}.
 Models and Sets Seminar, Leeds, May 24, 2023. Abstract of joint work
 with V.\ Bagayoko and E.\ Kaplan.
 
+\bibitem{MWO}
+P.~E.\ Manne, E.~F.\ Wold and N.\ {\O}vrelid,
+\href{https://doi.org/10.1007/s00208-010-0605-4}{Holomorphic
+convexity and Carleman approximation by entire functions
+on Stein manifolds}. \emph{Math.\ Ann.} \textbf{351}
+(2011), 571--585.
+
 \bibitem{PC}
 W.\ Paulsen and S.\ Cowgill,
 \href{https://doi.org/10.1007/s10444-017-9524-1}{Solving
@@ -2253,5 +2709,12 @@ holomorphic Abel functions at a complex fixed point pair}.
 \bibitem{Wilkie}
 A.\ J.\ Wilkie, A theorem of the complement and some new o-minimal
 structures. \emph{Selecta Math.\ (N.S.)} \textbf{5} (1999), 397--421.
+
+\bibitem{ZL}
+E.\ I.\ Zverovich and G.\ S.\ Litvinchuk,
+\href{https://doi.org/10.1070/RM1968v023n03ABEH003774}{Boundary-value
+problems with a shift for analytic functions and singular functional
+equations}. \emph{Russian Math.\ Surveys} \textbf{23}, no.~3
+(1968), 67--124.
 \end{thebibliography}
 \end{document}

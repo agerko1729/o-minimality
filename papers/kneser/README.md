@@ -6,8 +6,9 @@
 
 ## What is proved where
 
-* **Preservation.** Sections 2–6 work with any one solution of $T(0)=1$ and $T(t+1)=e^{T(t)}$ on $t>-2$ that is analytic with positive derivative near $[0,1]$. These sections and [Kneser's Satz 9](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=12) give the shortest route to the title theorem. Remark 2.3 gives examples showing why the two-sided endpoint germs and freedom from critical points matter.
-* **Existence and uniqueness.** Sections 7–8 construct a holomorphic Abel map on the region between the vertical chord and its exponential image. The two fixed points are omitted. The normalized map is unique among holomorphic injections that are real on the real segment and satisfy the edge equation.
+* **Preservation.** Sections 2–6 work with any one solution of $T(0)=1$ and $T(t+1)=e^{T(t)}$ on $t>-2$ that is analytic with positive derivative near $[0,1]$. These sections and [Kneser's Satz 9 with its preceding normalization](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=12) give the shortest route to the title theorem. Remark 2.3 gives examples showing why the two-sided endpoint germs and freedom from critical points matter.
+* **Choosing a proof of the height bound.** For a shorter route go from the definitions through (6.1) to §6.5. Boshernitzan's logarithmic derivatives give a finite list of growth rates. The cutoff at depth zero is sharp. A [new Lean proof](checks/Simultaneous/Height.lean) checks the height count given the scales and the common localization. The change of variables and jet estimates are on paper. Sections 6.1–6.4 give the descent argument closer to that in the original Lean proof.
+* **Existence and uniqueness.** Sections 7–8 construct a holomorphic Abel map on the region between the vertical chord and its exponential image. The two fixed points are omitted. The normalized map is unique among holomorphic injections that are real on the real segment and satisfy the edge equation. Section 8.5 tests [the proposed conditions on the chord](https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf#page=7). Even with a positive derivative on the real interval, these conditions allow an arbitrary repeated real value at an interior point and its conjugate. This counterexample is outside Lean.
 * **Historical identity.** Section 9 and the [separate Lean comparison](formal/README.md) identify the normalized construction with the geometric solution. In Kneser's normalization $\Psi(1)=2$ and $T_K(t)=\Psi^{-1}(t+2)$. The correspondence between the [specifications in Lean](formal/KneserHistoryQuestion.lean) and the [printed German source](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=8) is an interpretive step.
 * **Lean.** [KneserChallenge.verified](lean/CrossCheck/ChallengeProof.lean) proves the [separately defined statement](lean/CrossCheck/Challenge.lean) with no external mathematical hypotheses. It uses [Short.Kneser.realization](lean/Short.lean). Lean proves existence and uniqueness for the geometric specification and covers both the partial graph and the total function set to zero off its domain. Section 10 details the differences from the paper.
 
@@ -40,22 +41,22 @@ The cross-check recompiles the statement modules in isolation, exports the proof
 
 [Original verification](checks/checked.json) · [Negative controls](checks/controls.json) · [Fourth-round checks](checks/round4.json)
 
-The additional comparison and simultaneous-expansion results are separate
+The comparison, the obstruction to adjoining two solutions, the logarithm branch tests and the finite height count are separate
 from that release and its 49 checked targets. From the **repository root**,
 with the root project's dependencies and Python 3.11 or later, run
 
 ~~~sh
 python scripts/check_extensions.py kneser --replay
-lake env lean papers/kneser/checks/Simultaneous.lean
+python scripts/check_extensions.py review-kneser --replay
 ~~~
 
 The first command replays the comparison with the default kernel. The
-second checks `KneserScope.simultaneous` and prints its axioms.
+second replays the [seven additional targets](checks/targets.txt). For the branch tests, compare the hypotheses with [`Linearizes`](formal/KneserHistoryQuestion.lean) and the [proof of injectivity](formal/KneserKoenigs.lean).
 
 To compile the article, run `pdflatex -no-shell-escape -halt-on-error paper.tex` three times in this directory. No Lean build is needed to read or compile the paper. The [arXiv source ZIP](arxiv-source.zip) contains the current TeX as `main.tex` and the original proof sources in `anc/`. The two additional checks above are in this repository. The document hashes in `checks/round4.json` describe the [earlier edition](https://github.com/agerko1729/o-minimality/tree/3878f8f751fd40c8de61688815cfa2493b5ce8af/papers/kneser).
 
 ## Sources and status
 
-The model-theoretic proof adapts [Artem Chernikov's proof and Lean formalization](https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6) for $x\mapsto e^x-1$. The [source inventory](lean/UPSTREAM.md) lists the modified files. The Lean project carries the [Apache 2.0 license](lean/LICENSE). The software licenses do not apply to the paper.
+The model-theoretic proof adapts the argument of **Artem Chernikov, Elliot Kaplan and Adele Padgett** for $x\mapsto e^x-1$. The [public Lean revision used here](https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6) credited Chernikov alone. The [December 19, 2026 authorship statement](https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md) names all three authors and describes the underlying manuscript as private. The comparison is with the public code. The [release inventory](lean/UPSTREAM.md) lists the modified files and retains the earlier attribution. The Lean project carries the [Apache 2.0 license](lean/LICENSE). The software licenses do not apply to the paper.
 
 This is an unsigned research preprint. OpenAI Codex assisted with the mathematics, formalization, writing and [review](REVIEW.md). There has been no independent human refereeing.

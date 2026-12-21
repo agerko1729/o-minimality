@@ -1,2 +1,7 @@
 KneserScope.agree_of_finiteUnion
 KneserScope.simultaneous
+KneserScope.forward_iff_strip
+KneserScope.forward_fails_at_translate
+KneserScope.saturated_height
+KneserScope.BoundedEval.scales_height
+KneserScope.BoundedEval.localized_scales_height

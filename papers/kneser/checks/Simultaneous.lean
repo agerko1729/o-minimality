@@ -1,5 +1,7 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.ModelTheory.Definability
+import Simultaneous.Height
 
 /-!
 # Why the preservation theorem names only one tetration
@@ -94,5 +96,56 @@ theorem simultaneous (L : FirstOrder.Language) [L.Structure ℝ]
     exact ⟨ht, h₁.trans h₂.symm⟩
 
 #print axioms simultaneous
+
+/-!
+## The principal branch in Kneser's construction
+
+Kneser (1950, pp. 61–62) writes the backward equation (11) and forward
+equation (12). The two inputs below are the backward equation and
+injectivity on the open upper half-plane. They are supplied by
+`Linearizes.equation` and `Linearizes.injective` in the historical
+comparison. This check imports only Mathlib.
+-/
+
+open Complex
+
+/-- For an upper point whose exponential is also upper, the forward
+equation holds exactly in the first strip. -/
+theorem forward_iff_strip {ζ z : ℂ} {χ : ℂ → ℂ} (hζ : ζ ≠ 0)
+    (hl : ∀ w : ℂ, 0 < w.im → ζ * χ (log w) = χ w)
+    (hi : InjOn χ {w | 0 < w.im}) (hz : 0 < z.im) (he : 0 < (exp z).im) :
+    χ (exp z) = ζ * χ z ↔ z.im < Real.pi := by
+  have hu : 0 < (log (exp z)).im := by
+    rw [log_im]
+    exact lt_of_le_of_ne (arg_nonneg_iff.mpr he.le)
+      (fun h => he.ne' (arg_eq_zero_iff.mp h.symm).2)
+  constructor
+  · intro h
+    have hlog : log (exp z) = z :=
+      hi hu hz (mul_left_cancel₀ hζ ((hl _ he).trans h))
+    rw [← hlog, log_im]
+    exact arg_lt_pi_iff.mpr (Or.inr he.ne')
+  · intro h
+    rw [← hl _ he, log_exp ((neg_neg_of_pos Real.pi_pos).trans hz) h.le]
+
+/-- Adding a full period to an upper fixed point keeps both points upper
+and violates (12). -/
+theorem forward_fails_at_translate {ζ : ℂ} {χ : ℂ → ℂ}
+    (hf : exp ζ = ζ) (hu : 0 < ζ.im)
+    (hl : ∀ w : ℂ, 0 < w.im → ζ * χ (log w) = χ w)
+    (hi : InjOn χ {w | 0 < w.im}) :
+    let z := ζ + 2 * Real.pi * I
+    0 < z.im ∧ exp z = ζ ∧ χ (exp z) ≠ ζ * χ z := by
+  let z := ζ + 2 * Real.pi * I
+  have he : exp z = ζ := (exp_periodic ζ).trans hf
+  have hb : Real.pi < z.im := by
+    simp [z, mul_im, mul_re]
+    linarith [Real.pi_pos]
+  have hz := Real.pi_pos.trans hb
+  have hζ : ζ ≠ 0 := hf ▸ exp_ne_zero ζ
+  exact ⟨hz, he, fun h => hb.not_gt ((forward_iff_strip hζ hl hi hz (he.symm ▸ hu)).mp h)⟩
+
+#print axioms forward_iff_strip
+#print axioms forward_fails_at_translate
 
 end KneserScope
