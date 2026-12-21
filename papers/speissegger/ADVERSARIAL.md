@@ -17,6 +17,24 @@ I would have sent the [first revision](https://github.com/agerko1729/o-minimalit
 
 The revised text also distinguishes [Dolich and Speissegger's progression maps](https://arxiv.org/pdf/math/0603052#page=20) from the later sphere convention. It cites the journal versions of [Rolin, Servi and Speissegger](https://doi.org/10.4153/S0008414X23000111) and [Conradi, Driemel and Kolbe](https://doi.org/10.1016/j.comgeo.2025.102194). [Seo's seminar abstract](https://math.mcmaster.ca/events/model-theory-seminar-ilgwon-seo/) announces a result for the subclass GQ. It does not state o-minimality for the entire class GA.
 
+### Would one jointly smooth family suffice in Proposition 10.2?
+
+No. Here are details of the [example on p. 37](speissegger-arxiv.pdf#page=37). Write $m=n^2$ and $Q=T_m/n$ for $n\ge2$. In the new coordinates $(x,Y)$ put $y=Y-Q(x)$. Then
+
+$$
+\dot Y=(1-x^2-y^2)(y+xQ'(x))+x-yQ'(x).
+$$
+
+If $c$ is the leading coefficient of $Q$, the coefficient of $x^{3m}$ in $\dot Y$ is $(1-m)c^3\ne0$. Both components have degree at most $3m$. The circle moves by at most $1/n$, yet on its upper half the added ordinate alternates between $1/n$ and $-1/n$ at the $m+1$ angles $k\pi/m$. The original ordinate has total variation two. Subtracting two from $2m/n$ gives the claimed length bound.
+
+On the sphere rescale each lifted field by a positive constant so the resulting field $V_n$ has $C^n$ norm at most $2^{-n^2}$. Choose a smooth bump $b$ supported on $[-1,1]$ with $b(0)=1$. For $a\in[0,1]$ take
+
+$$
+V(a,z)=\sum_{n\ge2} b\big(2^{n+2}(a-2^{-n})\big)V_n(z).
+$$
+
+The supports in $a$ are disjoint. For any fixed spatial derivative order $j$ and parameter derivative order $k$, the terms with $n\ge j$ are bounded in those derivatives by $\|b^{(k)}\|_\infty 2^{(n+2)k-n^2}$. This is summable, so the family is jointly smooth, even at zero. Each field is analytic in the sphere variable. At $a=2^{-n}$ it still has the specified cycle. The family cannot be globally subanalytic, since the parameters giving a nonzero field have infinitely many components. This example concerns lengths. It is consistent with a uniform bound on the **number** of cycles. The extension to a smooth family is a written argument outside Lean.
+
 ## Theorem A(i) — three objects that must be distinguished
 
 1. **The geometric relation.** In the [first lecture](https://math.mcmaster.ca/~speisseg/blog/?p=14251) progression follows the leaf in the incident cell and seeks another regular frontier point. A chart pole can be a regular point of the sphere. Confusing it with the default symbol loses genuine passages. A leaf whose two ends coincide has no *other* end. Section 6.3 now proves uniqueness of the outgoing and incoming cells inside the proof and deals explicitly with coincident ends.
