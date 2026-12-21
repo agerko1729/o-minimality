@@ -1,12 +1,14 @@
 """Regression tests for the supplementary proof replay driver."""
-from contextlib import redirect_stdout
+from contextlib import chdir, redirect_stdout
 import io
 import json
 from pathlib import Path
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from scripts import check_extensions as checks
 
@@ -120,6 +122,40 @@ class ReplayTests(unittest.TestCase):
         self.export.write_bytes(self.header + self.body + b' { "axiom" : {"name":1}}\n')
         with self.assertRaisesRegex(SystemExit, "Unexpected exported axiom"):
             checks.check_export(self.export, ["example"])
+
+    def test_review_configs(self):
+        # Building a review module must leave the old configs and manifests alone.
+        self.assertTrue(checks.REVIEW_ENTRIES.keys().isdisjoint(checks.ENTRIES))
+        with chdir(checks.ROOT):
+            for group, entry in checks.REVIEW_ENTRIES.items():
+                with self.subTest(group=group):
+                    lake, src, targets = checks.setup(group)
+                    cfg = Path(lake[-1])
+                    self.assertEqual(cfg, self.root / (group + ".toml"))
+                    libs = tomllib.loads(cfg.read_text(encoding="utf-8"))["lean_lib"]
+                    self.assertEqual(libs[-1]["roots"], [entry])
+                    self.assertEqual(libs[-1]["srcDir"], src.as_posix())
+                    self.assertTrue(libs[-1]["leanOptions"]["warningAsError"])
+                    self.assertTrue((src / (entry + ".lean")).is_file())
+                    self.assertTrue(checks.read_targets(targets))
+                    self.assertEqual(sum(lib["name"] == "Supplement" for lib in libs),
+                                     int(group == "review-sharp-periods"))
+
+    def test_speissegger_submission(self):
+        root = checks.ROOT / "papers" / "speissegger"
+        files = [root / "main.tex", *(root / "anc").glob("*.lean"),
+                 *(root / "anc").glob("*.py"), root / "anc" / "README.txt",
+                 root / "anc" / "lean-sources.json"]
+        self.assertEqual(checks.export_digest(files[-1]), checks.SPEISSEGGER_SHA)
+        with ZipFile(root / "speissegger-arxiv.zip") as archive:
+            self.assertCountEqual(archive.namelist(), [p.relative_to(root).as_posix() for p in files])
+            for p in files:
+                with self.subTest(file=p.name):
+                    self.assertEqual(archive.read(p.relative_to(root).as_posix()), p.read_bytes())
+        tex = (root / "main.tex").read_text(encoding="utf-8")
+        abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
+        meta = (root / "metadata.txt").read_text(encoding="utf-8")
+        self.assertEqual(" ".join(abstract.split()), meta.split("Abstract\n")[1].split("\n\n")[0])
 
 
 if __name__ == "__main__":
