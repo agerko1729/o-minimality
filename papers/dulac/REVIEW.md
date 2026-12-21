@@ -41,6 +41,14 @@ Fixing the outlet alone does not suffice for first hits. For the fixed expanding
 
 There is a trap even with two fixed points. In the [quintic example](checks/DisconnectedReturn/Marks.lean) at the end of §7 the angular velocities on the inner and outer parts cancel. The unmarked return agrees with one constant ordered pair for all positive parameters. Membership of a single intermediate point detects the parameters $1/(2\pi n)$, $n\ge1$. Merely checking unrestricted endpoint graphs would miss this failure. Deleting the point from the allowed set recovers it. The [converse argument](checks/DisconnectedReturn/Interiors.lean) quantifies the deleted point as an extra parameter.
 
+**Can we check every fixed puncture separately?** The dilated example in §7 tests precisely this quantifier. For $0<\lambda\le1$ the target is $\{(\lambda,0),(2\lambda,0)\}$. In physical coordinates put $s=x^2+y^2$. The field is
+
+$$
+ \lambda^5(x,y)+s(2s-5\lambda^2)(-y,x).
+$$
+
+Dividing space by $\lambda$ and multiplying elapsed time by $\lambda^4$ recovers the original trajectories. The origin is never on the trace. Any other fixed point $Z$ is missed for $\lambda<|Z|/2$. For $\lambda\ge|Z|/2$ the absolute lifted angle is at most $9/(4|Z|)$. Restricted trigonometric functions therefore define the puncture test separately for each $Z$. The joint test fails already along the semialgebraic choice $Z=(\sqrt2\lambda,0)$. This variant is outside Lean. It also gives a family with bounded polynomial coefficients and bounded traces.
+
 ## Checks on the proof
 
 - **Isolated zeros and projections (§2).** Counting regular zeros would not by itself justify an o-minimal expansion. Check the intervening bound on connected components of fibres, total smooth pullbacks on the enlarged domain and [Wilkie’s quantifier-free criterion, p. 634](https://ems.press/content/book-chapter-files/27125?nt=1). A zero extension of an arbitrary restricted function need not be smooth at the edge. The proof names smooth functions first and recovers the restricted graphs by domain tests. The [Hilbert16 passage input](https://github.com/agerko1729/hilbert-16-uniform/tree/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2) gives both endpoint orders with a fixed tuple of auxiliary parameters on a region. The final cycle theorem is unnecessary.
