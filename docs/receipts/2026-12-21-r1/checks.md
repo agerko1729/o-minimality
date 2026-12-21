@@ -2,6 +2,9 @@
 
 [Manuscripts and review files](../../review-files.sha256) · [Expected Lean export hashes](exports.sha256) · [Claim guide](../../Claims.md) · [Review response](../../ReviewResponse.md)
 
+The [fixed edition](https://github.com/agerko1729/o-minimality/tree/97f7536c49d733b0a0ca1de7361f037f20c716ff)
+contains the five PDFs and full sources as checked.
+
 ## New Lean proof
 
 The [two targets](../../../papers/sharp-periods/examples/targets.txt) in
