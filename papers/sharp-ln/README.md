@@ -2,16 +2,31 @@
 
 [Read the manuscript (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Adversarial review](REVIEW.md) · [Example checks](checks/)
 
-This AI-assisted research draft, dated 18 December 2026, has received no independent peer review. No human byline has been assigned.
+This AI-assisted research draft was revised on 21 December 2026. It has received no independent peer review. No human byline has been assigned.
 
-**Lean proves both main theorems.** Start with the
+**Lean proves both main conclusions on the readings specified in §12.** Start with the
 [Theorem 1.1 statement](../../SharpPfaffian/Pfaffian/Original.lean)
 and [proof guide](../../docs/SharpPfaffian.md) for analytic Pfaffian
-chains on open LN cells. The same result holds for any choice of
+chains on open real cells with LN-definable analytic walls. The same result holds for any choice of
 supported graphs on open definable domains. The proof separates
 sharpness of the structure from the common comparison needed to charge
 a chosen family by its original formats. The [SharpLN library](../../docs/SharpLN.md)
-proves Theorem 1.2 and Corollary 1.3.
+proves Theorem 1.2 and Corollary 1.3. Several proofs use different
+methods from the text. For other bases, the formal relative theorem
+requires an effective cell bound and trivial degree zero. The LN
+base meets these requirements.
+
+The [standalone proof for Proposition 11.1](checks/MixedRows.lean)
+allows arbitrary partial prefix rules and locally triangular analytic
+rules **in different rows of the same chain**. The earlier family
+result made this choice for each whole chain. After building
+`SharpPfaffian`, run the following command from the repository root.
+
+```sh
+lake env lean -DwarningAsError=true papers/sharp-ln/checks/MixedRows.lean
+```
+
+This check is separate from the archived kernel exports.
 
 ## Scalar equations in Lean
 
@@ -44,7 +59,7 @@ continuation. See the [build and replay guide](../../docs/Extensions.md).
 
 ## What to read
 
-- **Unrestricted exponentiation.** Theorem 1.2 gives the proposed effective sharp filtration of $\mathbb R_{\mathrm{LN},\exp}$ and sharp cell decomposition. Corollary 1.3 spells out the costs of quantified formulas. The component bound is $(D+2)^{E(F)}$, with $E$ primitive recursive. LN graphs enter at degree one with format controlled by Binyamini’s original LN data and arity. There is no dependence on annular modulus or on the Pfaffian conventions in (147)–(148).
+- **Unrestricted exponentiation.** Theorem 1.2 gives an effective sharp filtration of $\mathbb R_{\mathrm{LN},\exp}$ and sharp cell decomposition. Corollary 1.3 spells out the costs of quantified formulas. The component bound is $(D+2)^{E(F)}$, with $E$ primitive recursive. LN graphs enter at degree one with format controlled by Binyamini’s original LN data and arity. There is no dependence on annular modulus or on the Pfaffian conventions in (147)–(148).
 - **Pfaffian extension.** Theorem 1.1 addresses [Binyamini’s Conjecture 4](https://arxiv.org/pdf/2405.16963v1#page=8) for analytic chains with base-definable rules on the indicated prefixes and a base-definable output. The theorem distinguishes existence of a sharp filtration from assigning original presentation costs. Sections 11.1–11.3 explain the missing permutations in (7), the unspecified domain in (147), and a second route using analytic continuation. Sections 11.5–11.6 show why some weaker readings fail.
 - **Prior work.** Section 1.4 identifies earlier effective zero and component bounds, the proposed reduction to the LN base, and known sharp results for unrestricted exponentiation. Page 2 links to the main steps of the argument.
 

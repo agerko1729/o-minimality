@@ -61,7 +61,7 @@ The [clipping reduction](../SharpLN/SmoothBuildFibers.lean) combines these bound
 
 [`ordinary_of_fibers`](../SharpLN/LNExpReduction.lean) needs only the fiber lemma. The proof realifies the differential equations, works in [small boxes](../SharpLN/OrdinaryBoxes.lean) and constructs the return map by a [convergent Lie series](../SharpLN/OrdinaryLieSeries.lean). [Tangency tests and dimension descent](../SharpLN/SmoothSupport.lean) give a semialgebraic support of primitive recursive cost on which the differential factors. The [projection step](../SharpLN/SmoothProjection.lean) supplies admissible pieces for the fiber lemma. All growth in the test degree remains polynomial.
 
-This route does not use a trajectory multiplicity estimate. The library also gives a [separate finite-jet approach](../SharpLN/OrdinaryUniform.lean). Its existence argument by Noetherianity alone supplies no primitive recursive jet order.
+Section 3 now gives a tangency construction as well as a finite-jet argument. In the first, graph points on a discarded, nontangent piece have empty interior in the graph. Local closedness and finiteness of the partition give a dense retained subset. The commutators vanish along the entire path from a retained point by analytic continuation, which is what the variation of the endpoint needs. The [separate finite-jet approach in Lean](../SharpLN/OrdinaryUniform.lean) uses Noetherianity for existence. The explicit jet order from Binyamini's trajectory estimate in the manuscript is outside that argument and is unnecessary for the main Lean proof.
 
 ## Annuli
 
@@ -100,7 +100,7 @@ For an admitted graph of a function $f$ of $n$ variables, the charge is the inte
 
 For variable radii, [`Walls.Approximation.charts`](../SharpLN/VariableProducts.lean) constructs buffered Laurent monomial charts from affine approximations of the logarithms of the radii. [Pullback](../SharpLN/FramePullbacks.lean) and [composition](../SharpLN/FrameComposition.lean) of controlled frame maps preserve polynomial differential systems. [Logarithmic derivatives](../SharpLN/LogValency.lean) are bounded by regular valency. On products of deep annular cores and small discs, [`Annular.Deep.of_counts`](../SharpLN/LogApproximationCosts.lean) uses periodicity on the log cover and Cauchy estimates to give the required integer slopes and accuracy. [Refinement into such products](../SharpLN/RefinementCosts.lean) has controlled cost and needs only ordinary one-dimensional counts. [`LN.Charts.of_graph`](../SharpLN/CellAtlas.lean) iterates the construction for every presentation satisfying `GraphBudget`. [`LN.Charts.graph_signs_of_ordinary`](../SharpLN/GraphSignCharts.lean) handles simultaneous graphs over one cell. The exponent is primitive recursive in the graph count and the original integer graph budget. Point fibers are allowed.
 
-The [intrinsic cell estimate](../SharpLN/TupleMultiplicity.lean) removes point coordinates. It shifts the target inside the open intrinsic domain before covering the solution set with charts. Its polynomial bound counts isolated zeros with multiplicity for tests of multiple separately charged chains.
+The [intrinsic cell estimate](../SharpLN/TupleMultiplicity.lean) removes point coordinates. It shifts the target inside the open intrinsic domain before covering the solution set with charts. Its polynomial bound counts isolated zeros with multiplicity for tests of multiple separately charged chains. In the [weight of an original presentation](../SharpLN/OriginalCost.lean), $n$ counts all coordinates, including point fibers. This is the cell length in the reading of (19) adopted in §5.
 
 ## Real product charts
 
@@ -126,7 +126,7 @@ The decisive step is [`Presentation.chart_strata`](../SharpLN/ChartGeometry.lean
 
 Primitive recursiveness concerns uniform **integer bounds** and the coefficient lists of the bounding polynomials. The theorem does not supply an algorithm for deciding predicates about unknown real coefficients or effective access to geometric witnesses.
 
-This is an AI-assisted proof. Kernel verification applies to the Lean statements. The comparison to the mathematical sources and the choice of definitions still merit independent review.
+This is an AI-assisted proof. Kernel verification applies to the Lean statements. It leaves the current identity, the winding calculation, the particular majorants in the text and the reading of Binyamini's syntax to mathematical review. Section 12 of the manuscript summarizes these differences. The [relative extension](SharpPfaffian.md#other-closed-results) takes a stronger input on arbitrary bases than the written Theorem 10.1. The formal LN base meets it.
 
 ## Reproduce the checks
 
@@ -149,16 +149,21 @@ of implications appear in the theorem types. See the
 The [export list](sharp-ln-targets.txt) contains both unconditional and conditional results. To replay these and their dependencies with the Lean kernel, use a POSIX shell.
 
 ```sh
-lake env leanexport SharpLN -- $(cat docs/sharp-ln-targets.txt) > .lake/sharp-ln.ndjson
-lake env leanchecker --from-export .lake/sharp-ln.ndjson
+lake env leanexport SharpLN -- $(cat docs/sharp-ln-targets.txt) > .lake/ln-exponential.ndjson
+lake env leanchecker --from-export .lake/ln-exponential.ndjson
 ```
 
 The Lean sources at `bda2401214011cf6def28533bb924f0e08e007f4` passed these checks with Lean 4.35.0. The audit visited 12,068 project declarations in 602 modules and 75,574 declarations including dependencies. The default Lean kernel accepted the 110 exported targets and their dependencies. The local export was 599,221,645 bytes with SHA-256 `488940bfdf7017849248f49398d83d537bdbdc9d6eb1a73917977e4989732013`. This digest identifies the checked run. Export order and line endings can affect the file digest.
+
+The filename above keeps the main LN export separate from
+`.lake/sharp-ln.ndjson`, which the supplementary checker writes for
+the 13 scalar charge targets.
 
 ## Sources
 
 - G. Binyamini, [*Log-Noetherian functions*](https://arxiv.org/abs/2405.16963v1), especially §§1.9, 2 and 6, for the LN formats and the conjecture. See also Proposition 13 for variation of argument and [*Multiplicity estimates: a Morse-theoretic approach*](https://arxiv.org/abs/1406.1858v2) for the trajectory estimate used in the manuscript.
 - G. Binyamini, D. Novikov and B. Zak, [*Sharply o-minimal structures and sharp cellular decomposition*](https://arxiv.org/abs/2209.10972v2), for the sharp rules and the presentation arguments in §§5.2–5.3.
+- G. Binyamini, O. Carmon and D. Novikov, [*Complex cells in sharply o-minimal structures*, Theorem 2.38](https://arxiv.org/pdf/2603.25380#page=14), for prepared covers assuming sharpness of the base, and [*Logarithmic–exponential preparation in sharply o-minimal structures*, Theorem 1.4](https://arxiv.org/html/2609.20668v1#S1.SS2), for the earlier extension by unrestricted exponentiation under analytic generation. The present proofs construct the sharp LN base and retain its original charges.
 - S. Basu, R. Pollack and M.-F. Roy, [*An asymptotically tight bound on the number of semi-algebraically connected components of realizable sign conditions*](https://arxiv.org/abs/math/0603256), for stronger classical sign-condition estimates. The elementary deformation above is included to prove a sufficient polynomial estimate directly in Lean.
 - The projection and lifting of polynomial sign tests follows classical cylindrical algebraic decomposition. See S. Basu, R. Pollack and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition, chapter 11. The implementation uses Gram determinants to test rank.
 - See the [manuscript](../papers/sharp-ln/paper.tex) for the precursors of the compact-limit and Pfaffian methods, and the repository [credits](../CREDITS.md) for Mathlib and the origin of the audit script.

@@ -130,6 +130,7 @@ def test_coverage():
 def test_fixed_restriction():
     # The phase is (1+y)/(a-y), and the jth diagonal root has phase j.
     visits = 0
+    rule_visits = 0
     for n in list(range(2,121)) + [10**6,10**35]:
         a = 1 + Q(1,n)
         def root(j):
@@ -146,6 +147,15 @@ def test_fixed_restriction():
             assert (1+y)*v==j and v+(1+y)*v**2==(a+1)*v**2
             assert 0<v<n and 1+v**2*(-1)**j/(2*n*n)>Q(1,2)
             visits+=1
+        # q(y)=1 iff cos(pi*phase)=0. The half-integer levels
+        # interlace the diagonal roots, including both end gaps.
+        gaps = range(2*n) if n <= 120 else (0, n, 2*n-1)
+        for j in gaps:
+            phase = Q(2*j+1, 2)
+            y = root(phase)
+            assert root(j) < y < root(j+1)
+            assert (1+y)/(a-y) == phase
+            rule_visits += 1
         # Uniform majorants on |y|<1/8 by the triangle inequality.
         r = Q(1,8)
         V = 1/(a-r)
@@ -155,7 +165,7 @@ def test_fixed_restriction():
         assert phase_error*Q(22,7)<1
         perturb = V**2/(n*n)
         assert perturb <= Q(16,49) and 1/(1-perturb)<=Q(49,33)
-    print(f"Fixed restriction: {visits} rational roots and 121 disc bounds.")
+    print(f"Fixed restriction: {visits} diagonal roots, {rule_visits} rule levels, 121 disc bounds.")
 
 
 if __name__ == "__main__":
