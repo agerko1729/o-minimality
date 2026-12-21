@@ -1,0 +1,3 @@
+Speissegger.WindowExample.slope_C1
+Speissegger.WindowExample.solves
+Speissegger.WindowExample.no_analytic_equation

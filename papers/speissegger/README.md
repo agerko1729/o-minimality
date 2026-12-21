@@ -1,8 +1,12 @@
 # O-minimality of correspondence maps and almost regular germs
 
-[Paper (42 pages)](speissegger-arxiv.pdf) · [LaTeX](main.tex) · [arXiv source ZIP](speissegger-arxiv.zip) · [Submission metadata](metadata.txt)
+[Paper](speissegger-arxiv.pdf) · [LaTeX](main.tex) · [arXiv source ZIP](speissegger-arxiv.zip) · [Submission metadata](metadata.txt)
 
-[Referee review](REVIEW.md) · [Review PDF](speissegger-referee-review.pdf) · [Verification record](verification.txt) · [Lean build instructions](anc/README.txt)
+[December 21 review](ADVERSARIAL.md) · [Updated checks](../../docs/AdversarialReview.md) · [Lean build instructions](anc/README.txt)
+
+The [December 18 review](REVIEW.md), [its PDF](speissegger-referee-review.pdf)
+and [verification record](verification.txt) describe the
+[earlier manuscript](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/speissegger).
 
 This is an AI-assisted research manuscript with a blank byline. The review records objections, corrections and limits of the formal checks. It is not independent human peer review.
 
@@ -26,8 +30,17 @@ This is an AI-assisted research manuscript with a blank byline. The review recor
 | Uniform choice and progression | [UniformQuestion](formal/UniformQuestion.lean) · [JointQuestion](formal/JointQuestion.lean) | [UniformProof](formal/UniformProof.lean) · [JointProgression](formal/JointProgression.lean) |
 | Unique outgoing cell | [OutgoingQuestion](formal/OutgoingQuestion.lean) | [Analytic](formal/Outgoing.lean) · [Smooth family](formal/OutgoingSmooth.lean) |
 | Joint local equations for scalar equations | [WindowsQuestion](formal/WindowsQuestion.lean) | [WindowsProof](formal/WindowsProof.lean) |
+| Obstruction to extending the analytic equation across all endpoints | [Example in §8.6](ADVERSARIAL.md) | [AnalyticWindow](checks/AnalyticWindow.lean) |
 | Semialgebraic sections in the simultaneous expansion | [ExtensionsQuestion](formal/ExtensionsQuestion.lean) | [Extensions](formal/Extensions.lean) |
 
-The [short Cartesian statement](anc/TwoConjectures.lean) can be read without the proofs. [AppendixClaims](anc/AppendixClaims.lean) includes the polycycle examples. Appendix B records the scope of the submission. The [later proofs and checks](../../docs/Extensions.md) include Tarski–Seidenberg and the uniform choice argument.
+The [short Cartesian statement](anc/TwoConjectures.lean) can be read without the proofs. [AppendixClaims](anc/AppendixClaims.lean) includes the polycycle examples. Appendix B separates the archive from the [later proofs and checks](../../docs/Extensions.md). These include Tarski–Seidenberg and a joint choice of sign decompositions for fields on the whole sphere. The proof for arbitrary supplied stratifications with the required leaf properties is in §6.3.
 
 This is a separate Lean project pinned to version 4.35.0 and earlier dependency revisions. Building the repository root alone does not check this paper. The [source archive](anc/lean-sources.json) restores 544 project files and records. [The replay script](anc/check_methods.py) compares 39 closed types and checks 105 targets. [Six negative controls](anc/check_method_controls.py) test statement identity. The submission ZIP contains one TeX manuscript and the ancillary sources. The review and the record of the build are separate.
+
+The additional modules under `formal/` and `checks/` are in this repository
+and are outside the arXiv ZIP. From the repository root, use
+
+```sh
+python scripts/check_extensions.py speissegger --replay
+python scripts/check_extensions.py review-speissegger --replay
+```

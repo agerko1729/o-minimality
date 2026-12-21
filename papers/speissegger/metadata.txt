@@ -5,7 +5,7 @@ Authors
 
 
 Abstract
-We prove two o-minimality conjectures stated in Speissegger's 2022 lectures. One o-minimal expansion of the restricted analytic real field with exponentiation defines all geometric correspondence maps of analytic vector fields on the sphere, their germs in analytic endpoint coordinates and short representatives of all almost regular germs. The fields may have nonisolated zeros. The Dulac polynomials may have unbounded degree. For globally subanalytic families of scalar equations with continuously differentiable right sides on open phase fibres, maximal solutions are jointly definable in the parameters and initial data. We prove a local version of the 2018 proposal on parametric transitions, with partial maps along prescribed paths. Extra circuits can destroy definability even in a cubic family. We use the isolated-zero theory for Hilbert's sixteenth problem and the common o-minimal structure for Dulac maps and polynomial first returns.
+We address two conjectures in Speissegger's 2022 lectures. One o-minimal expansion of the restricted analytic real field with exponentiation defines all geometric correspondence maps of analytic vector fields on the sphere, their germs in analytic endpoint coordinates and chosen short representatives of all almost regular germs. The restriction to germs in scalar coordinates is essential. The fields may have nonisolated zeros and the Dulac polynomials unbounded degree. For globally subanalytic families of scalar equations with continuously differentiable right sides on open phase fibres, maximal solutions are jointly definable in the parameters and initial data. We prove a local version of the 2018 proposal on parametric transitions, with partial maps along prescribed paths. Extra circuits can destroy definability even in a cubic family. We use the isolated-zero theory for Hilbert's sixteenth problem and the common o-minimal structure for Dulac maps and polynomial first returns.
 
 Primary category
 math.DS
@@ -17,4 +17,4 @@ MSC classes
 03C64, 34C05, 34C25
 
 Comments
-42 pages. Lean sources and verification instructions are included as ancillary files. Appendix B describes the formal statements and the use of generative AI.
+44 pages. The original Lean sources and replay instructions are ancillary files. Appendix B distinguishes these from the repository supplements and describes the use of generative AI.
