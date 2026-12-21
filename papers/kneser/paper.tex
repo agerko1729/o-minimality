@@ -219,8 +219,8 @@ transition map across integer translates. Their Criterion 1 requires
 the translates of the image to cover the plane. Their proposed
 tests on the chord alone do not imply injectivity, even for
 the exponential (Proposition~\ref{prop:chord}). We prove
-tiling for the map we construct. For a competing injection
-we require no coverage, reality or growth condition. Even
+tiling for the map we construct. For a competitor,
+interior injectivity alone suffices (Corollary~\ref{cor:interior}). Even
 a uniform finite bound on interior preimages suffices if
 the imaginary part has the two prescribed infinite limits
 on the chord (Proposition~\ref{prop:valence}).
@@ -1696,7 +1696,8 @@ edge identification, starting with the real axis.
 \subsection{Behavior at the omitted vertices}
 Kneser~\cite[p.~67]{Kneser} announced a more detailed expansion
 with leading term $\zeta^{-1}\log(z-\zeta)$. We derive the limit
-needed here directly from the integral.
+needed here directly from the integral. After proving tiling we
+can recover the series and check its indices (\S\ref{sub:vertexseries}).
 
 \begin{proposition}\label{prop:vertex}
 For every approach to $\zeta$ in $\Omega$, including along either edge,
@@ -2178,7 +2179,9 @@ tend to $+\infty$ along a sequence. Hence $h$ is constant.
 In either case $W(0)=0$ fixes the additive constant.
 \end{proof}
 
-In the second test a lower bound for $\Im G(u_t)$ near $b$
+In the first test we remove the edges from the injectivity
+hypothesis in Corollary~\ref{cor:interior}. In the second
+test a lower bound for $\Im G(u_t)$ near $b$
 and an upper bound near $-b$ already suffice. The two
 sequences in the proof violate even these one-sided bounds.
 
@@ -2429,6 +2432,118 @@ Lemma~\ref{lem:inverse}, so the preservation theorem applies
 directly to the inverse in \eqref{eq:shift}.
 \end{proof}
 
+\subsection{Kneser's vertex series and injectivity in the interior}
+\label{sub:vertexseries}
+
+Kneser~\cite[p.~67]{Kneser} gives a convergent expansion of
+$\Psi$ without proof. Its printed range $0\le m\le n$ would
+omit a necessary linear term. We give the range and a proof
+using the periodic correction discussed by
+Levenstein~\cite{Lev} and Paulsen~\cite[(4)--(5)]{Paulsen}.
+
+\begin{proposition}\label{prop:vertexseries}
+Write $s=z-\zeta$ and $\tau=2\pi\ii/\zeta$. Near the upper
+vertex in $\Omega$,
+\[
+ F(\zeta+s)=\frac{\log s}{\zeta}
+            +\sum_{m,n\ge0} c_{mn}s^{m+n\tau},
+ \qquad c_{10}=\frac{1}{2\zeta(1-\zeta)} .
+\]
+With principal powers the sum converges uniformly and
+absolutely on a sufficiently small slit disk. For $\Psi$
+add $2$ to the constant term.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:B}, $w-B(w)/\zeta=p(e^{2\pi\ii w})$ for a
+holomorphic $p$ on the punctured unit disk. As $\Im w\to\infty$
+write $w=F(z)+k$. Then $z\to\zeta$ by compactness away
+from the vertices and Proposition~\ref{prop:vertex}.
+The integer cancels. Since $\psi(\zeta+s)=\log s+A(s)$
+with $A(s)=\log(\chi(\zeta+s)/s)$ holomorphic at zero,
+the same proposition gives
+$F(z)-\psi(z)/\zeta=o(\Im w)$. Thus $p(\xi)$ grows at
+most logarithmically as $\xi\to0$, a removable singularity.
+
+Let $J$ be the inverse germ at zero of
+$\xi\mapsto\xi\exp(-2\pi\ii p(\xi))$. Substituting
+$\xi=e^{2\pi\ii F(z)}$ shows that the correction to
+$\zeta^{-1}\log s$ is the value at $v=s^\tau$ of
+\[
+                A(s)/\zeta+p\big(J(v e^{\tau A(s)})\big).
+\]
+Expand in a bidisk at $(0,0)$. We have
+$\Re\tau=2\pi b/|\zeta|^2>1$: the equation for $b$ in
+\S7.1 gives $b>\pi/4$, so $a<b$. On the slit disk
+$|s^\tau|\le e^{\pi|\Im\tau|}|s|^{\Re\tau}$.
+The series converges as claimed by shrinking the disk.
+
+Comparing quadratic terms in $\chi(e^z)=\zeta\chi(z)$ gives
+$\chi(\zeta+s)=s+s^2/(2(1-\zeta))+O(s^3)$.
+This gives $c_{10}$. In the printed range every nonconstant
+term has real exponent at least $\Re\tau$. Absolute convergence
+at one radius on a ray bounds their sum at smaller radii by
+$O(|s|^{\Re\tau})$, incompatible with $c_{10}\ne0$.
+\end{proof}
+
+\begin{corollary}\label{cor:interior}
+In test 1 of Proposition~\ref{prop:valence}, injectivity
+on $\Omega^\circ$ suffices. Holomorphy at the edges and
+the Abel identity there are still required.
+\end{corollary}
+\begin{proof}
+The area argument gives $W(w)=w+h(e^{2\pi\ii w})$ with
+$h$ a Laurent polynomial. We show that any pole at zero
+or infinity forces the images of the two ends of the
+\emph{same open tile} to overlap.
+
+Put $\kappa=a/b>0$. At the upper end the tangent lines
+of the lens give $-\pi/2\le\arg s\le-\pi/2+b$.
+For $w=F(\zeta+s)$ we now have
+\[
+ b(\Re w+\kappa\Im w)=\arg s+\Im(\zeta c_{00})+o(1).
+\]
+Thus $\Re w+\kappa|\Im w|$ lies within $o(1)$ of a
+fixed interval of length one at both ends, by reflection.
+Write $\beta$ for its midpoint. For large $|\Im w|$,
+all points within $1/4$ of that midpoint in this coordinate
+belong to the open tile. Indeed the integer translates cover and
+none of the other translates can contain them. Edges are
+shared. In particular disks of fixed positive radius about
+\[
+             p_\sigma(T)=\beta+(-\kappa+\sigma\ii)T,
+                 \qquad \sigma=\pm1,
+\]
+lie in the open tile for large $T$.
+
+At an end with a pole let $c e^{-2\pi\ii\sigma j w}$,
+$j\ge1$, be the leading term of $W$. For large $r$ set
+\[
+ T=\frac{\log(r/|c|)}{2\pi j},\qquad
+ \theta_\sigma(r)=\arg c-2\pi\sigma j\beta+
+                            \sigma\kappa\log(r/|c|).
+\]
+Then $W(p_\sigma(T)+v)/(r e^{\ii\theta_\sigma(r)})$
+converges uniformly on a small fixed disk in $v$ to
+$e^{-2\pi\ii\sigma j v}$. The limit takes the value $1$
+simply at zero. By Rouch\'e's theorem, along any sequence
+$r\to\infty$, targets of the form
+$r e^{\ii\theta_\sigma(r)}(1+o(1))$ are eventually attained there.
+
+For two poles take arbitrarily large $r$ with
+$\theta_+(r)-\theta_-(r)\in2\pi\Z$, possible because
+the difference has slope $2\kappa$ in $\log r$. Both ends
+then reach the same target. For a pole only at end $\sigma$,
+the opposite end gives
+\[
+ W\big(p_{-\sigma}(r/\sqrt{1+\kappa^2})\big)
+       =r\,\frac{-\kappa-\sigma\ii}{\sqrt{1+\kappa^2}}+O(1).
+\]
+Choose arbitrarily large $r$ with $e^{\ii\theta_\sigma(r)}$
+equal to the unit coefficient here. This exact value of $W$
+is then attained at the pole end too. Both cases contradict
+injectivity. Hence $h$ is constant and $W(0)=0$ gives $W(w)=w$.
+\end{proof}
+
 \section{Formal statements and verification}\label{sec:formal}
 
 The arXiv ancillary files contain the original proof and a
@@ -2543,7 +2658,8 @@ equation off it. The endpoint and derivative counterexamples,
 the one-variable consequence of Proposition~\ref{prop:upper}
 and the two results about the chord and finite valence
 (Propositions~\ref{prop:chord} and~\ref{prop:valence})
-are arguments on paper.
+are arguments on paper. So are both results of
+Section~\ref{sub:vertexseries}.
 
 In \code{checks/Simultaneous/Height.lean} the theorem
 \code{localized\_scales\_height} checks the last height count in
@@ -2757,6 +2873,11 @@ D.\ Marker and C.\ Miller,
 o-minimal structures}. \emph{Rev.\ Mat.\ Univ.\ Complut.\ Madrid}
 \textbf{10}, suppl.\ (1997), 241--249.
 
+\bibitem{Lev}
+S.\ Levenstein,
+\href{https://tetrationforum.org/showthread.php?tid=487}{Equations
+for Kneser sexp algorithm}. Tetration Forum, August 8, 2010.
+
 \bibitem{Maxwell}
 S.\ Maxwell,
 \href{https://doi.org/10.1016/S0168-0072(98)00012-8}{A general model
@@ -2785,6 +2906,11 @@ P.~E.\ Manne, E.~F.\ Wold and N.\ {\O}vrelid,
 convexity and Carleman approximation by entire functions
 on Stein manifolds}. \emph{Math.\ Ann.} \textbf{351}
 (2011), 571--585.
+
+\bibitem{Paulsen}
+W.\ Paulsen,
+\href{https://doi.org/10.1007/s10444-018-9615-7}{Tetration for
+complex bases}. \emph{Adv.\ Comput.\ Math.} \textbf{45} (2019), 243--267.
 
 \bibitem{PC}
 W.\ Paulsen and S.\ Cowgill,

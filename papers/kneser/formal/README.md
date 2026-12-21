@@ -1,7 +1,7 @@
 # Comparing the two constructions of Kneser's coordinate
 
 [`Short.Kneser.History.identification`](KneserComparison.lean) proves the
-closed proposition [`Identification`](KneserHistoryQuestion.lean) for §9 of
+closed proposition [`Identification`](KneserHistoryQuestion.lean) for §§9.1–9.2 of
 the [paper](../paper.pdf). The normalized real coordinate is $\Psi=A+2$,
 where $A$ satisfies the release [geometric specification](../lean/Short/KneserSpec.lean).
 For $t>-2$, $\Psi^{-1}(t+2)$ equals the release function
