@@ -1,8 +1,18 @@
 # Adversarial review of the LN manuscript
 
-[Version reviewed](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/sharp-ln) · [Revised paper](paper.pdf) · [Source](paper.tex) · [Verification of this revision](../../docs/AdversarialReview.md) · [Run the examples](README.md#rebuild-and-run-the-examples)
+[Initial version reviewed](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/sharp-ln) · [Revised paper](paper.pdf) · [Source](paper.tex) · [Verification of this revision](../../docs/AdversarialReview.md) · [Run the examples](README.md#rebuild-and-run-the-examples)
 
 **Revised 21 December 2026.** This internal, AI-assisted review supersedes the 18 December verdict on formal verification. Both main conclusions now have Lean proofs on the readings in §12. The paper's proofs and its comparison to the sources still await independent peer review.
+
+## Second review of exposition and attribution
+
+The [text at fb3934c](https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/sharp-ln/paper.tex) understated how much of the exponential result follows from the literature **once the LN base has sharp cell decomposition**. Section 11.1 now gives the deduction. Apply [Binyamini, Proposition 48](https://arxiv.org/pdf/2405.16963v1#page=40) on a smaller complex extension, then [Carmon, Corollary 2.8](https://arxiv.org/html/2604.06144v1#S2) to the graph as a symmetric analytic hypersurface. Every original real graph is definable in the same analytically generated reduct. It has sharp cells by [Corollary 3.5](https://arxiv.org/html/2604.06144v1#S3) and contains restricted exp. [Binyamini, Carmon and Novikov, Theorem 1.4](https://arxiv.org/html/2609.20668v1#S1.SS2) now gives sharpness with cells after adjoining unrestricted exp. This comparison only needs some pair for each complex graph. It does not transfer the degree-one assignments in Theorem 1.2 to that filtration.
+
+* **Which claim needs which assumptions?** The first theorem introduced a tower of extensions before explaining sharpness. The exponential proof pointed past the general Pfaffian argument to §11.1. Sections 1 and 11 now mark where the LN proof ends, where the single-index cost comparison begins and which arguments of a rule its restriction must cover.
+* **Which parts already existed?** Sections 3 and 5 omitted [Gabrielov and Khovanskii, Lemma 2 and Theorem 4](https://www.math.purdue.edu/~gabriea/noether.pdf#page=5) at the bracket test and [Binyamini, Remark 26](https://arxiv.org/pdf/2405.16963v1#page=20) at the valency argument. Section 1.4 now also credits [Binyamini’s component argument over an effective base](https://arxiv.org/pdf/2405.16963v1#page=34), [Grimm and van Vliet’s proposed costs, (2.26)–(2.28)](https://research-portal.uu.nl/ws/portalfiles/portal/267272824/JHEP06_2025_215.pdf#page=14) and [Binyamini and Salant’s arithmetic zero estimates](https://arxiv.org/abs/2609.24148). Independence of individual cell costs from the number of inputs already appears in [Binyamini, Novikov and Zak, Theorems 1.35–1.36](https://arxiv.org/pdf/2209.10972v2#page=12).
+* **Why repeat the constructions?** Sections 7–9 explain why limits of unknown definability suffice for component bounds and why §9.3 starts again to obtain definable cells. Section 10 distinguishes intermediate costs from final assignments and explains the need for a direct estimate for individual leaves beyond [Jones and Speissegger’s characterization of the closure](https://math.hawaii.edu/home/jla/140-431-1-PB.pdf#page=2).
+
+The meaning of the domain in (147) remains a matter of interpretation. Sections 10–11 give large bounds without an algorithm to choose components. The comparisons make no claim of priority. This pass changed no theorem statement or Lean declaration.
 
 ## Findings that change how to use the results
 
