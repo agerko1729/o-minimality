@@ -2,7 +2,7 @@
 
 ## Dulac maps and first returns
 
-Dmitry Novikov posed the two questions answered in the [Dulac paper](papers/dulac/paper.pdf).
+The [Dulac paper](papers/dulac/paper.pdf) credits questions of Dmitry Novikov as its motivation.
 One concerns simultaneous o-minimality for individual analytic Dulac maps.
 The other concerns graphs in which the coefficients of a polynomial field vary
 along with the inlet coordinate. Theorems 1.1 and 1.2 specify the singularities,
@@ -23,16 +23,25 @@ See the [review of priority and scope](papers/dulac/REVIEW.md#priority-and-remai
 | Analytic resolution in Theorem 8.2 | [Ilyashenko, introduction, item 7](https://doi.org/10.1070/RM1985v040n06ABEH003701) states the resolution theorem and credits [Ivar Bendixson](https://doi.org/10.1007/BF02403068), [Freddy Dumortier](https://doi.org/10.1016/0022-0396%2877%2990136-X) and [Jean-François Mattei and Robert Moussu](https://doi.org/10.24033/asens.1393). The original Lean proof takes geometric resolution as input. The [later proof](papers/speissegger/formal/AnalyticSaddle.lean) uses monotone passages and the orbital chart. |
 | Proof infrastructure | The [Lean](https://lean-lang.org/) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) developers and contributors. All transitive Lake revisions are in the [manifest](lake-manifest.json). |
 
-The source papers compare their counting argument with earlier work
-of Gabrielov, Bierstone and Milman, and Khovanskii. They also discuss
+For the earlier component estimates see
+[Gabrielov, Corollary 1](https://doi.org/10.1007/BF01075680) and
+[Bierstone and Milman, Theorem 3.14](https://doi.org/10.1007/BF02699126).
+[Khovanskii’s proof of Theorem 3](https://www.math.toronto.edu/~askold/1984-Faa-2-english.pdf)
+uses critical points to count on Pfaffian manifolds.
+The source papers also discuss
 [Ilyashenko and Yakovenko's work on polycycle matching](https://doi.org/10.1090/trans2/165/02).
-The introduction and bibliography of the paper put the results alongside
-earlier work by Mourtada and Moussu, Kaiser, Rolin and Speissegger, Marín and
-Villadelprat, Speissegger, Galal, Kaiser and Speissegger, Ilyashenko, and
-Rolin, Sanz and Schäfke. The latter authors credit earlier examples
-of incompatible o-minimal expansions to
+
+[Kaiser, Rolin and Speissegger, Proposition 8.1](https://arxiv.org/pdf/math/0612745#page=46)
+prove joint definability of transitions and polycycle returns in analytic
+unfoldings with fixed nonresonant linear parts, common one-sided domains in
+fixed charts and analytic connecting maps.
+[Rolin, Sanz and Schäfke](https://doi.org/10.1112/plms/pdm016)
+discuss Euler's equation and credit earlier examples of incompatible expansions to
 [Rolin, Speissegger and Wilkie](https://eprints.maths.manchester.ac.uk/934/).
-The paper uses van den Dries's treatment of o-minimal topology.
+[Speissegger’s antiderivative corollary](https://arxiv.org/pdf/math/9710220#page=1)
+and the linear integrating factor give the full passage in the Euler example.
+For the other distinctions among transition graphs, individual leaves and
+Hardy fields see §1.2 of the paper.
 
 ### Work in this repository
 
@@ -64,11 +73,23 @@ and distinguish the new claims. The [Lean guide](papers/speissegger/anc/README.t
 gives pinned revisions and the location of the upstream notices in the
 source archive. Appendix B describes the use of OpenAI Codex.
 
+For the underlying geometric construction see
+[Dolich and Speissegger, §5](https://arxiv.org/pdf/math/0603052#page=20).
+For globally subanalytic scalar equations whose slope is independent of
+the unknown solution, [Cluckers and Miller's parametric integration theorem](https://arxiv.org/pdf/0911.4373#page=3)
+already gives joint definability. Section 10.1 distinguishes the
+[classification of limit periodic sets up to homeomorphism](https://arxiv.org/pdf/1702.04965#page=2)
+from the order of visits in the limiting path. Definability of a Hausdorff
+limit of graphs uses [van den Dries, Theorem 3.1](https://cuvillier.de/get/ebook/3812/9783865375575.pdf#page=181).
+
 ## Kneser's tetration
 
 The shifted-exponential proof is due to **Artem Chernikov, Elliot Kaplan
 and Adele Padgett**. The [upstream author statement of 19 December 2026](https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md)
 credits all three and identifies a private manuscript as the source.
+[Padgett's 2022 Fields Institute slides](https://www.fields.utoronto.ca/talk-media/1/51/88/slides.pdf#page=2)
+state the goal of o-minimality with Kneser's function, restricted analytic
+functions and the exponential explicitly.
 The [standalone Lean project](papers/kneser/README.md) adapts the
 [public formalization at an earlier revision](https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6).
 It has its own copy of the supporting library
@@ -95,6 +116,13 @@ The [paper](papers/sharp-ln/README.md) addresses [Binyamini's Conjecture 4](http
 It discusses the earlier [Conjecture 29 of Binyamini and Novikov](https://doi.org/10.4171/ICM2022/117).
 It uses Binyamini's log-Noetherian presentation formats and the
 [sharp filtrations and decomposition results of Binyamini, Novikov and Zak](https://arxiv.org/abs/2209.10972).
+[Grimm and van Vliet, (2.26)–(2.28)](https://research-portal.uu.nl/ws/portalfiles/portal/267272824/JHEP06_2025_215.pdf#page=14)
+proposed costs for one triangular extension. Once the log-Noetherian
+base admits sharp cell decomposition, [Carmon, Corollaries 2.8 and 3.5](https://arxiv.org/abs/2604.06144)
+and [Binyamini, Carmon and Novikov, Theorem 1.4](https://arxiv.org/html/2609.20668v1#S1.SS2)
+give sharpness after adjoining full exponential. Section 11.1 gives the
+deduction and explains why it leaves the original graph costs to be proved.
+
 Section 9.4 uses [McCallum, Parusiński and Păunescu's proof of Lazard's method](https://arxiv.org/pdf/1607.00264#page=11)
 and the [iteration method of Davenport and Heintz](https://doi.org/10.1016/S0747-7171%2888%2980004-X)
 to bound the number of components sharply in the polynomial case.
@@ -113,10 +141,17 @@ and [Pfaffian](docs/SharpPfaffian.md) proof guides give the formal sources.
 
 The [paper](papers/sharp-periods/README.md) addresses the scalar branch
 interpretation of [Novikov's question about periods and Abelian integrals](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44).
-Earlier qualitative results include the definability of
-[pure](https://arxiv.org/abs/1810.04801) and
-[mixed period maps](https://arxiv.org/abs/2006.12403) and
-[comparison for regular connections](https://arxiv.org/abs/2201.02144).
+[Bakker and Mullane, Corollary 1.3](https://arxiv.org/pdf/2201.02144#page=2)
+already prove definability of scalar periods over absolute cycles for smooth
+projective families. The theorems on [pure](https://arxiv.org/abs/1810.04801)
+and [mixed period maps](https://arxiv.org/abs/2006.12403) concern flags in
+arithmetic quotients. [Binyamini, Theorem 22 and Proposition 52](https://arxiv.org/pdf/2405.16963v1#page=42)
+gives effective local format bounds from connection data and global
+definability of flat sections under the stated monodromy hypotheses.
+Proposition 2.1 of the periods paper follows from the [companion theorem](papers/sharp-ln/paper.pdf#page=3).
+The separate task in §4 is to bound graph costs from a description of
+the period family.
+
 The [review](papers/sharp-periods/REVIEW.md#earlier-work) also compares
 quantitative bounds for planar Abelian integrals, parameter integration,
 local monodromy and the role of Saito's mixed Hodge modules.

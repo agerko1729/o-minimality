@@ -2,6 +2,20 @@
 
 **21 December 2026 · Internal AI review of [revision `222ed5b`](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8).** The reports distinguish objections to the statements as submitted from counterexamples to possible generalizations. They identify revisions, earlier results that limit the novelty claims and steps that still warrant independent scrutiny.
 
+## Second reading of the five manuscripts
+
+The [first revision, `fb3934c`](https://github.com/agerko1729/o-minimality/tree/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b), still obscured several hypotheses and made some contributions look more independent of earlier work than they are. The links lead to the objections and sources. The changes are in the manuscripts.
+
+- [Dulac maps](../papers/dulac/REVIEW.md#second-reading-of-the-manuscript). Kaiser, Rolin and Speissegger already treated joint passages with fixed nonresonant linear parts and common section domains. Section 1.2 explains why varying the ratio of a linear saddle over an open interval forces the expansion to define the unrestricted exponential.
+- [Correspondences](../papers/speissegger/ADVERSARIAL.md#second-reading-of-the-manuscript). Section 9 shows why a fixed linear part cannot guarantee a common passage domain. **Proposition 10.2 now requires one globally subanalytic family of fields.** Cycles of polynomial fields of growing degree can tend to a circle while their lengths diverge. The earlier theorem on Hausdorff limits supplies definability only after a suitable family of parametrizations has been constructed.
+- [Kneser’s tetration](../papers/kneser/REVIEW.md#follow-up-on-readability-and-attribution). Padgett proposed the precise expansion. Section 1 explains the equivalence of the domain conventions. The paper traces seven adaptations of the shifted-exponential proof and lets a reader finish the shorter route entirely in §6.5.
+- [Log-Noetherian functions](../papers/sharp-ln/REVIEW.md#second-review-of-exposition-and-attribution). Once the base has sharp cell decomposition, earlier results of Carmon and of Binyamini, Carmon and Novikov give sharpness after adjoining exponential. Section 11.1 explains why this argument leaves the original bounds on graph costs to be proved.
+- [Algebraic periods](../papers/sharp-periods/REVIEW.md#readability-and-attribution-at-fb3934c). The analytic Proposition 2.1 follows from the log-Noetherian companion with a primitive recursive increase in format and at most triple the degree. Section 4 derives costs from the geometric input. Appendix D distinguishes choosing one cycle multiple on each whole component from allowing arbitrarily many cuts.
+
+The second reading changed no Lean source. The new examples and alternative deductions are written arguments. The **kernel checks** below concern the first revision. The [manuscript checksums](review-files.sha256) cover the current editions.
+
+**Limits of the source comparisons.** A talk can document the question someone asked or the result they announced. It cannot settle a dispute about the proof. The comparison for the shifted exponential uses the public code. The discussion of Seo uses a [seminar abstract](https://math.mcmaster.ca/events/model-theory-seminar-ilgwon-seo/). The claim about projections in [Long’s preprint](https://hexagonmath.org/pdf/2612.03174v1) is unverified here. The periods paper makes the consequence for simultaneous definability of two complex Legendre periods conditional on it. None of the bounds uses that claim.
+
 ## Conclusions for each paper
 
 I found no counterexample to the five sets of main claims **with the hypotheses and quantifier order specified in the revisions**. I would require those qualifications before circulating the results. Some objections below concern the original writing or the scope of an archived Lean statement. Others are counterexamples to stronger statements. The individual reports say which is which.

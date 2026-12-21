@@ -11,6 +11,9 @@ These are AI-assisted research preprints. Each has a Lean formalization.
 The hypotheses, constructions and proofs sometimes differ between the
 text and Lean. The [December 21 review and verification record](docs/AdversarialReview.md)
 links to the objections, revisions and new proofs for each paper.
+The [second reading](docs/AdversarialReview.md#second-reading-of-the-five-manuscripts)
+and [source guide](CREDITS.md) identify the closest earlier results,
+the arguments shared between papers and the adapted Lean proofs.
 Independent human peer review is pending. Each simultaneous result below
 has its own scope. There is no assertion of one o-minimal expansion
 containing the generators of all five papers.
@@ -27,9 +30,10 @@ containing the generators of all five papers.
 
 [PDF](papers/dulac/paper.pdf) · [LaTeX](papers/dulac/paper.tex) · [Lean theorems](DulacOmin/Theorems.lean) · [Proofs and build instructions](papers/dulac/README.md)
 
-One o-minimal expansion defines the local passages of analytic planar vector
-fields at hyperbolic saddles and isolated saddle-nodes. For polynomial
-families, the coefficients and the starting point can vary jointly. In each
+For an analytic planar field, fix a saddle sector and analytic inlet and
+outlet arcs. One o-minimal expansion defines the resulting first-hit germs
+at hyperbolic saddles and isolated saddle-nodes. For local polynomial
+passages the coefficients and the starting point can vary jointly. In each
 fixed degree the same expansion defines regular first returns to connected
 definable sets and detects which periodic orbits are limit cycles.
 
@@ -47,7 +51,8 @@ show that two fixed open transverse segments can defeat joint
 definability as the field varies. When **both** the field and the target
 are fixed, [even a disconnected target works](papers/dulac/checks/DisconnectedReturn/Fixed.lean).
 Section 7.3 characterizes the families for which returns with a mark
-are jointly definable.
+are jointly definable. A mark is any point on the returning segment.
+Varying it recovers the whole trace.
 
 ## Correspondence maps and almost regular germs
 
@@ -63,7 +68,14 @@ right sides on open phase fibres. Theorem C gives a **local** version
 of the 2018 proposal. Extra turns between distinct sections can destroy
 joint definability.
 
-[Appendix B](papers/speissegger/speissegger-arxiv.pdf#page=41)
+For cycles in **one globally subanalytic family**, [Proposition 10.2](papers/speissegger/speissegger-arxiv.pdf#page=36)
+gives a common Lipschitz bound when parametrizing each oriented circuit
+once around. Some subsequence converges to a definable loop, which may
+retrace parts of its image. Bounded polynomial degree suffices. With
+unbounded degree the cycles can converge to a circle while their lengths
+tend to infinity, even when the spherical fields converge smoothly.
+
+[Appendix B](papers/speissegger/speissegger-arxiv.pdf#page=42)
 and the [review](papers/speissegger/ADVERSARIAL.md) explain the scope of the
 archived Lean proofs. The [supplement](docs/Extensions.md) proves
 uniform stratification, joint progression on the sphere and real
@@ -120,7 +132,10 @@ Proposition 11.1](papers/sharp-ln/checks/MixedRows.lean) allows a
 separate choice of rule type at each row.
 
 The [SharpLN proof](SharpLN/MainTheorem.lean) establishes **Theorem 1.2**
-for LN graphs with unrestricted exponentiation. The
+for LN graphs with unrestricted exponentiation. [Section 11.1](papers/sharp-ln/paper.pdf#page=53)
+shows how much already follows from earlier work once the LN base has
+sharp cell decomposition. Recovering the original graph costs takes
+a separate argument. The
 [scalar example](papers/sharp-ln/README.md#scalar-equations-in-lean)
 shows why a charge on just a small restriction of each derivative rule
 cannot give a uniform bound for an entire family.
@@ -153,7 +168,12 @@ concerns the observed scalar values. The same sharp filtration gives the stated
 for smooth absolute periods, smooth relative periods, supplied
 diagrams and absolutely convergent parameter integrals of real-valued
 semialgebraic functions. Finding a suitable diagram or stratification
-from raw singular equations has no stated cost. The [elliptic example](papers/sharp-periods/checks/ScopeCheck.lean)
+from raw singular equations has no stated cost.
+
+The [deduction after Proposition 2.1](papers/sharp-periods/paper.pdf#page=8)
+shows how the preceding paper gives the required analytic bound. The
+period-specific estimates in §4 start from the description of the
+fibers and forms. The [elliptic example](papers/sharp-periods/checks/ScopeCheck.lean)
 has format at most 11 and degree at most $4d+8$ when the
 substitution and weight polynomials have degree at most $d\ge1$.
 The [estimate in Appendix D](papers/sharp-periods/REVIEW.md#what-is-the-price-of-the-smaller-degree)
