@@ -1,3 +1,0 @@
-# Smoothness of an affine normal curve
-
-`SharpPeriods.DeligneNormalCurve.verified` proves `Claims`. An integrally closed complex affine domain of transcendence degree one is smooth of relative dimension one over the complex numbers. Each maximal ideal is nonzero. A uniformizer of its discrete valuation ring can be chosen in the original ring by clearing a unit denominator. The resulting projection to the line is flat by torsion freeness. It is unramified at the given maximal ideal by the maximal ideal and residue field criteria. Étale neighborhoods therefore cover the scheme. No parametrization or smoothness certificate is an input.

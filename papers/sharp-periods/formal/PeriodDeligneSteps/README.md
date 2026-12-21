@@ -1,5 +1,0 @@
-# The two filtrations on a smooth geometric stratum
-
-`SharpPeriods.DeligneSteps.verified` supplies algebraic subbundles for every joint step of the original filtrations and Griffiths transversality at every point of the chosen stratum. Weight is preserved and Hodge degree drops by at most one. The Betti weights are parallel. For every monotone reindexing of the weights, `conditions` gives the conditions required of the two flags in `MixedFlags`.
-
-The inputs are an adapted diagram frame, the homology and path comparison with the scheme pair, and support for the Betti local system on the stratum. The preceding stratification results construct these inputs for the pure-fiber pairs they cover. The proof uses the framed Gauss–Manin operator for the whole joint step, including on smaller affine opens, and the unique comparison isomorphism to transport the result to every regular perverse realization, with arbitrary shift. Existence of parallel graded polarizations and behavior at the boundary are separate questions.

@@ -1,5 +1,0 @@
-# The intrinsic Hodge and weight filtrations of a closed pair
-
-`SharpPeriods.DeligneIntrinsic.verified : Claims` computes both filtrations directly on the original ordinary relative Betti group. For a closed inclusion of two individually pure schemes, the usual algebraic Čech complex for the pair is strict. Its form-degree filtration, transported by integration, and the two weights from forgetting the marking determine a unique mixed Hodge structure on the integral Betti lattice. The period identity holds on every affine cover and every coordinate presentation.
-
-The proof first takes the inverse images of an ambient affine cover on the closed subscheme. Universal properties identify its affine intersections with the marked intersections. The two relative comparisons agree on the nose by `DeligneComparison`, and the ordinary relative filtration is already independent of the cover. The type `DeligneTerms.Pure` is a hypothesis on the two absolute schemes. The strictness and mixed structure of the pair are conclusions.

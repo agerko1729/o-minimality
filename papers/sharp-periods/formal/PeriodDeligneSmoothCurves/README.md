@@ -1,3 +1,0 @@
-# Canonical relative Hodge structures on every smooth integral curve
-
-`SharpPeriods.DeligneSmoothCurves.verified` proves `Claims`. Every separated smooth integral complex curve with an arbitrary closed algebraic marking has an effective graded-polarizable mixed structure on its relative Betti cohomology in every degree. The structure is uniquely specified by integration on the smooth projective compactification, and is functorial for regular maps preserving the marking. Both compactification and compatibility of the maps with the compactifications are derived. This is a result on individual complex schemes. It uses the projective and punctured curve theorems in `PeriodPureAll`.

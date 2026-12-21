@@ -1,7 +1,0 @@
-# The actual family obtained by removing moving graphs
-
-`SharpPeriods.PureGraphCurves.verified` takes a smooth quasi-compact complex base, one integral smooth projective curve of arbitrary genus and finitely many algebraic maps from the base to the curve. Their values are distinct at each complex point of the base. The theorem constructs the complement of their closed graphs in the product and proves admissibility of its intrinsic singular cohomology in every degree. It also applies to any open immersion with this same image on complex points.
-
-`Scheme` identifies the complex points of the open scheme and proves that the restriction to each scheme fiber is an open immersion with the prescribed punctures. `Family` supplies local topological trivializations, constructs the two stable geometric pairs and checks every geometric hypothesis in `PeriodPureOpenVariation`. `Degrees` shows that outside degree one the fibers have rank at most one and pure cohomology in the prescribed degree.
-
-The root file returns the two disc tests, the ordinary comparison and parallel graded polarizations on the true Betti spaces. The weights in degree one are contained in the interval from one to two. It checks agreement with every smooth projective compactification of the fibers. There is no disjointness requirement on extensions of the sections to boundary points outside the base. The relative part of the open family is empty.

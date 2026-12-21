@@ -1,7 +1,0 @@
-# Cohomology of a moving open curve and its marked compactification
-
-`SharpPeriods.PureFamilies.verified` identifies the degree-one singular cohomology of an algebraic family of open curves with the complex dual of its marked compact companion. The pairing is integral-valued on the two cohomology lattices and flat for every path. The open Hodge step at p annihilates exactly the compact step at 2 − p. The open weight step at p annihilates exactly the compact step at 1 − p.
-
-The input consists of two stable geometric pairs over the same smooth base. The marked pair has a continuous map to one fixed integral smooth projective curve and a finite collection of distinct moving labels. Its comparison on degree-one integral homology is an isomorphism. The other pair has no relative points. Its algebraic map to the curve induces an open immersion on every fiber whose image on complex points is exactly the complement of the labels.
-
-`Complement.family` is defined by the logarithmic mixed structure on the actual open fiber. `Transfer` checks its relationship to the ambient open complement. `Evaluation` uses the link cup evaluated on one oriented integral cycle of the fixed surface, giving a single choice for the whole base. The root file proves the annihilator identities and records effectiveness and polarizability of the weight grades. Integrality of this pairing does not claim that the chosen cycle is primitive.

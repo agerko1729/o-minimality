@@ -1,5 +1,0 @@
-# Intrinsic variation on proper curve families
-
-`SharpPeriods.DeligneIntrinsicFamilies.verified` proves `Claims`. The two conclusions use the original relative cohomology and its integral lattice on every complex fiber. The structures are uniquely characterized by agreement with every finite modification by a smooth curve with smooth projective completion. In the smooth family theorem the fibers are proper and integral, and markings need only have finite support on every fiber. The singular family theorem assumes a simultaneous finite modification with a smooth family of proper integral curves as source. There is no projective embedding in either hypothesis.
-
-Each prescribed finite range of degrees admits a common stratification giving a variation with parallel graded polarizations and Griffiths transversality. Both boundary conditions hold away from degree one. The assertion of both conditions in all degrees uses local isotriviality of the smooth ambient family. The stratifications and transport are those of the original pairs.

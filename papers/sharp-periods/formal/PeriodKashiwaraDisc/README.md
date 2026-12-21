@@ -1,5 +1,0 @@
-# The mixed limit on an arbitrary meromorphic boundary disc
-
-[The theorem](Theorem.lean) takes an accepted graded-polarizable rational variation on the relative cohomology of a smooth stable stratum. It takes the Hodge flag at the origin of any unipotent Deligne extension and carries it to the Betti fiber by the perverse comparison. [Horizontal](Horizontal.lean) derives the boundedness and transversality of that flag by the logarithmic residue formula.
-
-[Criterion](Criterion.lean) gives a necessary and sufficient test for existence of the unique mixed Hodge limit with the original weight steps as mixed substructures. They are existence of relative monodromy and opposition of the induced filtrations on every original weight grade. In particular, there is no independent mixed opposition hypothesis on the entire space. The remaining opposition test is on the original grades in the limiting filtration. The statement is conditional on an accepted variation and does not assert the pure limit theorem.

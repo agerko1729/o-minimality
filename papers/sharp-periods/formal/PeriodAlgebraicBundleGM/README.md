@@ -1,5 +1,0 @@
-# The Gauss–Manin operator from absolute cochains
-
-`SharpPeriods.AlgebraicBundleGM.verified` gives the formula, naturality and principal freeness statements in `Claims`. The input is the projection to relative cochains and insertion of base coordinate differentials. A relative cocycle lifts to an absolute cochain. Its differential is a sum of the coordinate differentials wedged against new absolute cochains. The new relative classes are independent of these choices and are the covariant derivatives.
-
-`Connection` proves that uniqueness in exterior degree one and the symmetry relation in exterior degree two imply integrability. It constructs the Weyl action, proves the Leibniz rule for all algebraic base coefficients and treats functoriality. Contraction against lifted base directions suffices for the exterior identities. `Frame` extracts the finite algebraic basis after localization when the Weyl module is holonomic. The basis statement includes the original cohomology generators and one denominator that clears every class by a sufficiently large power.

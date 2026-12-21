@@ -1,5 +1,0 @@
-# Independence of the compatible affine covers
-
-`SharpPeriods.DeligneCanonical.verified : Claims` compares the filtrations on actual relative Betti cohomology computed using any two compatible systems of affine charts, intersections, and coordinate frames for a fixed resolving diagram of schemes. Concatenating the two ordered covers gives a third. Restrictions to either subsequence give maps of the complexes of forms; after integration and augmentation they induce the identity on the fixed lattice. Strictness identifies the filtered structures.
-
-`determines` gives existence and uniqueness when some compatible affine cover exists. `existsUnique` supplies the cover for diagrams satisfying the common affine neighborhood property. Each node must satisfy the intrinsic purity criterion in `DeligneTerms.Pure`. Independence in this statement concerns the charts and coordinates used to compute one resolving diagram. A change of the resolving diagram itself requires a comparison between diagrams.

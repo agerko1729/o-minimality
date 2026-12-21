@@ -1,3 +1,0 @@
-# Every fixed separated curve over arbitrary finite-type bases
-
-`SharpPeriods.DeligneCurveStratification.verified` proves `Claims`. For a product with any fixed separated finite-type complex scheme of dimension at most one and an arbitrary closed immersion marking the product, one finite smooth algebraic stratification supplies intrinsic admissible relative systems in every degree. The base may be singular or nonaffine. On each stratum the theorem uses the actual base change of the original pair. In degree one the weights run from zero to two. The result allows singularities and missing points on the underlying fixed curve. A second version permits products appearing on dense refinements of all integral affine sites, under separation and a fiber dimension bound.

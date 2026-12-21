@@ -1,3 +1,0 @@
-# Intrinsic variation through singular presentations
-
-`SharpPeriods.DeligneCurveFamilyDescent.verified` proves `Claims`. A separated family of curves with the preceding geometric presentation by smooth proper integral curve families admits a finite smooth affine stratification on which the intrinsic cohomology of the original fibers varies in every degree. Both boundary conditions hold except possibly in degree one. They also hold there if the presenting projections are smooth-locally isotrivial. The proof uses the canonical filtered maps on curve pairs and simultaneous stratification of the sources.

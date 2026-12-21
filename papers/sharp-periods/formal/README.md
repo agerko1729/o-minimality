@@ -1,8 +1,24 @@
 # Lean proofs for algebraic periods
 
-[Paper](../paper.pdf) · [LaTeX](../paper.tex) · [Overview and calculator](../README.md#calculate-a-bound) · [Detailed proof guide](../../../docs/SharpPeriods.md) · [Review](../REVIEW.md)
+[PDF](../paper.pdf) · [LaTeX](../paper.tex) · [Calculator](../README.md#calculate-a-bound) · [Detailed proof guide](../../../docs/SharpPeriods.md) · [Review](../REVIEW.md) · [Build instructions](#rebuild-and-replay)
 
 [`SharpPeriods.theorem11`](PeriodTheorem11.lean) proves Theorem 1.1 for the real field with single-valued scalar algebraic periods. It chooses **one filtration and one component exponent function** before the presentation, the initial cycle and the polynomial test. It gives effective sharp o-minimality and cylindrical cell decomposition in that same language.
+
+## Guides by topic
+
+For the main theorem, start with the [three definitions and two Lean examples](#what-to-check-first). To find a particular import, search the [alphabetical module index](guides/modules.md). Each topic guide groups the results by the question they answer. Expand a note for the hypotheses, proof and source files.
+
+**The scalar theorem**
+
+- [Scalar periods and quantitative bounds](guides/periods.md) — Which graphs belong to the language, and what data give a numerical bound?
+- [Betti and de Rham comparison for pairs](guides/comparison.md) — Why does evaluating a section of the bundle recover an integral on the original pair?
+
+**Filtrations on cohomology and behavior at the boundary**
+
+- [Curve periods, polarizations and moving points](guides/curves.md) — What do punctures and marked points contribute to the periods of a curve?
+- [Deligne filtrations on pairs and families](guides/deligne.md) — When can the weight and Hodge filtrations be constructed from the geometry of the fibers?
+- [Mixed Hodge structures and their limits](guides/hodge.md) — Given filtrations on the Betti groups, when do they define an algebraic variation and a mixed structure at a limit?
+- [Specialization and boundary tests](guides/boundary.md) — How are the two admissibility conditions tested, and for which families are both proved?
 
 ## What to check first
 
@@ -32,9 +48,9 @@ example : Realized.Conclusion PerversePeriods.periods := by
 
 **Identify the geometric graphs.** For a [pair with a closed marking](PeriodGeometricPeriods/Image.lean), restrict to a smooth stratum of complex dimension $s$. [Stability](PeriodRelativeBettiLocal/Stable.lean) holds for local products of pairs or by integral relative homology tests over neighborhoods and paths in all degrees. Form the [relative direct image](PeriodRelativeBettiRational/Derived.lean) after restriction. The perverse layer in degree $k+s$ is the local system of degree-$k$ relative cohomology shifted by $s$. The [canonical construction](PeriodRelativeBettiRealization/Canonical.lean) realizes it by an algebraic flat bundle with regular singularities at infinity. All regular realizations give the same scalar graphs.
 
-[`GeometricLanguage.verified`](PeriodGeometricLanguage/Theorem.lean) shows that scalar periods and absolutely convergent semialgebraic parameter integrals generate the same definable sets. [Smooth locally trivial affine families](PeriodGeometricProducts/README.md) already suffice. These qualitative equivalences give no cost for converting an arbitrary singular pair into a diagram.
+[`GeometricLanguage.verified`](PeriodGeometricLanguage/Theorem.lean) shows that scalar periods and absolutely convergent semialgebraic parameter integrals generate the same definable sets. [Smooth locally trivial affine families](guides/periods.md#periodgeometricproducts) already suffice. These qualitative equivalences give no cost for converting an arbitrary singular pair into a diagram.
 
-**Bound the cost of a presentation.** The estimates require [closed or relative forms](PeriodIntrinsic/README.md), a [finite diagram with a cocycle](PeriodDiagramAtlas.lean), or a [real-valued semialgebraic integrand](PeriodTemplates/Tree.lean). The budgets include all coefficient maps and [branch restrictions](PeriodDomains/README.md). The integral estimate covers the absolute convergence locus and the graph there.
+**Bound the cost of a presentation.** The estimates require [closed or relative forms](guides/periods.md#periodintrinsic), a [finite diagram with a cocycle](PeriodDiagramAtlas.lean), or a [real-valued semialgebraic integrand](PeriodTemplates/Tree.lean). The budgets include all coefficient maps and [branch restrictions](guides/periods.md#perioddomains). The integral estimate covers the absolute convergence locus and the graph there.
 
 Lean derives [equations for weighted moments](../../../docs/SharpPeriods.md#flat-equations-for-weighted-volumes), bounds their [integer coefficients](PeriodHeight/Theorem.lean), and uses [nilpotence modulo primes](PeriodBridge/Arithmetic.lean) to control singularities. This route leaves the paper’s cohomology quotient (4.3) and the size calculation in Lemma 4.5 outside the formal proof.
 
@@ -64,11 +80,11 @@ For $v=p(t)$ and weight $q(t)$ of degrees at most $d\ge1$, [`Legendre.graph_cost
 
 The scalar theorem requires no weight or Hodge filtration as input. Three distinct questions arise when these filtrations matter.
 
-- **Prescribed flags on a smooth stratum.** The [realization criterion](PeriodHodgeArcs/README.md), [equivalence of categories](PeriodMixedEquivalence/README.md) and [strictness results](PeriodMixedStalks/README.md) concern graded-polarized data satisfying the stated smoothness and extension conditions.
-- **Intrinsic flags.** Lean constructs them [on curve pairs in every degree](PeriodDeligneCurves/README.md). In relative degree one on a separated finite-type pair, [curve tests](PeriodCurvePullbacks/README.md) give candidate flags and a rank criterion for existence.
-- **Behavior at the boundary.** The [disc tests](PeriodBoundaryMixed/README.md) impose two further requirements on a graded-polarized variation. The extended double grades must be locally free and the relative monodromy filtration must exist. The [geometric cases](../../../docs/SharpPeriods.md#when-both-tests-are-proved) include isotrivial curves with moving markings and affine families with rational curve fibers after stratification.
+- **Prescribed flags on a smooth stratum.** The [realization criterion](guides/hodge.md#periodhodgearcs), [equivalence of categories](guides/hodge.md#periodmixedequivalence) and [strictness results](guides/hodge.md#periodmixedstalks) concern graded-polarized data satisfying the stated smoothness and extension conditions.
+- **Intrinsic flags.** Lean constructs them [on curve pairs in every degree](guides/deligne.md#perioddelignecurves). In relative degree one on a separated finite-type pair, [curve tests](guides/curves.md#periodcurvepullbacks) give candidate flags and a rank criterion for existence.
+- **Behavior at the boundary.** The [disc tests](guides/boundary.md#periodboundarymixed) impose two further requirements on a graded-polarized variation. The extended double grades must be locally free and the relative monodromy filtration must exist. The [geometric cases](../../../docs/SharpPeriods.md#when-both-tests-are-proved) include isotrivial curves with moving markings and affine families with rational curve fibers after stratification.
 
-The general rank equality and Saito’s general mixed direct-image construction remain unproved in Lean. The [mixed results](PeriodSaitoResults/README.md) and [geometric results](PeriodGeometricResults/README.md) link each grouped statement to its proof. See also the [extension by triangular differential systems](../../../docs/SharpPeriods.md#triangular-systems-over-periods).
+The general rank equality and Saito’s general mixed direct-image construction remain unproved in Lean. The [mixed results](guides/hodge.md#periodsaitoresults) and [geometric results](guides/periods.md#periodgeometricresults) link each grouped statement to its proof. See also the [extension by triangular differential systems](../../../docs/SharpPeriods.md#triangular-systems-over-periods).
 
 ## Rebuild and replay
 
@@ -81,3 +97,7 @@ python scripts/check_extensions.py review-sharp-periods --replay
 ~~~
 
 These commands check the [root library](../../../docs/period-targets.txt), the [supplement](targets.txt) and the [main theorem with the Legendre checks](../checks/targets.txt), respectively. [`PeriodResults`](PeriodResults.lean) imports the supplement. The [audit](../../../scripts/AuditAdditions.lean) checks imports, targets and transitive axiom dependencies. See the [verification record](../../../docs/SharpPeriods.md#verification) for the scope of each replay and the requirements for independent kernels.
+
+## Maintaining the guides
+
+Add a module note to the relevant topic and link to it from the [index](guides/modules.md). Use the lowercase import name for its anchor. For a module without a note, link directly to the Lean file. Stage new paths and run `python scripts/check_docs.py` at the repository root to [check the index and local links](../../../scripts/check_docs.py). This check needs Python and Git only.

@@ -1,5 +1,0 @@
-# Relative periods on open curves
-
-`SharpPeriods.PureRelative.verified` lets one mark points on an open curve and integrate logarithmic differentials between them. The starting data are the actual mixed Hodge result for the punctured compact surface, a homeomorphism identifying the ambient space of the relative pair with the complement, discrete marks, and the full integral Betti lattice of the pair.
-
-The first Hodge step is defined by reading logarithmic integrating cocycles on relative cycles. It projects isomorphically onto the first step for the unmarked open curve. The new weight-zero classes are differences of values at the endpoints. Weight one is the inverse image of the compact classes. Every grade admits an integral polarization. In weights one and two the forms are exactly the oriented compact cup product and the dot product of meridian periods, evaluated after projection. `Maps` treats commutative squares with holomorphic maps of compact surfaces and continuous maps of relative pairs.

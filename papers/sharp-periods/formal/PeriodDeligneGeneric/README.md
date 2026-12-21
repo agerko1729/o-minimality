@@ -1,5 +1,0 @@
-# A generic geometric Hodge frame
-
-`SharpPeriods.DeligneGeneric.verified` works on a finite affine diagram smooth over a smooth integral complex base. It uses a free Gauss–Manin model for a given degree and a mixed Hodge comparison on every fiber. The comparison must identify the Hodge step with the image of ordinary differential forms truncated in form degree and the weight step with the image of cochains truncated in outer level. The comparison uses actual integration after specializing the coordinate rings by quotient. The tensor product supplies the required algebraic fiber.
-
-One algebraic change of frame, invertible on a dense principal open, describes both filtrations there. Integration of the intersection of the two relative steps gives their full intersection in every fiber on the open. Covariant derivatives of the columns preserve their weight and lower their Hodge index by at most one. The construction needs neither a prior base change assumption for filtered cohomology nor an assumption of local constancy of Hodge numbers. The geometric interpretation and opposition of the fiber filtrations remain inputs to this theorem.

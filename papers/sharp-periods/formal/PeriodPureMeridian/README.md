@@ -1,5 +1,0 @@
-# The punctured disk
-
-`SharpPeriods.PureMeridian.verified` computes ordinary singular cohomology in degree one on a punctured disk in any topological space. Evaluation on a positively oriented meridian is a complex linear isomorphism with ℂ. It carries the integral Betti lattice onto ℤ and commutes with complex conjugation. The meridian joins the lower and upper imaginary radii through one slit domain and returns through the other. The proof works with two continuous singular edges, with their common boundary cancelling.
-
-The differential obtained by gluing analytic branches of the logarithm of the centered coordinate has period **2πi**. Every cocycle differs from a multiple of this differential by the endpoint difference of a function on the punctured disk. This function need not be smooth or holomorphic. The coefficient of the logarithm is exactly the period divided by 2πi. The proof compares the two primitives on the two connected components of the overlap. Integrality after normalization follows by subtracting the principal logarithm and counting branch changes, using ordinary subdivision on singular edges.
