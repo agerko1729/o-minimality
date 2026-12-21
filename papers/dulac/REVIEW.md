@@ -51,6 +51,15 @@ $$
 
 The first shows that the passage takes finite positive time, although the time is unbounded in the family. The second gives the lifted angle $\theta(s)$ with zero value at both ends. The exceptional set for a fixed $Z\ne P,Q$ is given by $a<s<b$ and $Z-C=\sqrt{s}(\cos\theta,\sin\theta)$. Here $|Z-P|\le\sqrt{s}+\lambda\le2\sqrt{s}$ and $|\theta|=(1-a/s)(b/s-1)\le16/|Z-P|^2$. This is a globally subanalytic subset of the **parameter line**, hence a finite union of points and intervals. At the moving point $Z=P+((\sqrt{2}-1)\lambda,0)$ we have $\theta(2a)=(2-b/a)/4$. The interior contains the point precisely for $\lambda=(\sqrt{2+8\pi n}-1)^{-1}$ with $n\ge1$. So the joint unmarked puncture test fails even with a linear choice of puncture.
 
+How many parameters can a single puncture exclude? Take $Z=P+(h,0)$, $0<h<1$. Then
+
+$$
+|\theta((h+\lambda)^2)|
+=\frac{h(1-h)(h+2\lambda)(1+h+2\lambda)}{(h+\lambda)^4}.
+$$
+
+This decreases strictly in $\lambda$. Its logarithmic derivative is $2/(h+2\lambda)+2/(1+h+2\lambda)-4/(h+\lambda)<0$. Its limit at zero is $h^{-2}-1$ and its value at one is less than $3$. Thus exactly $\lceil(h^{-2}-1)/(2\pi)\rceil-1$ parameters are excluded. The ceiling and subtraction account for the missing endpoint $\lambda=0$. This gives a second proof of failure by uniform finiteness.
+
 **Can the entire trace collapse to a point?** Dilate the first quintic instead. For $0<\lambda\le1$ the target is $\{(\lambda,0),(2\lambda,0)\}$. In physical coordinates put $s=x^2+y^2$. The field is
 
 $$
