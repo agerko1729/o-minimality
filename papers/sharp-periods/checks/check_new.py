@@ -188,6 +188,35 @@ def test_oval_curve():
     print("Oval degree counts and 80 exact comparisons on a quartic passed.")
 
 
+def test_oval_interpolation():
+    """Full rank of t^a K(t)^b for a+b <= r in the first binom(r+2,2) columns."""
+    # Normalize K by its nonzero constant term. Its rational coefficients
+    # have power-of-two denominators. Invertible elimination modulo this
+    # odd prime witnesses independence over Q, hence over R.
+    prime, limit = 1000003, 15
+    n = comb(limit+2, 2)
+    K = [comb(2*j, j)**2 * pow(16, -j, prime) % prime for j in range(n)]
+    powers = [[1]+[0]*(n-1)]
+    basis = {}
+    for r in range(limit+1):
+        if r:
+            last = powers[-1]
+            powers.append([sum(last[h]*K[j-h] for h in range(j+1)) % prime
+                           for j in range(n)])
+        for b in range(r+1):
+            a = r-b
+            row = [0]*a + powers[b][:n-a]
+            for i, v in sorted(basis.items()):
+                mult = row[i]
+                if mult:
+                    row = [(x-mult*y) % prime for x, y in zip(row, v)]
+            pivot = next(i for i, x in enumerate(row) if x)
+            inverse = pow(row[pivot], -1, prime)
+            basis[pivot] = [x*inverse % prime for x in row]
+        assert set(basis) == set(range(comb(r+2, 2)))
+    print("Elliptic graph monomials have full Taylor rank for degrees 0 to 15.")
+
+
 def test_arithmetic():
     for i in range(65):
         assert hierarchy_capped(i,1,1<<90)==(1<<16)
@@ -286,5 +315,6 @@ if __name__=="__main__":
     test_lattice()
     test_legendre()
     test_oval_curve()
+    test_oval_interpolation()
     test_slot_cells()
     test_arithmetic()
