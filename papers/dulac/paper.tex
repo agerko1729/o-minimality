@@ -21,7 +21,7 @@
 \newcommand{\Ran}{\mathbb R_{\mathrm{an}}}
 \numberwithin{equation}{section}
 
-\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8}
+\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b}
 \newcommand{\companion}[2]{\href{\project/#1}{#2}}
 \newcommand{\abelproject}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
 \newcommand{\R}{\mathbb R}
@@ -57,22 +57,26 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-One o-minimal expansion of the restricted analytic real field with
-exponentiation defines short representatives of all Dulac maps
-at hyperbolic saddles and isolated saddle-nodes of analytic
-planar fields. For polynomial families it defines first hits
-jointly in the coefficients and section coordinates near either
-type of reference equilibrium, even if the equilibrium disappears.
-It also defines global first returns to connected definable sets
-in every fixed degree. A fixed polynomial field also admits
-any fixed disconnected definable target. In a family, joint
-definability with a mark is equivalent to a uniform bound
-on the number of monotone pieces needed for one return
-per pair of distinct components joined by a return.
-The proof combines a component bound for scalar
-endpoint equations with Wilkie's theorem of the complement.
-For families, a tangency test rules out spurious passages.
-The individual result extends to analytic topological saddles.
+A Dulac map takes a point entering a saddle sector to the
+first point at which its trajectory meets the outlet. One
+o-minimal expansion of the real field with restricted analytic
+functions and exponentiation defines all such germs for analytic
+planar fields at hyperbolic saddles, isolated saddle-nodes and
+topological saddles.
+
+For polynomial fields of bounded degree we can also vary the
+coefficients. Near a reference equilibrium with distinct real
+eigenvalues, local first hits are jointly definable even if the
+equilibrium disappears. Globally, we can recover the entire trace
+of each first return to a connected definable target. For
+disconnected targets we give a necessary and sufficient condition
+for this uniform conclusion. It always holds when both field and
+target are fixed.
+
+The proof uses component bounds from work on Hilbert's sixteenth
+problem and Wilkie's theorem of the complement. The equations
+for polynomial passages can have extraneous solutions. We show
+how to recover a trajectory by testing tangency along a connected set.
 \end{abstract}
 
 \section{Two questions about Dulac maps}\label{sec:intro}
@@ -124,9 +128,11 @@ box with a function analytic near the box, and is zero outside it.
 Throughout, definability allows real parameters.
 
 At a hyperbolic saddle the two eigenvalues have opposite signs.
-We use \emph{saddle-node} for an isolated equilibrium with one
-zero and one nonzero eigenvalue. This includes all isolated
-semi-hyperbolic equilibria, of any finite order in the null direction. A \emph{saddle sector} has the oriented local orbit
+We use \emph{saddle-node} in the broad sense of an isolated
+semi-hyperbolic equilibrium, with one zero and one nonzero
+eigenvalue. Such a point can even be a sink, as for
+$(\dot x,\dot y)=(-x^3,-y)$. To speak of a Dulac map we also
+require a \emph{saddle sector}, with the oriented local orbit
 pattern of a quadrant of the linear saddle.
 
 More precisely, use
@@ -158,22 +164,20 @@ collection of these maps, then
 \]
 \end{theorem}
 
-The interval chosen for each germ may depend on the field and
-the sections. Fix these intervals once, before taking formulas
-in the expanded language. There is no arithmetic condition on the saddle ratio. At a
-saddle-node the formal weak separatrix may diverge. The field
-alone need not supply a saddle sector. For instance,
-$(-x^3,-y)$ is a sink. Given the sector and the arcs above,
-Section~\ref{sec:sections} proves existence of the first hit
-on a whole positive inlet interval.
-A single formula can combine transitions of unrelated fields.
+Section~\ref{sec:sections} proves that every inlet point on a
+sufficiently short positive interval has a first hit. The interval
+can depend on the field and sections. Choose one for each germ
+before forming any formulas. A single formula may then combine
+maps of unrelated fields, even at resonant saddles or saddle-nodes
+with a divergent formal weak separatrix.
 
 Say that $B$ \emph{follows} $A$ in $U$ if a solution runs from
 $A$ to $B$ in positive time entirely in $U$. The solution segment
 is \emph{regular} if its velocity never vanishes.
 
-For families, take section parametrizations jointly analytic
-near the reference parameter and limiting section points.
+For families, take inlet and outlet parametrizations jointly
+analytic in the field parameter and the section coordinate
+near their reference values.
 Use small product boxes of parameters and section coordinates,
 or subsets of these boxes jointly definable in the chosen $\M$.
 In each fibre
@@ -205,14 +209,15 @@ $\dot x=x^2+\mu$, $\dot y=-y$ has no equilibrium for $\mu>0$.
 In fact the local argument requires only that the derivative
 of the reference field at $o$ have two distinct real eigenvalues.
 
-The same expansion gives a global result for polynomial fields
-of any fixed degree. Theorem~\ref{thm:returns} defines first
-returns to a connected definable set, with optional restrictions
-on the interior of the segment and a marked point anywhere on
-the closed segment. For disconnected targets
-Proposition~\ref{prop:disconnected} characterizes joint
-definability with a mark. In particular it holds for
-every fixed field and fixed definable target.
+For a \emph{first return} to $W$, both ends belong to $W$
+and the open segment misses $W$. A \emph{mark} is a third
+point $Z$ on the closed segment. Varying $Z$ with the ends
+fixed recovers the whole trace. For polynomial fields of any
+fixed degree, Theorem~\ref{thm:returns} defines this relation
+globally when $W$ is connected. For a disconnected $W$,
+Proposition~\ref{prop:disconnected} gives a criterion for the
+same conclusion. It always applies to a fixed field and fixed
+definable target.
 Taking the return set to be a singleton defines the relation of
 lying on the same nonconstant periodic orbit and identifies the
 limit cycles (Corollary~\ref{cor:periodic}).
@@ -243,9 +248,12 @@ needs a single relation matching points across leaves.
 
 Kaiser, Rolin and Speissegger~\cite{KRS} obtained a common
 polynomially bounded o-minimal structure for hyperbolic
-transitions with irrational eigenvalue ratio. Their result on
-unfoldings~\cite[Proposition 8.1]{KRS} allows the nonlinear
-terms to vary with the singularities and their linear parts fixed.
+transitions with irrational eigenvalue ratio. They also proved
+joint definability of the transitions and their composition
+around a polycycle in small analytic unfoldings that fix the
+singularities and their linear parts~\cite[Proposition~8.1]{KRS}.
+Theorem~\ref{thm:families} allows the linear part to vary
+and treats local polynomial passages.
 They also asked whether resonant transitions are definable in the
 Pfaffian closure of their particular structure $\mathbb R_{\mathcal Q}$
 \cite[Introduction, question~(2)]{KRS}. Our existence theorem
@@ -268,12 +276,20 @@ of parametric transitions associated with limit periodic sets.
 Theorem~\ref{thm:families} addresses local polynomial passages
 at the stated singularities.
 
-There are two reasons to seek a single expansion. First,
-examples of Rolin, Speissegger and Wilkie~\cite{RSW} and of
+Why does the choice of expansion matter? Examples of
+Rolin, Speissegger and Wilkie~\cite{RSW} and of
 Rolin, Sanz and Sch\"afke~\cite{RSS} show that
 individually o-minimal expansions need not have a common
-o-minimal extension. Second, the saddle-node example already
-forces a change from the polynomially bounded setting. For
+o-minimal extension.
+
+Even for linear saddles, allowing the ratio $\lambda$ to
+vary over an open interval forces us out of the
+polynomially bounded setting. From the joint graph of
+$F(\lambda,x)=x^\lambda$ for $0<x<1$, we can define
+$\log x=(\partial_\lambda F)/F$ by a difference quotient
+at any one interior $\lambda$. Invert and take reciprocals
+to recover the full exponential. For a saddle-node even
+a single map can have this effect. For
 $t<0$ we have $D_0((1/c-t)^{-1})/b=e^t$ in~\eqref{eq:example}.
 Even a shortened representative recovers the exponential on
 a negative half-line. Translation, multiplication by a constant
@@ -304,11 +320,18 @@ Lean proof and its scope.
 
 \section{One structure for all the endpoint functions}\label{sec:analytic}
 
-We cite the edition of~\cite{H} at revision \textsf{b415e7b}
-of~\cite{Lean}. The argument below uses that preprint's component
-and passage theorems. Appendix~\ref{sec:lean} gives a second
-construction from the Lean statements. The constructions have the
-same conclusions here. We do not know that they define the same sets.
+Wilkie's criterion~\cite[p.~634]{WilkieICM} reduces the problem
+to bounding the number of connected components of fibres
+for every quantifier-free formula in total smooth functions.
+Our starting bound applies only to strict inequalities in
+\emph{partially defined} functions. We must make the functions
+total and recover the bound for equalities. Both steps take
+place before we invoke o-minimality.
+
+For the component and passage theorems we use the exposition
+\cite{H} at revision \textsf{b415e7b} of~\cite{Lean}.
+For the corresponding arguments in the OpenAI preprint
+\cite{OpenAI} see the comparison in \cite[\S14, Table~25]{H}.
 
 \subsection{The component bound}
 An endpoint function in \cite[Definitions 4.1--4.5]{H} gives the
@@ -363,20 +386,25 @@ derivatives, while retaining the original domain conditions
 bound with $p$ fixed, provided the fibre Jacobian has full row rank.
 With zero equations the target is $\R^0$, so the rank
 condition holds everywhere and the zero set is the entire
-open domain. The input allows finitely many different
-endpoint models in a single system. The uniform limit-cycle
-bound itself is unnecessary here.
+open domain. No bound on the number of limit cycles is used.
 \end{proof}
 
+The counting argument in \cite[\S3.2]{H} finds a critical
+point in each component. Khovanskii used this idea for
+Pfaffian manifolds~\cite[proof of Theorem~3]{Kcrit}.
+Compare the bounds for relatively compact subanalytic
+families in Gabrielov~\cite[Corollary~1]{Gab} and
+Bierstone and Milman~\cite[Theorem~3.14]{BM}. Our domains
+allow the clocks to tend to infinity.
+
 \subsection{Total functions and arbitrary sign conditions}
-To apply Wilkie's complement theorem, we use an ordered-ring language
-with total smooth functions. The purpose of the following
-parametrizations is to pull each endpoint back to a function on
-a full Euclidean space, even when its arguments are unbounded.
-Of the five model types named below, only the two simple
-roots are needed for individual fields. For the other three
-we use just the shapes of their domains and the passage
-theorem of Section~\ref{sec:mono}.
+Given an endpoint $F$ on an open domain $D$, we name
+$F\circ\psi$ for an analytic bijection $\psi:\R^n\to D$
+given by allowed expressions. The five domain names below
+come from~\cite{H}. The two called \emph{simple roots} are
+models for scalar equations, specified in
+Section~\ref{sec:input}. For the others, only the domain and
+the passage theorem of Section~\ref{sec:mono} matter here.
 
 For the bounded open intervals and the
 half-lines in \cite[Definition 4.6]{H}, use the analytic bijections
@@ -769,14 +797,27 @@ $p_+=V$ in the endpoint function loses the factor $(b/h)^c$.
 Even for fixed small $b$ this factor is unbounded as $h\downarrow0$
 if $c>0$.
 
-\begin{example}\label{ex:divergent}
-Take $\dot x=x^2$, $\dot y=x-y$. The formal solution of the
+\begin{example}[Euler's equation]\label{ex:divergent}
+Take $\dot x=x^2$, $\dot y=x-y$. Reversing the signs of both
+coordinates gives the scalar equation in
+\cite[\S2, Example~3]{RSS}. The formal solution of our
 invariance equation $x^2y'=x-y$ through zero has coefficients
 $c_1=1$ and $c_n=-(n-1)c_{n-1}$ for $n\ge2$. Hence it is
 $\sum_{n\ge1}(-1)^{n-1}(n-1)!\,x^n$, of radius of convergence zero.
 The coordinate $z=y-x$ gives $dz/dx=-z/x^2-1$. On $x>0$ the
 additive endpoint uses $r=1$, $\epsilon=-1$, $\delta=0$
 and $f(u,z)=u$.
+
+For this linear equation, Speissegger's antiderivative
+corollary~\cite{Pf} already gives definability of the whole
+transition. On $x>0$ take $J'(x)=e^{-1/x}/x$. Then
+$(e^{-1/x}y)'=J'$, so
+\[
+             y(b)=e^{1/b}\big(e^{-1/h}y(h)+J(b)-J(h)\big).
+\]
+One primitive in the Pfaffian closure of $\Ranexp$ works for
+all $h,b,y(h)$. The point of the example is that the reduction
+to a scalar endpoint works despite the divergent weak separatrix.
 \end{example}
 
 \subsection{Passage between sections}\label{sec:sections}
@@ -913,6 +954,13 @@ misses it entirely.
 
 \section{Passages monotone in one coordinate}\label{sec:mono}
 
+For a polynomial family the available equations describe the
+flow only near pairs of true endpoints. Farther away they may
+identify points on unrelated trajectories. Also, a trajectory
+may leave the region covered by one list of equations. We
+first test tangency with the auxiliary parameters held fixed.
+Then we bound how often we need to cut a passage.
+
 We use standard o-minimal cell decomposition and
 definable path connectedness of connected definable sets
 \cite{vdD}. In particular, belonging to the same connected component
@@ -953,14 +1001,14 @@ fibre. There is also a finite list of scalar analytic equations
                        E_j(p,A,B)=0
 \end{equation}
 on open domains, given by the allowed expressions. The list is
-fixed for the entire degree class. For each $a$ a
-common tuple $p_*$ of auxiliary parameters works for every nontrivial compact trajectory
-segment lying in any one of the regions. At the two ends in either
+fixed for the entire degree class. Given $a$, there exists a
+tuple $p_*$ of auxiliary parameters that works for every nontrivial
+compact trajectory segment lying in any one region. At the two ends in either
 prescribed order, some equation is defined, its differential in
 $(A,B)$ is nonzero, and near the pair its zero set agrees
 with the flow relation for times near the travel time.
-We use only the existence of $p_*$ at the fixed $a$. In particular
-we do not need a definable selection of such tuples.
+The index $j$ can change with the segment. We need no definable
+choice of $p_*$ as $a$ varies.
 
 More precisely, if $T$ is the signed time of the segment and $\phi^a$
 the flow, this germ consists of the pairs $(C,\phi^a_\tau(C))$
@@ -1072,7 +1120,7 @@ trajectory on which $x$ is strictly monotone. Its projection to $x$
 is an interval, so the component contains the whole segment between
 $A$ and $B$. The inequality in~\eqref{eq:component} selects forward
 time. This proves the claim.
-The order of the operations is essential. For example, the lines
+Test connectivity \emph{before} projecting out $\eta$. For example, the lines
 $y=p$ are tangent to the constant field $(1,0)$. Each line is
 one trajectory, yet their union over $p$ is the whole plane.
 In~\eqref{eq:tangent}, varying $p$ along a path would introduce
@@ -1092,6 +1140,10 @@ two coordinates proves the assertion for $\Ry$.
 For a field $V_a=(P_a,Q_a)$ in fixed coordinates, write $R(a,H,A,B)$
 for positive-time reachability from $A$ to $B$ by a regular
 trajectory in $H$, as in Theorem~\ref{thm:families}.
+To use Theorem~\ref{thm:mono}, follow the coordinate with the
+larger absolute velocity. The next inequality allows the
+dominant component of the velocity to switch only from
+vertical to horizontal, and at most once.
 
 \begin{proposition}\label{prop:cone}
 Suppose that throughout $H$
@@ -1221,7 +1273,7 @@ For first returns a planar separation argument bounds the number
 of monotone pieces without the differential inequality~\eqref{eq:gap}.
 We continue to use the full coefficient space in degree at most $d$.
 
-\subsection{Returns to a connected set}
+\subsection{Returns to a connected set}\label{sec:connected}
 \begin{theorem}\label{thm:returns}
 Let $W,H\subset\R^2$ vary in definable families. In each fibre
 assume that $W$ is connected and $H\cap W=\varnothing$. For
@@ -1248,34 +1300,11 @@ on the number of target components cannot replace connectedness.
 Applying the theorem to each singleton separately would discard
 every passage between the two components.
 
-The obstruction persists for two \emph{fixed} transverse segments.
-Take $W=([1/2,1]\cup[2,3])\times\{0\}$, $H=\R^2\setminus W$
-and $V_\lambda(x,y)=(\lambda x-y,x+\lambda y)$ for $\lambda>0$.
-The radius from $(1,0)$ is $e^{\lambda t}$ and the angle is $t$.
-The segment to $(2,0)$ exists precisely for
-$\lambda=\log 2/(2\pi n)$, $n\ge1$. Its interior has radius
-strictly between $1$ and $2$. Even in every neighbourhood
-of the linear centre $\lambda=0$ the coefficient test fails
-o-minimality.
-
-The ends of the segments play no essential role. Delete all
-four ends and take $A=(1-\lambda,0)$, $B=(2+\lambda,0)$ for
-$0<\lambda<1/2$. A hit on turn $n\ge1$ requires
-\[
- f_n(\lambda)=(1-\lambda)e^{2\pi n\lambda}-(2+\lambda)=0.
-\]
-It is then a first hit. Indeed the radius grows by a factor
-$c=e^{2\pi\lambda}>1+6\lambda$ per turn. At every intermediate
-positive-axis crossing it lies between $(1-\lambda)c>1$ and
-$(2+\lambda)/c<2$. On $[0,1/2]$ the derivative
-$(2\pi n(1-\lambda)-1)e^{2\pi n\lambda}-1$ is positive.
-Since $e^\pi>5$, $f_n(0)<0<f_n(1/2)$. Distinct turns give distinct
-roots. This affine choice of interior points thus gives a
-countably infinite set of parameters, again impossible in
-an o-minimal expansion.
-
-We first record how intersections with transversals control the number
-of monotone pieces. If $P_a\not\equiv0$, the definable set
+\paragraph{Counting pieces by closing the arc.}
+Connectedness lets us close a returning arc inside the target.
+We will see that each transversal in the allowed interior can
+then cross the arc at most once. We first turn that crossing
+bound into a bound on the number of pieces. If $P_a\not\equiv0$, the definable set
 \begin{equation}\label{eq:vertical}
                  H\cap\{P_a=0,\ Q_a\ne0\}
 \end{equation}
@@ -1375,9 +1404,9 @@ to lie outside the neighbourhood. Compactness makes this test
 equivalent to isolation by an open neighbourhood.
 \end{proof}
 
-This recovers the degree-uniform bound on the number of
-limit cycles in~\cite{H,Lean}
-from the intermediate theorems used above. Represent each
+This recovers the degree-uniform limit-cycle bound of
+OpenAI~\cite{OpenAI} from the intermediate results in
+\cite{H,Lean}. Represent each
 isolated orbit by its lexicographically least point, which exists
 by compactness. For fixed $a$ there are at most countably many
 isolated orbits. Each fits inside a finite union of rational open
@@ -1426,6 +1455,7 @@ Uniqueness gives agreement on the overlap. Unequal lengths
 backwards would put an initial point in the other's open part.
 Unequal lengths forwards would do the same with a final point.
 
+\emph{Marks and allowed interiors, $(1)\Leftrightarrow(2)$.}
 Under (1) the marks for a returning pair form exactly its
 closed trace $K$. Impose $K\setminus W\subset H$ to obtain
 (2), retaining a mark if desired. Conversely let $R_Z(A,B)$
@@ -1436,6 +1466,7 @@ Since deleting an end changes nothing, (1) has formula
 \]
 Thus joint definability for this one family of punctures suffices.
 
+\emph{Bounding the number of legs, $(1)\Rightarrow(3)$.}
 For distinct components the trace is a simple arc by the
 no-repetition argument of Theorem~\ref{thm:returns}. Under
 (1) the number of components of $K\cap\{P_a=0\}$ is
@@ -1446,7 +1477,10 @@ the time interval, keeping them disjoint and $Q_a\ne0$
 throughout each. On the gaps $P_a\ne0$. This gives at most
 $2m+1$ legs on \emph{every} such return and proves (3).
 
-Assume (3). For ends in the same component apply
+\emph{Connecting two components, $(3)\Rightarrow(1)$.}
+The idea is to add one returning arc to the target. This
+connects its two components and leaves every other return
+between them intact. For ends in the same component apply
 Theorem~\ref{thm:returns} to that component and $H=W^c$.
 For two distinct components $U,S$ look for a reference
 return between them in either direction with at most $k$
@@ -1484,8 +1518,37 @@ Adding the whole inlet would forbid the intermediate
 visits to it. Thus the fixed-target conclusion gives
 no general first-hit theorem from outside the target.
 
-\paragraph{Unmarked unrestricted returns alone do not suffice.}
-Let $W=\{(1,0),(2,0)\}$, $s=x^2+y^2$, and take the quintic field
+\paragraph{Two fixed sections in a varying linear field.}
+In Section~\ref{sec:connected} the focus was fixed and the target varied.
+Now vary only the field.
+Take $W=([1/2,1]\cup[2,3])\times\{0\}$, $H=\R^2\setminus W$
+and $V_\lambda(x,y)=(\lambda x-y,x+\lambda y)$ for $\lambda>0$.
+The radius from $(1,0)$ is $e^{\lambda t}$ and the angle is $t$.
+The segment to $(2,0)$ exists precisely for
+$\lambda=\log 2/(2\pi n)$, $n\ge1$. Its interior has radius
+strictly between $1$ and $2$. Even in every neighbourhood
+of the linear centre $\lambda=0$ these parameters form
+an infinite discrete set.
+
+The ends of the segments play no essential role. Delete all
+four ends and take $A=(1-\lambda,0)$, $B=(2+\lambda,0)$ for
+$0<\lambda<1/2$. A hit on turn $n\ge1$ requires
+\[
+ f_n(\lambda)=(1-\lambda)e^{2\pi n\lambda}-(2+\lambda)=0.
+\]
+It is then a first hit. Indeed the radius grows by a factor
+$c=e^{2\pi\lambda}>1+6\lambda$ per turn. At every intermediate
+positive-axis crossing it lies between $(1-\lambda)c>1$ and
+$(2+\lambda)/c<2$. On $[0,1/2]$ the derivative
+$(2\pi n(1-\lambda)-1)e^{2\pi n\lambda}-1$ is positive.
+Since $e^\pi>5$, $f_n(0)<0<f_n(1/2)$. Distinct turns give distinct
+roots. This affine choice of interior points thus gives a
+countably infinite set of parameters, again impossible in
+an o-minimal expansion.
+
+\paragraph{Constant endpoints can conceal arbitrarily many turns.}
+The angle first decreases and then recovers exactly what it lost.
+Let $P=(1,0)$, $Q=(2,0)$, $W=\{P,Q\}$, $s=x^2+y^2$, and take the quintic field
 \[
              V_\lambda=\lambda(x,y)+s(2s-5)(-y,x),\qquad \lambda>0.
 \]
@@ -1493,8 +1556,8 @@ Along the trajectory from $(1,0)$ we have $\dot s=2\lambda s$
 and $\dot\theta=s(2s-5)$. Hence
 $\theta(s)=(s-1)(s-4)/(2\lambda)$ when $\theta(1)=0$.
 Since $s$ is strictly increasing and $\theta(4)=0$, the only
-ordered return pair is $((1,0),(2,0))$ for every $\lambda$.
-The returning arc contains $(\sqrt{2},0)$ precisely when
+ordered return pair is $(P,Q)$ for every $\lambda$.
+The returning arc contains $Z=(\sqrt{2},0)$ precisely when
 $1/\lambda=2\pi n$ for an integer $n\ge1$, since
 $\theta(2)=-1/\lambda$. Deleting this one point from
 the allowed interior therefore destroys joint definability
@@ -1502,24 +1565,7 @@ even of the unmarked returns. By $s=5/2$ the angle has
 fallen to $-9/(8\lambda)$. Neither coordinate is monotone
 through a full turn, so $2\pi k>9/(8\lambda)$ in (3).
 
-\paragraph{Testing each fixed puncture separately.}
-Keep $W$ fixed. For $0<\lambda\le1$ put
-$u=x-1+\lambda$, $s=u^2+y^2$, $a=\lambda^2$ and $b=(1+\lambda)^2$.
-Take the field $s^2(u,y)+2((a+b)s-2ab)(-y,u)$.
-Now $\dot s=2s^3$ and the angle about $(1-\lambda,0)$
-from $P=(1,0)$ is $\theta(s)=(s-a)(s-b)/s^2$.
-The only return runs from $s=a$ to $s=b$.
-
-At any point $Z\ne P$ on the trace we have $|Z-P|\le2\sqrt s$,
-so $|\theta|\le b/s\le16/|Z-P|^2$. Restricted sine and
-cosine suffice for the test. Thus each fixed $R_Z$ is even
-semialgebraic, since only $\lambda$ varies and deleting $P$
-has no effect. At $s=2a$ the angle is $(2-b/a)/4$.
-The moving point $(1+(\sqrt2-1)\lambda,0)$ therefore lies
-on the trace exactly for $\lambda=(\sqrt{2+8\pi n}-1)^{-1}$,
-$n\ge1$. The joint test fails.
-
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}\small
 \definecolor{outturn}{rgb}{0.58,0.22,0.09}
 \begin{picture}(170,154)
@@ -1605,10 +1651,36 @@ $n\ge1$. The joint test fails.
 \end{picture}
 
 \smallskip
-For the first quintic at $\lambda=1/(2\pi)$ the path from $P=(1,0)$ to $Q=(2,0)$
-has made one clockwise turn at $Z=(\sqrt2,0)$.
-It reverses angular direction at $s=5/2$ and returns to angle zero.
-\end{center}
+The returning arc (left) and its angle in turns (right) for
+$\lambda=1/(2\pi)$. From $P$ to $Z$ the arc makes one clockwise
+turn. It reverses at squared radius $s=5/2$ and arrives at
+$Q$ with zero net change in angle.
+\end{minipage}\end{center}
+
+\pagebreak[3]
+\paragraph{A moving puncture detects what every fixed one misses.}
+The preceding example fails the test already at one fixed $Z$.
+Now concentrate the turns near $P$ by moving the centre
+towards it. Keep $W=\{P,Q\}$. For $0<\lambda\le1$ put
+$u=x-1+\lambda$, $s=u^2+y^2$, $a=\lambda^2$ and $b=(1+\lambda)^2$.
+Take the field $s^2(u,y)+2((a+b)s-2ab)(-y,u)$.
+Now $\dot s=2s^3$ and the angle about $(1-\lambda,0)$
+from $P=(1,0)$ is $\theta(s)=(s-a)(s-b)/s^2$.
+The only return runs from $s=a$ to $s=b$.
+
+At any point $Z\ne P$ on the trace we have $|Z-P|\le2\sqrt s$,
+so $|\theta|\le b/s\le16/|Z-P|^2$. With $Z$ fixed we can
+test membership using sine and cosine on this bounded angle
+interval. Only $\lambda$ varies, so the resulting definable
+set is a finite union of intervals and points. Each fixed
+$R_Z$ is thus even semialgebraic with real parameters.
+Deleting either endpoint has no effect.
+
+The angle bound deteriorates as $Z$ approaches $P$.
+At $s=2a$ the angle is $(2-b/a)/4$.
+The moving point $(1+(\sqrt2-1)\lambda,0)$ therefore lies
+on the trace exactly for $\lambda=(\sqrt{2+8\pi n}-1)^{-1}$,
+$n\ge1$. The joint test fails.
 
 \section{Passages beyond simple real spectrum}\label{sec:beyond}
 
@@ -2211,10 +2283,11 @@ subdivision lengths. The numerical counts in the text
 belong to the written proofs. For additional parameters on
 the target and the allowed interior see
 \companion{DulacOmin/Common.lean}{\textsf{Common.firstReturns}}.
-The file \texttt{checks/DisconnectedReturn.lean} with this
-revision tests the actual return predicate on two points and
-on compact and open transverse segments (Section~\ref{sec:returns}).
-The new \textsf{Returns.disconnected\_criterion} gives the
+\companion{papers/dulac/checks/DisconnectedReturn.lean}{The linear examples}
+test the return predicate on two points and on compact and
+open transverse segments (Section~\ref{sec:disconnected}).
+The theorem \companion{papers/dulac/checks/DisconnectedReturn/References.lean}
+{\textsf{Returns.disconnected\_criterion}} gives the
 equivalence of Proposition~\ref{prop:disconnected}.
 It bounds the binary chain depth on every positive-length
 subsegment of a reference. This is equivalent for existence
@@ -2223,10 +2296,14 @@ $2^n$ legs. Conversely, restriction of a list of at most
 $k$ legs to a subsegment uses at most $k$ nonempty legs,
 which can be joined at depth at most $k$.
 The formal necessity proof uses analyticity to treat horizontal
-velocity zeros. The separate \textsf{Returns.fixed\_polynomial\_returns}
+velocity zeros. The separate
+\companion{papers/dulac/checks/DisconnectedReturn/Fixed.lean}
+{\textsf{Returns.fixed\_polynomial\_returns}}
 names each reference arc using analytic flow on a compact
-time interval. The quintic counterexample is in
-\textsf{DisconnectedReturn.Marks}.
+time interval. \companion{papers/dulac/checks/DisconnectedReturn/Marks.lean}
+{\textsf{DisconnectedReturn.Marks}} treats the first quintic.
+The example with a moving puncture is proved here only on paper.
+
 The project also proves the global first-return,
 periodic-orbit and index results and
 \companion{DulacOmin/CycleBound.lean}{recovers the bound of
@@ -2267,8 +2344,11 @@ The complement argument adapts the treatment of Wilkie,
 Charbonnel and Maxwell in the \href{\abelproject}{Abel formalization}.
 The project's \href{https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md}{updated author statement}
 credits Artem Chernikov, Elliot Kaplan and Adele Padgett.
-The Lean projects maintained by Alex Gerko supply the finiteness and passage results
-and the analytic preparation of singularities. The development uses
+The Lean projects maintained by Alex Gerko supply the finiteness
+and passage results and the analytic preparation of singularities.
+The \src{formalization.yaml}{Hilbert16 source record} identifies
+a private anonymous manuscript as the text formalized. We cite
+the public sources for the arguments used here. The development uses
 Lean, Mathlib and Rado Kirov's formalization of Maehara's
 proof of the Jordan curve theorem.
 The \companion{CREDITS.md}{credit record} identifies the source
@@ -2279,6 +2359,12 @@ The Lean checks cover formal statements. They do not constitute
 independent peer review of the paper.
 
 \begin{thebibliography}{99}
+
+\bibitem{BM}
+E.~Bierstone and P.~D.~Milman,
+\href{https://doi.org/10.1007/BF02699126}
+{\emph{Semianalytic and subanalytic sets}},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{67} (1988), 5--42.
 
 \bibitem{vdD}
 L.~van den Dries, \emph{Tame Topology and O-Minimal Structures},
@@ -2295,6 +2381,12 @@ Gauthier-Villars, Paris, 1934.
 J.~{\'E}calle, \href{https://www.imo.universite-paris-saclay.fr/~jean.ecalle/ecadulac.html}
 {\emph{Introduction aux fonctions analysables et preuve
 constructive de la conjecture de Dulac}}, Hermann, Paris, 1992.
+
+\bibitem{Gab}
+A.~M.~Gabrielov,
+\href{https://doi.org/10.1007/BF01075680}
+{\emph{Projections of semi-analytic sets}},
+Funct. Anal. Appl. \textbf{2} (1968), 282--291.
 
 \bibitem{GKS}
 Z.~Galal, T.~Kaiser and P.~Speissegger,
@@ -2339,6 +2431,13 @@ A.~G.~Khovanskii,
 \href{https://doi.org/10.1007/BF00968990}
 {\emph{Cycles of dynamical systems on the plane and Rolle's theorem}},
 Siberian Math. J. \textbf{25} (1984), 502--506.
+
+\bibitem{Kcrit}
+A.~G.~Khovanskii,
+\href{https://www.math.toronto.edu/~askold/1984-Faa-2-english.pdf}
+{\emph{Real analytic varieties with the finiteness property
+and complex Abelian integrals}},
+Funct. Anal. Appl. \textbf{18} (1984), 119--127.
 
 \bibitem{Marin}
 D.~Mar\'in and J.~Villadelprat,

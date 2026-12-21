@@ -4,6 +4,15 @@
 
 **Recommendation on that version — revise the scope and attribution.** My strongest objections concern the quantifiers in the positive results, the account of the resolution hypothesis and the priority of the questions. I found no counterexample to the two main theorems with their stated hypotheses. Several quite modest changes to those hypotheses give false theorems. The [revised paper](paper.pdf) makes those failures and the two constructions of the expansion explicit.
 
+## Second reading of the manuscript
+
+The [first revision](https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/dulac/paper.pdf) still invited four wrong readings.
+
+* **“Joint dependence is new even with the linear part fixed.”** [Kaiser, Rolin and Speissegger, §8, Proposition 8.1](https://arxiv.org/pdf/math/0612745#page=46) already treat a small analytic unfolding with fixed nonresonant linear parts, including the composition around a polycycle. Section 1 now gives the comparison at that strength. The calculation $\partial_\lambda x^\lambda/x^\lambda=\log x$ explains why even a linear saddle with variable ratio presents a different problem.
+* **“Divergence makes this example inaccessible to previous results.”** Section 4.3 uses Euler's equation. Compare [Rolin, Sanz and Schäfke, Example 3](https://uvadoc.uva.es/bitstream/handle/10324/68189/2007_Rolin-Sanz-Schaefke_ProcLMS.pdf?sequence=1#page=7). In the sign convention here, [Speissegger's antiderivative corollary](https://arxiv.org/pdf/math/9710220#page=1) and the linear integrating factor recover the entire transition from a single primitive. The displayed formula now makes the easy case explicit. A primitive for each of infinitely many equations would not by itself give a joint graph.
+* **“A component bound already implies the theorem.”** Section 2 now states up front what is missing for [Wilkie's criterion](https://ems.press/content/book-chapter-files/27125?nt=1#page=2). It locates the counting precedents in [Gabrielov, Corollary 1](https://www.math.purdue.edu/~gabriea/ProjectionsOfSemianalyticSets.pdf), [Bierstone and Milman, Theorem 3.14](https://www.numdam.org/item/PMIHES_1988__67__5_0/) and [Khovanskii, proof of Theorem 3](https://www.math.toronto.edu/~askold/1984-Faa-2-english.pdf). Section 7.2 now credits the original uniform limit-cycle result at the point of recovery.
+* **“A bound is needed on every arc, and the figure illustrates the moving centre.”** The compact- and open-section examples used to interrupt the connected-target proof. The figure followed the wrong quintic. Section 7 now groups the failure cases, keeps the drawing with its equation, and labels the two directions of the leg argument. The appendix links directly to the criterion and says which quintic is formalized. Those links now point to a revision containing the cited files.
+
 ## Claims I tried to break
 
 | Test | Outcome |
