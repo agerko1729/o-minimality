@@ -86,6 +86,24 @@ Here is the check on §§2.2 and 4.7. At format $A=A_T$, with $k=a+b$ and $Z=(D+
 
 The resulting filtration lives on the reduct. Apply [Binyamini, Novikov and Zak, Definition 1.31, Theorems 1.35–1.36 and §1.8](https://arxiv.org/pdf/2209.10972#page=11) there. Lemma 2.2 retains the original costs by admitting both classes of leaves. After constants are removed an expression of positive degree $d$ contains at most $d$ charged leaves, and each path adds at most $F$ free coordinates. Reducing each input separately into the filtration with sharp cells keeps the degree of **each** resulting cell independent of the number of inputs. This argument uses no inverse of $K$ and settles neither the optimal degree nor the optimal format.
 
+### What is the price of the smaller degree?
+
+**A forced lower bound even for polynomial equations.** With $F,d\ge1$ let $M=(3d)^{q(F)}$. The complement in the line of the zero set of $\prod_{j=1}^M(t-j)$ has $\Psi$-cost $(1,M)$. It is semialgebraic. The rule defining $\Xi$ gives it cost $(F,d)$ and $\Omega$ retains that cost. There are $M+1$ components. Hence the final integer exponent in §1 must be at least
+$$1+\lfloor q(F)\log_{d+2}(3d)\rfloor.$$
+At $d=1,F=11$ this already gives $56\cdot10^{39}+113$. At format $1$ in $\Psi$ alone even the exponent $1$ suffices. Each expression there is finite or cofinite on the line with at most $D$ exceptional points, by the polynomial roots and the operation rules. There are no nonpolynomial leaves of format one. This example rules out transferring the best initial exponent unchanged. The lower bound is specific to this way of rescaling a whole language.
+
+Projection makes the lower bound stronger. In §4.7 use $g=f^{\circ 2q(F)}$ of degree $m=4^{q(F)}$, where $f(x)=4x(1-x)$. For $H=2^{F-1}$ the root test $g^{\circ H}(x)=1/2$ has $m^H$ distinct real roots. Repeated intersection and projection in $F$ variables cost at most $Hm\le6^{q(F)}$ in $\Psi$. The complement has degree at most $2$ in $\Omega$. Consequently $e(F)\ge 2^{F-1}q(F)+1$. This reuses the iteration proof in §4.6 without its cylindrical partition. See [the companion review](../sharp-ln/REVIEW.md#can-the-component-polynomial-have-small-degree) for a matching optimal exponent of $2^{F-1}$ for the **unrescaled** expression filtration on polynomial leaves alone. Neither paper establishes an optimal exponent in the presence of analytic leaves.
+
+The [Lean admission rule](formal/PeriodCommon/Restricted.lean) is different. Taking $A=k=F$ there, the same argument with $M=(F+3)(d+F+2)^{1000^{F+2}}$ gives $G(F)\ge 1+\lfloor\log_{d+2}M\rfloor$ for the [formal component bound](formal/PeriodReduct.lean). These are consequences on paper.
+
+**Explicit estimate for the oval.** For this particular set neither of those universal exponents is necessary. Use the logarithmic derivative of the positive elliptic integral (compare [Bianconi, §§3.2 and 4.4](https://arxiv.org/pdf/1611.06090#page=10)). The logistic substitution gives a Pfaffian chain on the entire real line with three entries of differential degree two. [Khovanskii's theorem in Gabrielov and Vorobjov, Theorem 3.1](https://www.math.purdue.edu/~gabriea/GV02.pdf#page=6) then applies on all of $\mathbb R^3$. Count regular roots at two opposite small levels to include multiple zeros. Add the possible whole intervals on which the test vanishes. Section 2.3 gives
+$$b_0\le 2d+1+8d(d+1)r(2d+r+5)^3.$$
+The [calculator](checks/period_bounds.py) evaluates this expression. The [finite test](checks/check_new.py) checks the Riccati substitution by power series and the numerical factors by the general Pfaffian formula. Lean proves existence of a common exponent. It does not prove this polynomial estimate.
+
+**Changing the cycles defeats this estimate on uncharged cuts.** Take $p(t)=t$, $q=1$ and choose $C>2\pi m$. For $j=1,\ldots,m$ solve $4j\mathrm K(t_j)=C$ in $(0,1)$. The solutions exist and are distinct since $\mathrm K$ increases from $\pi/2$ to infinity. On disjoint small intervals about these points take $j$ times the oval. The linear test $y-C$ has $m$ simple zeros. A bound independent of the cuts would fail even for integral cycles. The estimate above fixes the oval for the whole domain.
+
+**Changing the differential system can also defeat uniformity.** In §3.7 we give a real version of [Binyamini, Novikov and Yakovenko's Euler example and height convention](https://arxiv.org/pdf/1108.1847#page=6). A rank-two system of fixed degree with trivial monodromy and bounded coefficients in its monic presentation has $2m-1$ zeros of one component on $(-1,1)$. The entry $m^{-2}$ has unbounded rational height. The lemma on covering by polydiscs charges these descriptions. Arbitrary numerical slots in the period estimate enter by substitution into an already fixed system.
+
 ## Earlier work
 
 The introduction, §§2.2–3.4 and §4 now separate the following claims.

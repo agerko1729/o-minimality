@@ -4,7 +4,7 @@ Finite tests, not a proof checker. No nonstandard dependencies.
 """
 from fractions import Fraction as F
 from math import comb
-from period_bounds import affine, example, formula, hierarchy_capped
+from period_bounds import affine, example, formula, hierarchy_capped, oval_components
 
 def pol(a):
     t=list(map(F,a))
@@ -122,6 +122,28 @@ def test_legendre():
         assert euler(M) == add(last, scale(B, -1))
         assert euler(M) != add(last, B)
     print("Legendre Euler equations agree through degree 32 for two constants of integration.")
+
+    # In the logistic coordinate d/du = (1-x) z d/dz. Solve s*f = df/du
+    # coefficient by coefficient, independently of the Riccati equation.
+    rest = add([1], scale(x, -1))
+    df = product(rest, B)
+    s = []
+    for j in range(size):
+        s.append(df[j] - sum(s[i]*f[j-i] for i in range(j)))
+    ds = product(rest, euler(s))
+    linear = scale(product(x, rest), F(1, 4))
+    assert ds == add(linear, scale(product(s, s), -1))
+    assert ds != add(linear, product(s, s))
+    assert oval_components(5, 0) == 11
+    assert oval_components(5, 2) == 2358251
+    for d in range(1, 6):
+        for r in range(1, 6):
+            n, length, alpha = 3, 3, 2
+            b1, b2, b3 = d, d+1, r
+            base = min(n, length)*alpha + b1 + b2 + b3 - n + 1
+            regular = 2**(length*(length-1)//2) * b1*b2*b3 * base**length
+            assert oval_components(d, r) == regular + 2*d+1
+    print("Legendre Riccati equation, sign control and explicit component bounds passed.")
 
 def test_arithmetic():
     for i in range(65):

@@ -25,6 +25,10 @@ cost $(11,4d+8)$ of Proposition 2.3 in the geometric filtration
 of Theorem 1.1. For this example the zero-set bound is
 $(4d+r+10)^e$ with one exponent for every substitution and
 weight of degree at most $d\ge1$ and every test of degree at most $r$.
+The written proof in §2.3 also gives an explicit bound for the fixed
+oval, $2d+1+8d(d+1)r(2d+r+5)^3$, by a Pfaffian chain. This last
+estimate is outside Lean. Section 4.7 shows why the small cost
+alone would give a much larger exponent in the final filtration.
 
 The [geometric comparison](../../docs/SharpPeriods.md#geometric-periods)
 constructs the regular algebraic differential module on the entire
@@ -97,6 +101,7 @@ python checks/period_bounds.py template 6 2 2 1
 python checks/period_bounds.py template 6 2 2 1 --elementary
 python checks/period_bounds.py template 6 2 2 1 --lean-bound
 python checks/period_bounds.py elliptic 5
+python checks/period_bounds.py elliptic 5 --test-degree 2
 python checks/period_bounds.py affine 1 2 3 1 1 20 2 7
 python checks/period_bounds.py quantified 8 4 2 3 3
 ```
@@ -119,5 +124,7 @@ The calculator prints $K(N)=L_1(2^{20}+N)$ symbolically. For
 
 The choice changes the format and the degree before rescaling.
 The calculator does not check the presentation, run Lean, evaluate
-periods or compute the zero-count exponent. For `elliptic 5` the
-direct bound on format and degree is `(11, 28)`.
+periods or compute the general zero-count exponent. For `elliptic 5`
+the direct bound on format and degree is `(11, 28)`. Adding
+`--test-degree 2` gives an upper bound of 2,358,251 components
+for the fixed oval on the full domain $0<p(t)<1$.

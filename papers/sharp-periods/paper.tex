@@ -131,8 +131,8 @@ Either this bound or the individual budget $A_T$ in
 \eqref{eq:K} can replace $K(N)$ throughout \eqref{eq:budget}.
 The lower bound in \S\ref{sec:ledger} concerns only the cost of
 a prescribed cylindrical partition. Optimal graph costs are unknown.
-For a much smaller bound for an elliptic period see
-Proposition~\ref{prop:elliptic}.
+For an elliptic period, Proposition~\ref{prop:elliptic} gives a
+small format and \eqref{eq:ellcount} an explicit zero bound.
 
 \paragraph{What the degree measures.}
 The degree bound for $\Psi$ charges the analytic graphs
@@ -443,8 +443,9 @@ or the size of the records in Lemma~\ref{lem:major}.
 See the \href{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/docs/SharpPeriods.md}{archived proof guide}
 for the formal hypotheses and the original verification record.
 The separate file \texttt{checks/ScopeCheck.lean} gives the
-elliptic graph and zero bounds of Proposition~\ref{prop:elliptic}
-in the same geometric filtration. Neither proof bounds the cost
+elliptic graph cost and the existence of a uniform exponent
+in Proposition~\ref{prop:elliptic}. The numerical bound
+\eqref{eq:ellcount} is a separate argument. Neither proof bounds the cost
 of finding a smooth diagram of a singular pair from equations.
 
 \section{Filtrations and differential systems}\label{sec:plan}
@@ -612,8 +613,8 @@ The real graph $\{(t,I(t)):0<p(t)<1\}$ has cost at most
 $(11,4d+8)$ in $\Psi$ and in the filtration of
 Theorem~\ref{thm:main}. Thus for any real polynomial $P$ of
 degree at most $r$, the locus $P(t,I(t))=0$ in this domain
-has at most $(4d+r+10)^{e(11)}$ components, with a fixed
-exponent independent of both degrees.
+has at most $(4d+r+10)^{e_\Psi(11)}$ components. Here
+$e_\Psi$ is the component exponent for $\Psi$ alone.
 \end{proposition}
 \begin{proof}
 We use the reduction of order in the Lean supplement. Write
@@ -670,6 +671,54 @@ is $O_t((1-u^2)^{-1/2})$. Thus Proposition~\ref{prop:vol}
 gives definability in $\Rper$, and Section~\ref{sec:format}
 retains the $\Psi$-cost.
 \end{proof}
+
+\paragraph{An explicit zero bound.}
+For this fixed oval we can bypass the general component
+exponent. With the same $p,q,P$ the number of components is
+at most
+\begin{equation}\label{eq:ellcount}
+              2d+1+8d(d+1)r(2d+r+5)^3 .
+\end{equation}
+This estimate uses classical Pfaffian theory and is outside
+the Lean check of Proposition~\ref{prop:elliptic}.
+
+Use the logarithmic derivative as in the Riccati substitution
+for a second-order equation (compare
+\cite[\S\S3.2 and 4.4]{Bianconi}). For $u\in\mathbb R$ put
+\[
+ v=\frac{e^u}{1+e^u},\qquad
+ g=\mathrm K(v),\qquad s=v(1-v)\frac{\mathrm K'(v)}{\mathrm K(v)}.
+\]
+Since $g>0$, the tuple $(v,s,g)$ is analytic on the whole line.
+The differential equation in the proof gives
+\[
+        v'=v(1-v),\qquad s'=v(1-v)/4-s^2,\qquad g'=sg .
+\]
+This is a Pfaffian chain of length three and degree two.
+Use it on all of $\mathbb R^3$ with variables $(t,u,y)$,
+independent of $t,y$. For $r\ge1$ consider
+\[
+            p(t)=v,\qquad y=4q(t)g,\qquad P(t,y)=c .
+\]
+The first two equations specify $u,y$ uniquely over the stated
+domain, with invertible Jacobian in $(u,y)$ since $v'>0$.
+Every regular root of $P(t,I(t))=c$ therefore gives a
+nondegenerate solution of this system. The polynomial degrees
+are at most $d,d+1,r$. Khovanskii's bound
+\cite{Few}, in the form of \cite[Theorem~3.1]{GV},
+gives at most $8d(d+1)r(2d+r+5)^3$ such solutions.
+
+Around any finite sample of isolated zeros choose disjoint
+intervals in the domain. On both sides of each zero the function
+is strictly monotone with nonvanishing derivative sufficiently
+near the zero, by analyticity. Across the two levels
+$c=\pm\epsilon$ for small enough $\epsilon>0$ there are thus
+at least two regular roots per sampled zero. Applying the bound
+twice and dividing by two bounds all isolated zeros.
+A nonisolated zero forces vanishing on its whole domain interval.
+There are at most $2d+1$ such intervals by the roots of $p$
+and $p-1$ when $p$ is nonconstant, and at most one otherwise.
+This last count alone suffices for $r=0$.
 
 \subsection{Bounds for finite descriptions}\label{sec:prtools}
 
@@ -1802,7 +1851,9 @@ For $S,A$ as in \S\ref{sec:lattice}, let $W\subset S\cap\mathbb R^n$
 be open in $\mathbb R^n$ and semialgebraic over the real algebraic
 numbers. A bound for both costs in $\Psi$ of the graph of any
 complex $C^1$ solution of $dv=Av$ in real directions on $W$
-is primitive recursive in the discrete data of $h,A,W$.
+is primitive recursive in the discrete descriptions of $h,A,W$,
+including the numerators and denominators of rational constants
+and the data specifying real algebraic constants.
 It does not depend on the solution. An explicit majorant
 is given in \S\ref{sec:ledger}.
 \end{lemma}
@@ -1989,6 +2040,27 @@ desired graph. The computed levels and the rule of
 \S\ref{sec:compiler} bound its costs. Neither the monodromy
 matrices nor the values of solutions enter the computation.
 \end{proof}
+
+\paragraph{Why include the rational heights?}
+Here is a real version of the Euler-system obstruction
+in \cite[Example~2.7 and Definition~2.12]{BNYQ}.
+On $W=(-1,1)$, take $h=x^2+m^{-2}$ for an integer $m\ge1$ and
+\[
+    Y'=\frac{2}{x^2+m^{-2}}
+      \begin{pmatrix}0&-1\\1&0\end{pmatrix}Y,\qquad
+    Y_1+iY_2=\left(\frac{1+imx}{1-imx}\right)^m
+                    =\exp(2im\arctan(mx)).
+\]
+Take real and imaginary parts on $W$. These extend rationally,
+and rotating the solution by $\pi/2$ gives a second column with
+determinant $1$. The poles of the system are simple, infinity is
+ordinary and the monodromy is trivial. Yet $Y_2$ has $2m-1$
+zeros in $W$, since $0<2m\arctan(1/m)<\pi$.
+Thus fixed degrees and bounded coefficients of the polynomial
+numerators and the monic denominator would not suffice.
+The denominator of $m^{-2}$
+grows. In the period estimate we apply the lemma to a fixed system
+over the space of coefficients before substituting any slot values.
 
 \section{Computing the cost of a period graph}\label{sec:integrals}
 
@@ -3290,6 +3362,34 @@ decomposition, retaining the costs in $\Xi$. A union over
 several templates takes maximum format and summed degree.
 \end{proof}
 
+\paragraph{What the smaller degrees cost.}
+The component exponent $e$ in \eqref{eq:consequence} is for
+$\Omega$. Rescaling alone forces a large exponent even on
+semialgebraic sets. Indeed, for $F,d\ge1$ put
+$M=(3d)^{q(F)}$. The complement of $\{1,\ldots,M\}$
+has $\Psi$-cost $(1,M)$ by a polynomial with those roots.
+Being semialgebraic, it has $\Xi$-cost $(F,d)$, retained
+in $\Omega$. Its $M+1$ components force $(d+2)^{e(F)}>M$.
+Already $d=1$ gives $e(F)\ge q(F)+1$ for integer exponents.
+For example, $e(11)\ge 56\cdot10^{39}+113$. This lower
+bound concerns this particular change of scale for the entire
+reduct. The estimate \eqref{eq:ellcount} for the oval avoids it.
+
+Projection strengthens the obstruction. With $f(x)=4x(1-x)$
+as in \S\ref{sec:ledger}, put $g=f^{\circ 2q(F)}$ of degree
+$m=4^{q(F)}$ and $H=2^{F-1}$. In $F$ variables start with
+all relations $x_j=g(x_i)$ for $i\ne j$ and all tests
+$g(x_i)=1/2$, each of $\Psi$-cost $(F,m)$. Dropping a
+variable $z$ lets us double the iterate length $h$ in each
+remaining relation and test. Intersect $z=g^{\circ h}(x_i)$
+with $g^{\circ h}(z)=x_j$ or $g^{\circ h}(z)=1/2$ and project.
+The degree budget of each resulting expression doubles.
+On the line we obtain $m^H$ distinct roots at degree at most
+$Hm\le 6^{q(F)}$ since $q(F)\ge 2(F-1)$.
+Their complement has $\Omega$-cost $(F,2)$. Hence
+$4^{e(F)}>m^H$, giving $e(F)\ge 2^{F-1}q(F)+1$.
+This argument uses no cell decomposition.
+
 \paragraph{Quantified branch domains and coefficient graphs.}
 Suppose these and the subdivision tests are given by prenex
 real polynomial sign formulas. Keep the $k=a+b$ free
@@ -4353,7 +4453,7 @@ can take $p_F(d)=(d+2)^{r(F)}$ with $r$ primitive recursive.
 Then the expression filtration in \S\ref{sec:geometric5} is
 effectively sharply o-minimal in the sense of
 \cite[Definition~1.39]{BNZ}. Its component bound on the line
-is $(D+2)^{e(\mathcal F)}$ with $e$ primitive recursive.
+is $(D+2)^{e_\Psi(\mathcal F)}$ with $e_\Psi$ primitive recursive.
 A list graph has format at most the maximum of its level and
 graph arity, and degree one. The exponential graph has costs $(2,1)$.
 Effective sharp cell decomposition is available, possibly in
@@ -6223,6 +6323,10 @@ Ast\'erisque \textbf{100} (1982).
 A.~Berarducci and T.~Servi.
 \href{https://doi.org/10.1016/j.apal.2003.08.001}{\emph{An effective version of Wilkie's theorem of the complement and some effective o-minimality results}}.
 Ann. Pure Appl. Logic \textbf{125} (2004), 43--74.
+\bibitem{Bianconi}
+R.~Bianconi.
+\href{https://arxiv.org/abs/1611.06090}{\emph{Some model theory of hypergeometric and Pfaffian functions}}.
+South American J. Logic \textbf{2} (2016), 297--318.
 \bibitem{BGMW}
 E.~Bierstone, D.~Grigoriev, P.~D.~Milman and J.~W\l odarczyk.
 \href{https://arxiv.org/abs/2511.07639}{\emph{Effective resolution of singularities}}.
@@ -6328,6 +6432,11 @@ In \emph{Discrete and Computational Geometry: The Goodman--Pollack Festschrift},
 A.~Gabrielov and A.~G.~Khovanskii.
 \href{https://www.math.purdue.edu/~gabriea/noether.pdf}{\emph{Multiplicity of a Noetherian intersection}}.
 In \emph{Geometry of Differential Equations}, Amer. Math. Soc., 1998, 119--131.
+\bibitem{GV}
+A.~Gabrielov and N.~Vorobjov.
+\href{https://www.math.purdue.edu/~gabriea/GV02.pdf}{\emph{Complexity of computations with Pfaffian and Noetherian functions}}.
+In \emph{Normal Forms, Bifurcations and Finiteness Problems in
+Differential Equations}, 2004, Theorem~3.1.
 \bibitem{GL}
 R.~G\'erard and A.~H.~M.~Levelt.
 \href{https://www.numdam.org/item/AIF_1973__23_1_157_0/}{\emph{Invariants mesurant l'irr\'egularit\'e en un point singulier des syst\`emes d'\'equations diff\'erentielles lin\'eaires}}.

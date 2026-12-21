@@ -114,6 +114,14 @@ $$
 
 It contains both old positive levels at $(F,D)$. Cylinders have room because the queried format increases by at least one. Complement and last-coordinate projection stay at the same pair. For a finite union or intersection with $F=\max F_i$ and $D=\sum D_i$, the sum of queried degrees is at most $\sum D_i(D+2)^{p(F)}=Q_F(D)$, however many inputs there are. At degree zero keep only empty and full sets of allowed arity, so such operands simplify away or determine the result. Constant polynomial equations and the sharp rules still hold. Substituting the new indices in the bounds for $\Psi$ gives the required polynomials. The output cells inherit their positive costs in $\Psi$, using degree one if necessary. Thus this retention by itself should not receive credit as a new decomposition theorem.
 
+### Can the component polynomial have small degree?
+
+In the polynomial expression filtration alone the **optimal degree is $2^{F-1}$**. This is a calibration of the operation rules in §9.4. The upper bound uses [McCallum, Parusiński and Păunescu, Proposition 3.4 and Theorem 5.1](https://arxiv.org/pdf/1607.00264#page=11). The lower bound uses repeated squaring under projection, a variant of [Davenport and Heintz’s iteration argument](https://doi.org/10.1016/S0747-7171%2888%2980004-X). It applies in every sharp filtration. This is a written argument outside Lean.
+
+- No arity bound on the expression tree alone would justify using one cylindrical decomposition. A cylinder viewed from the root removes an active coordinate. Keep its slot in the prefix and count every projection from the root, even below a cylinder. A path beginning at a unary root has at most $F-1$ projections. Thus one ordering and $F$ slots suffice for all the branches at once.
+- Simply discarding a polynomial when it vanishes on a whole fiber would destroy the induction. Take $P=xz(z-y)$, with $z$ last. For $Q=x(z-y)$ the projected polynomials are $x,-xy,1$. They have constant signs on $x=0$. Yet evaluating $P$ there by removing the common vanishing factor leaves $z(z-y)$, whose two roots merge at $y=0$. The Lazard valuation of $-xy$ changes at that point. This explains why the proof keeps factors independent of $z$ and preserves valuations on the lower-dimensional cells.
+- No cell in the decomposition needs an assigned expression cost to prove this unary bound. With added analytic graphs the **upper bound** has no justification by this polynomial argument. In the optional reindexing just described, even the unary sets can originate at format $F+a(F)$. The component polynomial must have degree at least $(1+p(F))\,2^{F+a(F)-1}$. See also the [period example](../sharp-periods/REVIEW.md#what-is-the-price-of-the-smaller-degree).
+
 ### Where could a variable number of stages break the bound?
 
 The reduction for a fixed base does not specify the uniform format queries needed by Lemma 10.2. The table traces the queries in the written proof.

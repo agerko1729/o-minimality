@@ -55,6 +55,12 @@ def example(d):
     if d<1:raise ValueError("choose d >= 1")
     return 11,4*d+8
 
+def oval_components(d, r):
+    """Written Pfaffian estimate for the single oval on 0 < p(t) < 1."""
+    if d < 1 or r < 0:
+        raise ValueError("need d >= 1 and test degree r >= 0")
+    return 2*d + 1 + 8*d*(d + 1)*r*(2*d + r + 5)**3
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="cmd",required=True)
@@ -62,7 +68,10 @@ def main():
             "affine":("h","L","dx","b","k","skeleton","dt","domain")}
     for cmd,names in fields.items():
         q=sub.add_parser(cmd)
-        if cmd!="elliptic":
+        if cmd == "elliptic":
+            q.add_argument("--test-degree", type=int, metavar="R",
+                           help="also give the explicit component bound for a test of degree R")
+        else:
             bounds = q.add_mutually_exclusive_group()
             bounds.add_argument("--elementary", action="store_true",
                                 help="use the fixed number of L[0] iterations in Lemma 4.5")
@@ -71,7 +80,13 @@ def main():
         for n in names:q.add_argument(n,type=int)
     args=p.parse_args();v=[getattr(args,n) for n in fields[args.cmd]]
     if args.cmd=="elliptic":
-        print("Direct (format,degree) bound in both filtrations",example(*v));return
+        if args.d < 1 or (args.test_degree is not None and args.test_degree < 0):
+            p.error("elliptic requires d >= 1 and a nonnegative test degree")
+        print("Direct (format,degree) bound in both filtrations", example(args.d))
+        if args.test_degree is not None:
+            print("Components for the fixed oval (written Pfaffian estimate) <=",
+                  oval_components(args.d, args.test_degree))
+        return
     if args.cmd=="affine":v=affine(*v)
     print("L[0](t) = 2**((t+1)**4). L[i+1](t) = t iterations of L[i] starting at t.")
     if args.lean_bound:
