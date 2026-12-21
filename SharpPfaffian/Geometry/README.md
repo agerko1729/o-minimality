@@ -1,17 +1,57 @@
 # Triangular graph geometry
 
-Import [SharpPfaffian.Geometry](../Geometry.lean) for `SharpLN.Triangular.geometry_verified`. It proves the closed proposition `Claims`, covering polynomial graph extensions, a universal scalar extension, and locally triangular analytic systems. The branch and combined family results also have separate closed pairs, `branches_verified` with `BranchClaims` and `families_verified` with `FamilyClaims`. These results concern §§6, 10 and 11 of the [sharp LN paper](../../papers/sharp-ln/paper.tex).
+[Main Lean theorem](../Geometry.lean) · [Pfaffian proof guide](../../docs/SharpPfaffian.md) · [Paper, §§6, 10–11](../../papers/sharp-ln/paper.pdf) · [Review](../../papers/sharp-ln/REVIEW.md)
 
-| Result | Coverage |
+How can one adjoin all solutions of a triangular differential system
+and still count connected components polynomially in degree?
+`SharpLN.Triangular.geometry_verified` proves `Claims`, which
+collects the polynomial case, the scalar extension step and the
+results for analytic branches and families.
+
+## Two ways to give a derivative rule
+
+Let $g$ be a $C^1$ solution with $n$ states on an open base-definable
+domain $G$. A row specifies the partial derivatives of state $i$.
+
+- A [partial prefix rule](../Chain/Data.lean) reads input coordinates
+  and states up to $i$. Its arguments can be omitted or repeated.
+  Charge the partial graph on a domain covering all attained arguments.
+  No smooth extension of the rule is needed.
+- An [analytic row](LocalRule.lean) uses coefficients analytic on an
+  open set of input and state variables containing the solution graph.
+  Charge that set and the coefficient graphs there. The coefficients
+  must be locally independent of later states near the solution.
+  [Supplied](Omitted.lean) permits omitted or repeated arguments here too.
+
+[FamilyClaims](Families.lean) treats both kinds of systems in one
+family. [Proposition 11.1](../../papers/sharp-ln/checks/MixedRows.lean)
+allows the choice **inside a single system, separately for each row**.
+To verify the standalone supplement, follow the
+[check instructions](../../papers/sharp-ln/README.md#rebuild-and-run-the-examples).
+
+## Results and proof steps
+
+The relative results start from [`Extension.Sharp`](../Extension/Sharp.lean).
+The base must supply sharp cell bounds and have only empty and full
+sets at degree zero. For effectiveness the base rate must be
+primitive recursive.
+
+| Result in `SharpLN.Triangular` | Role |
 | --- | --- |
-| [`Descent.bound`](Estimate.lean) | Bounds the number of components of every prefix over compact tests. It uses clean intersections, compact extrema and transverse crossings on curves. |
-| [`polynomial_extension`](SignExtension.lean) | Effective sharpness for polynomial derivative rules on open semialgebraic restrictions, with a direct proof using sign tests. |
-| [`scalar_step`](Step.lean) | A single primitive recursive schedule works for bases with the cell and degree-zero properties of [`Extension.Sharp`](../Extension/Sharp.lean), including partial scalar coefficients. `scalar_step_family` admits any chosen subfamily at its given charges. |
-| [`selected_cost`](BranchCost.lean) | Bounds the union of the fiber components chosen by a continuous section of an open set, without assuming the section is definable. |
-| [`AnalyticSystem.output_cost`](AnalyticGraphs.lean) | Joint graphs and arbitrary base output tests have cost at most `(u F, (D+2)^(u F))` at stage `n`, the number of states. The rate `u` is monotone and primitive recursive. |
+| [`Descent.bound`](Estimate.lean) | Bounds components of intersections of a prefix graph with compact tests, using extrema and crossings on curves. |
+| [`polynomial_extension`](SignExtension.lean) | Proves effective sharpness for polynomial derivative rules on open semialgebraic restrictions. |
+| [`scalar_step_family` and `scalar_step`](Step.lean) | Give uniform bounds for adjoining a chosen family of scalar graphs or all such graphs. [Reconstruction](RecoveryCost.lean) recovers the graph over open cells and takes relative closure. |
+| [`selected_cost`](BranchCost.lean) | Bounds the union of the fiber components picked by a continuous section of an open set. The section itself need not be definable. |
+| [`AnalyticSystem.output_cost`](AnalyticGraphs.lean) | Bounds tests of the states, input and free coordinates at stage $n$, after $n$ scalar extensions. |
 
-The [scalar reconstruction](RecoveryCost.lean) follows the continuous graph on open base cells of a thin envelope, then takes relative closure. The [analytic branch proof](Prepare.lean) freezes earlier coordinates and uses the one-variable identity theorem on each selected component. Two cylindrical decompositions identify the selected components from the base cells and their fiber incidences.
+For an analytic row, [branch selection](Prepare.lean) fixes the earlier
+coordinates. The identity theorem then extends local independence
+along the selected component. This produces a partial prefix rule
+without adding the section as a predicate.
 
-[AnalyticRow](LocalRule.lean) charges an open domain in the full input and state space and the scalar coefficient graphs there. Analyticity holds throughout that domain. Local independence of later states is required only near the attained graph. [AnalyticSystem](AnalyticSystem.lean) assumes a C¹ solution on an open base domain. Auxiliary branch choices introduce no named predicates in the resulting reduct. [Supplied](Omitted.lean) permits omitted or repeated arguments in analytic coefficients. [Presented](Families.lean) allows the resulting lower charges and ordinary partial chains in a single tower. The [ordinary chain interface](../Chain/Data.lean) allows arbitrary partial coefficient graphs with omitted or repeated prefix arguments.
-
-For a separate choice between a partial prefix and an analytic branch **at each row of one system**, see [MixedRows.lean](../../papers/sharp-ln/checks/MixedRows.lean). This standalone supplement to Proposition 11.1 is checked separately from the original export.
+[`branches_verified`](../Geometry.lean) gives one monotone
+primitive-recursive function $u$ for the base. For an
+[`AnalyticSystem`](AnalyticSystem.lean) of cost $(F,D)$, its joint graph
+and base tests of cost $(F,D)$ obey the bound
+$(u(F),(D+2)^{u(F)})$ at stage $n$. The input and free coordinates
+of a test together must number at most $F$.

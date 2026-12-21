@@ -10,7 +10,7 @@ Import `PeriodCycles`. Names below are in `SharpPeriods.Cycles`.
 | --- | --- |
 | `Chains.comparison_verified : Chains.ComparisonClaims` | Every relative singular class of a finite geometric simplicial pair has a simplicial representative. A simplicial chain vanishes in the quotient by relative singular boundaries exactly when it has a simplicial filling modulo the relative subcomplex. |
 | `cycle_reduction_verified : ReductionClaims` | A comparison with finitely many semialgebraic simplex moments and a uniform weighted-integral estimate imply a sharp cost for all scalar continuations. |
-| `triangulated_verified : TriangulatedClaims` | Constructs the finite comparison from a compatible triangulation and an integration pairing. In the cost, it suffices to count the original vertices, dimensions, and tests on the realization and form coefficients. The weighted estimate remains a hypothesis. |
+| `triangulated_verified : TriangulatedClaims` | Constructs the finite comparison from a compatible triangulation and an integration pairing. Given a weighted estimate, it suffices to count the vertices, dimensions, and tests on the realization and form coefficients. |
 | `Polynomial.polynomial_cycles_verified : Polynomial.Claims` | Unconditional estimate for a supplied comparison with polynomial dependence on the slots. The number of terms is unrestricted. |
 | `Polynomial.triangulated_verified : Polynomial.TriangulatedClaims` | Unconditional estimate for a compatible triangulated integration pairing with polynomial dependence. There is no charge for the number of vertices or the semialgebraic complexity inside a simplex. |
 
@@ -74,7 +74,7 @@ one or two real-linear output coordinates.
 | A product of pairs on each slot piece, compatible open faces, and a semialgebraic realization | `Triangulation` and `Triangulation.Realization` specify the geometry. |
 | An integration pairing on the relative groups | `Chains.Evaluates` states agreement with actual integrals on semialgebraic cycles. Finite Stokes identities suffice for constructing a pairing in one chart. Compatibility across charts still requires geometric identities or a given global pairing. |
 | A flat section or path-independent scalar germ with lifts | `Pairing.Continuation` records the continuation used in assembly. |
-| A uniform estimate for the strict weighted volume family | `Volumes.WeightedBound` enters the two general cost propositions. The polynomial results are independent of it. |
+| A uniform estimate for the strict weighted volume family | [`Witness.weighted_verified`](../PeriodWitness/Theorem.lean) supplies `Volumes.WeightedBound` for both reductions. The polynomial results are independent of it. |
 | An algebraic presentation of the pair, forms and their transport | The passage from abstract algebraic families and derived diagrams to the concrete topological and integration data is outside these propositions. |
 
 The size of a representing singular chain, the winding of a path,

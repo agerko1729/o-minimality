@@ -1,85 +1,103 @@
 # Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures
 
-[Read the manuscript (PDF)](paper.pdf) · [Standalone LaTeX](paper.tex) · [Adversarial review](REVIEW.md) · [Example checks](checks/)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](#what-to-read) · [Review](REVIEW.md)
 
-This AI-assisted research draft was revised on 21 December 2026. It has received no independent peer review. No human byline has been assigned.
-
-**Lean proves both main conclusions on the readings specified in §12.** Start with the
-[Theorem 1.1 statement](../../SharpPfaffian/Pfaffian/Original.lean)
-and [proof guide](../../docs/SharpPfaffian.md) for analytic Pfaffian
-chains on open real cells with LN-definable analytic walls. The same result holds for any choice of
-supported graphs on open definable domains. The proof separates
-sharpness of the structure from the common comparison needed to charge
-a chosen family by its original formats. The [SharpLN library](../../docs/SharpLN.md)
-proves Theorem 1.2 and Corollary 1.3. Several proofs use different
-methods from the text. For other bases, the formal relative theorem
-requires an effective cell bound and trivial degree zero. The LN
-base meets these requirements.
-
-Two new results are written proofs outside Lean. Proposition 9.1 gives
-the optimal exponent $2^{F-1}$ in the unary component bound for the
-polynomial expression filtration. Corollary 10.3 gives effective
-sharpness of the full Pfaffian closure and bounds each Rolle leaf
-from its domain and hyperplane distribution. The [review](REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
-distinguishes the two arguments for the closure from the proof of
-the cost of a leaf.
-
-The [standalone proof for Proposition 11.1](checks/MixedRows.lean)
-allows arbitrary partial prefix rules and locally triangular analytic
-rules **in different rows of the same chain**. The earlier family
-result made this choice for each whole chain. After building
-`SharpPfaffian`, run the following command from the repository root.
-
-```sh
-lake env lean -DwarningAsError=true papers/sharp-ln/checks/MixedRows.lean
-```
-
-This check is separate from the archived kernel exports.
-
-## Scalar equations in Lean
-
-Suppose the graph of a partial rule $q(x,y)$ has format $F$ and degree
-$D$ in a sharp LN-exponential filtration with exponent $E$. Let $f$
-solve $f'(x)=q(x,f(x))$ analytically on an open interval contained in
-the independent-variable domain. The charged graph must cover the
-solution, and the rule must be $C^1$ near each solution point.
-For a real polynomial $p$ of degree at most $d$, either $f=p$
-throughout or the [number of intersections](formal/ChargedCrossings.lean)
-is at most $9(D+2d+6)^{E(F+1)}$. There is no base-definability
-hypothesis on $f$.
-
-The [crossing argument](formal/ScalarCrossings.lean) partitions by
-the sign of $q(x,p(x))-p'(x)$ on the rule domain. On intervals of
-strict sign two crossings are impossible. On intervals of equality
-local ODE uniqueness and analytic continuation apply. The
-[sign tests](formal/ResidualTests.lean) need two polynomial equations
-and one auxiliary coordinate.
-
-The [counterexample in §11.6](formal/PfaffianCharge.lean) has the same
-domain and image $G=(-1,1)$ for every solution. Each rule and solution
-is individually LN-definable on $G$. The [local rules](formal/DiscBudget.lean)
-on $(-1/16,1/16)$ have cost at most $(50,1)$. The
-[exact count](formal/ScalarDiagonal.lean) of $2n-1$ diagonal
-intersections forces **both** full graphs beyond any given pair of
-bounds in the same example. Analytic continuation from the small
-interval is unique. The obstruction concerns the cost of that
-continuation. See the [build and replay guide](../../docs/Extensions.md).
+How many connected components can a set have if its defining formula
+uses log-Noetherian (LN) functions? The paper assigns each set two
+costs, **format** $F$ and **degree** $D$. In each of the structures
+below, one bound $(D+2)^{E(F)}$ works in every dimension, with $E$
+primitive recursive. At fixed format the bound is polynomial in degree.
+Lean also proves sharp cylindrical cell decomposition in each structure.
 
 ## What to read
 
-- **Unrestricted exponentiation.** Theorem 1.2 gives an effective sharp filtration of $\mathbb R_{\mathrm{LN},\exp}$ and sharp cell decomposition. Corollary 1.3 spells out the costs of quantified formulas. The component bound is $(D+2)^{E(F)}$, with $E$ primitive recursive. LN graphs enter at degree one with format controlled by Binyamini’s original LN data and arity. There is no dependence on annular modulus or on the Pfaffian conventions in (147)–(148).
-- **Pfaffian extension.** Theorem 1.1 addresses [Binyamini’s Conjecture 4](https://arxiv.org/pdf/2405.16963v1#page=8) for analytic chains with base-definable rules on the indicated prefixes and a base-definable output. The theorem distinguishes existence of a sharp filtration from assigning original presentation costs. Sections 11.1–11.3 explain the missing permutations in (7), the unspecified domain in (147), and a second route using analytic continuation. Sections 11.5–11.6 show why some weaker readings fail.
-- **Prior work.** Section 1.4 identifies earlier effective zero and component bounds, the proposed reduction to the LN base, and known sharp results for unrestricted exponentiation. Page 2 links to the main steps of the argument.
+- **Unrestricted exponential.** [Theorem 1.2 and Corollary 1.3](../../SharpLN/MainTheorem.lean)
+  cover the real field with all real LN graphs and $x\mapsto e^x$.
+  The graphs have degree one. Format accounts for arity, the LN
+  differential data and the margin of holomorphic extension.
+  Section 1.2 gives the costs of quantified formulas.
+- **Pfaffian chains.** [Theorem 1.1](../../SharpPfaffian/Pfaffian/Original.lean)
+  addresses [Binyamini’s Conjecture 4](https://arxiv.org/pdf/2405.16963v1#page=8).
+  The solutions and their outputs are analytic on open real cells with
+  LN-definable analytic walls. The derivative rules for state $i$
+  use states $1,\ldots,i$. The partial rules and output map must
+  have LN-definable graphs covering all attained arguments.
+  Sections 11.1–11.3 explain the domain and argument conventions.
+- **Sources and scope.** Section 1.4 compares zero estimates.
+  [Section 11.1](paper.pdf#page=53) derives sharpness with exponential
+  from results of Carmon and of Binyamini, Carmon and Novikov once
+  the LN base has sharp cell decomposition. Bounding the costs of
+  the specified graphs requires a separate argument. Section 12
+  compares the written and formal proofs.
+
+**When does a Pfaffian graph have degree one?** For any chosen family
+of supported chains on open LN-definable domains, the expansion by
+their outputs is effectively sharp. To guarantee degree one at the
+proposed formats, bound the stage, format and degree of each graph
+in one tower of scalar extensions by a common primitive-recursive
+function of the proposed format. Counting the chain length and
+[base descriptions of the domain, rules and output](../../SharpPfaffian/Pfaffian/Counted.lean)
+suffices. For a base other than LN, the
+[relative Lean theorem](../../SharpPfaffian/Pfaffian/Main.lean)
+assumes an effective cell bound and reserves degree zero for empty
+and full sets.
+
+Two conclusions have written proofs only. Proposition 9.1 gives
+the optimal unary exponent $2^{F-1}$ for expressions built from
+polynomial zero sets. Corollary 10.3 treats the full Pfaffian
+closure and bounds a Rolle leaf from its domain and distribution.
+The [review](REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
+examines these leaf costs separately from sharpness of the closure.
+
+## Scalar equations in Lean
+
+Let $f$ solve $f'=q(x,f)$ analytically on an open interval. Suppose
+$q$ is $C^1$ near every $(x,f(x))$. Its graph restricted to a set
+containing all these points has cost $(F,D)$ in the LN-exponential
+filtration. For a polynomial $p$ of degree at most $d$,
+either $f=p$ throughout or there are at most
+[$9(D+2d+6)^{E(F+1)}$ intersections](formal/ChargedCrossings.lean).
+The [proof](formal/ScalarCrossings.lean) tests the
+[sign of $q(x,p(x))-p'(x)$](formal/ResidualTests.lean)
+where the rule is defined. It requires no base-definability of $f$.
+
+**Why charge the whole rule used by the solution?** In
+[§11.6](formal/PfaffianCharge.lean) each solution maps $(-1,1)$
+onto itself. The [rule restricted to $(-1/16,1/16)$](formal/DiscBudget.lean)
+always costs at most $(50,1)$. Yet the solution meets the diagonal
+at [exactly $2n-1$ points](formal/ScalarDiagonal.lean).
+Both full graphs escape any proposed common cost bound.
 
 ## Rebuild and run the examples
 
-From this directory, run the following commands with Tectonic and Python 3.8 or later.
+From this directory, use Tectonic and Python 3.8 or later.
 
-```sh
+~~~sh
 tectonic paper.tex
 python -B checks/run_checks.py
-```
+~~~
 
-The source contains its own bibliography and needs no external figures. The eight checks use only the Python standard library and require assertions to be enabled. They cover selected identities, examples and inequalities. They cannot establish the general theorems.
+The [eight Python checks](checks/run_checks.py) test examples and
+inequalities with the standard library. Keep assertions enabled.
 
-OpenAI’s Codex was used in the mathematical development, review and preparation of the manuscript. The repository’s software licenses do not confer a license on the manuscript.
+From the repository root, use the [pinned Lean toolchain](../../lean-toolchain)
+and [dependencies](../../lake-manifest.json). The
+[standalone proof of Proposition 11.1](checks/MixedRows.lean)
+permits a choice **for each row** between a partial prefix rule and
+a locally triangular analytic rule.
+
+~~~sh
+lake exe cache get
+lake build SharpPfaffian
+lake env lean -DwarningAsError=true papers/sharp-ln/checks/MixedRows.lean
+~~~
+
+For kernel replay, see the [verification guide](../../docs/Extensions.md).
+The groups `pfaffian`, `sharp-ln` and `review-sharp-ln` cover the Pfaffian
+library, the scalar examples and the row-by-row result, respectively.
+The [LN](../../docs/SharpLN.md) and [Pfaffian](../../docs/SharpPfaffian.md)
+library guides give the targets and audit instructions.
+
+This research draft has no human byline and awaits independent peer
+review. [OpenAI Codex assisted with the work](../../CREDITS.md).
+The software licenses do not license the manuscript.

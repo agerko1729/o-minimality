@@ -43,7 +43,7 @@ def main():
     # These two release files live only in the package.
     packed = {
         "anc/unpack.py": "eb0fd9f2580cddf08a0841f2a4da266305ef9df6a12efa56e992efd07b64a339",
-        "anc/README.txt": "9b2e542035703c5dbed0f3c06234c852de898ae7653aa1aa3bb78f2509096661",
+        "anc/README.txt": "ef0b7bb63f0e2b4560313de0f6d86bf1db9691e1f22dfb9af36426e6b9a57831",
     }
     with ZipFile(HERE / "arxiv-source.zip") as archive:
         names = archive.namelist()

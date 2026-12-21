@@ -1,9 +1,10 @@
 # Quantified domains and geometric period bounds
 
-[Theorem 1.1](../../paper.tex) has Lean proofs for transported
-zero-form pairings and for the exact relative one-forms described
-below. The general domain and degree argument is also available
-for other periods once the costs of their basis evaluations are known.
+This module proves the graph bounds directly for transported
+zero-forms and exact relative one-forms. It also assembles the
+cost of a branch from a quantified domain and bounds on the
+values of a basis of periods. See [Theorem 1.1](../PeriodTheorem11.lean)
+for the full geometric result.
 
 ## Geometric statements
 
@@ -102,7 +103,9 @@ evaluations with coordinates constant in each slot trivialization.
 [The union and zero estimates](Consequences.lean) give the bounds for
 several templates and intersections with polynomial hypersurfaces.
 
-For arbitrary higher-degree periods, constructing these bounded tables
-from the algebraic family and its de Rham data remains an additional
-geometric problem. The zero-form and exact relative results above
-require no hypotheses on expression costs.
+The [integration theorem](../PeriodIntegration.lean) and
+[diagram estimates](../PeriodRealized/Estimates.lean) give bounds
+in higher degrees for the indicated presentations. There is no
+size estimate for producing such a diagram from equations of a
+singular pair. The zero-form and exact relative results above
+require no separate cost estimates for basis evaluations.

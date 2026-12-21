@@ -1,85 +1,100 @@
 # A common o-minimal structure for Dulac maps and first returns
 
-[Read the paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Lean theorems](../../DulacOmin/Theorems.lean) · [Proof guide](../../docs/Proofs.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](../../docs/Proofs.md) · [Review](REVIEW.md)
 
-The paper is motivated by two questions of Dmitry Novikov. Can the
-Dulac maps of individual analytic fields be named together? Can the
-polynomial coefficients vary along with the inlet coordinate?
-[Kaiser, Rolin and Speissegger](https://arxiv.org/pdf/math/0612745#page=2)
-had already proposed a common expansion for transition maps.
-[Speissegger](https://gtm.imj-prg.fr/Speissegger-10.pdf#page=8) also
-asked about joint definability near hyperbolic polycycles.
+A Dulac map sends a point entering a saddle sector to the first point
+where its trajectory meets the outlet. The paper gives **one**
+o-minimal expansion of the real field with restricted analytic
+functions and exponential for the following graphs and relations.
+Definability allows real parameters. Elapsed time is omitted.
 
-Theorems 1.1 and 1.2 answer both questions affirmatively at hyperbolic
-saddles and isolated saddle-nodes. The family result is local in the
-parameters and in the plane. The reference equilibrium need not persist.
-For polynomial fields of any fixed degree the same expansion defines regular
-first returns to connected definable sets, membership in a common periodic
-orbit and isolation of that orbit as a limit cycle. The
-[new review](REVIEW.md) tests what happens with a disconnected target,
-smooth coordinates or a hole in the phase domain.
+| Result | What may vary? |
+| --- | --- |
+| Theorem 1.1 | For an analytic planar field, take a saddle sector at a hyperbolic saddle or isolated saddle-node and short transverse analytic sections. Maps from unrelated fields can occur in one formula. |
+| Theorem 1.2 | In a polynomial family, the parameters and inlet point can vary jointly near a reference saddle or saddle-node. The equilibrium can move, split or disappear. The graph records regular first hits in a common neighborhood. |
+| §7 | For polynomial fields of bounded degree, first returns to connected definable targets are jointly definable across the whole plane. The same holds for membership in a common nonconstant periodic orbit and for isolation of that orbit as a limit cycle. |
 
-For a **fixed** polynomial field and **fixed** definable target,
-all regular first returns and their marks are definable, even across
-components of the target. The allowed interior can still vary.
-Proposition 7.4 gives a necessary and sufficient condition for families.
-It suffices to bound the number of coordinate-monotone pieces on
-**one** reference arc per pair of components that admit passages.
-Lean proves both the [fixed case](checks/DisconnectedReturn/Fixed.lean)
-and the [general criterion](checks/DisconnectedReturn/References.lean).
-The [quintic example](checks/DisconnectedReturn/Marks.lean) shows why
-unrestricted endpoints alone cannot replace the mark in this criterion.
+The introductory example $\dot x=x(x+\mu),\ \dot y=-y$ illustrates why
+the family assertion matters. Even the endpoint of the inlet interval
+moves with $\mu$. For arbitrary forward reachability, a spiral can
+meet a ray in an infinite discrete set.
+
+## Disconnected return targets
+
+A regular first return starts and ends on the target, has nonzero
+velocity and misses the target in between. A **mark** is any point on
+the closed segment. Varying the mark recovers the entire trace.
+
+For a [fixed polynomial field and fixed definable target](checks/DisconnectedReturn/Fixed.lean),
+marked returns are definable even between different components. The
+set through which the open segment may travel can still vary.
+
+[Proposition 7.4](checks/DisconnectedReturn/References.lean) gives an
+exact criterion for a definable family of targets and polynomial fields
+of bounded degree. In each fiber, consider every pair of distinct
+target components joined by a first return. It suffices to find
+**one return in either direction** per pair, with a uniform bound
+on the number of pieces. On each closed piece one velocity coordinate
+must be nowhere zero. This condition is also necessary for joint
+definability of returns with a mark, or of unmarked returns with
+arbitrary definable restrictions on their interiors.
+The [quintic example](checks/DisconnectedReturn/Marks.lean)
+shows why knowing the unrestricted endpoint pairs alone is insufficient.
 
 ## What Lean proves
 
-[`DulacOmin.physical_maps`](../../DulacOmin/Theorems.lean) fixes one
-expansion before quantifying over fields, sectors, parameter dimensions
-and degrees. It gives relation symbols for the physical first-hit graphs
-and proves o-minimality with arbitrary real parameters.
-`DulacOmin.common_expansion` collects the geometric results.
+In [the main theorem file](../../DulacOmin/Theorems.lean),
+`DulacOmin.physical_maps` fixes the expansion before quantifying
+over fields, sectors, parameter dimensions and degrees.
+`DulacOmin.common_expansion` collects the geometric conclusions.
 
-Both main theorems are proved without assuming a component bound, a
-complement theorem or a passage theorem. Appendix A and the
-[proof guide](../../docs/Proofs.md) explain the two constructions of the
-expansion. Each suffices for the main theorems. Whether they define exactly
-the same sets is open.
+Appendix A distinguishes the expansion generated by endpoint
+functions from the expansion used in Lean, generated by analytic
+functions represented in Hilbert16. Each suffices for the main
+theorems. No equality of their definable sets is claimed.
 
-For general analytic topological saddles, the original proof of Theorem 8.2
-takes a proper planar resolution as input. The
-[supplementary proof](../speissegger/formal/AnalyticSaddle.lean) removes
-that premise, using the orbital chart and the later Speissegger results.
-It applies at an arbitrary centre and gives actual first hits in the same
-expansion. Run the [Speissegger check](../../docs/Extensions.md) for this proof.
+For general analytic topological saddles, the proof of Theorem 8.2
+in the Dulac library takes a proper planar resolution as input.
+The [Speissegger supplement](../speissegger/formal/AnalyticSaddle.lean)
+proves existence and definability of actual first hits from the
+orbital chart, without a resolution hypothesis.
 
 ## Check the proofs
 
-Use the [pinned Lean toolchain](../../lean-toolchain) and
-[Lake revisions](../../lake-manifest.json). Run these commands from the
-**repository root**.
+To rebuild the PDF, run `tectonic paper.tex` in this directory.
+For Lean, use Git, Python 3.11 or later, the [pinned toolchain](../../lean-toolchain)
+and [Lake dependencies](../../lake-manifest.json). Run from the repository root.
 
-```sh
+~~~sh
 lake exe cache get
-lake build
+lake build DulacOmin
 lake env lean Audit.lean
 python scripts/check_extensions.py review-dulac --replay
-```
+~~~
 
-The first build includes several thousand modules from Hilbert16.
-The [verification record](../../docs/Verification.md) gives the audit
-results and instructions for replaying exported proofs. The
-[December 16 review record](../../docs/Review.md) gives the hashes of
-that edition. The [December 21 record](../../docs/AdversarialReview.md)
-includes the new [tests of connectedness](checks/DisconnectedReturn.lean).
+The first build includes several thousand Hilbert16 modules.
+See the [main audit](../../docs/Verification.md), the
+[return checks and replay record](../../docs/AdversarialReview.md)
+and the [instructions for the Speissegger supplement](../../docs/Extensions.md).
 
 ## Sources
 
-The proofs use OpenAI's work on uniform bounds for polynomial limit cycles
-and the [Hilbert16](https://github.com/agerko1729/hilbert-16-uniform) and
-[Dulac](https://github.com/agerko1729/dulac-finiteness) projects maintained
-by Alex Gerko. The complement proof adapts
-the treatment of Wilkie, Charbonnel and Maxwell in the
-[Abel project of Artem Chernikov, Elliot Kaplan and Adele Padgett](../../Wilkie/NOTICE.md).
-The project also uses Mathlib
-and [Rado Kirov's formalization](https://github.com/rkirov/jordan_pick) of
-the Jordan curve theorem. See the [credits and licenses](../../CREDITS.md)
-for the source revisions and the role of OpenAI Codex.
+Dmitry Novikov’s questions motivate the individual and family
+formulations. [Kaiser, Rolin and Speissegger](https://arxiv.org/pdf/math/0612745#page=2)
+proposed a common expansion and proved a result for irrational
+eigenvalue ratios. Their family theorem in §8 keeps the saddles and
+linear parts fixed and assumes common one-sided passage domains
+in fixed charts. [Speissegger](https://gtm.imj-prg.fr/Speissegger-10.pdf#page=8)
+asked about joint definability near hyperbolic polycycles. The
+paper’s local family theorem allows varying linear parts.
+
+The proofs use OpenAI’s work on polynomial limit cycles and the
+[Hilbert16](https://github.com/agerko1729/hilbert-16-uniform) and
+[Dulac](https://github.com/agerko1729/dulac-finiteness) projects
+maintained by Alex Gerko. The complement proof adapts work of Wilkie,
+Charbonnel and Maxwell through the
+[Abel project](../../Wilkie/NOTICE.md) of Artem Chernikov, Elliot
+Kaplan and Adele Padgett. The formalization also uses Mathlib and
+[Rado Kirov’s Jordan curve theorem](https://github.com/rkirov/jordan_pick).
+See the [credits and licenses](../../CREDITS.md) for contributions,
+including those of OpenAI Codex.

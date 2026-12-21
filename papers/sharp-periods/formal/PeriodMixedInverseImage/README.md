@@ -2,7 +2,7 @@
 
 `SharpPeriods.MixedInverseImage.verified : Claims` includes the
 [transverse specialization certificate](../PeriodTransverseSpecialization/README.md).
-The new comparison works for any morphism between smooth complex bases
+The inverse image comparison applies to any morphism between smooth complex bases
 with compatible transport of their specified stable relative Betti systems.
 Neither flatness of the morphism nor triviality of the bundles is required.
 

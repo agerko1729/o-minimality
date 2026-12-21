@@ -3,7 +3,7 @@
 [Theorem](Theorem.lean) proves the closed certificate
 `SharpPeriods.TransverseBetti.verified`. It includes the
 [mixed inverse image certificate](../PeriodMixedInverseImage/README.md).
-The new input for a smooth flat bundle is `SimpleZeros V g`. At each
+For a smooth flat bundle the transversality hypothesis is `SimpleZeros V g`. At each
 complex zero of the regular function $g$ on the smooth affine open $V$,
 some algebraic vector field differentiates $g$ to a nonzero value.
 

@@ -2,8 +2,8 @@
 
 Import `PeriodElementary` for
 `SharpPeriods.Elementary.verified : Claims`. The triangulation estimate
-is unconditional. The last clause for period graphs takes a numerical
-integration bound as a premise.
+is unconditional. [`Witness.integrals_verified`](../PeriodWitness/Theorem.lean)
+supplies the integration bound required by the last clause for period graphs.
 
 ## Uniform Hardt triviality
 
@@ -41,3 +41,6 @@ The last two require relative closedness only at the selected slot.
 `Volumes.IntegralBound (Counts.upper 252)`. The numerical calculation
 includes subdivision, the coefficient and simplex tests, and integration.
 It preserves the varying degree of the cut domain.
+[`Stokes.sharp_verified`](../PeriodIntegration.lean) combines the
+two estimates for embedded pairs and for the pairings constructed
+from relative forms.

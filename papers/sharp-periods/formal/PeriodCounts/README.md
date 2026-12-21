@@ -20,8 +20,9 @@ specification `SharpPeriods.Counts.verified : Claims`.
   estimate on the ordinary system uses 17 iterations, the
   projective alteration 53 and the logarithmic model 30.
 
-`ScaleBound k` expresses the remaining conversion from the
-existence of some common analytic estimate to a numerical
-bound on that estimate. The conversion may choose a new list
-of labels. This module states that premise explicitly in
-`scale_integral` and `scale_period`.
+`scale_integral` and `scale_period` use `ScaleBound k` to
+replace an unspecified common analytic scale by a bounded one,
+allowing a different choice of labels.
+[`Witness.scale_verified`](../PeriodWitness/Theorem.lean) proves
+`ScaleBound 119`. Substituting $k=119$ gives the
+[weighted volume and parameter integral bounds](../PeriodVolumes/README.md#numerical-bound-in-arbitrary-dimension).
