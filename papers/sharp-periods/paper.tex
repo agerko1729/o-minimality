@@ -677,10 +677,11 @@ For this fixed oval we can bypass the general component
 exponent. With the same $p,q,P$ the number of components is
 at most
 \begin{equation}\label{eq:ellcount}
-              2d+1+8d(d+1)r(2d+r+5)^3 .
+              6r^2+(9d-8)r+2d-1 .
 \end{equation}
-This estimate uses classical Pfaffian theory and is outside
-the Lean check of Proposition~\ref{prop:elliptic}.
+Appendix~\ref{sec:oval} proves this and tests optimality.
+Here is a shorter Pfaffian proof of the weaker bound
+$2d+1+8d(d+1)r(2d+r+5)^3$. Both are outside Lean.
 
 Use the logarithmic derivative as in the Riccati substitution
 for a second-order equation (compare
@@ -6276,6 +6277,141 @@ system are gates of a single circuit. None of those
 calculations is charged as a list of independent calls.
 
 \clearpage
+\section{Intersections with the elliptic oval graph}\label{sec:oval}
+
+We prove \eqref{eq:ellcount}. On $U=\{t\in\mathbb R:0<p(t)<1\}$
+put $f(t)=4\mathrm K(p(t))>0$. We count components of
+$\{t\in U:P(t,q(t)f(t))=0\}$, for $\deg p,\deg q\le d$,
+$d\ge1$ and $\deg P\le r$. For $r\ge1$ the largest possible
+count is of order $dr+r^2$, with absolute comparison constants.
+The idea is to apply the differential equation to the
+\emph{algebraic test curve}. B\'ezout then bounds the number
+of points where the equation holds, unless it holds identically.
+
+The open set $U$ has at most $d$ components. For nonconstant
+$p$, each component meets at least one of the at most $d$
+monotonicity intervals cut out by $p'$, and each interval
+meets at most one component. This settles $P=0$ and $r=0$.
+If $p$ is constant or $q=0$, the test on $U$ is a polynomial
+of degree at most $dr$. It either vanishes throughout or
+has at most $dr$ roots.
+
+\paragraph{How many branches?}
+Otherwise omit $E=\{t\in U:p'(t)q(t)=0\}$, of size at most
+$2d-1$. The open set $U\setminus E$ has at most $2d$
+intervals. On the monotonicity intervals above we get at
+most $d$ pieces before removing the zeros of $q$.
+Factor $P$ over $\mathbb R$, ignoring repetitions. A factor
+in $t$ alone contributes at most its degree. For every other
+irreducible factor $Q(t,y)$ of degree $m$, count the points
+$Q=Q_y=0$ separately. There are at most $m(m-1)$ by B\'ezout.
+Indeed a complex common factor would give a real one by
+conjugation, and $Q_y$ is nonzero of smaller degree.
+
+Each component of $\{Q=0,\ Q_y\ne0\}$ is an analytic graph
+over an open interval. The smooth curve has a tangent vector
+$(1,-Q_t/Q_y)$ everywhere, so the abscissa is strictly
+monotone along it. There are at most $m^2$ such graphs.
+To see this, mark one point on each. Both ends of each
+graph either escape to infinity or approach $Q_y=0$,
+by semialgebraic monotonicity and the implicit function theorem.
+On each side of each mark the graph therefore meets
+$Q_y=\pm\epsilon$ or a circle of radius $R$ about zero
+for small $\epsilon>0$ and large $R$. Choose levels avoiding
+common factors. The two level curves and the circle give at
+most $2m(m-1)+2m$ intersections in all. Divide by two.
+
+Restrict these graphs to $U\setminus E$. Put one vertical
+line in each gap between successive intervals, even a gap
+of just one point. For an original graph contributing $k>0$
+pieces, its projection crosses at least $k-1$ such cuts.
+Each line meets at most $m$ graphs since it cannot divide
+$Q$. Hence there are at most $m^2+m(2d-1)$ retained pieces.
+
+\paragraph{Comparing with one branch.}
+With $u=p(1-p)/p'$ the equation in \S2.3 gives
+$Lf=0$ for $Lg=(u g')'-p'g/4$. On a remaining graph $y=y(t)$
+take $g=y/q$. The classical comparison with a nowhere
+vanishing solution \cite[Propositions~1--2]{GI} follows here from
+\[
+                 \big(u f^2(g/f)'\big)'=f Lg .
+\]
+Thus there are at most two more solutions of $g/f=1$ than
+zeros of $Lg$, by Rolle's theorem twice. If $Lg$ vanishes
+identically, $g/f$ is constant or strictly monotone.
+There is at most one component, even in case of identity.
+
+\newpage
+\paragraph{One polynomial for all branches of a factor.}
+Multiplying $L(y/q)$ by $q^3(p')^2$ gives $A y''+B y'+C y$.
+Writing $H=p(1-p)p'$ and $J=(1-2p)(p')^2-p(1-p)p''$, we get
+\[
+ \begin{split}
+ A&=q^2 H,\qquad B=q^2 J-2qq'H,\\
+ C&=(2(q')^2-qq'')H-qq'J-q^2(p')^3/4.
+ \end{split}
+\]
+Their degrees are at most $5d-1,5d-2,5d-3$ respectively.
+Multiplication by $Q_y^3$ and implicit differentiation give
+the polynomial
+\[
+ -A(Q_{tt}Q_y^2-2Q_{ty}Q_tQ_y+Q_{yy}Q_t^2)
+     -B Q_t Q_y^2+C y Q_y^3 .
+\]
+Its degree is at most $5d+3m-5$. If divisible by $Q$,
+the identity case applies on all pieces. Otherwise B\'ezout
+bounds the sum of the zero counts of $Lg$ on the pieces
+by $m(5d+3m-5)$. The total for this factor is at most
+\[
+ m(m-1)+2\big(m^2+m(2d-1)\big)+m(5d+3m-5)
+                 =6m^2+(9d-8)m .
+\]
+This also covers a vertical factor. The sum of the degrees
+is at most $r$. Add $2d-1$ just once for $E$.
+Taking unions can only reduce the sum of the component
+counts. This proves \eqref{eq:ellcount}.
+
+\paragraph{Both orders of growth are necessary.}
+Take $q=1$ and $p$ the Chebyshev polynomial of degree $d$.
+Each of $r$ distinct levels $v_j\in(0,1)$ has $d$ distinct
+preimages. Since $\mathrm K$ is strictly increasing, the test
+$\prod_j(y-4\mathrm K(v_j))$ gives $dr$ isolated points.
+At $r=0$ take the zero test instead. The domain of this
+example has exactly $d$ components.
+
+For $p(t)=t,\ q=1$ prescribe $\binom{r+2}{2}-1$ distinct
+points on the graph. Linear algebra gives a nonzero test
+of degree at most $r$ vanishing there. These zeros are isolated.
+Indeed $\mathrm K(t)$ diverges at $1$ by the integral formula,
+and grows only logarithmically by \S2.3. In a polynomial
+relation take the least vanishing order at $1$ among the
+nonzero coefficients of powers of $y$. Divide by that power
+of $1-t$ and the largest power of $y$ having that order.
+Along $y=4\mathrm K(t)$ only one term has a nonzero limit.
+This rules out an identity. Together the two examples give
+the claimed order of the worst case, without fixing the
+optimal constants.
+
+For a related interpolation result and a linear upper bound,
+see Gasull, Li, Llibre and Zhang~\cite[Theorem~1]{GLLZ}.
+Their functions are polynomial combinations linear in the
+complete integrals of the first and second kinds with modulus
+$k$. Our $\mathrm K$ takes the parameter $k^2$, and the
+test can have degree $r$ in the first integral itself.
+
+\paragraph{Size and scope of the improvement.}
+For $d=5$ and $r=2$ the lower examples give at least
+$10$ components in the worst case. The upper bound
+\eqref{eq:ellcount} is $107$, compared with $2{,}358{,}251$
+by the Pfaffian argument. Both upper bounds use the
+\emph{same} oval throughout $U$. For $p(t)=t$ and $q=1$
+choose $C>2\pi M$. For each $1\le j\le M$ there is a
+distinct $t_j$ with $4j\mathrm K(t_j)=C$. On disjoint
+small intervals about these points take $j$ times the oval.
+The linear test $y-C$ now has $M$ isolated zeros. Neither
+estimate applies without accounting for these choices.
+
+\clearpage
 \paragraph{Acknowledgments.}
 This manuscript and \cite{Comp} develop arguments from
 the same earlier drafts. For the overlap see \S\ref{sec:prior}.
@@ -6440,6 +6576,18 @@ A.~Gabrielov and N.~Vorobjov.
 \href{https://www.math.purdue.edu/~gabriea/GV02.pdf}{\emph{Complexity of computations with Pfaffian and Noetherian functions}}.
 In \emph{Normal Forms, Bifurcations and Finiteness Problems in
 Differential Equations}, 2004, Theorem~3.1.
+\bibitem{GLLZ}
+A.~Gasull, W.~Li, J.~Llibre and Z.~Zhang.
+\href{https://doi.org/10.2140/pjm.2002.202.341}{\emph{Chebyshev
+property of complete elliptic integrals and its application
+to abelian integrals}}. Pacific J. Math. 202 (2002), 341--361.
+
+\bibitem{GI}
+L.~Gavrilov and I.~D.~Iliev.
+\href{https://www.math.univ-toulouse.fr/~gavrilov/publications/45.pdf}{\emph{Quadratic
+perturbations of quadratic codimension-four centers}}.
+J. Math. Anal. Appl. 357 (2009), 69--76.
+
 \bibitem{GL}
 R.~G\'erard and A.~H.~M.~Levelt.
 \href{https://www.numdam.org/item/AIF_1973__23_1_157_0/}{\emph{Invariants mesurant l'irr\'egularit\'e en un point singulier des syst\`emes d'\'equations diff\'erentielles lin\'eaires}}.

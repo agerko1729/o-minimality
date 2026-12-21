@@ -25,10 +25,12 @@ cost $(11,4d+8)$ of Proposition 2.3 in the geometric filtration
 of Theorem 1.1. For this example the zero-set bound is
 $(4d+r+10)^e$ with one exponent for every substitution and
 weight of degree at most $d\ge1$ and every test of degree at most $r$.
-The written proof in §2.3 also gives an explicit bound for the fixed
-oval, $2d+1+8d(d+1)r(2d+r+5)^3$, by a Pfaffian chain. This last
-estimate is outside Lean. Section 4.7 shows why the small cost
-alone would give a much larger exponent in the final filtration.
+For the fixed oval, Appendix D gives the explicit bound
+$6r^2+(9d-8)r+2d-1$ and examples proving that the order
+$dr+r^2$ is optimal for $r\ge1$. The maximum for $r=0$ is $d$.
+Section 2.3 gives a shorter Pfaffian proof of a larger bound.
+Both estimates are outside Lean. Section 4.7 shows why the
+small cost alone gives a much larger universal exponent.
 
 The [geometric comparison](../../docs/SharpPeriods.md#geometric-periods)
 constructs the regular algebraic differential module on the entire
@@ -126,5 +128,6 @@ The choice changes the format and the degree before rescaling.
 The calculator does not check the presentation, run Lean, evaluate
 periods or compute the general zero-count exponent. For `elliptic 5`
 the direct bound on format and degree is `(11, 28)`. Adding
-`--test-degree 2` gives an upper bound of 2,358,251 components
-for the fixed oval on the full domain $0<p(t)<1$.
+`--test-degree 2` gives an upper bound of 107 components for
+the fixed oval on the full domain $0<p(t)<1$. The calculator
+also displays the alternative Pfaffian estimate of 2,358,251.

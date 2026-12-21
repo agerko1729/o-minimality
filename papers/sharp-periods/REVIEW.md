@@ -110,9 +110,24 @@ Projection makes the lower bound stronger. In §4.7 use $g=f^{\circ 2q(F)}$ of d
 
 The [Lean admission rule](formal/PeriodCommon/Restricted.lean) is different. Taking $A=k=F$ there, the same argument with $M=(F+3)(d+F+2)^{1000^{F+2}}$ gives $G(F)\ge 1+\lfloor\log_{d+2}M\rfloor$ for the [formal component bound](formal/PeriodReduct.lean). These are consequences on paper.
 
-**Explicit estimate for the oval.** For this particular set neither of those universal exponents is necessary. Use the logarithmic derivative of the positive elliptic integral (compare [Bianconi, §§3.2 and 4.4](https://arxiv.org/pdf/1611.06090#page=10)). The logistic substitution gives a Pfaffian chain on the entire real line with three entries of differential degree two. [Khovanskii's theorem in Gabrielov and Vorobjov, Theorem 3.1](https://www.math.purdue.edu/~gabriea/GV02.pdf#page=6) then applies on all of $\mathbb R^3$. Count regular roots at two opposite small levels to include multiple zeros. Add the possible whole intervals on which the test vanishes. Section 2.3 gives
+**Worst-case order for the fixed oval.** Appendix D gives, for degree bounds $d,r\ge1$,
+
+$$
+\max\left(dr,\binom{r+2}{2}-1\right)
+\le \max_{p,q,P} b_0
+\le 6r^2+(9d-8)r+2d-1.
+$$
+
+For $r=0$ the maximum is $d$. The graph on $0<p<1$ uses one fixed oval. [Gavrilov and Iliev, Propositions 1–2](https://www.math.univ-toulouse.fr/~gavrilov/publications/45.pdf#page=6) give the comparison with a nowhere vanishing solution and the two extra zeros. [Gasull, Li, Llibre and Zhang, Theorem 1](https://msp.org/pjm/2002/202-2/pjm-v202-n2-p06-s.pdf#page=3) give a linear count and interpolation for polynomial combinations linear in the two complete integrals. Here the tests can be nonlinear even in one integral. The two steps most liable to lose the claimed degree are these.
+
+1. Splitting all branches over every zero of the discriminant could cost cubic degree in $r$. Instead remove the critical **points** of each irreducible factor. Count both ends of every remaining graph by intersections with two nearby derivative levels or a large circle. On restricting to the period domain with $p'q\ne0$, count one cut in each gap. Even a singleton gap counts. This retains at most $m^2+m(2d-1)$ pieces for a factor of degree $m$.
+2. The positive solution is $4\mathrm K(p(t))$. It stays positive regardless of the sign of $q$. Apply the differential operator to $y/q$ on the test curve. Count the zeros of the resulting polynomial on the **entire** factor once. If the polynomial vanishes on the factor, the ratio to the positive solution is constant or strictly monotone on each piece. This includes graphs that coincide on an interval. Charge the exceptional abscissas separately, with no multiplier counting the factors.
+
+The lower examples use independent mechanisms. A Chebyshev pullback produces $dr$ distinct points. Logarithmic growth rules out every polynomial identity for the unsubstituted integral, so interpolation at $\binom{r+2}{2}-1$ nodes gives isolated zeros. The argument bounds the order of growth, without claiming the exact maximum for positive $r$. At $(d,r)=(5,2)$ the range is $10$ to $107$.
+
+**Alternative Pfaffian estimate.** Use the logarithmic derivative of the positive elliptic integral (compare [Bianconi, §§3.2 and 4.4](https://arxiv.org/pdf/1611.06090#page=10)). The logistic substitution gives a Pfaffian chain on the entire real line with three entries of differential degree two. [Khovanskii's theorem in Gabrielov and Vorobjov, Theorem 3.1](https://www.math.purdue.edu/~gabriea/GV02.pdf#page=6) then applies on all of $\mathbb R^3$. Count regular roots at two opposite small levels to include multiple zeros. Add the possible whole intervals on which the test vanishes. Section 2.3 gives
 $$b_0\le 2d+1+8d(d+1)r(2d+r+5)^3.$$
-The [calculator](checks/period_bounds.py) evaluates this expression. The [finite test](checks/check_new.py) checks the Riccati substitution by power series and the numerical factors by the general Pfaffian formula. Lean proves existence of a common exponent. It does not prove this polynomial estimate.
+The [calculator](checks/period_bounds.py) evaluates both estimates. The [finite test](checks/check_new.py) checks the Riccati substitution by power series and the numerical factors by the general Pfaffian formula. It also checks the degree count for 900 input pairs and the implicit derivative formula on 80 exact rational samples on a quartic. Reversing the sign of the mixed partial fails in every sample. Both explicit bounds are outside Lean. Lean proves the existence of a common exponent.
 
 **Changing the cycles defeats this estimate on uncharged cuts.** Take $p(t)=t$, $q=1$ and choose $C>2\pi m$. For $j=1,\ldots,m$ solve $4j\mathrm K(t_j)=C$ in $(0,1)$. The solutions exist and are distinct since $\mathrm K$ increases from $\pi/2$ to infinity. On disjoint small intervals about these points take $j$ times the oval. The linear test $y-C$ has $m$ simple zeros. A bound independent of the cuts would fail even for integral cycles. The estimate above fixes the oval for the whole domain.
 

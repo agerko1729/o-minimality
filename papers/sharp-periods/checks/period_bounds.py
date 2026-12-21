@@ -56,6 +56,12 @@ def example(d):
     return 11,4*d+8
 
 def oval_components(d, r):
+    """Appendix D. Optimal order of growth for the single oval, outside Lean."""
+    if d < 1 or r < 0:
+        raise ValueError("need d >= 1 and test degree r >= 0")
+    return 6*r*r + (9*d - 8)*r + 2*d - 1 if r else d
+
+def oval_pfaffian(d, r):
     """Written Pfaffian estimate for the single oval on 0 < p(t) < 1."""
     if d < 1 or r < 0:
         raise ValueError("need d >= 1 and test degree r >= 0")
@@ -84,8 +90,9 @@ def main():
             p.error("elliptic requires d >= 1 and a nonnegative test degree")
         print("Direct (format,degree) bound in both filtrations", example(args.d))
         if args.test_degree is not None:
-            print("Components for the fixed oval (written Pfaffian estimate) <=",
+            print("Components for the fixed oval (Appendix D, outside Lean) <=",
                   oval_components(args.d, args.test_degree))
+            print("Alternative Pfaffian bound <=", oval_pfaffian(args.d, args.test_degree))
         return
     if args.cmd=="affine":v=affine(*v)
     print("L[0](t) = 2**((t+1)**4). L[i+1](t) = t iterations of L[i] starting at t.")

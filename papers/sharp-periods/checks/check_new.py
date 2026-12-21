@@ -4,7 +4,7 @@ Finite tests, not a proof checker. No nonstandard dependencies.
 """
 from fractions import Fraction as F
 from math import comb
-from period_bounds import affine, example, formula, hierarchy_capped, oval_components
+from period_bounds import affine, example, formula, hierarchy_capped, oval_components, oval_pfaffian
 
 def pol(a):
     t=list(map(F,a))
@@ -134,16 +134,59 @@ def test_legendre():
     linear = scale(product(x, rest), F(1, 4))
     assert ds == add(linear, scale(product(s, s), -1))
     assert ds != add(linear, product(s, s))
-    assert oval_components(5, 0) == 11
-    assert oval_components(5, 2) == 2358251
+    assert oval_pfaffian(5, 0) == 11
+    assert oval_pfaffian(5, 2) == 2358251
     for d in range(1, 6):
         for r in range(1, 6):
             n, length, alpha = 3, 3, 2
             b1, b2, b3 = d, d+1, r
             base = min(n, length)*alpha + b1 + b2 + b3 - n + 1
             regular = 2**(length*(length-1)//2) * b1*b2*b3 * base**length
-            assert oval_components(d, r) == regular + 2*d+1
+            assert oval_pfaffian(d, r) == regular + 2*d+1
     print("Legendre Riccati equation, sign control and explicit component bounds passed.")
+
+
+def test_oval_curve():
+    # Check the count independently by adding the omitted abscissas, critical
+    # points, two per retained arc, and the intersections with the numerator.
+    assert oval_components(5, 2) == 107
+    for d in range(1, 31):
+        assert oval_components(d, 0) == d
+        for r in range(1, 31):
+            arcs = r*r + (2*d-1)*r
+            total = 2*d-1 + r*(r-1) + 2*arcs + r*(5*d+3*r-5)
+            assert total == oval_components(d, r)
+            assert max(d*r, comb(r+2, 2)-1) <= total < oval_pfaffian(d, r)
+
+    # Q=(y-t²)²-(1+t²) has rational samples on both real branches.
+    # Evaluate L(y/q) via explicit derivatives and compare the implicit
+    # polynomial numerator in Appendix D, including its mixed partial.
+    for i in range(1, 9):
+        w = 1 + F(i, 8)
+        t = (w - 1/w)/2
+        for v in ((w + 1/w)/2, -(w + 1/w)/2):
+            y, dy, ddy = t*t+v, 2*t+t/v, 2+1/v**3
+            Qt, Qy = -4*t*v-2*t, 2*v
+            Qtt, Qty, Qyy = 8*t*t-4*v-2, -4*t, 2
+            for d in range(1, 6):
+                p, dp, ddp = t**d, d*t**(d-1), d*(d-1)*t**(d-2)
+                q, dq, ddq = 2-p, -dp, -ddp
+                u = p*(1-p)/dp
+                du = 1-2*p - u*ddp/dp
+                g = y/q
+                dg = (dy-dq*g)/q
+                ddg = (ddy-2*dq*dg-ddq*g)/q
+                direct = (du*dg + u*ddg - dp*g/4) * q**3*dp**2*Qy**3
+                H = p*(1-p)*dp
+                J = (1-2*p)*dp**2 - p*(1-p)*ddp
+                A, B = q*q*H, q*q*J-2*q*dq*H
+                C = (2*dq*dq-q*ddq)*H-q*dq*J-q*q*dp**3/4
+                implicit = (-A*(Qtt*Qy**2-2*Qty*Qt*Qy+Qyy*Qt**2)
+                            - B*Qt*Qy**2 + C*y*Qy**3)
+                assert implicit == direct
+                assert implicit - 4*A*Qty*Qt*Qy != direct
+    print("Oval degree counts and 80 exact comparisons on a quartic passed.")
+
 
 def test_arithmetic():
     for i in range(65):
@@ -242,5 +285,6 @@ if __name__=="__main__":
     test_crossing_poles()
     test_lattice()
     test_legendre()
+    test_oval_curve()
     test_slot_cells()
     test_arithmetic()
