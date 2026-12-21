@@ -1,5 +1,8 @@
 # Checking the formal results
 
+Start with [the claim and command index](Claims.md) to see which checks
+apply to each theorem and where the results are recorded.
+
 ## Build from source
 
 Use [Lean 4.35.0](../lean-toolchain) and the [pinned dependencies](../lake-manifest.json).
@@ -11,7 +14,9 @@ lake build
 lake env lean Audit.lean
 ```
 
-The default build also includes `SharpLN` and `SharpPeriods`. Run
+The default build also includes `SharpLN`, `SharpPfaffian` and the
+preliminary `SharpPeriods` library. It omits the main algebraic period
+theorem and the two standalone challenge comparisons. Run
 `lake env lean SharpLNAudit.lean` for the [LN-exponential proof](SharpLN.md).
 The audit above and the release record below concern `DulacOmin` and `Wilkie`. See the
 [supplementary checks](Extensions.md) for the period audit and the other

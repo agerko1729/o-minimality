@@ -1,5 +1,9 @@
 # Review of the Kneser preprint
 
+Internal historical review · [Recorded text at e59218c](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/kneser/REVIEW.md) · [Review edition 1 and response](../../docs/ReviewResponse.md)
+
+For Kneser, references below to §6.5 and §§6.1–6.4 refer to the [reviewed PDF](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/kneser/paper.pdf). The finite proof is in §6.2 of review edition 1 and the longer descent is in Appendix A.
+
 21 December 2026 · [Version before the first review](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/kneser) · [Verification record](../../docs/AdversarialReview.md)
 
 ## Follow-up on readability and attribution
@@ -18,7 +22,7 @@ I found no counterexample to Theorems 1.1–1.3 as stated. I would reject
 several tempting readings of them. The objections below include
 actual counterexamples to weaker assumptions. The previous manuscript
 also gave an obsolete account of what Lean verifies and understated
-earlier work. The [revised article](paper.pdf) separates the claims.
+earlier work. The [revised article](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/kneser/paper.pdf) separates the claims.
 This is an AI review. It does not establish priority or substitute for
 independent human refereeing.
 

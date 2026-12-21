@@ -1,6 +1,6 @@
 # Referee review
 
-[Manuscript](speissegger-arxiv.pdf) · [Lean sources](anc/README.txt) · [Verification record](verification.txt)
+**18 December 2026 · Internal AI assessment of the [manuscript at `222ed5b`](https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/speissegger/speissegger-arxiv.pdf)** · [Lean sources](anc/README.txt) · [Verification record](verification.txt) · [Current paper and proof guide](README.md)
 
 
 ## Which conjectures survive scrutiny?

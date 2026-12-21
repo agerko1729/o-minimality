@@ -1,6 +1,8 @@
 # Adversarial review of the LN manuscript
 
-[Initial version reviewed](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/sharp-ln) · [Revised paper](paper.pdf) · [Source](paper.tex) · [Verification of this revision](../../docs/AdversarialReview.md) · [Run the examples](README.md#rebuild-and-run-the-examples)
+Internal historical review · [Recorded text at e59218c](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-ln/REVIEW.md) · [Review edition 1 and response](../../docs/ReviewResponse.md)
+
+[Initial version reviewed](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/sharp-ln) · [Revised paper](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-ln/paper.pdf) · [Source](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-ln/paper.tex) · [Verification of this revision](../../docs/AdversarialReview.md) · [Run the examples](README.md#rebuild-and-run-the-examples)
 
 **Revised 21 December 2026.** This internal, AI-assisted review supersedes the 18 December verdict on formal verification. Both main conclusions now have Lean proofs on the readings in §12. The paper's proofs and its comparison to the sources still await independent peer review.
 
@@ -52,7 +54,7 @@ Three consequences are easy to misread.
 
 ## Four attempts to break the analytic proof
 
-The first two apply equally to Lemma 5.1 of the [period manuscript](../sharp-periods/paper.tex). The last two test features of LN Theorem 4.1 that change when one works on polydiscs as in period Theorem 7.1. These calculations test the written proofs. They do not follow from the kernel checks.
+The first two apply equally to Lemma 5.1 of the [period manuscript](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-periods/paper.tex). The last two test features of LN Theorem 4.1 that change when one works on polydiscs as in period Theorem 7.1. These calculations test the written proofs. They do not follow from the kernel checks.
 
 ### 1. Can a connected piece have arbitrarily large incidence on one face?
 

@@ -1,13 +1,13 @@
 # O-minimality of $\mathbb R_{\mathrm{an},\exp}$ with Kneser's tetration
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](lean/PROOF.md) · [Review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](lean/PROOF.md) · [Review response](../../docs/ReviewResponse.md#knesers-tetration) · [Internal review](REVIEW.md)
 
 Adjoin Kneser's real base-$e$ tetration on $(-2,\infty)$ to the ordered real field with unrestricted exponentiation and all restricted analytic functions. **Every definable subset of the line is a finite union of points and intervals**, even with quantifiers and arbitrary real parameters. [Padgett](https://www.fields.utoronto.ca/talk-media/1/51/88/slides.pdf#page=2) posed this o-minimality question. The paper does not establish quantifier elimination in her language.
 
 ## What is proved where
 
 * **Preservation (§§2–6).** The result holds for any one solution of $T(0)=1$, $T(t+1)=e^{T(t)}$ on $t>-2$ that is analytic with positive derivative near $[0,1]$. Remark 2.3 explains why both sides of each endpoint matter. [No o-minimal structure can define two distinct such solutions](checks/Simultaneous.lean).
-* **Shortest proof of the title theorem.** Read through (6.1), then go to §6.5 and apply [Kneser's Satz 9 and the normalization just above it](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=12). Section 6.5 uses Boshernitzan's growth estimates. [Lean checks the height inequality](checks/Simultaneous/Height.lean) given the scales and a common localization. The change of variables, jet estimates and optimality example are on paper. The main Lean proof follows the descent of §§6.1–6.4.
+* **Shortest proof of the title theorem.** Read §§2–6 and apply [Kneser's Satz 9 and the normalization just above it](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=12). Section 6.2 uses Boshernitzan's growth estimates. [Lean checks the height inequality](checks/Simultaneous/Height.lean) given the scales and a common localization. The change of variables, jet estimates and optimality example are on paper. The main Lean proof follows the descent of Appendix A.
 * **Identifying Kneser's function (§§7–9).** An integral equation constructs the Abel map between the vertical chord and its exponential image, omitting both fixed points. The [comparison with Kneser's construction](formal/README.md) gives $\Psi(1)=2$ and $T_K(t)=\Psi^{-1}(t+2)$. The reader must compare [the formal specification](formal/KneserHistoryQuestion.lean) with [Kneser's German text](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=8).
 * **Uniqueness tests on paper (§§8.5–8.6, 9.3).** For normalized holomorphic maps satisfying the edge equation, interior injectivity suffices. So does a uniform bound on interior preimages together with the two prescribed chord limits. The [chord tests of Trappmann and Kouznetsov](https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf#page=7) alone fail. Their uniqueness theorem under Criterion 1 is unaffected. Section 9.3 also proves convergence of the vertex series with a corrected index range.
 

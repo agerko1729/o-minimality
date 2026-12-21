@@ -6,6 +6,30 @@ construction, using the analytic functions represented in Hilbert16.
 Lean proves the theorems in this second expansion. There is no claim
 that the two expansions have exactly the same definable sets.
 
+## Which endpoint language?
+
+Write $\mathcal M_{\rm end}$ for §2’s language of totalized endpoints and
+$\mathcal M_{\rm code}$ for the [formal construction](../DulacOmin/Source.lean).
+Appendix A.1 matches the five equations on common smaller domains. For these
+choices, substitution interprets every formula of the first language in the
+second, with the same free parameters. This is a written comparison. It does
+not cover arbitrary preassigned domains or give a converse interpretation.
+
+| Written assertion in $\mathcal M_{\rm end}$ | Corresponding result in $\mathcal M_{\rm code}$ |
+| --- | --- |
+| §2, component bounds and o-minimality | [`source_sign_bound`](../DulacOmin/Source.lean) and [`source_oMinimal`](../DulacOmin/Theorems.lean) |
+| Theorem 1.1, simultaneous analytic germs | [`physical_maps` and `dulac_transition`](../DulacOmin/Theorems.lean) give the predicates and actual first hits |
+| Theorem 1.2, varying polynomial passages | [`families`, `simple_spectrum` and `local_coefficients`](../DulacOmin/Theorems.lean) |
+| §5 and Theorem 7.1, monotone passages and connected returns | [`Common`](../DulacOmin/Common.lean) allows additional parameters in the target and allowed interior |
+| Proposition 7.4, disconnected targets | [`DisconnectedCriterion`](../papers/dulac/checks/DisconnectedReturn/References.lean#L179-L188) requires joint definability of the target and field |
+| Theorem 8.2, analytic topological saddles | [Conditional resolution proof](../DulacOmin/Theorems.lean) and [orbital chart proof](../papers/speissegger/formal/SaddleCheck.lean) |
+
+In the return theorems, definability occurs in the hypotheses as well as
+the conclusion. The written proof applies to inputs definable in the first
+expansion and keeps the resulting graph there. Lean accepts inputs definable
+in the second and gives a graph in that same expansion. Qualitative cycle
+finiteness follows in either one.
+
 ## The order of the quantifiers
 
 Read [`physical_maps`](../DulacOmin/Theorems.lean) first. It chooses a

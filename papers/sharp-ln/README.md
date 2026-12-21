@@ -1,6 +1,6 @@
 # Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](#what-to-read) · [Review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](#what-to-read) · [Review response](../../docs/ReviewResponse.md#log-noetherian-and-pfaffian-structures) · [Internal review](REVIEW.md)
 
 How many connected components can a set have if its defining formula
 uses log-Noetherian (LN) functions? The paper assigns each set two
@@ -23,8 +23,10 @@ Lean also proves sharp cylindrical cell decomposition in each structure.
   use states $1,\ldots,i$. The partial rules and output map must
   have LN-definable graphs covering all attained arguments.
   Sections 11.1–11.3 explain the domain and argument conventions.
-- **Sources and scope.** Section 1.4 compares zero estimates.
-  [Section 11.1](paper.pdf#page=53) derives sharpness with exponential
+- **Sources and scope.** [Section 1.5](paper.pdf#page=7) explains which
+  versions of Binyamini and Novikov’s conjectures about exponential,
+  restricted Noetherian functions and Q-functions follow.
+  [Section 11.1](paper.pdf#page=56) derives sharpness with exponential
   from results of Carmon and of Binyamini, Carmon and Novikov once
   the LN base has sharp cell decomposition. Bounding the costs of
   the specified graphs requires a separate argument. Section 12
@@ -42,9 +44,10 @@ suffices. For a base other than LN, the
 assumes an effective cell bound and reserves degree zero for empty
 and full sets.
 
-Two conclusions have written proofs only. Proposition 9.1 gives
+[Section 12](paper.pdf#page=69) identifies results with written proofs
+only. Proposition 9.1 gives
 the optimal unary exponent $2^{F-1}$ for expressions built from
-polynomial zero sets. Corollary 10.3 treats the full Pfaffian
+polynomial zero sets. [Corollary 10.3](paper.pdf#page=52) treats the full Pfaffian
 closure and bounds a Rolle leaf from its domain and distribution.
 The [review](REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
 examines these leaf costs separately from sharpness of the closure.

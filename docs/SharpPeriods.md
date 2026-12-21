@@ -996,6 +996,51 @@ The degree in the sharp filtration is $D$.
   homology tensored with $\mathbb C$, including the pairing and
   agreement over paths. The smaller format is $U_{630}$ for chart lists.
 
+### Worked example on the marked punctured line
+
+[Section 4.8 of the paper](../papers/sharp-periods/paper.pdf#page=50)
+follows the straight path from 1 to $t$ with $1\lt t\lt 2$ in
+$`(\mathbb C^\times,\{1,t\})`$. The relative pairing of $dz/z$
+with endpoint correction $z$ is $\log t-(t-1)$.
+
+1. For the chart presentation, check [the pair and its marking](../papers/sharp-periods/formal/PeriodIntrinsic/Family.lean),
+   [local extensions](../papers/sharp-periods/formal/PeriodIntrinsic/Pullback.lean)
+   and [agreement on overlaps](../papers/sharp-periods/formal/PeriodIntrinsic/Atlas.lean).
+   The paper uses the two coordinates $z$ and $w=1/z$ with $dz/z=-dw/w$.
+   All coordinates and coefficients extend on the open set $|z|^2\gt 0$.
+   [Syntax](../papers/sharp-periods/formal/PeriodIntrinsic/Syntax.lean)
+   charges their formulas separately. See [the chart estimate](../papers/sharp-periods/formal/PeriodIntrinsic/Branches.lean)
+   for the additional transport hypothesis.
+2. For an executable proof, take the real integral of $1/x-1$ on
+   $1\le x\le t$. In [`MarkedLogExample.lean`](../papers/sharp-periods/examples/MarkedLogExample.lean),
+   `evaluate` proves convergence and computes the integral.
+   `template_bound` checks three polynomial trees with at most seven
+   nodes apiece. `invariant` and `budget` check the domain and the
+   equality of the coefficient with the parameter at degree cost seven.
+   `identify` removes the coefficient coordinate.
+3. [`Templates.TreeEstimates`](../papers/sharp-periods/formal/PeriodTemplates/Tree.lean)
+   applies in the filtration of `theorem11`.
+   [`marked_log` and `marked_log_zeros`](../papers/sharp-periods/examples/targets.txt)
+   give cost $(U_{630}(7),7)$ and a bound $(r+9)^e$ with one exponent
+   for all degree-$r$ real polynomial tests. The projected zero set
+   includes the whole zero interval when the polynomial is zero.
+
+The identification of the path with a transported relative class,
+the area substitution and the comparison of the pole cutoffs are
+written arguments. The [numerical check](../papers/sharp-periods/checks/check_index.py)
+verifies the two matrix sizes and the operation counts in the example.
+For the formal proof see the [moment equations](#flat-equations-for-weighted-volumes),
+[scale and integral bounds](../papers/sharp-periods/formal/PeriodWitness/Theorem.lean)
+and [cost of the chart presentation](../papers/sharp-periods/formal/PeriodIntrinsic/Theorem.lean).
+
+The two example targets have a separate manifest. To check them and
+the written arithmetic from the repository root, run
+
+~~~sh
+python scripts/check_extensions.py example-periods --replay
+python papers/sharp-periods/checks/check_index.py --all --test-mutations
+~~~
+
 ## Reading the bounds from equations
 
 [`Slots.verified`](../papers/sharp-periods/formal/guides/periods.md#periodslots)

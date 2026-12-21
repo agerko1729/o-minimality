@@ -6,8 +6,8 @@
 \definecolor{linkink}{rgb}{0.05,0.26,0.40}
 \hypersetup{colorlinks=true,allcolors=linkink,bookmarksnumbered=true,
   pdftitle={O-minimality of correspondence maps and almost regular germs},
-  pdfsubject={Geometric progression, almost regular germs and local transitions in families},
-  pdfkeywords={o-minimality, correspondence maps, Dulac series, planar vector fields}}
+  pdfsubject={Scalar initial value problems and limit cycles in families},
+  pdfkeywords={o-minimality, correspondence maps, Dulac series, scalar initial value problems, limit cycles}}
 \newtheorem{introthm}{Theorem}
 \renewcommand{\theintrothm}{\Alph{introthm}}
 \newtheorem{theorem}{Theorem}[section]
@@ -41,8 +41,15 @@
   \thispagestyle{plain}
   \begin{center}
   {\LARGE\bfseries\@title\par}
-  \ifx\@author\@empty\else\medskip{\large\@author\par}\fi
-  \end{center}\vskip .45em}
+  \smallskip
+  {\large Scalar initial value problems and limit cycles in families\par}
+  \smallskip
+  {\small 21 December 2026 \enspace$\cdot$\enspace Review edition 1
+  \enspace$\cdot$\enspace
+  \href{https://github.com/agerko1729/o-minimality/tree/main/papers/speissegger}{Project}
+  \enspace$\cdot$\enspace
+  \href{https://github.com/agerko1729/o-minimality/tree/e59218c1977310c9bdafeb4676821e824a471b3b/papers/speissegger}{Lean sources at \textsf{e59218c}}\par}
+  \end{center}}
 \makeatother
 \title{O-minimality of correspondence maps\\ and almost regular germs}
 \author{}
@@ -52,25 +59,20 @@
 \maketitle
 
 \begin{abstract}
-Speissegger posed separate o-minimality conjectures for two
-classes of functions. One comes from
-following trajectories of analytic vector fields through cells
-on the sphere. The other consists of almost regular germs
-specified by complex asymptotic expansions. We exhibit one
-o-minimal expansion, containing restricted analytic functions
-and exponentiation, that defines both classes. It defines
-the full geometric correspondence graphs. In coordinates
-analytic through the limiting points we take short
-representatives, as we do for almost regular germs.
+One o-minimal expansion of the real field defines full geometric
+correspondence maps of analytic fields on the sphere and short
+representatives of almost regular germs. This answers Speissegger's
+two questions with scalar maps taken as germs in coordinates
+analytic through the limiting points.
 
-For scalar differential equations in a globally subanalytic
-family, with continuously differentiable right sides on open
-phase domains, we define the maximal solution jointly in the
-parameters and initial data. For polynomial fields we give a
-local version of Speissegger's 2018 proposal on parametric
-transitions. A passage can be required to follow a prescribed
-path in order. Allowing extra circuits can destroy definability
-even in a cubic family.
+In this expansion, maximal solutions of $Y'=f(a,x,Y)$ are jointly
+definable in the parameters and initial data for globally subanalytic
+$f$ of class $C^1$ on open phase fibres. Joint definability of first
+returns gives a uniform limit-cycle bound for each analytic family on
+the sphere over a compact parameter set (Ilyashenko and Yakovenko's
+Problem~V). For polynomial fields we give a local version of
+Speissegger's 2018 proposal on parametric transitions. Allowing
+extra circuits can destroy definability even in a cubic family.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -112,17 +114,18 @@ $(0,\epsilon)$ has definable graph in $\M$.
 \end{introthm}
 
 Here $\Ran$ denotes the real field with restricted analytic
-functions, and $\Ranexp$ also names the exponential.
-O-minimality means that every definable subset of the line
-is a finite union of intervals and points. We allow real
-parameters throughout. In particular, $\Ran$ expanded by
-the graphs of the chosen representatives in (ii) is o-minimal, as conjectured.
-One may quantify over points of graphs from both parts
-in a single formula. The radii are fixed before the formula.
-In \cite{course2} \emph{correspondence map} also denotes
-a scalar map. We interpret that usage as an endpoint germ.
-Section~\ref{sec:corr} shows why arbitrary full scalar intervals
-cannot be included.
+functions, and $\Ranexp$ also names the exponential. In one
+formula we may use graphs from both parts with quantifiers and
+real parameters. The radii are chosen before the formula. Each
+definable subset of the line is a finite union of intervals and
+points. This holds also in the reduct naming only $\Ran$ and
+the representatives in~(ii). Section~\ref{sec:corr} explains
+the endpoint interpretation of~\cite{course2} and why arbitrary
+whole scalar intervals cannot be included.
+
+\smallskip
+{\small\noindent OpenAI Codex assisted with this work (Appendix~B).
+Independent refereeing is pending.\par}
 
 \newpage
 \subsection{What is already known, and what varies here?}
@@ -172,15 +175,21 @@ to vary, as asked by Speissegger~\cite[p.~12]{Paris},
 \cite[p.~61]{BIRS}. The analytic unfolding in
 \cite[\S8, Proposition~8.1]{KRS} fixes the nonresonant linear
 parts and assumes common one-sided passage domains in fixed charts.
+Mar\'in and Villadelprat~\cite{MV} give asymptotic expansions of
+local Dulac maps and times with uniform remainder estimates.
+Here we define the exact passage graph, including its domain.
 
-We also define marked first returns for globally subanalytic families
-of $C^1$ fields (Theorem~\ref{thm:return}). Each jointly analytic
-family on a neighbourhood of a compact box times $S^2$ has a
-uniform limit-cycle bound on that box (Section~\ref{sec:poly}).
-For smooth families on a compact base, Gulkanov \cite{Gul},
-using \cite{OpenAI}, gives each member of an open dense class
-a bound valid in a neighbourhood of that family. Our bound
-needs no genericity and concerns a single family.
+The marked returns of Theorem~\ref{thm:return} give an answer
+to a question of Ilyashenko~\cite[p.~38]{I85}, also posed
+in~\cite[\S24A1, Problem~V, p.~443]{IY}.
+Section~\ref{sec:poly} gives the deduction.
+
+\begin{corollary}[Problem V]\label{cor:analyticbound}
+Let $K\subset\R^m$ be compact. Let $V_a$ be tangent fields
+on $S^2$ for $a\in K$, jointly real analytic on a neighbourhood
+of $K\times S^2$. There is a finite bound on the number of
+distinct limit cycles of $V_a$ for all $a\in K$.
+\end{corollary}
 
 \paragraph{Combining germs in one formula.}
 Speissegger's earlier conjecture~\cite[\S7]{Ily} concerns
@@ -641,6 +650,28 @@ to $c_0 x^{\lambda_0}$. This equivalence is specific
 to the positive constant leading term. The more
 general Theorem~\ref{thm:common} needs no logarithm.
 
+\paragraph{Ilyashenko's convention.}
+In \cite[Definitions~24.26--24.27]{IY} it is
+$L(z)=-\log f(e^{-z})$ that extends biholomorphically
+between standard domains. Its expansion starts with
+$\alpha z+\beta$ and continues with a sum $H$ of
+polynomials times decaying exponentials.
+To obtain the expansion of $G$ used here, multiply
+the formal exponential of $-H$ by $e^{-\beta}e^{-\alpha z}$.
+At any fixed cutoff only finitely many products contribute,
+since the rates of $H$ start at a positive number and tend
+to infinity. Indeed, on a deeper domain
+$L-\alpha z-\beta=O(e^{-\eta\Re z})$ for some $\eta>0$,
+by the polynomial bound on $|z|$ above. In the exponential
+Taylor formula through degree $m$ the error is
+$O(e^{-(m+1)\eta\Re z})$. Take $(m+1)\eta$ above the
+desired cutoff and use the expansion of $L$ through that
+cutoff in each power. Collect equal rates and pad a finite
+series with zeros. This proves the forward implication, with
+leading constant $e^{-\beta}$. Proposition~\ref{prop:log} gives
+domain inclusions, without asserting a biholomorphism onto
+a standard domain.
+
 \paragraph{A resonant saddle.}
 Dulac germs of analytic hyperbolic saddles in analytic
 transverse coordinates are almost regular
@@ -891,6 +922,18 @@ The identical estimate gives every single term all orders
 strictly below its label. Only the side threshold can
 depend on the cutoff. The moving tests on all fixed
 collars still use $A_0$.
+
+To see the order of choices for derivatives, keep the nodes
+and $Y$ fixed and vary the displacements on complex polydiscs.
+Choose their radius $\delta>0$ once so the change in $h$ is
+at most one and all discs centred over $J$ lie in its analytic
+neighbourhood. The unshifted dependent identities still hold.
+For the truncation through $d$ choose $d<d'<t_m$. Apply the
+estimate above with $d'$ on the discs, keeping the same terms.
+For multi-index $\nu$, Cauchy's inequality gives an eventual
+error at most $\nu!\,\delta^{-|\nu|}e^{-d'R_r}\le e^{-dR_r}$
+in the displaced derivative. The side threshold may rise
+with $d'$. Neither $J$ nor $\delta$ changes.
 
 At a lower row $i$ a monomial is bounded by
 $C\exp(-u_i R_i+C'\sum_{j<i}R_j)$. This gives all orders
@@ -2432,6 +2475,26 @@ $R_1=a$. Now $z=y/a$ satisfies
 $dz/dt=a(z^2+(1+x/a)^2)$. Its limiting kernel
 $z^2+1$ has order zero.
 
+\paragraph{The order can persist above two.}
+For any integer $k\ge3$, take $y'=(y/x)^k+y/x$,
+$x\to0^+$ and $0<y=o(x)$. In time $t=\log x$ we have
+\[
+       dy/dt=x^{1-k}(y^k+x^{k-1}y).
+\]
+The order at zero is $k$ in the limiting kernel. The lower
+coefficient $c_1=x^{k-1}$ gives $r=R_1=x$, $\gamma=1$
+and $J=1$. For $z=y/x\to0$ the linear term in
+\eqref{eq:deppoly} cancels the clock correction exactly,
+\[
+       dz/dt=(z^k+z)-z=z^k .
+\]
+The index drops from $2k+1$ to $2k$ solely because the gain
+is now bounded. On the next step all lower coefficients
+vanish. With $v=\log z$ we get $dv/dt=e^{(k-1)v}$, the
+nonresonant case above. Indeed $z^{1-k}+(k-1)t$ is constant
+on a solution. The scale came from a coefficient, so this
+zero limit of $z$ is possible even along a solution.
+
 \subsection{A separated state and one shear}
 
 Apply Proposition~\ref{prop:extend} to $y$ over the
@@ -3062,6 +3125,35 @@ also applies to the globally subanalytic families
 of Theorem~\ref{thm:return}.
 \end{proof}
 
+\begin{proof}[Proof of Corollary~\ref{cor:analyticbound}]
+By compactness of $S^2$, each $a\in K$ has a closed box
+$B$ about it with $a$ in the interior and $B\times S^2$
+inside the domain of joint analyticity. If necessary project
+the extended velocity at $q$ to $T_q S^2$ by subtracting
+$(q\cdot V_a(q))q$. This leaves the family over $K$ unchanged.
+Cover the sphere by finitely many images of closed rectangles
+in stereographic charts. On each product of $B$ with a
+rectangle the three ambient velocity components are restricted
+analytic. The chart maps are semialgebraic, so the union of
+these graphs in ambient coordinates is globally subanalytic.
+Outside $B$ take the phase domain empty. The first section
+construction and the isolation argument above give one bound
+$N_B$ for the entire box.
+
+Finitely many box interiors cover $K$. Take the maximum of
+their bounds and zero. This requires no definability of $K$.
+The same proof in local coordinates works for a compact subset
+of a finite-dimensional real analytic parameter manifold.
+\end{proof}
+
+This counts isolated nonconstant orbit images, without
+multiplicity. The bound depends on the family and the compact
+set. In the smooth category, Gulkanov~\cite{Gul}, using
+\cite{OpenAI}, obtains a common bound throughout a neighbourhood
+of each family in an open dense class. Corollary~\ref{cor:analyticbound}
+needs no genericity and makes no assertion about perturbing
+the family.
+
 \subsection{From a limit of sets to a limit of oriented circuits}
 
 The notion of a limit periodic set goes back to
@@ -3568,10 +3660,10 @@ This proves Lemma~\ref{lem:rules}.
 
 \subsection{The common structure}
 
-The ancillary archive contains the original statement and
-proof modules. A later
-\href{https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/speissegger/formal}{repository supplement}
-(revision \textsf{222ed5b}) is described separately below.
+The ancillary archive contains the standalone statement and
+proof modules. The
+\href{https://github.com/agerko1729/o-minimality/tree/e59218c1977310c9bdafeb4676821e824a471b3b/papers/speissegger/formal}{repository supplement}
+(proof snapshot \textsf{e59218c}) is described separately below.
 Names below are relative to the Lean namespace \lean{Speissegger}.
 The following are closed proof terms and their types.
 \[
@@ -3677,11 +3769,13 @@ This includes every resonance in \eqref{eq:resonance}.
 The nonzero limit of the rescaled state in \lean{Steps}
 is essential to the conclusion $d=2$. In
 Lemma~\ref{lem:orders} the scale comes from the coefficients.
-For example, take $y'=(y/x)^k+y/x$ with $k\ge3$,
-$x\to0^+$ and $0<y<x^2$. In time $\log x$ the gain is
-$x^{1-k}$ and the kernel is $y^k+x^{k-1}y$. The lemma
-allows $R_1=x$, so $z=y/x\to0$ and $dz/d\log x=z^k$.
-The order remains $k$. Only the gain indicator drops.
+See the example after its proof. In the archive
+\lean{Descent.Controlled} tests the multiplier with respect
+to $x$ \emph{times} the clock offset $x-c$.
+The equal-order branch of \lean{Descent.Progress} requires
+that this logarithmic gain pass from uncontrolled to
+controlled. Hence \lean{Descent.resolve\_order} needs at
+most one such step per order.
 
 \lean{Puiseux.fixed\_covered} realizes the resulting rules
 in a compact chart for a singleton parameter.
@@ -3792,7 +3886,9 @@ identifies the regular return graph with that of the original
 field with a closed-arc domain test. \lean{Bounds.Claim}
 bounds the extended cardinality of the set of distinct
 limit cycles by one natural number for the entire family.
-It gives no numerical bound.
+This is the closed theorem \lean{Appendix.bounded}.
+Applying it via the analytic charts and finite cover in
+Corollary~\ref{cor:analyticbound} is a written deduction.
 
 \subsection{Construction of the sections}
 
@@ -3853,7 +3949,17 @@ specifies Corollary~\ref{cor:jointwindow}. See
 \lean{checks/AnalyticWindow.lean} for the obstruction.
 \lean{DulacOmin.analytic\_charts} recovers the local saddle
 results of \cite{D} given an orbital chart.
-Proposition~\ref{prop:limits} is outside these formal claims.
+
+\paragraph{Oriented limits.}
+In the standalone archive \lean{LimitQuestion.Limits}
+gives the common Lipschitz bound and definable subsequential
+limit in Proposition~\ref{prop:limits} for supplied circuits
+and their nondegenerate subarcs. A circuit returns to its
+start with no earlier visit there. For compactified polynomial
+orbits, \lean{LimitQuestion.circuit\_of\_orbit} also produces
+such a circuit from the image. In the general case we use
+the least positive period on paper. The Chebyshev example
+is outside the formal statements.
 
 \paragraph{Original archive verification.}
 Lean~4.35.0 compared 39 closed types with definitions
@@ -3870,7 +3976,7 @@ gives revisions, exclusions and replay instructions.
 
 Compare $\M$ of Proposition~\ref{prop:structure} with
 $\M_{\rm code}$ from \cite[Appendix~A]{D}.
-\href{https://github.com/agerko1729/o-minimality/blob/ba676bd4270301d127dd19b3748184a7b5ed1413/papers/dulac/paper.pdf}{Appendix~A.1 of the revised companion paper}
+\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/dulac/paper.pdf}{Appendix~A.1 of the companion paper at \textsf{e59218c}}
 matches the five equations with the models supplied by
 \lean{Hilbert16.Interior.Bridge.Supply}. For each equation take
 a common domain allowed by \cite[Definition~4.6 and Theorem~10.3]{H}.
@@ -4038,6 +4144,14 @@ common o-minimal structure for Dulac maps
 and first returns}}, Dulac o-minimality project,
 maintained by A.~Gerko. December 16, 2026 edition,
 \href{https://github.com/agerko1729/o-minimality/tree/add2524669959257b82388c5a0e7d5694039099f}{revision \textsf{add2524}}.
+\href{https://github.com/agerko1729/o-minimality/blob/main/papers/dulac/paper.pdf}{Current edition}.
+
+\bibitem[I85]{I85}
+Yu.~S.~Ilyashenko,
+\href{https://doi.org/10.1070/RM1985v040n06ABEH003701}
+{\emph{Dulac's memoir \textup{``On limit cycles''} and related
+problems of the local theory of differential equations}},
+Russian Math. Surveys \textbf{40} (1985), no.~6, 1--49.
 
 \bibitem[I91]{I91}
 Yu.~S.~Ilyashenko,
@@ -4050,6 +4164,7 @@ Yu.~Ilyashenko and S.~Yakovenko,
 \href{https://doi.org/10.1090/gsm/086}{\emph{Lectures on analytic
 differential equations}}, Graduate Studies in Mathematics, vol.~86,
 American Mathematical Society, 2008.
+\href{https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf\#page=90}{Chapter excerpt with Problem~V}.
 
 \bibitem[KRS]{KRS}
 T.~Kaiser, J.-P.~Rolin and P.~Speissegger,
@@ -4076,6 +4191,13 @@ J.-M.~Lion and P.~Speissegger,
 \href{https://doi.org/10.1007/s00029-004-0360-z}{\emph{A
 geometric proof of the definability of Hausdorff limits}},
 Selecta Math. (N.S.) \textbf{10} (2004), 377--390.
+
+\bibitem[MV]{MV}
+D.~Mar\'in and J.~Villadelprat,
+\href{https://doi.org/10.1016/j.jde.2020.06.024}
+{\emph{Asymptotic expansion of the Dulac map and time for
+unfoldings of hyperbolic saddles: Local setting}},
+J. Differential Equations \textbf{269} (2020), 8425--8467.
 
 \bibitem[MS]{MS}
 D.~Marker and C.~Steinhorn,

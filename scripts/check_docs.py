@@ -25,6 +25,10 @@ ENTRY = re.compile(
     r'<summary>.+?<code>(Period\w+)</code></summary>\s*'
     r'\[Lean source\]\(([^)]+)\)'
 )
+NOTE = re.compile(
+    r"<summary>[^<]*<code>(Period\w+)</code></summary>\s*\[Lean source\][^\n]*\n"
+    r"([\s\S]*?)</details>"
+)
 
 
 def anchors(body):
@@ -79,6 +83,22 @@ def check_links(files, docs, errors):
     return count
 
 
+def check_notes(files, body, path, errors):
+    """Reject empty explanations and mismatched file names, even for existing files."""
+    entries = NOTE.findall(body)
+    if len(entries) != body.count("</details>"):
+        errors.append(f"Unreadable note or missing source in {path}")
+    for name, note in entries:
+        explanation = re.sub(r"<!--[\s\S]*?-->|<[^<>]+>|\[[^\]]*\]\([^)]*\)", "", note)
+        if not re.search(r"\w", explanation):
+            errors.append(f"Empty explanation for {name} in {path}")
+        for label, url in re.findall(r"\[\x60?(\w+(?:\.lean)?)\x60?\]\(([^()]+\.lean)(?:#[^)]*)?\)", note):
+            stem = label.removesuffix(".lean")
+            named_file = f"{FORMAL}{name}/{stem}.lean"
+            if (named_file in files or label.endswith(".lean")) and PurePosixPath(url).stem != stem:
+                errors.append(f"{name} links {label} to {url} in {path}")
+
+
 def check_modules(files, docs, errors):
     sources = {PurePosixPath(p).stem for p in files
                if re.fullmatch(FORMAL + r"Period\w+\.lean", p)}
@@ -88,6 +108,7 @@ def check_modules(files, docs, errors):
             errors.append(f"Move {path} into a topic guide")
         if not path.startswith(GUIDES) or path == INDEX:
             continue
+        check_notes(files, body, path, errors)
         entries = ENTRY.findall(body)
         sections = re.findall(r'<a name="(period\w+)-[^"]+"></a>\s*<details>', body)
         if (not entries or len(entries) + len(sections) != body.count("<details>")

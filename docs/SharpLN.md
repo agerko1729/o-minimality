@@ -85,6 +85,8 @@ The [multiplicity proof](../SharpLN/MultiAnnular.lean) first proves [local conse
 
 For a [test of the boundary case](../SharpLN/DoubleAnnulus.lean), $(z-1)^2$ has one isolated zero, no regular zeros and multiplicity two on the unit circle. Lean uses the analytic definition by nearby fibers throughout. Equivalence with the length of a quotient of the local analytic ring is outside the proof. Punctured axes are omitted. Filling in a puncture would change the counting set.
 
+For that comparison use [Khovanskii, §5.2, Theorems 1 and 2](https://www.math.toronto.edu/askold/1982%20Arnold%20Vol%201%20english.pdf#page=3). In complex dimension $n$ take $n$ holomorphic germs at their common zero $p$. Isolation in the ambient germ is equivalent to finite length of the quotient by the $n$ germs. That length is the local topological degree. [Section 4 of the paper](../papers/sharp-ln/paper.pdf#page=16) explains why each nearby regular preimage contributes positively, including when $p$ lies on the boundary of the counting region. For a cell, omit its point coordinates before determining $n$.
+
 ## Original LN format
 
 For an admitted graph of a function $f$ of $n$ variables, the charge is the integer ceiling of the sum of its format on the extended complex cell and $1/(1-\delta)$. The [recursive format](../SharpLN/RecursiveFormat.lean) and [minima](../SharpLN/FormatMinima.lean) follow Binyamini’s (18)–(19). They include the length-zero convention, the sum of the radius costs and the minimal chain and polynomial presentation cost. The coefficient norm is the sum of absolute values. The library covers rounding the chain separately or together with the output. [Theorem 1.2](../SharpLN/MainTheorem.lean) works simultaneously for those conventions.

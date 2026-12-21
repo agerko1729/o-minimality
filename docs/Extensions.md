@@ -1,5 +1,8 @@
 # Supplementary Lean proofs
 
+[Find the statement, commands and recorded digest for a claim](Claims.md).
+The two standalone challenge proofs use their own environments.
+
 The [earlier main branch](https://github.com/agerko1729/o-minimality/tree/8627cd3d7ae71fcc03dc6842a45222d7d98880f3)
 already contained proofs of the main results on Dulac maps,
 correspondence maps and Kneser’s tetration. The LN-exponential
@@ -52,9 +55,35 @@ python scripts/check_extensions.py reviews --replay
 Use an individual group such as `review-kneser` in place of
 `reviews` to check just one paper. The elliptic example imports
 the entire proof of the scalar period theorem. The target lists live
-under each paper's `checks/` directory. The command `all` below
-still selects the six original groups. The dated checksums for those
-groups do not certify subsequent changes to manuscript files.
+under each paper's `checks/` directory. The separate group
+`example-periods` checks the [marked logarithm](../papers/sharp-periods/examples/MarkedLogExample.lean).
+The dated export checksums identify proof streams only.
+
+## Choosing a baseline
+
+Each [receipt](receipts/) is labeled by source revision or review edition.
+The [edition record](receipts/2026-12-21-r1/checks.md) identifies the
+new runs and the proof hashes carried over from earlier checks.
+The smaller `sharp-periods` export is in [`dd852f7`](receipts/dd852f7/exports.sha256).
+The expanded export is in [`e59218c`](receipts/e59218c/exports.sha256).
+Both were written to `.lake/sharp-periods.ndjson` in their respective runs.
+Select the receipt appropriate to the source and the target list. Selecting
+an older baseline does not change the checked-out sources.
+
+```sh
+python scripts/check_extensions.py sharp-periods --dry-run --expect-release e59218c
+python scripts/check_extensions.py sharp-periods --replay --expect-release e59218c
+```
+
+Without a revision argument, `--expect-release` uses the
+[default receipt](Claims.md#supplement-commands). The driver checks the
+export before and after replay. It reports kernel acceptance and agreement
+with the expected bytes separately. A kernel can accept a valid proof of
+a different proposition under the same name. A digest mismatch fails the
+release check even when the kernels accept. Investigate differences in
+definitions, compiler, export order and line endings before drawing a
+mathematical conclusion. The two standalone commands compare specifications
+compiled separately from the proof.
 
 ## Rebuild and replay
 
@@ -67,10 +96,11 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 lake env lean SharpLNAudit.lean
-python scripts/check_extensions.py all --replay
+python scripts/check_extensions.py original-supplements --replay
 ```
 
-To check just one group, replace `all` with `periods`, `kneser`,
+The older spelling `all` is an alias. To check just one group,
+replace `original-supplements` with `periods`, `kneser`,
 `speissegger`, `sharp-ln`, `sharp-periods` or `pfaffian`.
 
 The [build script](../scripts/check_extensions.py) generates group-specific

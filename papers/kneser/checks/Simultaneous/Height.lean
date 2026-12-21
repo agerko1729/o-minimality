@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Ring.Lemmas
 /-!
 # Height along finitely many separated scales
 
-This is the final height count in the finite proof in §6.5. Evaluations
+This is the final height count in the finite proof in §6.2. Evaluations
 respect the ring operations eventually, so the input can include germs.
 The proof by cancellation and minimal primes adapts the argument of
 Chernikov, Kaplan and Padgett in
