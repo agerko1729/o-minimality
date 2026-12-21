@@ -47,6 +47,39 @@ In the last example the elimination prime is in fact the **entire** negligible i
 
 Positive depths can also require the last comparison. Set $k_1=0$, $k_2>0$ and $s_2=\exp^{\circ(k_2+d-1)}s_1$. There are $d-1$ steps from $x_2$ to $s_1$. Since $X_2$ is absent, all $d-1$ intermediate symbols are new. The $d$ jet equations and $t_2-t_1=k_2+d-1$ give height at least two after elimination. For $d=1$ the jets agree directly and there are no new symbols. Only the pair $(0,k_2+d-1)$ fails the separation test.
 
+**How many comparisons for two initial blocks?** For equal orders $d$, group the pairs by $j'-j$. It suffices to compare once per difference at the deepest available pair, since a power gap survives simultaneous exponentiation. In the absence of any other separation hypothesis, at least $2d+1$ pairs are needed. If difference $r\in[1,d]$ is missing, the example above passes all the remaining comparisons and has height at least two. Swap the blocks for negative differences. If difference zero is missing, use two identical arguments and jets. The relations between just the sizes and the Abel values already give height two.
+
+### What changes under Hermite interpolation?
+
+The upper bound by counting rates tolerates the errors in (5.2). **The matching lower bound can fail even at a shift of one.** In the exact-jet example take $d=r=2$, $X_1=x$, $P=e^x$, $X_2=M=e^P$. Keep the first jet exact. Interpolate the second at $0,0,1$. The height falls from two to one. Here is a way to check this change without computing a tower numerically.
+
+Write $a_j=A^{(j)}/j!$ as in the paper. The first derivatives are exact. The change of jet in §5 gives three rational functions of the stage variables,
+
+$$
+ P=\frac{Y_{11}}{M Y_{21}},\qquad
+ B_1=\frac{Y_{11}}{P}=a_1(P),\qquad
+ B_2=\frac{Y_{12}-Y_{11}/2}{P^2}=a_2(P).
+$$
+
+The node at one gives $Y_{22}=A(M+1)-A(M)-A'(M)=a_2(M)+a_3(M)+O(M^{-4})$. Use the third coefficient of the jet substitution twice,
+
+$$
+ B_3^*=M^3Y_{22}-M(B_2-B_1/2)+B_2-B_1/3
+       =a_3(P)+O(M^{-1}),
+$$
+
+$$
+ C=P^3 B_3^*+Y_{12}-Y_{11}/3=a_3(x)+O(P^3/M).
+$$
+
+The shift reveals a third derivative at $x$, with error $o(x^{-4})$. Apply the order-three substitution of §6.5 to $x,Y_{11},Y_{12},C$. The resulting $q_0,q_1,q_2$ at $\log x$ give the successive power gaps in
+
+$$
+                 M,\ P,\ x,\ q_0,\ q_1,\ q_2,\ t_1 .
+$$
+
+Modulo $t_2-t_1-2$ these seven rational coordinates recover the original variables. Indeed invert the jet substitution, then solve the displayed formulas for $Y_{22}$ and $Y_{21}$. Thus they generate the rational function field of seven independent variables. In any nonzero polynomial in these coordinates the lexicographically largest monomial dominates. All coordinates diverge and are bounded by powers of $M$, so a nonzero rational function cannot be negligible at $M$. Consequently $H=(t_2-t_1-2)$. This calculation is outside Lean.
+
 ### Can the two edge images certify univalence?
 
 No. [Trappmann and Kouznetsov, Definition 3 and Criterion 1, p. 68](https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf#page=4)

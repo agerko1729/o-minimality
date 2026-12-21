@@ -1205,11 +1205,9 @@ as in the example following \eqref{eq:upper}.
 
 \subsection{A shorter proof and the required depths}\label{sub:finite}
 
-This proof starts from the stage ring defined in
-Section~\ref{sub:onestep}. It uses neither stabilization nor
-the Lie calculation. The idea is to read several growth rates
-out of each jet. In bounded coordinates each rate accounts
-for a fresh unit of codimension.
+Starting from the stage ring of Section~\ref{sub:onestep},
+we extract several growth rates from each jet. In bounded
+coordinates each rate accounts for one unit of codimension.
 
 \begin{proposition}[Finite depth]\label{prop:finite}
 At a fixed stage $(I,k)$ the bound $\htp H_{I,k}<p+|I|$
@@ -1222,13 +1220,15 @@ eventual order and power gaps only at the depths
    \end{cases}
 \]
 That is, compare $L^{\circ j}s_i$ and $L^{\circ j'}s_{i'}$ for
-$i\ne i'$, $j\in D_i$ and $j'\in D_{i'}$.
+$i\ne i'$, $j\in D_i$ and $j'\in D_{i'}$. It suffices to test
+the $|D_i|+|D_{i'}|-1$ pairs where at least one depth is maximal.
 \end{proposition}
 \begin{proof}
-Write $R=\mathcal R_{I,k}=\Oa[V_1,\ldots,V_n]$,
-$H=H_{I,k}$ and $M=\max_{i\in I}x_i$.
-We will produce $h=n-|I|+1$ different rates and prove
-$\htp H+h\le p+n$.
+Increase both depths until one is maximal, then exponentiate
+back. Indeed $U^2=o(V)$ gives $e^{NU-V}\to0$ for each fixed $N$
+as $U,V\to\infty$. Write $R=\mathcal R_{I,k}=\Oa[V_1,\ldots,V_n]$,
+$H=H_{I,k}$ and $M=\max_{i\in I}x_i$. We seek $h=n-|I|+1$
+rates giving $\htp H+h\le p+n$.
 
 \emph{Growth rates inside one block.}
 For $u$ large let $v=A(u)$,
@@ -1300,18 +1300,15 @@ By \eqref{eq:jet} and \eqref{eq:inter}, this is the jet at
 $u=Lx_i$ up to $O(1/x_i)=O(e^{-u})$. In each block replace
 the $d_i$ jets by $q_0,\ldots,q_{d_i-1}$ and retain $t_i$.
 
-The $n$ resulting variables are algebraically independent over
-$\Oa$, since they recover the original $n$ rationally over its
-fraction field. In fact all the old variables are Laurent
-polynomials in the new ones. In the second case above use
-$Y_{ir}=X_i^{-r}S_r(\alpha)$. Let $D$ be the polynomial ring
-over $\Oa$ in the \emph{reciprocals} of the $n$ new variables.
-Its Laurent ring $\Lambda$ is also a localization of $R$.
-Indeed in $R$ invert each $X_i$ present and each $t_i$,
-then $\alpha_1$ and the successive $q_j$ of each block.
-Inverting a fraction with denominator already invertible
-just inverts its numerator. We obtain exactly $\Lambda$
-without inverting arbitrary coefficient germs.
+The old variables are Laurent polynomials in the new ones,
+using $Y_{ir}=X_i^{-r}S_r(\alpha)$ when $k_i=0$. Thus the
+$n$ new variables are algebraically independent over the
+fraction field of $\Oa$. Let $D$ be the polynomial ring
+over $\Oa$ in their \emph{reciprocals}. Its Laurent ring
+$\Lambda$ is also a localization of $R$. Indeed invert each
+$X_i$ present and each $t_i$, then $\alpha_1$ and the successive
+$q_j$ of each block. Since each denominator is already a unit,
+this just inverts numerators. No arbitrary germ is inverted.
 
 \emph{Counting separated rates.}
 All new variables tend to infinity and grow at most polynomially
@@ -1973,7 +1970,7 @@ up to the historical identification in Section~\ref{sec:history}.
 
 In \cite[p.~71]{TK}, Criterion~3 requires the imaginary part
 on the initial curve to increase strictly from $-\infty$ to
-$+\infty$. This gives Criterion~2 on a rectifiable curve,
+$+\infty$. This gives Criterion~2 for a rectifiable initial curve,
 since the image is simple and disjoint from its translate by
 one. The further inference to injectivity on the whole
 region (Criterion~1) fails. The following counterexample
@@ -2083,6 +2080,14 @@ integer translates, impossible by Picard's little theorem.
 Since $G=H\circ F$, the integer translates of $G(\Omega)$
 still cover $\C$. The failed part of Criterion~1 is injectivity.
 
+One can even arrange infinitely many preimages of the chosen
+$\lambda$. Take distinct upper interior points $z_n$ tending
+to the upper vertex, with $V(z_n)\notin K\cup\Gamma$.
+Their images under $V$ and $J\circ V$ form a closed discrete set in
+$X$ escaping to zero and infinity. By \cite[Theorem~3.1 (iii)]{MWO}
+interpolate $\lambda-F(z_n)$ and its conjugate at these points
+as well. The averaging leaves all those values unchanged.
+
 On $\R$ we have $H(0)=0$ and $H'>1/2$.
 Thus $H\circ A_K$ has range $(-2,\infty)$ and gives the
 real continuation of $G$. Varying $\lambda$ gives distinct
@@ -2116,10 +2121,11 @@ holomorphic function $h$ on $\C\setminus\{0\}$,
 \[
              W(w)=w+h(e^{2\pi\ii w}).
 \]
-Mejdi~\cite[Theorem~3.5]{Mejdi} uses this change of variable
-to remove a singularity under a growth bound of type less
-than $2\pi$. Here we derive a bound of unspecified finite
-exponential type and show that $h$ is a Laurent polynomial.
+In these coordinates the bound used by
+Mejdi~\cite[Theorem~3.5]{Mejdi} is
+$|W(w)-w|\le Ce^{c\Im w}$ high in the upper half-plane,
+with $c<2\pi$. It makes zero removable for $h$. Here we
+derive finite exponential type and obtain a Laurent polynomial.
 
 Proposition~\ref{prop:vertex} and compactness away from the
 vertices give $|\Re F|\le C(1+|\Im F|)$ on $\Omega$.
@@ -2805,7 +2811,7 @@ of exponentially growing functions}.
 
 \bibitem{TK}
 H.\ Trappmann and D.\ Kouznetsov,
-\href{https://arxiv.org/abs/1006.3981}{Uniqueness of
+\href{https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf}{Uniqueness of
 holomorphic Abel functions at a complex fixed point pair}.
 \emph{Aequationes Math.} \textbf{81} (2011), 65--76.
 
