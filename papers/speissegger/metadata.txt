@@ -5,7 +5,7 @@ Authors
 
 
 Abstract
-We address two conjectures in Speissegger's 2022 lectures. One o-minimal expansion of the restricted analytic real field with exponentiation defines all geometric correspondence maps of analytic vector fields on the sphere, their germs in analytic endpoint coordinates and chosen short representatives of all almost regular germs. The restriction to germs in scalar coordinates is essential. The fields may have nonisolated zeros and the Dulac polynomials unbounded degree. For globally subanalytic families of scalar equations with continuously differentiable right sides on open phase fibres, maximal solutions are jointly definable in the parameters and initial data. We prove a local version of the 2018 proposal on parametric transitions, with partial maps along prescribed paths. Extra circuits can destroy definability even in a cubic family. We use the isolated-zero theory for Hilbert's sixteenth problem and the common o-minimal structure for Dulac maps and polynomial first returns.
+Speissegger posed separate o-minimality conjectures for two classes of functions. One comes from following trajectories of analytic vector fields through cells on the sphere. The other consists of almost regular germs specified by complex asymptotic expansions. We exhibit one o-minimal expansion, containing restricted analytic functions and exponentiation, that defines both classes. It defines the full geometric correspondence graphs. In coordinates analytic through the limiting points we take short representatives, as we do for almost regular germs. For scalar differential equations in a globally subanalytic family, with continuously differentiable right sides on open phase domains, we define the maximal solution jointly in the parameters and initial data. For polynomial fields we give a local version of Speissegger's 2018 proposal on parametric transitions. A passage can be required to follow a prescribed path in order. Allowing extra circuits can destroy definability even in a cubic family.
 
 Primary category
 math.DS
@@ -17,4 +17,4 @@ MSC classes
 03C64, 34C05, 34C25
 
 Comments
-47 pages. The original Lean sources and replay instructions are ancillary files. Appendix B distinguishes these from the repository supplements and describes the use of generative AI.
+48 pages. The original Lean sources and replay instructions are ancillary files. Appendix B distinguishes these from the repository supplements and describes the use of generative AI.

@@ -52,43 +52,43 @@
 \maketitle
 
 \begin{abstract}
-We address two conjectures in Speissegger's 2022 lectures.
-One o-minimal expansion of the restricted
-analytic real field with exponentiation defines all geometric
-correspondence maps of analytic vector fields on the sphere,
-their germs in analytic endpoint coordinates and chosen short
-representatives of all almost regular germs. The restriction
-to germs in scalar coordinates is essential. The fields may
-have nonisolated zeros and the Dulac polynomials unbounded
-degree. For globally subanalytic families of scalar
-equations with continuously differentiable right sides on
-open phase fibres, maximal solutions are jointly definable in the
-parameters and initial data. We prove a local version of the
-2018 proposal on parametric transitions, with partial maps
-along prescribed paths. Extra circuits can destroy definability
-even in a cubic family. We use the isolated-zero theory for
-Hilbert's sixteenth problem and the common o-minimal
-structure for Dulac maps and polynomial first returns.
+Speissegger posed separate o-minimality conjectures for two
+classes of functions. One comes from
+following trajectories of analytic vector fields through cells
+on the sphere. The other consists of almost regular germs
+specified by complex asymptotic expansions. We exhibit one
+o-minimal expansion, containing restricted analytic functions
+and exponentiation, that defines both classes. It defines
+the full geometric correspondence graphs. In coordinates
+analytic through the limiting points we take short
+representatives, as we do for almost regular germs.
 
+For scalar differential equations in a globally subanalytic
+family, with continuously differentiable right sides on open
+phase domains, we define the maximal solution jointly in the
+parameters and initial data. For polynomial fields we give a
+local version of Speissegger's 2018 proposal on parametric
+transitions. A passage can be required to follow a prescribed
+path in order. Allowing extra circuits can destroy definability
+even in a cubic family.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
 Two passages illustrate the difference between Speissegger's
-questions. The field $(\dot x,\dot y)=(x^2,-y)$ takes $(r,1)$
+2022 questions~\cite{course2,almost}. The field $(\dot x,\dot y)=(x^2,-y)$ takes $(r,1)$
 to $(1,e^{1-1/r})$ for $0<r<1$. Its outlet coordinate is
 flat at zero. For $(\dot x,\dot y)=(x,-y(1+xy))$ the
 same passage has outlet coordinate $r/(1-r\log r)$.
 In the variable $t=-\log r$ the latter has an expansion in
 $e^{-t}$ with polynomial coefficients of arbitrarily high
-degree. The first question starts with a vector field and
-allows flat maps. The second starts with a complex asymptotic
-expansion, without requiring any realization by a field.
+degree. Both are trajectory maps. Only the second is almost
+regular, and that notion makes sense without any vector field.
 
-A correspondence follows a regular trajectory from a
-transverse cell through a single incident cell to its
-next regular end. Progression has a default value if
-there is no such end. An almost regular germ $f$ has a
+A geometric correspondence pairs the two distinct regular
+ends of an oriented trajectory through a single cell. The
+full progression rule includes a default symbol when there
+is no such pair. An almost regular germ $f$ has a
 holomorphic continuation of $f(e^{-t})$ to a standard
 quadratic domain, with uniform asymptotic expansion
 $\sum_j P_j(t)e^{-\lambda_j t}$ and a positive constant
@@ -125,39 +125,30 @@ Section~\ref{sec:corr} shows why arbitrary full scalar intervals
 cannot be included.
 
 \newpage
-\subsection{Relation to the Dulac and Hilbert 16 results}
+\subsection{What is already known, and what varies here?}
 
-Finiteness for a single planar polynomial field has independent
-treatments by {\'E}calle \cite{Ecalle} and Ilyashenko \cite{I91}.
-See \cite{Yeung} for a difficulty raised with the latter argument.
-The OpenAI preprint \cite{OpenAI} gives a bound uniform in
-the coefficients at fixed degree. We use the isolated-zero
-theorems, five scalar endpoint models and a counting principle
-from \cite{H}. Neither cycle bound is a premise here.
+{\'E}calle~\cite{Ecalle} and Ilyashenko~\cite{I91} independently
+treated finiteness of limit cycles for one polynomial field.
+Yeung~\cite{Yeung} questions the nonoscillation step in~\cite{I91}.
+OpenAI~\cite{OpenAI} gives a uniform bound at fixed degree.
+We use intermediate results on isolated zeros, endpoint
+equations and counting in the formulation of~\cite{H}.
+Our proof uses neither cycle bound.
 
 Kaiser, Rolin and Speissegger \cite[Introduction]{KRS}
-proposed a common expansion for transition maps. Motivated
-by questions of Dmitry Novikov, the Dulac preprint \cite{D}
-gives a common o-minimal structure
-for analytic hyperbolic saddles of arbitrary ratio, isolated
-saddle-nodes and isolated topological saddles, including degenerate
-ones. For polynomial families it defines local saddle and
-saddle-node transitions, monotone passages, first returns to
-connected sections, membership in the same periodic orbit
-and isolation of that orbit. It also gives first hits in simply
-connected domains with only isolated zeros of nonpositive index
-\cite[Theorems~1.1--1.2, 5.1, 7.1, 8.1--8.2 and Corollary~7.3]{D}.
-The polynomial first-return questions of \cite[p.~7]{Paris} and
-\cite{Vienna} already follow. Theorem~\ref{thm:C}
-adds ordered marks, control of a prescribed passage even
-near singularities and tests on the whole sphere with
-sections chosen before the allowed region. It gives no
-numerical bound by degree.
+proposed a common expansion for transition maps. In response
+to questions of Dmitry Novikov, the companion Dulac paper
+defines individual analytic saddle maps and joint polynomial
+passages under local or index hypotheses
+\cite[Theorems~1.1--1.2 and 8.1--8.2]{D}.
+Its global results on monotone passages, connected targets
+and periodic orbits~\cite[Theorems~5.1, 7.1 and Corollary~7.3]{D}
+already answer Speissegger's polynomial first-return questions
+\cite[p.~7]{Paris}, \cite{Vienna}. Here we go beyond polynomial
+families and keep track of the order of visits along a path.
 
-\paragraph{New results for trajectories.}
-We treat arbitrary analytic fields on the sphere and obtain
-the following family theorem. Here \emph{globally subanalytic}
-means definable in $\Ran$.
+\paragraph{Varying the equation and its initial point.}
+Here \emph{globally subanalytic} means definable in $\Ran$.
 
 \begin{introthm}[Scalar initial value problems]\label{thm:B}
 Let $\Omega\subseteq\R^m\times\R^2$ and $f:\Omega\to\R$
@@ -169,13 +160,15 @@ $Y'=f(a,x,Y)$, $Y(x_0)=y_0$, and $x$ ranges over the
 maximal open interval of existence in $\Omega_a$.
 \end{introthm}
 
-Speissegger's Pfaffian closure theorem \cite{Pf} gives
-definability of individual Rolle leaves. Here the initial point
-and parameters vary jointly, with no regularity required in $a$.
-For analytic saddle families on small boxes,
-Corollary~\ref{cor:analyticfamilies} allows the ratio to vary
-\cite[p.~12]{Paris}, \cite[p.~61]{BIRS}.
-The unfolding in \cite[Section~8]{KRS} has fixed nonresonant ratios.
+For fixed data Speissegger's Pfaffian closure~\cite{Pf}
+defines individual Rolle leaves. For $Y'=g(a,x)$, even
+joint definability follows from parametric integration
+\cite{CLR,CM}. Here the slope may depend on $Y$ and no
+regularity in $a$ is required. On small boxes
+Corollary~\ref{cor:analyticfamilies} allows the saddle ratio
+to vary, as asked by Speissegger~\cite[p.~12]{Paris},
+\cite[p.~61]{BIRS}. The analytic unfolding in
+\cite[Proposition~8.1]{KRS} fixes the nonresonant linear parts.
 
 We also define marked first returns for globally subanalytic families
 of $C^1$ fields (Theorem~\ref{thm:return}). Each jointly analytic
@@ -185,30 +178,33 @@ Gulkanov's preprint \cite{Gul} gives bounds on neighbourhoods of an
 open dense class of smooth families. Our bound needs no genericity
 and concerns a single family.
 
-\paragraph{New results for germs.}
-A version of the germ conjecture already appears in \cite[Section~7]{Ily}.
-Speissegger's Hardy field contains the almost regular germs in
-logarithmic coordinates. Galal, Kaiser and Speissegger \cite{GKS}
-add all unary $\Ranexp$-definable germs. Earlier o-minimality
-results cover constant $P_j$ and nonresonant saddles \cite{KRS},
-and multisums in the positive direction \cite{RSS}. Mirabi
-\cite{Mir} studies canonical expansions of unary germs in
-$\mathbb R_{\mathcal Q}$, including divergent ones. See also
-Seo's announcement on multisummability over $0$-almost regular
-germs \cite{Seo}. A Hardy field concerns functions on one ray.
-O-minimality requires every subset of the line defined using
-the graphs, Boolean operations and projections to have finitely
-many connected components. Here formulas can use
-all the real germs and endpoint maps together, even for divergent
-series, unbounded polynomial degrees and exponents of infinite
-rational rank. We do not settle the question in \cite{KRS}
-of definability for resonant saddles in the Pfaffian closure
-of their particular structure $\mathbb R_{\mathcal Q}$.
+\paragraph{Combining germs in one formula.}
+Speissegger's earlier conjecture~\cite[\S7]{Ily} concerns
+Ilyashenko's almost regular germs. In logarithmic coordinates
+they belong to Speissegger's Hardy field. Galal, Kaiser and
+Speissegger~\cite{GKS} extend it to include all unary
+$\Ranexp$-definable germs. A Hardy field controls eventual
+signs under arithmetic and differentiation. We need finiteness
+also after taking projections and complements involving many
+germs and trajectory maps.
+
+Kaiser, Rolin and Speissegger~\cite{KRS} cover constant
+$P_j$ in their expansion $\mathbb R_{\mathcal Q}$.
+Mirabi~\cite{Mir} describes canonical expansions there,
+including divergent ones. Rolin, Servi and Speissegger~\cite{RSS}
+prove o-minimality for multisums in the positive direction.
+Seo~\cite{Seo} announces o-minimality for a subclass built from
+$0$-almost regular germs and multisummability. Our germ theorem
+allows the $P_j$ to have unbounded degrees and the exponents
+to span an infinite-dimensional vector space over $\mathbb Q$,
+even when the series diverges. It leaves open the question
+in \cite{KRS} of definability for resonant saddles in the
+Pfaffian closure of $\mathbb R_{\mathcal Q}$.
 
 \newpage
 \subsection{The parametric question of 2018}
 
-Motivated by Roussarie's finite cyclicity conjecture,
+Motivated by Roussarie's work on finite cyclicity~\cite{Rou},
 Speissegger \cite[Example~4 and p.~9]{survey} proposed naming
 parametric transitions at all limit periodic sets of polynomial
 fields of a fixed degree. For polycycles he described local
@@ -242,7 +238,9 @@ maps detect exactly the limit cycles contained in that set.
 \end{enumerate}
 \end{introthm}
 
-Each first hit excludes every intermediate visit to its target.
+The distance test compares two paths from start to finish.
+It allows their speeds to differ but preserves the order of
+visits. Each first hit excludes intermediate visits to its target.
 Section data, targets and open sets vary in fixed definable
 families. Arcs are regular and of positive finite duration.
 Elapsed time is omitted. For an arbitrary
@@ -255,37 +253,29 @@ circuits can fail to be jointly definable even in a thin
 tube about a polycycle.
 
 \subsection{How the proofs fit together}
-Section~\ref{sec:input} constructs one expansion
-by testing endpoint and ray functions together. For Theorem~\ref{thm:A}(ii)
-we represent derivatives of the real restriction in the algebra
-that controls isolated zeros in \cite{H}. In those coordinates, a polynomial in a large input becomes
-a finite sum of exponential monomials in slower variables.
-At each truncation the gap to the next exponent absorbs
-polynomial growth in the remainder, even for divergent series
-(Sections~\ref{sec:statement} and~\ref{sec:tests}).
+After Section~\ref{sec:input} constructs the expansion, the
+two parts of Theorem~\ref{thm:A} can be read independently.
 
-For Theorem~\ref{thm:A}(i), Section~\ref{sec:scalar} reduces a fixed analytic
-field to the endpoint models using Puiseux series.
-Section~\ref{sec:planar} recovers genuine trajectories and
-uses planar separation to bound the number of pieces of
-a passage. This finishes Theorem~\ref{thm:A} independently
-of the family reduction.
+\emph{Germs.} Sections~\ref{sec:statement} and~\ref{sec:tests}
+prove part~(ii). A polynomial in a large variable becomes a
+finite sum of exponentials in slower variables. The gap to
+the next exponent absorbs the polynomial growth at each
+truncation. This works even for a divergent series.
 
-For families the centre and scale of a state coordinate
-can move with the independent variable. Differentiation
-then produces terms that may cancel the leading part of
-the slope. We keep all these terms in one algebra, closed
-under globally subanalytic operations. Either we descend
-on a vanishing order with a correction for the size of
-the multiplier, or one logarithmic change of coordinates
-removes a resonance. Sections~\ref{sec:extension}
-and~\ref{sec:direct} carry this out, giving
-Theorem~\ref{thm:B}.
+\emph{Trajectories.} Section~\ref{sec:scalar} uses Puiseux
+series to obtain local equations for one analytic field.
+Section~\ref{sec:planar} recovers the trajectory from these
+equations and bounds the number of pieces of a passage.
+This proves part~(i).
 
-Sections~\ref{sec:local} and~\ref{sec:poly} localize passages
-and circuits for Theorem~\ref{thm:C}. In the polynomial case
-one can start from \cite{D}. The appendices derive the endpoint
-substitutions and describe the formal proofs.
+\emph{Families.} The geometric argument in Section~\ref{sec:planar}
+works unchanged once we have equations uniform in the
+parameters. Sections~\ref{sec:extension} and~\ref{sec:direct}
+supply them, completing Theorem~\ref{thm:B}.
+Sections~\ref{sec:local} and~\ref{sec:poly} prove Theorem~\ref{thm:C}.
+For polynomial fields one can start there with~\cite{D}.
+Appendix~\ref{sec:rules} gives the endpoint substitutions,
+Appendix~\ref{sec:formal} the scope of the formal proofs.
 
 \newpage
 \section{One expansion for endpoints and germs}\label{sec:input}
@@ -333,12 +323,14 @@ many selected points. For the mixed equations it will
 suffice to represent each derivative of each new function
 in this algebra.
 
-Any sequence in $\R^m$ escaping every compact set has a subsequence with the
-saturated flag of \cite[Theorem 5.10]{H}. It has at least
+Given a sequence in $\R^m$ escaping every compact set,
+\cite[Theorem~5.10]{H} chooses a subsequence and coordinates
+that record its successive rates of growth. The source
+calls this a \emph{saturated flag}. It has at least
 one free node. The independent variables are the free nodes
 and bounded ordinary variables $y$ tending to $y_*$.
 The map back to the original coordinates is locally
-an analytic diffeomorphism at each late point. In increasing
+an analytic diffeomorphism at all sufficiently large indices. In increasing
 order of growth \cite[Lemma~7.3]{H}, write the nodes as $Z_0,\ldots,Z_{q-1}$.
 They tend to $+\infty$ and $Z_j=o(Z_i)$ for $j<i$.
 For each \emph{dependent} node the coordinates satisfy
@@ -363,8 +355,9 @@ Isolation here is in the full space of independent variables.
 Let $g$ be real analytic on a neighbourhood of $[b,\infty)$,
 $b\ge0$. For each initial coordinate system above and each
 linear selection $T$ of the original coordinates eventually
-in $(b,\infty)$, suppose for each $j\ge0$ that $g^{(j)}(T)$ agrees near the
-late selected points with one real source algebra element.
+in $(b,\infty)$, suppose that for each $j\ge0$ one element
+of the real source algebra agrees with $g^{(j)}(T)$ near
+every point of a tail of the subsequence.
 All restrictions $g|_{(b,\infty)}$ passing this test, together with the
 endpoint functions on the restricted domains chosen
 in \cite[Theorem 10.3]{H}, are definable in one
@@ -397,7 +390,7 @@ subsequence in this enlarged space, pass to a finite limit.
 All atoms extend analytically there, also at finite boundary
 points of their domains. For the endpoints this uses
 \cite[Proposition~4.7 and Definition~4.9]{H}.
-The late points are isolated zeros
+All points on a tail are isolated zeros
 of the extended equations by openness at each point.
 This contradicts \cite[Lemma 5.3]{H}. Otherwise apply the
 initial coordinate theorem to a subsequence escaping in the
@@ -409,7 +402,7 @@ times signed monomials. For the previous endpoint atoms use
 \cite[Theorem 10.3(2)]{H}, retaining the auxiliary tests there.
 For the new atoms use the hypothesis. One sum of squares in
 the real algebra now represents all the equations near the
-same late points. Local invertibility preserves isolation.
+points of a common tail. Local invertibility preserves isolation.
 The source algebra theorem excludes this sequence.
 
 This proves hereditary finiteness, i.e., finiteness of the
@@ -490,7 +483,7 @@ $C>0$ and the square root of positive real part. An
 \emph{almost regular} germ is represented by a positive
 real analytic function on a right punctured neighbourhood of
 zero, tending to zero there. Its logarithmic chart
-$t\mapsto f(e^{-t})$ must agree on a late real ray with a
+$t\mapsto f(e^{-t})$ must agree for all large real $t$ with a
 holomorphic $G$ on an $\Omega_C$ admitting a Dulac series
 \[
    G(z)\sim\sum_{n\ge0}P_n(z)e^{-\lambda_n z},
@@ -527,8 +520,8 @@ in $V_{D,k}$,
 \end{equation}
 
 \begin{theorem}\label{thm:common}
-For every such $G$ its restriction to a sufficiently late real
-ray is definable in $\M$. If $f(e^{-t})=G(t)$ for large real
+For every such $G$ there is a $b$ such that $G|_{(b,\infty)}$
+is definable in $\M$. If $f(e^{-t})=G(t)$ for large real
 $t$, the germ of $f$ at $0^+$ has a definable representative
 in $\M$.
 \end{theorem}
@@ -779,6 +772,19 @@ value multiplied by $e^{-t z_i}$. Labels must be finite
 below every cutoff. We give one tree for all the tests on
 the receiving layout.
 
+First consider two scales. Let $z_1=e^{z_0}$ on the test. Take
+one term $(z_1+d)^2 e^{-\lambda(z_1+d)}$ with $\lambda>0$.
+The child at label $\lambda$ is
+\[
+   e^{-\lambda d}\big(e^{2z_0}+2d e^{z_0}+d^2\big).
+\]
+Its labels are $-2,-1,0$ at the slower node. Decay at
+the faster node dominates this growth. Differentiating the
+whole term in $d$ at zero gives the ambient partial derivative in the
+$z_1$ input while $z_0$ stays fixed. Differentiating the
+test identity $z_1=e^{z_0}$ instead would compute a
+directional derivative and would miss this independent test.
+
 At each level $i>r$ keep the function $G(T)$ and pass it
 unchanged to the next level with label zero. At $r$ keep
 $G(T)$ and assign the positive labels $t_n=\rho\lambda_n$.
@@ -808,20 +814,15 @@ tree, while the row itself has value $G(T)$ on the test.
 This is a clean tree in the sense
 of \cite[Definition 7.40]{H}.
 
-For example, let $z_1=e^{z_0}$ on the test, and consider
-one term $(z_1+d)^2 e^{-\lambda(z_1+d)}$ with $\lambda>0$.
-The child at label $\lambda$ is
-\[
-   e^{-\lambda d}\big(e^{2z_0}+2d e^{z_0}+d^2\big).
-\]
-Its labels are $-2,-1,0$ at the slower node. Decay at
-the faster node dominates this growth. Differentiating the
-whole term in $d$ at zero gives the ambient partial derivative in the
-$z_1$ input while $z_0$ stays fixed. Differentiating the
-test identity $z_1=e^{z_0}$ instead would compute a
-directional derivative and would miss this independent test.
+\subsection{Discs for the Cauchy estimates}\label{sec:disc}
 
-\subsection{Distance to the boundary}\label{sec:disc}
+To bound derivatives by Cauchy's inequalities we need
+space around $T$. The sets on which to check this are
+the nested complex domains (zones) of \cite[\S7]{H}.
+Each has an inner core and two outer flanks. A joining
+collar is a strip in a flank where expansions at adjacent
+scales must agree to the prescribed order. We will use
+only the size estimates below from that construction.
 
 On a moving test write $R_i=\Re z_i$, $U_i=|z_i|$ and
 let $A$ be the side parameter. We use the following
@@ -858,7 +859,7 @@ inequalities bound every fixed derivative at their centres.
 The threshold $A_0$ precedes the choice of the moving
 family, the row and the derivative order.
 
-\subsection{Orders on collars and flanks}
+\subsection{Controlling the remainder at each cutoff}
 
 We check \cite[Definitions 7.48 and 7.50]{H}. Order $d$
 at $i$ means an eventual bound $e^{C-dR_i}$.
@@ -896,14 +897,15 @@ The positive gaps absorb all constants. Above $r$ the
 single zero-label transition is exact. Boundedness
 suffices for cutoffs below zero.
 
-\subsection{Regularity and frozen jets}
+\subsection{Regularity of the rows and their derivatives}
 
-All rows ignore nodes faster than their own level. Use
-the row itself for both the live function and every frozen
-function in \cite[Definition 7.51]{H}. The choice is
-independent of the base point. Agreement therefore holds
-on every balanced lift of the lower projection, with no
-restriction on the omitted coordinates.
+The last test~\cite[Definition~7.51]{H} asks for a
+holomorphic approximation in the retained variables at
+each base point and bounds on the errors in its derivatives.
+Every row here already ignores the nodes faster than its own
+level. Use the row itself as both the live and the frozen
+function. The two agree for all values of the omitted
+variables, so in particular on the required lifts.
 
 At and above $r$ the row is holomorphic locally on the
 whole zone, by Section~\ref{sec:disc}. Its jets of every fixed
@@ -932,7 +934,7 @@ Differentiate in the independent variable $\xi$ and set
 it equal to zero, using \cite[Lemmas 9.12--9.13]{H}.
 On the initial real coordinates this gives the derivative
 of $g$ taken \emph{before} the substitution of $T$. It
-agrees with $g^{(j)}(T)$ near every late point. Take the
+agrees with $g^{(j)}(T)$ near every point of a tail. Take the
 real part in the source algebra and apply
 Proposition~\ref{prop:structure}. Finally substitute
 $-\log x$ on $0<x<e^{-b}$, increasing $b$ if needed.
@@ -985,9 +987,10 @@ analytic preparation.
 
 \subsection{Two scalar forms}
 
-The following elementary consequence of the five models is
-used with new coordinates. We state it separately from the
-polynomial reduction in \cite{H}. A limiting regime refers
+Appendix~\ref{sec:rules} derives the next lemma from the five
+models of~\cite{H}. To use it for a new class of fields,
+we must first bring the slope to one of the two forms below.
+A limiting regime refers
 to the limits along one of these ultrafilters.
 A \emph{window} is a set open in each phase fibre obtained
 by restricting the relevant quantities to neighbourhoods of
@@ -1345,6 +1348,17 @@ uniqueness give the maximal solution on the open
 interval swept out by these segments.
 \end{proof}
 
+If the slope is independent of $y$, the solution is
+$y_0+\int_{x_0}^x f(a,t)\,dt$. The two end coordinates
+can serve as extra parameters in the volume theorem of
+Comte, Lion and Rolin~\cite{CLR} or the integration theorem
+of Cluckers and Miller~\cite[Theorem~1.3]{CM}. Integrate
+only over closed intervals in the slope domain and test
+that the entire resulting arc stays in the phase fibre.
+This already gives the maximal solution in $\Ranexp$.
+For $y$-dependent slopes the unknown graph itself would
+enter the integrand.
+
 The corollary concerns one state variable. For two
 state variables even the linear harmonic oscillator
 would define sine on the whole line.
@@ -1536,8 +1550,11 @@ enters this argument.
 
 \subsection{Progression through cells on the sphere}\label{sec:corr}
 
-We follow the definition of forward progression and the
-conjecture in \cite{course1,course2}, based on \cite{DS}.
+Dolich and Speissegger~\cite[\S5]{DS} use a progression
+map to encode how trajectories move between cells of
+a planar decomposition. Here we use Speissegger's later
+convention~\cite{course1,course2} and ask for the graphs
+in a common o-minimal expansion of the real field.
 For an analytic tangent field $\xi$ on $S^2$, represent
 the sphere as a plane and one additional point. Take a
 $C^1$ cell decomposition of the plane as in
@@ -1559,6 +1576,7 @@ the columns of the inverse chart's derivative are
 $(d-p^2,-pq,pd)$ and $(-pq,d-q^2,qd)$. They extend
 analytically, vanishing at the north pole.
 
+\emph{The chart pole and the default symbol.}
 The starting set consists of the transverse cells, including
 regular point cells. From a starting point take the forward
 leaf $L$ in the incident cell. Its external frontier is
@@ -1718,6 +1736,7 @@ first, including the closure tests. Their boundaries in each
 line are uniformly finite and can again be ranked. This gives
 a uniform choice. Nonisolated zeros cause no difficulty.
 
+\emph{Scalar germs.}
 The cells definable over the original analytic field are
 globally subanalytic. At a limiting end, analytic curve
 selection \cite[Lemma~2.2.3]{Val} applied to a one-sided
@@ -1732,7 +1751,10 @@ corresponding ends, the scalar map
 $\psi^{-1}\circ f_{C,C'}\circ\phi$ tends to zero there.
 Requiring $f_{C,C'}(\phi(t))=\psi(t)$ for every $t$
 would make the scalar map the identity. We use the
-inverse-coordinate formula in \cite{course2}. A claim for unrestricted
+inverse-coordinate formula in \cite{course2}.
+
+\emph{How an arbitrary chart can spoil the full graph.}
+A claim for unrestricted
 representatives up to an excluded far end would be
 false. Take horizontal transport across the unit
 square for $(P,Q)=(1,0)$, which extends to the
@@ -1780,8 +1802,14 @@ This completes Theorem~\ref{thm:A}.
 
 \section{Preparation along an order cut}\label{sec:extension}
 
-We now prove Proposition~\ref{prop:windows} for arbitrary
-globally subanalytic families. The individual Puiseux
+To prove Proposition~\ref{prop:windows} for families,
+we need control of the slope \emph{after} a change of
+state. For instance, put $u=y-b(a,x)$. The new slope is
+$f(a,x,b+u)-\partial_x b$. Even for $y'=1+y-x$
+and $b=x$ the constant term disappears, leaving $u'=u$.
+Preparing just the original slope can miss this cancellation.
+
+The individual Puiseux
 field in Section~\ref{sec:scalar} will be replaced by an
 algebra of functions of fewer variables. The argument
 is related to the subanalytic preparation theorem of
@@ -1793,14 +1821,18 @@ change of state cancels the leading part of the slope.
 We construct the algebra along an order cut and prove
 that every globally subanalytic input belongs to it.
 
-The first application
-separates the state from the horizontal variable and
-the parameters. The second separates the horizontal
-variable from the parameters.
+First we adjoin $y$ to functions of $(a,x)$.
+Then we prepare the resulting coefficients by adjoining
+$x$ to functions of $a$. Both the functions and their
+domains may be unbounded.
 
-Globally subanalytic domains and functions may be unbounded.
+\subsection{Choosing and retaining comparisons}
 
-\subsection{Two filters}
+The ultrafilter decides every comparison. The smaller
+filter records which decisions survive if we forget some
+of the data. We need this distinction for projections
+in Section~\ref{sec:quantifiers}. For the differential
+equation itself the two filters can coincide.
 
 Fix an ultrafilter $\mathcal U$ on a set $X$ and a filter
 $\mathcal F\subseteq\mathcal U$, viewed as collections of
@@ -1834,9 +1866,7 @@ holds along $\mathcal F$. This specifies an order cut.
 Compare the cut and value group of a simple extension
 in \cite[\S3]{DMM}.
 Subsection~\ref{sec:quantifiers} explains how to arrange
-this condition when taking a projection. In applying
-the result to the differential equation we can take
-$\mathcal F=\mathcal U$.
+this condition when taking a projection.
 
 \begin{proposition}[Extension by an order cut]\label{prop:extend}
 There is an algebra $J$ with properties 1--3 containing $K$
@@ -2286,7 +2316,7 @@ $U_i$ is a unit. Compose the units into $F$ and
 move the sign of the gain into it. This gives
 \eqref{eq:ann}, with the same $\kappa$.
 
-\subsection{A bounded state}
+\subsection{Induction for a bounded state}
 
 \begin{lemma}\label{lem:orders}
 Suppose the slope has the expression
@@ -2315,6 +2345,10 @@ we prove the conclusion by induction on
                 2k+\mathbf 1_{\{|G|\to\infty\}} .
 \]
 The first substitution above treats orders zero and one.
+The indicator records whether the multiplier is unbounded.
+Rescaling can leave the order unchanged, as the example
+in the next subsection shows. In that case the multiplier
+must become bounded.
 
 For $k\ge2$ centre $F$ as in \eqref{eq:depressed}, putting
 $u=w-h(p)$. Now $du/dt$ is $G$ times that expansion
@@ -2377,7 +2411,7 @@ drops. This completes the induction.
 
 \paragraph{Why freeze the unit and control the clock centre?}
 Take $y'=(y^2+(a+x)^2)/x$, with $a\downarrow0$,
-$x\sim2a^2$ and $y/(a+x)\to1$. In the clock $t=\log x$
+$x/(2a^2)\to1$ and $y/(a+x)\to1$. In the clock $t=\log x$
 the gain is one, the order two and the scale $r=a+x$.
 Two shortcuts with $z=y/r$ give
 \[
@@ -2677,7 +2711,7 @@ $x=a$. No trajectory from that inlet can reach $x=b$.
 Thus no product of a coefficient neighbourhood and a
 right-hand inlet interval can guarantee passage.
 
-\subsection{Exact path neighbourhoods}\label{sec:frechet}
+\subsection{Testing the Fr\'echet distance}\label{sec:frechet}
 
 Fix a definable $b$ in Theorem~\ref{thm:local}.
 There are a definable parameter neighbourhood $B$ and
@@ -2727,6 +2761,11 @@ data. Relative to the graph of any admissible
 increasing homeomorphism, every piece is either
 entirely below or entirely above. Try each
 assignment of these two sides.
+
+We seek an increasing graph between the two groups of
+pieces. A vertical gap lets us require upper and positive
+lower bounds on its slopes. This reduces existence of the
+graph to pairwise comparisons of points.
 
 For a given assignment and $r>0$, shift the
 lower pieces up by $r$ and the upper pieces down
@@ -3015,17 +3054,22 @@ also applies to the globally subanalytic families
 of Theorem~\ref{thm:return}.
 \end{proof}
 
-\subsection{Taking limits of actual circuits}
+\subsection{From a limit of sets to a limit of oriented circuits}
 
-Use the Hausdorff-limit convention of
-\cite[p.~6]{Paris} for a limit periodic set
-$\Gamma$ on the compactified sphere. There are
-parameters $a_n\to a_0$ and limit cycles $C_n$
-with $C_n\to\Gamma$ in Hausdorff distance.
-The theorem applies to the maps before taking
-any limit. There is also a precise link between
-such limits and the route neighbourhoods of
-Section~\ref{sec:local}.
+The notion of a limit periodic set goes back to
+Fran\c{c}oise and Pugh~\cite{FP}. Following
+\cite[p.~6]{Paris}, let $a_n\to a_0$ and let the limit
+cycles $C_n$ converge to $\Gamma$ in Hausdorff distance
+on the compactified sphere.
+
+Belotto da Silva and Esp\'in Buend\'ia~\cite{BE} classify
+limits of planar polynomial cycles up to homeomorphism.
+They use the one-point compactification and obtain
+semialgebraic models of dimension at most one. Our
+Poincar\'e compactification keeps the directions at infinity
+separate. Here we need to follow a circuit in the original
+spherical coordinates and retain the order of visits.
+Hausdorff convergence of the images alone gives no such order.
 
 \begin{proposition}\label{prop:limits}
 The $C_n$ admit once-around parametrizations
@@ -3055,13 +3099,18 @@ each variation by summing absolute differences
 at the cuts and at $s$. Strict increase follows
 because the path is constant on no interval.
 
-Parametrize by $l(s)/l(1)$. The resulting paths
-have Lipschitz constant at most $l(1)$. Apply
-Arzel\`a--Ascoli. The limiting graph is a
-Hausdorff limit of compact graphs in one
-definable family, hence is definable
-\cite{Hausdorff}. Its image is the Hausdorff
-limit of the images, by uniform convergence.
+Use $l(s)/l(1)$ as the new parameter. The distance
+travelled between two parameter values is at most the
+sum of the coordinate variations between them. This gives
+Lipschitz constant at most $l(1)$ without having to define
+Euclidean arc length. Arzel\`a--Ascoli gives a uniformly
+convergent subsequence. Its graphs converge in Hausdorff
+distance, as do the images. The limit graph is definable
+by the theorem on limits of compact sets in one definable
+family~\cite[Theorem~3.1]{Limits}. This holds even if the
+sequence of parameters is not definable. For the background
+in definability of types see Marker and Steinhorn~\cite{MS}.
+For geometric proofs see \cite{LS,Hausdorff}.
 Use the same argument for nonconstant subarcs,
 and constant paths for collapsed ones.
 \end{proof}
@@ -3787,7 +3836,7 @@ gives revisions, exclusions and replay instructions.
 
 Compare $\M$ of Proposition~\ref{prop:structure} with
 $\M_{\rm code}$ from \cite[Appendix~A]{D}.
-\href{https://github.com/agerko1729/o-minimality/blob/a01491e9e6a51005b13a3a2bcbdff47499eb17d3/papers/dulac/paper.pdf}{Appendix~A.1 of the revised companion paper}
+\href{https://github.com/agerko1729/o-minimality/blob/ba676bd4270301d127dd19b3748184a7b5ed1413/papers/dulac/paper.pdf}{Appendix~A.1 of the revised companion paper}
 matches the five equations with the models supplied by
 \lean{Hilbert16.Interior.Bridge.Supply}. For each equation take
 a common domain allowed by \cite[Definition~4.6 and Theorem~10.3]{H}.
@@ -3796,7 +3845,7 @@ The long box $L>1$ fits the formal range $L>1/2$.
 By uniqueness both expansions define the same endpoints there.
 For each $G$ in
 Theorem~\ref{thm:common}, that theorem and
-\lean{Regular.definable\_ray} give a common late ray. Earlier
+\lean{Regular.definable\_ray} give a common ray $(b,\infty)$. Earlier
 compact subintervals on which $G$ extends analytically
 are handled in $\Ran$.
 
@@ -3861,6 +3910,13 @@ H.~Alt and M.~Godau,
 the Fr\'echet distance between two polygonal curves}},
 Int. J. Comput. Geom. Appl. \textbf{5} (1995), 75--91.
 
+\bibitem[BE]{BE}
+A.~Belotto da Silva and J.~G.~Esp\'in Buend\'ia,
+\href{https://doi.org/10.5565/publmat6311903}{\emph{Topological
+classification of limit periodic sets of polynomial planar vector
+fields}}, Publ. Mat. \textbf{63} (2019), 105--123.
+\href{https://arxiv.org/abs/1702.04965}{Preprint, Theorem~1.3}.
+
 \bibitem[CM]{CM}
 R.~Cluckers and D.~J.~Miller,
 \href{https://arxiv.org/abs/0911.4373}{\emph{Stability
@@ -3868,11 +3924,17 @@ under integration of sums of products of real globally
 subanalytic functions and their logarithms}},
 Duke Math. J. \textbf{156} (2011), 311--348.
 
+\bibitem[CLR]{CLR}
+G.~Comte, J.-M.~Lion and J.-P.~Rolin,
+\href{https://doi.org/10.1215/ijm/1255984698}{\emph{Nature
+log-analytique du volume des sous-analytiques}},
+Illinois J. Math. \textbf{44} (2000), 884--888.
+
 \bibitem[CDK]{CDK}
 J.~Conradi, A.~Driemel and B.~Kolbe,
-\href{https://arxiv.org/abs/2401.03339}{\emph{Revisiting the
+\href{https://doi.org/10.1016/j.comgeo.2025.102194}{\emph{Revisiting the
 Fr\'echet distance between piecewise smooth curves}},
-arXiv:2401.03339, 2024.
+Comput. Geom. \textbf{129} (2025), 102194.
 
 \bibitem[DD]{DD}
 J.~Denef and L.~van den Dries,
@@ -3890,6 +3952,12 @@ L.~van den Dries, \emph{Tame topology and o-minimal
 structures}, London Math. Soc. Lecture Note Series,
 vol.~248, Cambridge University Press, 1998.
 
+\bibitem[vdD05]{Limits}
+L.~van den Dries,
+\href{https://cuvillier.de/get/ebook/3812/9783865375575.pdf}{\emph{Limit
+sets in o-minimal structures}}, in \emph{O-minimal structures},
+RAAG Summer School, Lisbon 2003, Cuvillier, G\"ottingen, 2005.
+
 \bibitem[DMM]{DMM}
 L.~van den Dries, A.~Macintyre and D.~Marker,
 \href{https://doi.org/10.2307/2118545}{\emph{The elementary theory
@@ -3900,6 +3968,12 @@ Ann. of Math. \textbf{140} (1994), 183--205.
 J.~{\'E}calle, \emph{Introduction aux fonctions analysables
 et preuve constructive de la conjecture de Dulac},
 Hermann, Paris, 1992.
+
+\bibitem[FP]{FP}
+J.-P.~Fran\c{c}oise and C.~C.~Pugh,
+\href{https://doi.org/10.1016/0022-0396(86)90030-6}
+{\emph{Keeping track of limit cycles}}, J. Differential Equations
+\textbf{65} (1986), 139--157.
 
 \bibitem[GKS]{GKS}
 Z.~Galal, T.~Kaiser and P.~Speissegger,
@@ -3963,6 +4037,18 @@ J.-M.~Lion and J.-P.~Rolin,
 pr\'eparation pour les fonctions logarithmico-exponentielles}},
 Ann. Inst. Fourier \textbf{47} (1997), 859--884.
 
+\bibitem[LS]{LS}
+J.-M.~Lion and P.~Speissegger,
+\href{https://doi.org/10.1007/s00029-004-0360-z}{\emph{A
+geometric proof of the definability of Hausdorff limits}},
+Selecta Math. (N.S.) \textbf{10} (2004), 377--390.
+
+\bibitem[MS]{MS}
+D.~Marker and C.~Steinhorn,
+\href{https://doi.org/10.2307/2275260}{\emph{Definable types
+in o-minimal theories}}, J. Symbolic Logic \textbf{59} (1994),
+185--198.
+
 \bibitem[McS]{McS}
 E.~J.~McShane,
 \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}
@@ -3992,8 +4078,9 @@ polynomial limit cycles}}, September 24, 2026 preprint.
 
 \bibitem[RSS]{RSS}
 J.-P.~Rolin, T.~Servi and P.~Speissegger,
-\href{https://arxiv.org/abs/2203.15047}{\emph{Multisummability
-for generalized power series}}, arXiv:2203.15047, 2022.
+\href{https://doi.org/10.4153/S0008414X23000111}{\emph{Multisummability
+for generalized power series}}, Canad. J. Math. \textbf{76} (2024),
+458--494.
 
 \bibitem[RSW]{RSW}
 J.-P.~Rolin, P.~Speissegger and A.~J.~Wilkie,
@@ -4005,6 +4092,13 @@ J. Amer. Math. Soc. \textbf{16} (2003), 751--777.
 G.~Rote, \href{https://doi.org/10.1016/j.comgeo.2005.01.004}{\emph{Computing
 the Fr\'echet distance between piecewise smooth curves}},
 Comput. Geom. \textbf{37} (2007), 162--174.
+
+\bibitem[Rou]{Rou}
+R.~Roussarie,
+\href{https://doi.org/10.1007/978-3-0348-8798-4}
+{\emph{Bifurcations of planar vector fields and Hilbert's
+sixteenth problem}}, Progress in Mathematics, vol.~164,
+Birkh\"auser, Basel, 1998.
 
 \bibitem[Seo]{Seo}
 I.~Seo,
