@@ -663,14 +663,51 @@ whereas $(f(r)-r)/r^2=\log r/(1-r\log r)\to-\infty$.
 This example has unbounded polynomial degrees even
 though all its exponents are integers.
 
-Theorem~\ref{thm:common} does not give joint definability for arbitrary
-families of continuations with varying data. It also
-requires estimates in a complex domain. Real asymptotics
-alone allow flat oscillations. For example,
-$G(t)=e^{-t}+e^{-t^2}\sin t$ on the ray has the real
-expansion with just its first nonzero term. If $G$ and
-the exponential were both definable, the zeros of their
-difference on that ray would violate o-minimality.
+\subsection{Two limits of the ray theorem}
+
+\paragraph{A fixed sector is too narrow.}
+For any $0<\theta<\pi/2$ choose $1<\beta<\pi/(2\theta)$.
+On $|\arg z|<\theta$ set
+\[
+         G(z)=e^{-z}+e^{-z^\beta}\sin z
+\]
+using the branch of $z^\beta$ positive on the real ray. Then
+\[
+     |G(z)-e^{-z}|\le \exp\bigl(-|z|^\beta\cos(\beta\theta)+|z|\bigr).
+\]
+Thus even on the whole sector the expansion with just one
+nonzero term satisfies \eqref{eq:expansion} to all orders.
+On the ray the zeros of $G(t)-e^{-t}$ preclude definability.
+Even without naming the exponential, $G+G'$ alternates
+strictly in sign at the positive integer multiples of $\pi$.
+This also rules out $\eta=1$ in the domain estimate of
+Section~\ref{sec:statement} for $0<B<1$.
+
+\paragraph{Uniform remainders do not give a family theorem.}
+For $0<a<1$ consider the analytic germs
+\[
+        f_a(x)=x+\sum_{n=1}^{\infty}
+                 \max(a-1/n,0)^2 x^{n+1}.
+\]
+Each coefficient separately is a semialgebraic $C^1$ function
+of $a$. After $x=e^{-z}$ the series converges for $\Re z>0$.
+Since all coefficients are bounded by one, the error through
+$x^j$ is at most $e^{-(j+1)\Re z}/(1-e^{-\Re z})$, uniformly
+in $a$, for $j\ge1$. Thus one can use the same domains, exponents
+and thresholds throughout. But
+\[
+       \lim_{x\downarrow0}\frac{\log(f_a(x)-x)}{\log x}
+         = 2+\lfloor 1/a\rfloor .
+\]
+Indeed the first nonzero coefficient after $x$ has $n>1/a$
+minimal. If the graphs were jointly definable, even on
+intervals $(0,\epsilon_a)$ of varying positive length, the
+limit would be definable by its usual quantified definition.
+Its range is an infinite discrete set. The same obstruction
+works without the logarithm, using the limit of
+$x(f'_a(x)-1)/(f_a(x)-x)$. Theorem~\ref{thm:common}
+allows each fixed graph in a formula. It supplies no variable
+ranging over the collection of germs.
 
 \section{From complex asymptotics to definability}\label{sec:tests}
 
@@ -1503,9 +1540,9 @@ $C^1$ cell decomposition of the plane as in
 adapted to the zero set. Require that it be a stratification,
 so the closure of each cell is a union of cells. Split the
 one-dimensional regular cells into tangent and transverse
-arcs. Use open cells as in \cite[Lemma 3]{course1}, where
-the leaves are vertical segments or graphs, and add the
-omitted point. All these cells are definable in $\M$
+arcs and add the omitted point. In the decomposition of
+\cite[Lemma 3]{course1} the leaves in regular open cells
+are vertical segments or graphs. All these cells are definable in $\M$
 since the analytic field on the compact sphere is
 globally subanalytic in stereographic coordinates.
 
@@ -1525,7 +1562,11 @@ If it has another external frontier point and that
 point is regular, take the latter as the output.
 Otherwise the output is a distinguished symbol, written
 $\infty$ in the definition. This symbol is separate from
-the point omitted by the plane chart. Restrictions to pairs of transverse cells
+the point omitted by the plane chart. To use progression
+in the plane alone, remove that point as an input and
+send outputs there to the default symbol. Invert the
+remaining finite branch for backward progression.
+Restrictions to pairs of transverse cells
 and the default branch on each transverse cell
 are the correspondence maps. One can also take their one-sided germs in analytic
 coordinates through the ends of the intervals.
@@ -1535,11 +1576,10 @@ All these correspondence maps for all real analytic vector
 fields on $S^2$ are definable in the single $\M$ of
 Proposition~\ref{prop:structure}. Forward and backward
 progression are definable as well. This holds jointly in
-globally subanalytic families of $C^1$ fields and definable
-families of such stratifications. In each regular open
-cell require the graph or vertical-segment property above,
-or that each leaf be an embedded open interval with finite
-external frontier. The sign decomposition suffices.
+globally subanalytic families of $C^1$ tangent fields on
+$S^2$ and definable families of the stratifications above.
+The components of the field need not have constant signs
+on the given open cells.
 For joint definability in scalar coordinates the charts on
 their chosen intervals must also vary definably.
 \end{theorem}
@@ -1568,41 +1608,56 @@ images of the closed balls exclude no frontier point
 from these closures. This works also for a cell unbounded
 in the plane chart.
 
-We first check the link with the external frontier of a
-maximal leaf $L$ in $D$. Its two one-sided limits exist
-on the sphere. For the sign decomposition of
-\cite[Lemma~3]{course1} this follows by monotonicity
-of both planar coordinates. It also holds when we know
-only that $L$ is a vertical segment or a $C^1$ graph.
-Indeed, write the graph as $y=y(x)$. Regularity and
-tangency to the graph give $P\ne0$ on $L$. If at one
-end $y$ had distinct extended lower and upper limits,
-choose $c$ strictly between them. The definable set
-of $x$ with $(x,c)\in D$ and $P(x,c)\ne0$ then contains
-a tail at that end. There $Q(x,c)/P(x,c)$ eventually
-has a fixed strict sign or vanishes identically. In
-the former case all crossings of $c$ have the same
-direction. In the latter case a hit forces coincidence
-with $y=c$ on the tail by uniqueness. Both contradict
-the choice of $c$. If either coordinate becomes
-infinite the spherical limit is the pole.
+\emph{Ends of a leaf.}
+Suppose $D$ is regular. In the sign decomposition of
+\cite[Lemma~3]{course1} both planar coordinates are monotone
+along a maximal leaf $L$ in $D$. Hence the two limiting points
+exist on the sphere. If a coordinate tends to infinity in
+absolute value, the limit is the chart pole.
 
-Thus $\overline L\setminus L$ consists of the two
-limiting points, possibly coincident. More generally
-the same conclusion holds for any embedded open
-interval with finite external frontier in the sphere.
-Its two end cluster sets are nonempty and connected,
-and exclude the interval itself by continuity of the
-inverse parametrization. They must be singletons.
+For a general supplied cell we justify monotonicity near
+each end. Work in the plane chart. The cell $D$ is simply
+connected and its field is nowhere zero. The turning
+argument of \cite[proof of Theorem~8.1]{D} uses only
+$C^1$ regularity here. Indeed, along every loop in $D$
+the field has winding zero by contraction. Along a simple
+periodic orbit it would have winding $\pm1$ \cite{Hopf}.
+Hence a maximal trajectory in $D$ is injective.
+If a compact part met an embedded $C^1$ transversal
+in $D$ twice, take consecutive hits along the transversal.
+They exist by compactness and transversality between
+the two hits. Close the intervening trajectory arc by
+this subarc to obtain a Jordan curve. The tangent along
+the trajectory agrees in direction with the field.
+On the transversal its angle relative to the field stays
+in $(0,\pi)$ or $(-\pi,0)$. Completing by the shorter
+turns at the corners gives relative winding zero.
+Thus the field would again have winding $\pm1$.
+Compare the analytic Rolle property of
+\cite[Proposition~4]{MR}.
+
+Partition $D$ by both component signs, splitting the
+one-dimensional pieces into transverse or tangent arcs
+and points as in Theorem~\ref{thm:return}. Each transverse
+arc and point is met at most once on the \emph{whole}
+trajectory, since two hits lie on a compact part.
+Between hits it stays in one open cell or tangent arc by
+local uniqueness. Thus both coordinates are monotone
+near each end. This auxiliary partition leaves the
+original progression through $D$ unchanged.
 
 Near a regular limiting end some local coordinate has
 velocity of constant sign bounded away from zero.
 Convergence forces finite time there, and the solution
-extends across that end. A regular end cannot be
+extends across that end. By maximality neither limiting
+point lies in $D$. The external frontier of $L$ consists
+exactly of these points, possibly coincident. Indeed
+the image of each compact interior time interval is compact.
+A regular end cannot be
 interior to a tangent arc of the stratification.
 Uniqueness would force the incident trajectory to
-lie on that arc locally. By maximality the end lies
-outside $D$, hence in a transverse cell. Conversely
+lie on that arc locally. Thus every regular end lies
+in a transverse cell. Conversely
 the open part of a regular trajectory from one
 frontier point to another through $D$ is the entire
 intervening leaf, since neither end belongs to $D$.
@@ -1771,6 +1826,8 @@ $\mathcal U$ has a finite limit along $\mathcal F$.
 Suppose a function $y$ on $X$ satisfies the following
 condition. For each $b\in K$, one of $y<b$ and $b<y$
 holds along $\mathcal F$. This specifies an order cut.
+Compare the cut and value group of a simple extension
+in \cite[\S3]{DMM}.
 Subsection~\ref{sec:quantifiers} explains how to arrange
 this condition when taking a projection. In applying
 the result to the differential equation we can take
@@ -1995,7 +2052,26 @@ Membership of a tuple from the algebra in any globally
 subanalytic set transfers from $\mathcal U$ to $\mathcal F$.
 \end{proposition}
 
-\begin{proof}
+Here is a short proof from classical results. By quantifier
+elimination with reciprocal \cite[\S4]{DD}, \cite[p.~190]{DMM},
+membership reduces to finitely many sign tests on terms.
+For a restricted analytic symbol, property 3 decides
+membership in its box. Inside, the arguments converge
+and property 2 applies. Outside, the value is zero.
+Thus every term belongs to $K$ and its sign transfers.
+By van den
+Dries, Macintyre and Marker \cite[Corollary~2.15]{DMM},
+the function takes, at each input, the value of one of
+finitely many terms allowing also positive roots, set to
+zero on nonpositive arguments. These too belong to $K$
+by the sign rule and property 1. One term agrees with
+the function along $\mathcal U$. Apply membership transfer
+to the graph of the function, appending this term to the
+input tuple. The agreement holds along $\mathcal F$.
+We give the direct argument to show how projection works
+with the same order cuts as in the differential equation.
+
+\begin{proof}[Proof by projections]
 Call a set $S$ compatible if the membership assertion
 holds for all such $X,\mathcal F,\mathcal U,K$.
 Intersections preserve compatibility. So do complements.
@@ -2147,9 +2223,11 @@ since a graph is thin.
 In particular any finite list of base functions is
 analytic in $x$ on selected open interval fibres.
 Choose globally subanalytic representatives before
-differentiating. Any two representatives that agree
-on a selected base set agree together with their
-derivatives on its selected fibre interior. Applying
+differentiating. If two represent the same element,
+their globally subanalytic equality locus is selected.
+So is its $x$-fibre interior, since the discarded points
+lift to a thin phase set. On common analytic intervals
+in that interior the derivatives agree. Applying
 the lemma first to the slope in $y$, then to its
 base coefficients in $x$, gives identities on a
 selected phase-open set where the slope is analytic.
@@ -2292,6 +2370,25 @@ stays the same, the indicator in the induction index
 drops. This completes the induction.
 \end{proof}
 
+\paragraph{Why freeze the unit and control the clock centre?}
+Take $y'=(y^2+(a+x)^2)/x$, with $a\downarrow0$,
+$x\sim2a^2$ and $y/(a+x)\to1$. In the clock $t=\log x$
+the gain is one, the order two and the scale $r=a+x$.
+Two shortcuts with $z=y/r$ give
+\[
+    \frac{dz}{dt}=r\left(z^2+1-\frac{x}{r^2}z\right),
+    \qquad
+    \frac{dz}{d\log r}=\frac{r^2}{x}(z^2+1)-z .
+\]
+Both limiting kernels still have a double root at $1$.
+In the first, differentiating the unit $1+x/a$ matters
+even though it tends to one. In the second, the offset
+ratio $r/x$ is unbounded. The index stays at four.
+Keep the original clock and freeze the unit, giving
+$R_1=a$. Now $z=y/a$ satisfies
+$dz/dt=a(z^2+(1+x/a)^2)$. Its limiting kernel
+$z^2+1$ has order zero.
+
 \subsection{A separated state and one shear}
 
 Apply Proposition~\ref{prop:extend} to $y$ over the
@@ -2326,11 +2423,47 @@ Thus \eqref{eq:resonance} cannot recur. This is the
 same comparison as in \cite[Lemma 4.25]{H}, with
 the bounded ratio supplied by Lemma~\ref{lem:prep}.
 
+\paragraph{An order that stays at two.}
+Both exceptional steps occur in the rational equation
+\[
+             y'=\frac{y^2+x^2}{2x^2},\qquad x>0 .
+\]
+Let $x\to0$ in the open band
+$1<(y-x)|\log x|/x<3$. An ultrafilter as in
+Section~\ref{sec:generic} can select this regime since
+no finite union of thin sets covers a tail of the band.
+In the clock $t=\log x$ the gain is $1/(2x)$ and
+the limiting kernel is $y^2$. Rescaling by $R_1=x$
+gives $z=y/x\to1$ and
+\[
+          \frac{dz}{dt}=\tfrac12(z^2+1)-z=\tfrac12(z-1)^2.
+\]
+The order is still two. The induction index drops from
+five to four solely because the gain is now bounded.
+
+Alternatively, move the centre to $x$ and put $u=y-x$.
+On the band $u$ is separated from every positive
+globally subanalytic scale in $x$. Such a scale is
+asymptotic to a constant times a rational power of $x$
+by \eqref{eq:separated} over the constants. For $v=\log u$,
+\[
+        \frac{dv}{dt}=1+\tfrac12 e^{v-t}.
+\]
+Here $q=1$ cancels the profile rate $-1$ in
+\eqref{eq:resonance}. The shear $v\mapsto v-t$
+leaves velocity $\tfrac12 e^{v-t}\to0$. In this example
+one can check the reduction directly. Along each solution
+in the band, $2x/(y-x)+\log x$ is constant.
+
 \subsection{The resulting finite list}
 
 \begin{proof}[Proof of Proposition~\ref{prop:windows}]
 For each $\mathcal U$ the reduction ends in stationarity or
-in one of the cases of Lemma~\ref{lem:rules}. In the stationary
+in one of the cases of Lemma~\ref{lem:rules}. It uses
+only finitely many equality loci, boxes and sign tests.
+Intersect these selected definable sets and take the
+planar fibre interior. No window has to realize an
+infinite list of order comparisons. In the stationary
 case use the difference of the states at the ends. All changes
 of phase coordinates have nonzero Jacobian on the chosen set.
 Each clock is monotone along the segment where used. In the
@@ -2613,7 +2746,14 @@ the inequality. For empty $D$ use the identity.
 
 Conversely write $h_a(s)$ for the left side with
 $b_1=s$ and take $h(s)=\sup_{a\in L}h_a(s)$.
-This is finite since $L$ is nonempty and bounded.
+Subtracting $\tfrac12(M+\lambda)s$ gives the supremum
+of the functions
+\[
+  a_2-\tfrac12(M+\lambda)a_1-\tfrac12(M-\lambda)|s-a_1|.
+\]
+This is the form of McShane's Lipschitz extension
+formula~\cite{McS}, here used for lower constraints.
+The supremum is finite since $L$ is nonempty and bounded.
 For $t>s$ take suprema in
 \[
  h_a(s)+\lambda(t-s)\le h_a(t)\le h_a(s)+M(t-s).
@@ -2625,6 +2765,13 @@ below $U$, hence misses $D$. This proves the
 strict test. The cut in $\epsilon$ defines
 the infimum, without requiring its attainment.
 \end{proof}
+
+Attainment can fail even for piecewise linear paths.
+Take $p(s)=s$ and $q(t)=\max(0,2t-1)$ on $[0,1]$.
+For $0<\eta<1$ the inverse of $(1-\eta)q(t)+\eta t$
+matches the paths within $\eta$. Their distance is zero,
+yet no increasing homeomorphism removes the initial
+constant interval of $q$.
 
 \section{Polynomial transitions and limit periodic sets}\label{sec:poly}
 
@@ -3377,9 +3524,16 @@ For analytic fields and sections satisfying \lean{Leaf.Cell},
 regular gate ends of a maximal trajectory with \lean{Plain.Next}.
 Each cell has fixed component signs or its maximal trajectories
 are chart graphs, vertical, or embedded with finite external
-frontier. A regular oriented trajectory on a vertical line or a
+frontier. For the analytic fields in this statement, a
+regular oriented trajectory on a vertical line or a
 differentiable graph is embedded and its external frontier consists
-of its two limiting points, possibly equal. \lean{LeafGate.verified}
+of its two limiting points, possibly equal. More generally each
+end cluster set of an embedded open interval is connected and
+avoids the interval by continuity of the inverse parametrization.
+If the external frontier is finite, each such set is a singleton.
+The turning argument in Section~\ref{sec:corr} for an arbitrary
+regular open cell is a separate proof on paper.
+\lean{LeafGate.verified}
 dispenses with the explicit gate test at the far end when
 the cells are disjoint and every regular point outside the gates
 is interior to a cell or lies on a local positive tangent arc
@@ -3621,10 +3775,11 @@ altered definitions were rejected. The ancillary \lean{README.txt}
 gives revisions, exclusions and replay instructions.
 
 \paragraph{Acknowledgements and use of AI.}
-The proofs build on Lean and Mathlib, the Hilbert16 and Dulac
-libraries \cite{H,D}, the latter's adaptation of Artem
-Chernikov's proof of Wilkie's criterion, and Rado Kirov's
-formalization of the Jordan curve theorem. OpenAI Codex assisted
+The proofs build on Lean, Mathlib, the Hilbert16 and Dulac
+libraries \cite{H,D} and Rado Kirov's Jordan curve formalization.
+The Dulac library adapts the proof of Wilkie's criterion in the
+\href{https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md}{Abel project of Artem Chernikov,
+Elliot Kaplan and Adele Padgett}. OpenAI Codex assisted
 with the arguments, Lean proofs, checks and manuscript.
 Independent human review is pending.
 
@@ -3655,6 +3810,11 @@ J.~Conradi, A.~Driemel and B.~Kolbe,
 Fr\'echet distance between piecewise smooth curves}},
 arXiv:2401.03339, 2024.
 
+\bibitem[DD]{DD}
+J.~Denef and L.~van den Dries,
+\href{https://doi.org/10.2307/1971463}{\emph{$p$-adic and real
+subanalytic sets}}, Ann. of Math. \textbf{128} (1988), 79--138.
+
 \bibitem[DS]{DS}
 A.~Dolich and P.~Speissegger,
 \href{https://doi.org/10.4064/fm198-1-2}{\emph{An ordered
@@ -3665,6 +3825,12 @@ Fund. Math. \textbf{198} (2008), 17--60.
 L.~van den Dries, \emph{Tame topology and o-minimal
 structures}, London Math. Soc. Lecture Note Series,
 vol.~248, Cambridge University Press, 1998.
+
+\bibitem[DMM]{DMM}
+L.~van den Dries, A.~Macintyre and D.~Marker,
+\href{https://doi.org/10.2307/2118545}{\emph{The elementary theory
+of restricted analytic fields with exponentiation}},
+Ann. of Math. \textbf{140} (1994), 183--205.
 
 \bibitem[Ec]{Ecalle}
 J.~{\'E}calle, \emph{Introduction aux fonctions analysables
@@ -3680,6 +3846,12 @@ based on transserial asymptotic expansions}}, Adv. Math.
 \bibitem[Gul]{Gul}
 A.~Gulkanov, \href{https://arxiv.org/abs/2612.11525}{\emph{A solution
 of the Hilbert--Arnold problem}}, arXiv:2612.11525, 2026.
+
+\bibitem[Ho]{Hopf}
+H.~Hopf,
+\href{https://www.numdam.org/item/CM_1935__2__50_0/}
+{\emph{\"Uber die Drehung der Tangenten und Sehnen ebener Kurven}},
+Compos. Math. \textbf{2} (1935), 50--62.
 
 \bibitem[H16]{H}
 \href{https://github.com/agerko1729/hilbert-16-uniform/blob/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2/paper/H16-journal-article.pdf}{\emph{Uniform
@@ -3727,6 +3899,12 @@ J.-M.~Lion and J.-P.~Rolin,
 pr\'eparation pour les fonctions logarithmico-exponentielles}},
 Ann. Inst. Fourier \textbf{47} (1997), 859--884.
 
+\bibitem[McS]{McS}
+E.~J.~McShane,
+\href{https://doi.org/10.1090/S0002-9904-1934-05978-0}
+{\emph{Extension of range of functions}},
+Bull. Amer. Math. Soc. \textbf{40} (1934), 837--842.
+
 \bibitem[Mil]{Miller}
 D.~J.~Miller,
 \href{https://doi.org/10.1090/S0002-9947-06-04190-0}{\emph{A
@@ -3737,6 +3915,12 @@ Trans. Amer. Math. Soc. \textbf{358} (2006), 4395--4439.
 M.~Mirabi, \href{https://arxiv.org/abs/2609.13189}{\emph{Canonical
 expansions of $\mathbb R_{\mathcal Q}$-germs}},
 arXiv:2609.13189, 2026.
+
+\bibitem[MR]{MR}
+R.~Moussu and C.~Roche,
+\href{https://doi.org/10.5802/aif.1297}
+{\emph{Th\'eor\`emes de finitude pour les vari\'et\'es pfaffiennes}},
+Ann. Inst. Fourier \textbf{42} (1992), 393--420.
 
 \bibitem[OA]{OpenAI}
 OpenAI, \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026.pdf}{\emph{Uniform bounds for planar
