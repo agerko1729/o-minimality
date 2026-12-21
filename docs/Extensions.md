@@ -39,6 +39,23 @@ in the root Lake project. A [joint theorem](SharpPeriods.md#triangular-systems-o
 adjoins finite triangular systems to the geometric period language
 while retaining the graph bounds in the sharp base filtration.
 
+## Checks added in the review
+
+The [21 December 2026 review](AdversarialReview.md) gives a separate
+verification record for the five manuscripts. To rebuild the additional
+statements and replay their proof terms, run
+
+```sh
+python scripts/check_extensions.py reviews --replay
+```
+
+Use an individual group such as `review-kneser` in place of
+`reviews` to check just one paper. The elliptic example imports
+the entire proof of the scalar period theorem. The target lists live
+under each paper's `checks/` directory. The command `all` below
+still selects the six original groups. The dated checksums for those
+groups do not certify subsequent changes to manuscript files.
+
 ## Rebuild and replay
 
 Run from the repository root with Git, Python 3.11 or later, the

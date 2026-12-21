@@ -63,7 +63,7 @@ or o-minimality assumption in the result.
   function as input. [`Realizes`](../DulacOmin/EndpointsTransition.lean)
   identifies the graph with the actual first hit for every shorter inlet.
   Use this existence result together with the predicate equality in
-  [`NamesSectors`](../DulacOmin/EndpointsNamed.lean). Equality alone
+  [`NamesSectors`](../DulacOmin/Theorems.lean). Equality alone
   would allow an empty first-hit relation.
   [`Representative`](../DulacOmin/EndpointsGerms.lean) also allows
   longer regular analytic representatives and optional endpoints.
@@ -94,6 +94,26 @@ or o-minimality assumption in the result.
   solution defined for all future times. `Cone.LocalPassage.convergence`
   gives definability in either time direction. `Cone.section_origin`
   treats a uniquely specified intersection.
+
+### Proposition 7.4
+
+For disconnected targets see the [closed criterion](../papers/dulac/checks/DisconnectedReturn/References.lean).
+Definability with one arbitrary mark is equivalent to definability of the
+unmarked relations after all [restrictions on the interior](../papers/dulac/checks/DisconnectedReturn/Interiors.lean).
+It is also equivalent to a uniform bound on chain depth for one reference
+between each pair of components admitting a return. At depth $n$ a binary
+chain has at most $2^n$ legs. A subdivision into $k$ legs gives chains of
+depth at most $k$ even after restriction to a shorter positive segment.
+The [necessity proof](../papers/dulac/checks/DisconnectedReturn/Necessity.lean)
+also bounds the depth of returns with coinciding ends.
+
+With the field and target [fixed](../papers/dulac/checks/DisconnectedReturn/Fixed.lean),
+restricted analyticity on a compact time interval gives a second construction
+of each reference arc. This construction has no uniformity in those two inputs.
+The [linear](../papers/dulac/checks/DisconnectedReturn.lean) and
+[quintic](../papers/dulac/checks/DisconnectedReturn/Marks.lean) examples
+use the same return predicates as the positive results. See the
+[separate verification record](AdversarialReview.md) for the new modules.
 
 ## Proof dependencies
 

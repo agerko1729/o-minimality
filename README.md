@@ -7,10 +7,13 @@ complexity of a defining formula bound the number of connected components?
 
 ## Papers and proof status
 
-All five papers have Lean proofs of their main conclusions under
-the interpretations specified in the linked statements. The
-[scope of the geometric period theorem](docs/SharpPeriods.md#mixed-hodge-data)
-explains which part of the mixed Hodge comparison is formalized.
+These are AI-assisted research preprints. Each has a Lean formalization.
+The hypotheses, constructions and proofs sometimes differ between the
+text and Lean. The [December 21 review and verification record](docs/AdversarialReview.md)
+links to the objections, revisions and new proofs for each paper.
+Independent human peer review is pending. Each simultaneous result below
+has its own scope. There is no assertion of one o-minimal expansion
+containing the generators of all five papers.
 
 | Paper (PDF) | Manuscript on GitHub | Lean verification |
 | --- | --- | --- |
@@ -30,18 +33,24 @@ families, the coefficients and the starting point can vary jointly. In each
 fixed degree the same expansion defines regular first returns to connected
 definable sets and detects which periodic orbits are limit cycles.
 
-**Lean verifies Theorems 1.1 and 1.2**, answering two questions of Dmitry
-Novikov. A [supplementary proof](papers/speissegger/formal/AnalyticSaddle.lean)
+Theorems 1.1 and 1.2 address questions of Dmitry Novikov and an
+[earlier programme of Kaiser, Rolin and Speissegger](https://arxiv.org/pdf/math/0612745#page=2).
+The Lean proof uses a second construction of the expansion.
+A [supplementary proof](papers/speissegger/formal/AnalyticSaddle.lean)
 of Theorem 8.2 handles analytic topological saddles directly from an orbital
-chart, in the same expansion. It needs no planar resolution.
+chart, in that formal expansion. It needs no planar resolution.
+[Linear counterexamples](papers/dulac/checks/DisconnectedReturn.lean)
+show that two fixed open transverse segments can defeat joint
+definability as the field varies. When **both** the field and the target
+are fixed, [even a disconnected target works](papers/dulac/checks/DisconnectedReturn/Fixed.lean).
+Section 7.3 characterizes the families for which returns with a mark
+are jointly definable.
 
 ## Correspondence maps and almost regular germs
 
-**Research preprint · Independent human review pending**
-
 [PDF](papers/speissegger/speissegger-arxiv.pdf) · [LaTeX](papers/speissegger/main.tex) · [Lean statement](papers/speissegger/anc/MethodsClaims.lean) · [Proofs and build instructions](papers/speissegger/README.md)
 
-Theorem A answers two conjectures from Speissegger’s 2022 lectures.
+Theorem A addresses two conjectures from Speissegger’s 2022 lectures.
 One o-minimal expansion defines the full geometric correspondence graphs
 of analytic fields on the sphere, their scalar endpoint germs and short
 representatives of all almost regular germs. Theorem B gives joint
@@ -51,12 +60,14 @@ right sides on open phase fibres. Theorem C gives a **local** version
 of the 2018 proposal. Extra turns between distinct sections can destroy
 joint definability.
 
-[Appendix B (pp. 38–41)](papers/speissegger/speissegger-arxiv.pdf#page=38)
-and the [review](papers/speissegger/REVIEW.md) explain the scope of the
+[Appendix B](papers/speissegger/speissegger-arxiv.pdf#page=41)
+and the [review](papers/speissegger/ADVERSARIAL.md) explain the scope of the
 archived Lean proofs. The [supplement](docs/Extensions.md) proves
 uniform stratification, joint progression on the sphere and real
 Tarski–Seidenberg. For scalar ODEs, one jointly definable equation
-describes local passages and is analytic in the endpoints. The polynomial
+is analytic in the endpoints on a window for an open phase region
+with fiberwise thin complement. [A piecewise polynomial slope](papers/speissegger/checks/AnalyticWindow.lean)
+shows why one cannot always use the entire phase domain. The polynomial
 sections are semialgebraic jointly in the coefficients and section coordinates.
 
 ## Kneser’s tetration
@@ -65,12 +76,24 @@ sections are semialgebraic jointly in the coefficients and section coordinates.
 
 Adding Kneser’s real base-$e$ tetration on $(-2,\infty)$ to the real field
 with restricted analytic functions and unrestricted exponentiation preserves
-o-minimality. The proof adapts an argument of Artem Chernikov.
+o-minimality. The proof adapts the shifted-exponential argument of
+[Artem Chernikov, Elliot Kaplan and Adele Padgett](https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md).
+
+For a shorter proof of the height bound, go from (6.1) to §6.5.
+Using Boshernitzan's logarithmic derivatives, it gives a sharp finite
+cutoff on the comparisons of growth rates. The
+[height count](papers/kneser/checks/Simultaneous/Height.lean) is in Lean.
+The construction of the new variables and the cutoff example are on paper.
 
 **Lean verifies existence, uniqueness and o-minimality** for the function
 specified by the geometry of Kneser’s region. The
 [supplementary identification](papers/kneser/formal/KneserHistoryQuestion.lean)
 connects the normalized logarithmic construction in §9 to this function.
+The preservation result for other eligible normalized solutions applies
+individually. [Two distinct solutions](papers/kneser/checks/Simultaneous.lean)
+cannot both be definable in the same o-minimal expansion. Section
+8.5 gives a [counterexample](papers/kneser/REVIEW.md#can-the-two-edge-images-certify-univalence)
+to testing injectivity on the chord alone. This argument is outside Lean.
 
 ## Sharp o-minimality for log-Noetherian and Pfaffian structures
 
@@ -83,7 +106,9 @@ attained arguments. A single filtration has sharp cylindrical cell
 decomposition and a component bound $(D+2)^{e(F)}$. The exponent is
 primitive recursive in the format. Original LN graphs receive their
 degree-one charges. A family of Pfaffian presentations receives the same
-charges under the paper's common cost bound.
+charges under the paper's common cost bound. The [new proof of
+Proposition 11.1](papers/sharp-ln/checks/MixedRows.lean) allows a
+separate choice of rule type at each row.
 
 The [SharpLN proof](SharpLN/MainTheorem.lean) establishes **Theorem 1.2**
 for LN graphs with unrestricted exponentiation. The
@@ -98,11 +123,19 @@ cannot give a uniform bound for an entire family.
 [Theorem 1.1](papers/sharp-periods/formal/PeriodTheorem11.lean)
 proves effective sharp o-minimality and cell decomposition for
 single-valued scalar periods of algebraic pairs on semialgebraic
-domains. The same sharp filtration gives the stated
+domains. The marked subfamily is closed in the total space.
+The stratum in the Lean theorem supports stable integral transport
+and the algebraic realization must be regular. Section 3.4 gives
+the [weaker rational hypotheses](papers/sharp-periods/REVIEW.md#what-if-only-the-rational-fiber-cohomology-is-stable)
+under which the same sets are definable. Path independence
+concerns the observed scalar values. The same sharp filtration gives the stated
 [graph and zero bounds](docs/SharpPeriods.md#realized-periods)
 for smooth absolute periods, smooth relative periods, supplied
 diagrams and absolutely convergent parameter integrals of real-valued
-semialgebraic functions.
+semialgebraic functions. Finding a suitable diagram or stratification
+from raw singular equations has no stated cost. The [elliptic example](papers/sharp-periods/checks/ScopeCheck.lean)
+has format at most 11 and degree at most $4d+8$ when the
+substitution and weight polynomials have degree at most $d\ge1$.
 
 The [geometric comparison](docs/SharpPeriods.md#geometric-periods)
 constructs the regular algebraic Gauss–Manin bundle on each smooth
@@ -135,7 +168,6 @@ results for each paper.
 [Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and
 [the proofs of Speissegger’s conjectures](papers/speissegger/anc/README.txt)
 have separate builds.
-The two sharp o-minimality drafts have not had independent peer review.
 
 OpenAI Codex assisted with the manuscripts, proofs and internal reviews.
 See the [credits and licenses](CREDITS.md) for sources, pinned revisions and

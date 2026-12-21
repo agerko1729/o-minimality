@@ -8,9 +8,15 @@ the [assembly of the complement theorem](../Wilkie.lean). Each adapted
 file carries a notice. The [file map](FILES.md) links each file to its
 source and identifies declarations taken from additional files.
 
-Chernikov's [formalization record](https://github.com/archernikov/abel-formalization/blob/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3/formalization.yaml)
-describes the original mathematical project, his working manuscript and
-the contributions of ChatGPT 6 Astra and Codex agents using
+**Mathematical credit.** The [upstream author statement of 19 December 2026](https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md)
+names **Artem Chernikov, Elliot Kaplan and Adele Padgett** and credits a
+private manuscript as the source of the theorem and its proof strategy.
+The adapted revision named Chernikov alone. The original notices and
+file map identify the actual source of the code. They predate this change
+in mathematical credit.
+
+The [formalization record at the code revision](https://github.com/archernikov/abel-formalization/blob/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3/formalization.yaml)
+describes the project and the contributions of ChatGPT 6 Astra and Codex agents using
 `gpt-6-astra` and `gpt-5.6-sol`. The upstream project also documents
 [Reid Barton's earlier Lean 3 o-minimality infrastructure](https://github.com/rwbarton/lean-omin/tree/fd733c6d95ef6f4743aae97de5e15df79877c00e).
 This adaptation takes no code from that Lean 3 library.
