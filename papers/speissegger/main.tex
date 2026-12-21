@@ -3776,14 +3776,16 @@ gives revisions, exclusions and replay instructions.
 \newpage
 \subsection{Comparing the two expansions}\label{sec:compare}
 
-The formal expansion uses $\M_{\rm code}$ from
-\cite[Appendix~A]{D}. For each endpoint model choose a
-domain allowed by \cite[Definition~4.6 and Theorem~10.3]{H}
-inside the one given for the same equation by \lean{Hilbert16.Interior.Bridge.Supply}.
-Shrink the bounded boxes and adjust the two additive thresholds.
+Compare $\M$ of Proposition~\ref{prop:structure} with
+$\M_{\rm code}$ from \cite[Appendix~A]{D}.
+\href{https://github.com/agerko1729/o-minimality/blob/a01491e9e6a51005b13a3a2bcbdff47499eb17d3/papers/dulac/paper.pdf}{Appendix~A.1 of the revised companion paper}
+matches the five equations with the models supplied by
+\lean{Hilbert16.Interior.Bridge.Supply}. For each equation take
+a common domain allowed by \cite[Definition~4.6 and Theorem~10.3]{H}.
+Shrink the bounded boxes and adjust the additive thresholds.
 The long box $L>1$ fits the formal range $L>1/2$.
-Uniqueness identifies the solutions, so both expansions define
-these restricted endpoints. For each $G$ in
+By uniqueness both expansions define the same endpoints there.
+For each $G$ in
 Theorem~\ref{thm:common}, that theorem and
 \lean{Regular.definable\_ray} give a common late ray. Earlier
 compact subintervals on which $G$ extends analytically
