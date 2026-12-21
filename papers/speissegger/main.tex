@@ -143,8 +143,10 @@ passages under local or index hypotheses
 \cite[Theorems~1.1--1.2 and 8.1--8.2]{D}.
 Its global results on monotone passages, connected targets
 and periodic orbits~\cite[Theorems~5.1, 7.1 and Corollary~7.3]{D}
-already answer Speissegger's polynomial first-return questions
-\cite[p.~7]{Paris}, \cite{Vienna}. Here we go beyond polynomial
+already answer Speissegger's first-return question at a
+hyperbolic polycycle~\cite[p.~7]{Paris} and, for connected
+sections, his broader polynomial question~\cite{Vienna}.
+Here we go beyond polynomial
 families and keep track of the order of visits along a path.
 
 \paragraph{Varying the equation and its initial point.}
@@ -168,15 +170,17 @@ regularity in $a$ is required. On small boxes
 Corollary~\ref{cor:analyticfamilies} allows the saddle ratio
 to vary, as asked by Speissegger~\cite[p.~12]{Paris},
 \cite[p.~61]{BIRS}. The analytic unfolding in
-\cite[Proposition~8.1]{KRS} fixes the nonresonant linear parts.
+\cite[\S8, Proposition~8.1]{KRS} fixes the nonresonant linear
+parts and assumes common one-sided passage domains in fixed charts.
 
 We also define marked first returns for globally subanalytic families
 of $C^1$ fields (Theorem~\ref{thm:return}). Each jointly analytic
 family on a neighbourhood of a compact box times $S^2$ has a
 uniform limit-cycle bound on that box (Section~\ref{sec:poly}).
-Gulkanov's preprint \cite{Gul} gives bounds on neighbourhoods of an
-open dense class of smooth families. Our bound needs no genericity
-and concerns a single family.
+For smooth families on a compact base, Gulkanov \cite{Gul},
+using \cite{OpenAI}, gives each member of an open dense class
+a bound valid in a neighbourhood of that family. Our bound
+needs no genericity and concerns a single family.
 
 \paragraph{Combining germs in one formula.}
 Speissegger's earlier conjecture~\cite[\S7]{Ily} concerns
@@ -2684,11 +2688,15 @@ outlet chart is injective, the first-hit graph is
 single-valued by flow uniqueness. The construction
 admits partial graphs on their actual domains, as
 well as extensions by zero or by one-sided limits where these exist.
-Compare the zero extension in \cite[Section~8]{KRS}. Even a persisting hyperbolic saddle
-need not give a passage on a product neighbourhood
-in fixed section coordinates.
-For $\dot x=x-a$, $\dot y=-y$, the inlet $(u,1)$
-cannot reach $x=1$ when $0<u<a<1$.
+Compare the zero extension in \cite[Section~8]{KRS}.
+Fixing a saddle and its linear part does not ensure a common
+one-sided passage domain in fixed section coordinates.
+For irrational $\lambda>0$ take
+$\dot x=\lambda x-a(\lambda+2)y^2,\ \dot y=-y$.
+Then $x-ay^2$ is multiplied by $e^{\lambda t}$ in time $t$.
+From $(u,b)$ with $b>0$ and $0<u<ab^2<c$, we have
+$x(t)<ay(t)^2\le ab^2$ for $t\ge0$. The orbit cannot
+reach $x=c$, whereas at $a=0$ every $0<u<c$ gives a passage.
 Thus in using the local maps of \cite[Example~4]{survey}
 we keep their passage domains as predicates. When a
 partial map is extended by a default value, we
@@ -3072,8 +3080,11 @@ spherical coordinates and retain the order of visits.
 Hausdorff convergence of the images alone gives no such order.
 
 \begin{proposition}\label{prop:limits}
-The $C_n$ admit once-around parametrizations
-respecting the field orientation, with common
+Suppose all the fields belong to one spherical family
+as in Theorem~\ref{thm:return}, for example the
+compactifications of polynomial fields of degree at most
+some fixed $d$. The $C_n$ admit once-around parametrizations on
+$[0,1]$ respecting the field orientation, with a common
 Lipschitz bound. Some subsequence converges
 uniformly to a continuous definable loop with
 image $\Gamma$. Marked subarcs admit the same bound and
@@ -3120,6 +3131,24 @@ choice of starting points. It may retrace part of its image
 or collapse to a point. The proposition supplies neither a
 canonical ordering on $\Gamma$ nor a trajectory of the
 limiting field through every point of $\Gamma$.
+
+\emph{Why fix the family?}
+Push the polynomial field $(1-x^2-y^2)(x,y)+(-y,x)$
+forward by the polynomial automorphism
+\[
+       (x,y)\longmapsto (x,y+n^{-1}T_{n^2}(x)),\qquad
+       T_m(\cos t)=\cos(mt).
+\]
+Here $T_m$ is a Chebyshev polynomial. Since originally
+$\dot r=(1-r^2)r$ in polar coordinates, the image of
+the unit circle is a limit cycle. These images tend to
+the circle. On the upper semicircle the added ordinate
+has variation $2n$ and the original
+ordinate has variation $2$. Thus the lengths grow at
+least as $2n-2$. The spherical chart is bi-Lipschitz on
+the compact region in question. No parametrizations on
+$[0,1]$ can have a common Lipschitz bound. The polynomial
+degrees here grow with $n$.
 
 For a full circuit or a positive marked subarc of one,
 the singleton return construction and Lemma~\ref{lem:frechet}
