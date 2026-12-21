@@ -23,7 +23,7 @@
 
 \newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8}
 \newcommand{\companion}[2]{\href{\project/#1}{#2}}
-\newcommand{\chernikov}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
+\newcommand{\abelproject}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Ranexp}{\mathbb R_{\mathrm{an},\exp}}
 \newcommand{\M}{\mathcal M}
@@ -64,8 +64,12 @@ planar fields. For polynomial families it defines first hits
 jointly in the coefficients and section coordinates near either
 type of reference equilibrium, even if the equilibrium disappears.
 It also defines global first returns to connected definable sets
-in every fixed degree. Connectedness is essential even for a
-linear field. The proof combines a component bound for scalar
+in every fixed degree. A fixed polynomial field also admits
+any fixed disconnected definable target. In a family, joint
+definability with a mark is equivalent to a uniform bound
+on the number of monotone pieces needed for one return
+per pair of distinct components joined by a return.
+The proof combines a component bound for scalar
 endpoint equations with Wilkie's theorem of the complement.
 For families, a tangency test rules out spurious passages.
 The individual result extends to analytic topological saddles.
@@ -136,8 +140,9 @@ homeomorphism need not be analytic or definable.
 Take short inlet and outlet arcs transverse to the field at
 regular points of the incoming and outgoing half-trajectories,
 respectively. Use regular parametrizations analytic through
-these points, with parameter zero there and positive inside
-the sector. The \emph{Dulac map} is the
+these points, with parameter zero there. For every sufficiently
+small positive parameter, both arcs must lie in the sector
+where both model coordinates are positive. The \emph{Dulac map} is the
 one-sided germ of the first hit of the outlet starting from
 the inlet. Shorten both arcs as needed and name the graph
 on a sufficiently short positive inlet interval.
@@ -156,8 +161,11 @@ collection of these maps, then
 The interval chosen for each germ may depend on the field and
 the sections. Fix these intervals once, before taking formulas
 in the expanded language. There is no arithmetic condition on the saddle ratio. At a
-saddle-node the formal weak separatrix may diverge. In either
-case the conclusion concerns sectors admitting a passage.
+saddle-node the formal weak separatrix may diverge. The field
+alone need not supply a saddle sector. For instance,
+$(-x^3,-y)$ is a sink. Given the sector and the arcs above,
+Section~\ref{sec:sections} proves existence of the first hit
+on a whole positive inlet interval.
 A single formula can combine transitions of unrelated fields.
 
 Say that $B$ \emph{follows} $A$ in $U$ if a solution runs from
@@ -201,7 +209,10 @@ The same expansion gives a global result for polynomial fields
 of any fixed degree. Theorem~\ref{thm:returns} defines first
 returns to a connected definable set, with optional restrictions
 on the interior of the segment and a marked point anywhere on
-the closed segment.
+the closed segment. For disconnected targets
+Proposition~\ref{prop:disconnected} characterizes joint
+definability with a mark. In particular it holds for
+every fixed field and fixed definable target.
 Taking the return set to be a singleton defines the relation of
 lying on the same nonconstant periodic orbit and identifies the
 limit cycles (Corollary~\ref{cor:periodic}).
@@ -463,7 +474,9 @@ preserves the oriented trajectories.
 
 For the zero eigenvalue Dulac~\cite[\S17, (60)]{Dulac34}
 already uses a pure power and allows an additive term in
-the other equation. For convergent
+the other equation. Mattei and Moussu~\cite[Appendix~II,
+Theorems~1--2]{MatteiMoussu} give holomorphic preparations
+in both eigenvalue cases. For convergent
 saddle-nodes, compare the form recalled by Sch\"afke and
 Teyssier~\cite[\S1.2.2]{ST}. We give the construction because
 the term $H(\xi,0)$ below may be nonzero. No analytic weak
@@ -743,6 +756,19 @@ $G_{f,1/k,-s}(b,\zeta,q,p_+,\delta)$. In both
 subsections the analytic kernel is fixed before the bounds on
 $b,|\zeta|$ are chosen, and those bounds are independent of $h$.
 
+\paragraph{Checking the sign of the correction.}
+Take $\dot X=sX^{k+1}$ and $\dot z=(-k+cX^k)z$.
+In~\eqref{eq:pole} one has $B=0$. Integrating from $h$ to
+$b$ for $s=1$, or from $b$ to $h$ for $s=-1$, gives in both cases
+\[
+       z_{\rm out}=\zeta\,e^{q-V}(b/h)^c
+                  =\zeta\,e^{-(p_+-q)}.
+\]
+Indeed reversing the limits cancels the sign $s$. Setting
+$p_+=V$ in the endpoint function loses the factor $(b/h)^c$.
+Even for fixed small $b$ this factor is unbounded as $h\downarrow0$
+if $c>0$.
+
 \begin{example}\label{ex:divergent}
 Take $\dot x=x^2$, $\dot y=x-y$. The formal solution of the
 invariance equation $x^2y'=x-y$ through zero has coefficients
@@ -753,7 +779,7 @@ additive endpoint uses $r=1$, $\epsilon=-1$, $\delta=0$
 and $f(u,z)=u$.
 \end{example}
 
-\subsection{Passage between sections}
+\subsection{Passage between sections}\label{sec:sections}
 
 \begin{proposition}\label{prop:orbit}
 For each isolated singularity considered in Lemma~\ref{lem:prep}
@@ -1210,7 +1236,7 @@ variable marked point required to lie anywhere on the closed
 segment.
 \end{theorem}
 
-\paragraph{Why connectedness matters.}
+\paragraph{Why connectedness matters in families.}
 Use the linear focus of Section~\ref{sec:intro}. For $r>1$ take
 $W_r=\{(1,0),(r,0)\}$ and $H_r=\R^2\setminus W_r$. From $(1,0)$
 the trajectory is $e^t(\cos t,\sin t)$. Its radius increases
@@ -1363,6 +1389,205 @@ to each coordinate axis. Cell
 decomposition bounds its size uniformly in $a$. This argument
 gives no numerical estimate.
 
+\subsection{Disconnected targets}\label{sec:disconnected}
+
+The distinction here is between fixing a field and target and
+allowing either to vary. Write \emph{unrestricted return} for
+\eqref{eq:return} with $H=\R^2\setminus W$. A \emph{leg}
+is a positive-time closed segment on which either $P_a$ or
+$Q_a$ is nowhere zero.
+
+\begin{proposition}\label{prop:disconnected}
+Fix a definable family of polynomial fields of bounded degree
+and definable targets $W$. The following are equivalent.
+\begin{enumerate}
+\item The unrestricted return relation with one mark is jointly
+definable.
+\item The unmarked relation is jointly definable for every
+definable family of allowed interiors $H$ disjoint from $W$,
+including families with additional parameters.
+\item There is one integer $k$ for the whole family such that,
+in each fibre, for each pair of distinct components of $W$
+joined by any unrestricted return, \emph{one} such return
+in either direction splits into at most $k$ legs.
+\end{enumerate}
+In particular, if the field and $W$ are both fixed,
+the marked return relation is definable jointly in the ends,
+the mark and the parameters of $H$, even for disconnected $W$.
+\end{proposition}
+
+\begin{proof}
+There is at most one unrestricted return starting at any
+given point. Indeed trajectories agree until the earlier
+return time, which must also be the later one since the
+open part avoids $W$. Moreover two returns whose open parts
+meet are identical. Set both time origins at the meeting.
+Uniqueness gives agreement on the overlap. Unequal lengths
+backwards would put an initial point in the other's open part.
+Unequal lengths forwards would do the same with a final point.
+
+Under (1) the marks for a returning pair form exactly its
+closed trace $K$. Impose $K\setminus W\subset H$ to obtain
+(2), retaining a mark if desired. Conversely use (2) first
+with $H=W^c$ and then with $H=W^c\setminus\{Z\}$. An
+unrestricted return contains $Z$ exactly when $Z$ is an
+end or the second test fails. This proves (1).
+
+For distinct components the trace is a simple arc by the
+no-repetition argument of Theorem~\ref{thm:returns}. Under
+(1) the number of components of $K\cap\{P_a=0\}$ is
+uniformly bounded, say by $m$. The trajectory parametrizes
+$K$ homeomorphically. Thus the zero times form at most $m$
+closed intervals or points. Enlarge them slightly within
+the time interval, keeping them disjoint and $Q_a\ne0$
+throughout each. On the gaps $P_a\ne0$. This gives at most
+$2m+1$ legs on \emph{every} such return and proves (3).
+
+Assume (3). For ends in the same component apply
+Theorem~\ref{thm:returns} to that component and $H=W^c$.
+For two distinct components $U,S$ look for a reference
+return between them in either direction with at most $k$
+legs. Quantify over its vertices and the choice of
+coordinate on each leg as in Theorem~\ref{thm:returns}.
+Its closed trace $K$ is definable in these data. For a
+mark inside a leg split the leg at the mark, using the
+same coordinate on both pieces. The test recovers the
+unique trace. Component membership is definable in families
+by Section~\ref{sec:mono}.
+
+Apply Theorem~\ref{thm:returns} with connected target
+$U\cup K\cup S$ and allowed interior $W^c\setminus K$.
+Restrict the ends to $U$ and $S$. All other unrestricted
+returns between them survive because their open parts
+avoid $K$. Include the reference return itself with its
+actual ordered ends and any mark in $K$. If the search
+finds no reference, (3) excludes all returns between
+these components. This proves (1) without a uniform
+choice of reference arcs.
+
+With field and target fixed, choose one return for each of
+the finitely many component pairs admitting one.
+Every regular compact segment has a finite subdivision into
+legs by continuity and compactness. Taking the largest
+number of legs needed, or $1$ for an empty list, gives (3).
+\end{proof}
+
+\paragraph{Both ends must be in the target.}
+For the fixed linear focus and $W=\{(1,0)\}$ the return
+relation is empty. Yet the set of $0<r<1$ from which
+$(r,0)$ first hits $W$ is $\{e^{-2\pi n}:n\ge1\}$.
+Adding the start to $W$ would vary the target with $r$.
+Adding the whole inlet would forbid the intermediate
+visits to it. Thus the fixed-target conclusion gives
+no general first-hit theorem from outside the target.
+
+\paragraph{Unmarked unrestricted returns alone do not suffice.}
+Let $W=\{(1,0),(2,0)\}$, $s=x^2+y^2$, and take the quintic field
+\[
+             V_\lambda=\lambda(x,y)+s(2s-5)(-y,x),\qquad \lambda>0.
+\]
+Along the trajectory from $(1,0)$ we have $\dot s=2\lambda s$
+and $\dot\theta=s(2s-5)$. Hence
+$\theta(s)=(s-1)(s-4)/(2\lambda)$ when $\theta(1)=0$.
+Since $s$ is strictly increasing and $\theta(4)=0$, the only
+ordered return pair is $((1,0),(2,0))$ for every $\lambda$.
+Yet it contains $(\sqrt{2},0)$ precisely when
+$1/\lambda=2\pi n$ for an integer $n\ge1$, since
+$\theta(2)=-1/\lambda$. Deleting this one point from
+the allowed interior therefore destroys joint definability
+even of the unmarked returns.
+
+\begin{center}
+\setlength{\unitlength}{1pt}\small
+\definecolor{outturn}{rgb}{0.58,0.22,0.09}
+\begin{picture}(170,154)
+  \color{black!50}\thinlines
+  \put(3,74){\line(1,0){158}}\put(166,74){\makebox(0,0){$x$}}
+  \put(75,1){\line(0,1){142}}\put(75,150){\makebox(0,0){$y$}}
+  % Sample (sqrt(s) cos theta, sqrt(s) sin theta) at lambda=1/(2 pi).
+  % Quadratic arcs interpolate both ends and the midpoint of each step.
+  \color{links}\thicklines
+  \qbezier(111.00,74.00)(111.45,64.37)(107.21,55.82)
+  \qbezier(107.21,55.82)(102.91,47.32)(95.23,41.90)
+  \qbezier(95.23,41.90)(87.53,36.54)(78.39,35.26)
+  \qbezier(78.39,35.26)(69.26,34.05)(60.67,36.87)
+  \qbezier(60.67,36.87)(52.11,39.74)(45.67,45.79)
+  \qbezier(45.67,45.79)(39.28,51.86)(35.94,59.78)
+  \qbezier(35.94,59.78)(32.64,67.71)(32.62,76.06)
+  \qbezier(32.62,76.06)(32.64,84.39)(35.61,91.90)
+  \qbezier(35.61,91.90)(38.60,99.39)(43.82,105.18)
+  \qbezier(43.82,105.18)(49.05,110.93)(55.63,114.51)
+  \qbezier(55.63,114.51)(62.20,118.06)(69.26,119.33)
+  \qbezier(69.26,119.33)(76.29,120.59)(83.07,119.77)
+  \qbezier(83.07,119.77)(89.83,118.94)(95.79,116.42)
+  \qbezier(95.79,116.42)(101.74,113.90)(106.56,110.16)
+  \qbezier(106.56,110.16)(111.37,106.43)(114.93,101.96)
+  \qbezier(114.93,101.96)(118.48,97.49)(120.80,92.71)
+  \qbezier(120.80,92.71)(123.12,87.94)(124.35,83.20)
+  \qbezier(124.35,83.20)(125.58,78.46)(125.91,74.00)
+  \qbezier(125.91,74.00)(126.44,65.95)(125.10,59.45)
+  \qbezier(125.10,59.45)(123.77,52.97)(121.79,48.28)
+  \qbezier(121.79,48.28)(119.83,43.59)(118.14,40.54)
+  \qbezier(118.14,40.54)(116.47,37.48)(115.66,35.82)
+  \qbezier(115.66,35.82)(114.86,34.15)(115.25,33.75)
+  \qbezier(32.74,79.34)(34.08,76.38)(35.42,73.42)
+  \qbezier(32.74,79.34)(30.97,76.61)(29.21,73.88)
+  \color{outturn}
+  \qbezier(115.25,33.75)(115.65,33.33)(117.32,34.26)
+  \qbezier(117.32,34.26)(119.00,35.18)(121.74,37.74)
+  \qbezier(121.74,37.74)(124.51,40.30)(127.79,44.98)
+  \qbezier(127.79,44.98)(131.10,49.67)(133.87,56.90)
+  \qbezier(133.87,56.90)(136.68,64.17)(137.35,74.00)
+  \qbezier(137.35,74.00)(137.67,79.46)(136.86,85.53)
+  \qbezier(136.86,85.53)(136.05,91.61)(133.78,98.01)
+  \qbezier(133.78,98.01)(131.50,104.43)(127.48,110.74)
+  \qbezier(127.48,110.74)(123.44,117.07)(117.49,122.69)
+  \qbezier(117.49,122.69)(111.53,128.32)(103.69,132.52)
+  \qbezier(103.69,132.52)(95.82,136.73)(86.41,138.73)
+  \qbezier(86.41,138.73)(76.98,140.72)(66.67,139.75)
+  \qbezier(66.67,139.75)(56.34,138.76)(46.18,134.28)
+  \qbezier(46.18,134.28)(36.00,129.76)(27.38,121.62)
+  \qbezier(27.38,121.62)(18.75,113.44)(13.20,102.09)
+  \qbezier(13.20,102.09)(7.68,90.69)(6.67,77.32)
+  \qbezier(6.67,77.32)(5.71,63.90)(10.22,50.42)
+  \qbezier(10.22,50.42)(14.81,36.93)(24.94,25.85)
+  \qbezier(24.94,25.85)(35.17,14.78)(49.80,8.72)
+  \qbezier(49.80,8.72)(64.51,2.72)(81.14,3.78)
+  \qbezier(81.14,3.78)(97.83,4.95)(112.85,13.94)
+  \qbezier(112.85,13.94)(127.87,23.07)(137.26,38.85)
+  \qbezier(137.26,38.85)(146.57,54.77)(147.00,74.00)
+  \qbezier(7.15,63.34)(5.22,65.95)(3.28,68.57)
+  \qbezier(7.15,63.34)(8.30,66.38)(9.46,69.42)
+  \color{black}
+  \put(111,74){\makebox(0,0){$\bullet$}}\put(105,81){\makebox(0,0){$P$}}
+  \put(125.91,74){\makebox(0,0){$\bullet$}}\put(118,82){\makebox(0,0){$Z$}}
+  \put(147,74){\makebox(0,0){$\bullet$}}\put(150,83){\makebox(0,0){$Q$}}
+\end{picture}\hspace{10pt}
+\begin{picture}(222,154)
+  \color{black!50}\thinlines
+  \put(16,116){\line(1,0){198}}\put(220,116){\makebox(0,0){$s$}}
+  \put(16,5){\line(0,1){132}}\put(16,146){\makebox(0,0){$\theta/(2\pi)$}}
+  \multiput(16,26)(6,0){22}{\line(1,0){3}}
+  \multiput(89,26)(0,6){15}{\line(0,1){3}}
+  \color{black}
+  \put(10,116){\makebox(0,0)[r]{$0$}}\put(10,26){\makebox(0,0)[r]{$-1$}}
+  \put(35,126){\makebox(0,0){$1$}}\put(89,126){\makebox(0,0){$2$}}
+  \put(197,126){\makebox(0,0){$4$}}
+  % The two arcs give the exact parabola (s-1)(s-4)/2.
+  \thicklines\color{links}\qbezier(35,116)(75.5,14.75)(116,14.75)
+  \color{outturn}\qbezier(116,14.75)(156.5,14.75)(197,116)
+  \color{black}
+  \put(35,116){\makebox(0,0){$\bullet$}}\put(30,106){\makebox(0,0){$P$}}
+  \put(89,26){\makebox(0,0){$\bullet$}}\put(82,16){\makebox(0,0){$Z$}}
+  \put(197,116){\makebox(0,0){$\bullet$}}\put(201,106){\makebox(0,0){$Q$}}
+\end{picture}
+
+\smallskip
+At $\lambda=1/(2\pi)$ the path from $P=(1,0)$ to $Q=(2,0)$
+has made one clockwise turn at $Z=(\sqrt2,0)$.
+It reverses angular direction at $s=5/2$ and returns to angle zero.
+\end{center}
+
 \section{Passages beyond simple real spectrum}\label{sec:beyond}
 
 Two further results allow more degenerate singularities.
@@ -1375,6 +1600,11 @@ singularity, with no polynomial restriction.
 The next result allows arbitrary endpoints inside the domain. The
 index of an isolated equilibrium is the winding number of the
 field on a small positively oriented circle around it.
+The geometric ingredient is a Rolle property. In the analytic
+setting Moussu and Roche~\cite[Proposition~4]{MR}, following
+Haefliger, assume simple connectedness after removing the singular
+set. Here the punctured domain may have holes. We use the indices
+at the deleted points to rule out two crossings of a transversal.
 
 \begin{theorem}\label{thm:index}
 Let $G$ vary in a definable family of simply connected open planar
@@ -1447,8 +1677,9 @@ an infinite discrete set.
 
 \subsection{Individual analytic topological saddles}\label{sec:resolution}
 
-An isolated singularity is a \emph{topological saddle} if its
-foliation is locally homeomorphic to that of the linear saddle.
+An isolated singularity is a \emph{topological saddle} if
+a homeomorphism of whole neighbourhoods takes it to the
+origin and identifies its foliation with that of the linear saddle.
 We use resolution to treat such singularities even when both
 eigenvalues vanish. The point requiring care is to bound the
 number of local orbit relations needed after resolution.
@@ -1906,6 +2137,19 @@ the target and the allowed interior see
 The file \texttt{checks/DisconnectedReturn.lean} with this
 revision tests the actual return predicate on two points and
 on compact and open transverse segments (Section~\ref{sec:returns}).
+The new \textsf{Returns.disconnected\_criterion} gives the
+equivalence of Proposition~\ref{prop:disconnected}.
+It bounds the binary chain depth on every positive-length
+subsegment of a reference. This is equivalent for existence
+of a uniform bound. A chain of depth $n$ gives at most
+$2^n$ legs. Conversely, restriction of a list of at most
+$k$ legs to a subsegment uses at most $k$ nonempty legs,
+which can be joined at depth at most $k$.
+The formal necessity proof uses analyticity to treat horizontal
+velocity zeros. The separate \textsf{Returns.fixed\_polynomial\_returns}
+names each reference arc using analytic flow on a compact
+time interval. The quintic counterexample is in
+\textsf{DisconnectedReturn.Marks}.
 The project also proves the global first-return,
 periodic-orbit and index results and
 \companion{DulacOmin/CycleBound.lean}{recovers the bound of
@@ -1942,9 +2186,10 @@ the \src{docs/Verification.md}{source checks} and the
 \src{paper/README.md}{edition notes} of~\cite{H}.
 
 \paragraph{Sources and formalization.}
-The complement argument adapts the proof in
-\href{\chernikov}{Artem Chernikov's Lean project on the Abel function},
-including its treatment of work by Wilkie, Charbonnel and Maxwell.
+The complement argument adapts the treatment of Wilkie,
+Charbonnel and Maxwell in the \href{\abelproject}{Abel formalization}.
+The project's \href{https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md}{updated author statement}
+credits Artem Chernikov, Elliot Kaplan and Adele Padgett.
 The Lean projects maintained by Alex Gerko supply the finiteness and passage results
 and the analytic preparation of singularities. The development uses
 Lean, Mathlib and Rado Kirov's formalization of Maehara's
@@ -2025,11 +2270,23 @@ D.~Mar\'in and J.~Villadelprat,
 of hyperbolic saddles: Local setting}}, J. Differential Equations
 \textbf{269} (2020), 8425--8467.
 
+\bibitem{MatteiMoussu}
+J.-F.~Mattei and R.~Moussu,
+\href{https://doi.org/10.24033/asens.1393}
+{\emph{Holonomie et int\'egrales premi\`eres}},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{13} (1980), 469--523.
+
 \bibitem{MM}
 A.~Mourtada and R.~Moussu,
 \href{https://doi.org/10.24033/bsmf.2297}
 {\emph{Applications de Dulac et applications pfaffiennes}},
 Bull. Soc. Math. France \textbf{125} (1997), 1--13.
+
+\bibitem{MR}
+R.~Moussu and C.~Roche,
+\href{https://doi.org/10.5802/aif.1297}
+{\emph{Th\'eor\`emes de finitude pour les vari\'et\'es pfaffiennes}},
+Ann. Inst. Fourier \textbf{42} (1992), 393--420.
 
 \bibitem{OpenAI}
 OpenAI,

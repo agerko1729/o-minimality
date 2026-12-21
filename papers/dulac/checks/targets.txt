@@ -11,3 +11,11 @@ DulacOmin.Focus.openSections_transverse
 DulacOmin.Focus.openSections_iff
 DulacOmin.Focus.openSections_countably_infinite
 DulacOmin.Focus.openSections_not_definable
+DulacOmin.Opposed.field_definable
+DulacOmin.Opposed.target_definable
+DulacOmin.Opposed.returns_iff
+DulacOmin.Opposed.returns_definable
+DulacOmin.Opposed.marked_iff
+DulacOmin.Opposed.marked_not_definable
+DulacOmin.Returns.disconnected_criterion DulacOmin.Returns.DisconnectedCriterion
+DulacOmin.Returns.fixed_polynomial_returns DulacOmin.Returns.FixedPolynomialReturns

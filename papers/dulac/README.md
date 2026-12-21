@@ -19,6 +19,17 @@ orbit and isolation of that orbit as a limit cycle. The
 [new review](REVIEW.md) tests what happens with a disconnected target,
 smooth coordinates or a hole in the phase domain.
 
+For a **fixed** polynomial field and **fixed** definable target,
+all regular first returns and their marks are definable, even across
+components of the target. The allowed interior can still vary.
+Proposition 7.4 gives a necessary and sufficient condition for families.
+It suffices to bound the number of coordinate-monotone pieces on
+**one** reference arc per pair of components that admit passages.
+Lean proves both the [fixed case](checks/DisconnectedReturn/Fixed.lean)
+and the [general criterion](checks/DisconnectedReturn/References.lean).
+The [quintic example](checks/DisconnectedReturn/Marks.lean) shows why
+unrestricted endpoints alone cannot replace the mark in this criterion.
+
 ## What Lean proves
 
 [`DulacOmin.physical_maps`](../../DulacOmin/Theorems.lean) fixes one
@@ -66,8 +77,9 @@ The proofs use OpenAI's work on uniform bounds for polynomial limit cycles
 and the [Hilbert16](https://github.com/agerko1729/hilbert-16-uniform) and
 [Dulac](https://github.com/agerko1729/dulac-finiteness) projects maintained
 by Alex Gerko. The complement proof adapts
-[Artem Chernikov's formalization](https://github.com/archernikov/abel-formalization)
-of arguments of Wilkie, Charbonnel and Maxwell. The project also uses Mathlib
+the treatment of Wilkie, Charbonnel and Maxwell in the
+[Abel project of Artem Chernikov, Elliot Kaplan and Adele Padgett](../../Wilkie/NOTICE.md).
+The project also uses Mathlib
 and [Rado Kirov's formalization](https://github.com/rkirov/jordan_pick) of
 the Jordan curve theorem. See the [credits and licenses](../../CREDITS.md)
 for the source revisions and the role of OpenAI Codex.

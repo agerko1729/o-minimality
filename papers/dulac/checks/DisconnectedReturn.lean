@@ -1,14 +1,22 @@
-import DulacOmin.Focus
-import DulacOmin.ReturnDefinable
-import Wilkie.CharbonnelSection5ElementaryInputs
+module
+
+public import DisconnectedReturn.Marks
+public import DisconnectedReturn.References
+public import DulacOmin.Focus
+public import DulacOmin.ReturnDefinable
+public import Wilkie.CharbonnelSection5ElementaryInputs
+
+@[expose] public section
 
 /-!
-# Why the target in the first-return theorem must be connected
+# First returns to disconnected targets
 
 First fix a linear focus and vary the second point of a two-point target.
 Then vary the field while keeping two compact transverse segments fixed.
 Finally use open segments and moving points in their interiors. Each
 example uses the first-return predicate of the positive theorem.
+The imports prove the marked-return criterion and the fixed case,
+and distinguish unmarked from marked returns by a quintic example.
 -/
 
 set_option autoImplicit false
