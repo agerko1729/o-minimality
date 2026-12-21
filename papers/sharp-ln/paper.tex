@@ -124,8 +124,10 @@ Proposition~\ref{prop:analyticbranch} handles another choice of rules.
 Theorem~\ref{thm:exp} treats $\RLexp$ separately.
 
 Here $b_0$ counts connected components. A \emph{charge}
-is an integer bound on a presentation format. The bounds do not
-decide predicates with arbitrary real data.
+is an integer bound on a presentation format. We prove the existence
+of primitive-recursive bounds. Evaluating the recursions requires
+majorants for semialgebraic decomposition and formula sizes.
+They give no decision procedure for arbitrary real data.
 Section~\ref{sec:lean} describes the corresponding Lean statements.
 
 \newpage
@@ -489,8 +491,8 @@ Gabrielov and Vorobjov \cite[\S2]{GV} obtained quantitative
 sub-Pfaffian decomposition in a cube after a linear coordinate
 change. Binyamini and Vorobjov \cite{BV} use projected
 components and preserve the coordinate order.
-Binyamini, Novikov and Zak \cite[Theorems~1.35--1.36]{BNZ}
-obtain sharp cell decomposition by changing the filtration.
+Binyamini, Novikov and Zak \cite[Theorems~1.35--1.36 and \S1.8]{BNZ}
+give an effective reduction to a filtration with sharp cell decomposition.
 Our intermediate cells can come from compact limits outside
 the target structure. Section~\ref{sec:direct} constructs
 definable cells and tracks the formats needed for
@@ -515,6 +517,12 @@ uses $f'=f$ without an analytic generation hypothesis.
 Our fiber estimate applies to a smooth map whose differential
 factors on a semialgebraic set. It will be used for a map
 obtained by flowing along polynomial vector fields.
+Sections~5--6 of the companion
+\href{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/sharp-periods/paper.pdf}{manuscript on algebraic periods}
+share the boundary argument and the ordinary zero estimate below.
+Its \S7 uses the winding argument of Section~\ref{sec:log}
+on polydiscs. Here inner lateral boundaries must also be controlled.
+
 Semialgebraic complexity $D\ge2$ bounds the number and degrees
 of the distinct polynomials in a quantifier-free Boolean
 description. Their coefficients are unrestricted. Throughout
@@ -858,6 +866,21 @@ threshold for $\eta$ needs to vary with $b$. The persistence of any finite fiber
 proved above finishes the argument.
 \end{proof}
 
+\paragraph{A collapsed edge.}
+Take $g(x,y)=(x,xy)$ on the open unit square, with $L=A=I$
+and $B=dg$. The Jacobian determinant $x$ is positive.
+Orient the left edge $e$ downwards, as induced by the square.
+It maps to the origin. Orient the vertices positively. Choose
+rays pointing right with slopes $0$ on the edge, $1/6$ at the
+bottom and $1/3$ at the top. These satisfy \eqref{eq:palette}.
+The term for $(S,e)$ is zero. But the two length-two flags through
+$e$ have weights $+1$ at the bottom and $-1$ at the top.
+Both ray pairs have positive determinant in the prescribed order.
+Their weighted densities therefore sum to $-1$ on the open
+sector $u_1>0$, $1/6<u_2/u_1<1/3$, and zero elsewhere
+almost everywhere. Removing the edge and all its flags would
+break \eqref{eq:mainidentity}.
+
 \section{Ordinary Noetherian chains}\label{sec:regular}
 
 \begin{theorem}\label{thm:regular}
@@ -1088,6 +1111,8 @@ $dF(p)+tI$ invertible. The degree at zero is unchanged during
 this perturbation by the sphere bound. Small regular values
 of the perturbed tuple have a preimage near $p$, by local
 invertibility, and each preimage contributes $+1$.
+For the equality with $\dim_{\mathbb C}\mathcal O_p/(F)$
+see \cite[\S5.2, Theorems~1--2]{Multiplicity}.
 
 \paragraph{Punctures.}
 The same
@@ -1303,19 +1328,34 @@ every point still to count in this group.
 \paragraph{Counting boundary windings.}
 Compare the variation-of-argument estimates on LN fibers
 in \cite[Proposition~13]{BinLN}. Here we work on the
-curve cut out by the other tests. The argument principle on \(T\) bounds the number of zeros of
-\(F_n\) by the sum of absolute winding numbers of \(F_n\) on
-its boundary loops. A compact component without boundary cannot
-occur by the maximum principle for the ambient coordinates.
-For a generic unit complex number \(c_0\), that sum is bounded
-by the total number of points on the cuts of the surface satisfying
+curve cut out by the other tests.
+All zeros of $F_n|_C$ on $T$ are interior by the choice of cuts.
+They are simple because the full translated tuple has invertible
+differential there. A component of $T$ without boundary is
+impossible by the maximum principle for the ambient coordinates.
+Orient each boundary loop $\gamma$ by $T$. Since $y$ is a local
+holomorphic coordinate at the cuts, the outer loops project
+counterclockwise and the inner loops clockwise.
+Write $\varphi=F_n/|F_n|$ on $\partial T$. Excising small discs
+about the zeros and applying Stokes gives
+\[
+  \#\{p\in T:F_n(p)=0\}
+   =\frac{1}{2\pi i}\int_{\partial T}\frac{dF_n}{F_n}
+   =\sum_\gamma\deg(\varphi|_\gamma).
+\]
+Indeed each simple zero contributes $2\pi i$ on a positively
+oriented small circle. Choose $\zeta\in S^1$ so that both
+$\zeta$ and $-\zeta$ are regular values of $\varphi$ on all
+loops. Sard's theorem allows this even for constant phases.
+On each loop the signed count over either value equals the
+degree. Thus the total size of the two fibers bounds the sum
+of the absolute degrees. Set $c_0=\bar\zeta$. Together the
+fibers consist of the points on $\partial T$ satisfying
 \begin{equation}\label{eq:log-phase}
 \operatorname{Re}F_j=\operatorname{Im}F_j=0\quad(1\le j<n),
 \qquad \operatorname{Im}(c_0 F_n)=0.
 \end{equation}
-In fact one may choose a regular phase value of \(F_n/|F_n|\)
-on all boundary loops whose antipode is also regular. There are
-no boundary zeros. The real differential of the first \(2n-2\)
+The real differential of the first \(2n-2\)
 rows has kernel \(T C\) of real dimension two. Restriction to
 \(|y|=r\) preserves the rank because \(d|y|\) is nonzero on
 \(T C\), leaving a one-dimensional kernel tangent to the loop.
@@ -1504,6 +1544,28 @@ is bounded by $f(1+f)^f$, which therefore also bounds the extended
 radii and all coordinates. We allow additional polynomial tests
 of arbitrary degree and coefficient size without including them
 in $f$.
+
+We cannot infer $\mathcal F(C)\le\mathcal F(C^\delta)$
+as in \cite[Lemma~9]{BinLN} with these ceilings. For the
+annulus of radii $11/10,3/2$ and $\delta=9/10$, (18) gives
+$2+2+2=6$. The extended radii $99/100,5/3$ give
+$2+1+2=5$. Section~\ref{sec:lnbase} recovers the original
+domain using the extended radius functions and scalar
+coefficients in polynomial tests.
+
+If $n$ in (19) counts only nonpoint coordinates, the two
+main theorems can also admit the resulting smaller integer
+charges. Put $\Delta_0=0$ and $\Delta_{j+1}=3\Delta_j+2j$.
+At length $j$, counting point coordinates raises the cost
+of a cell by at most $\Delta_j$ and that of a chain or
+output by at most $\Delta_j+j$. Indeed the extra derivative
+rows can be zero, and (18) uses one prefix cell and at most
+two radius outputs on it. Integer increments pass through
+ceilings and the comparison holds after taking minima.
+At graph format $F$ bounding arity we can then use the
+budget $2F+\Delta_F$ in the chart estimates. This changes
+only the primitive-recursive function $C$ in \eqref{eq:conversion},
+where we can now assign the smaller graph charges.
 
 \paragraph{Charts and differential data.}
 The source products of Section~\ref{sec:log} will now also allow
@@ -2292,7 +2354,10 @@ extrema. Each such piece is a finite definable set. Bound its
 cardinality by the product of the cardinalities of its
 one-coordinate projections, using the sharp one-dimensional
 bound in the base, or semialgebraic decomposition.
-The empty product is one.
+The empty product is one. For the base alone a component
+bound in all dimensions is already known
+\cite[Theorem~1.14 and \S4]{BNZ}. We record the formats
+of these unary queries in Lemma~\ref{lem:uniformstage}.
 
 For $j>0$ use the same projection for $H_j$. Partition
 simultaneously for $E_j,E_{j-1}$ and the tests of the fiber
@@ -2940,8 +3005,9 @@ Its integer coefficient list is then primitive recursive as well.
 
 \subsection{Definable cylindrical decompositions}\label{sec:direct}
 
-We follow \cite[\S5.1]{BNZ} to obtain cells in $\mathcal R$
-whose individual costs are independent of the number of inputs.
+We follow \cite[proof of Proposition~19]{BV} and
+\cite[\S5.1]{BNZ} to obtain cells in $\mathcal R$ whose
+individual costs are independent of the number of inputs.
 
 In $I^n$ give an
 $\mathcal R$-definable set a cost $(K,d)$ if it has the
@@ -3081,6 +3147,48 @@ walls becoming infinite throughout their bases. These
 cylindrical cells in real space are now leaves at their
 individual costs. This proves Theorem~\ref{thm:criterion}.\hfill$\square$
 
+\paragraph{Inclusion can be strict.}
+For a sharp base with filtration $\Phi$, take no blocks
+and keep the same structure. The resulting filtration
+$\Omega$ satisfies $\Phi_{F,D}\subseteq\Omega_{F,D}$ for
+$D>0$. Cell costs are in $\Omega$. See
+\cite[Remark~1.15 and Proposition~1.38]{BNZ} for the
+obstruction to controlling component costs in $\Phi$.
+
+For example, generate $\Phi$ on the real field by polynomial
+zero sets and the single interval $B=[3/4,5/6]$ at $(1,1)$,
+using only the sharp rules of Section~\ref{sec:main}.
+The depth bound in Section~\ref{sec:geometric5} and
+semialgebraic elimination give effective sharpness.
+For a unary root of format one, $1=a+c-p$ and $a+c\le1$
+on every path force $p=0$. In particular projection from
+two variables cannot give format one. Translates of $B$
+are not additional leaves. On $\mathbb R\setminus B$
+each such unary set is finite or cofinite, by the same
+property for unary polynomial zero sets. Thus $[1,2]$ has no format-one
+cost in $\Phi$. But $h([1,2])=B$ is itself a connected compact
+base set of cost $(1,1)$. Subtract the empty compact set of
+degree one to obtain a presentation at $(1,2)$.
+Consequently $[1,2]\in\Omega_{1,2}$.
+
+For a fixed base such retention also follows from the
+effective reduction of \cite[Theorem~1.16 and \S1.8]{BNZ}.
+Use positive degrees in that reduction, so for $D>0$
+we have $\Phi_{F,D}\subseteq\Psi_{a(F),(D+2)^{p(F)}}$
+with monotone primitive-recursive $a,p$ and sharp decomposition
+in the sharp filtration $\Psi$. At $D>0$ take the sets of arity
+$\le F$ in $\Psi_{F+a(F),Q_F(D)}$ for $Q_F(D)=D(D+2)^{p(F)}$.
+This includes both positive levels $\Phi_{F,D},\Psi_{F,D}$.
+Cylinders have room since $F+a(F)$ increases by at least one.
+Finite unions and intersections work since
+$\sum_i Q_{F_i}(D_i)\le Q_{\max_i F_i}(\sum_i D_i)$.
+At degree zero admit only empty and full sets of allowed arity
+and simplify such operands before taking sums.
+Substitution gives the unary and decomposition bounds, with
+individual cell costs inherited from $\Psi$ at positive degree.
+Compare \cite[Lemma~5.9]{BNZ}. For iteration we also need to
+control the formats queried at the preceding stage.
+
 \newpage
 \section{Triangular extensions of a sharp base}\label{sec:relative}
 
@@ -3106,7 +3214,8 @@ filtration with sharp cell decomposition. For each
 graph one may take format bounding $2,p+\ell$ and all
 base data formats, and degree one plus the sum of
 the base degrees of $G$ and the coefficient graphs.
-Positive base costs can be retained. For a base predicate
+Every set in a base level $(F,D)$ with $D>0$ belongs
+to the new level $(F,D)$. For a base predicate
 $B$ one may also admit
 \[
        \{(x,w):x\in G,\ (x,g(x),w)\in B\}
@@ -3401,12 +3510,16 @@ sets of arity at most the format. These follow from constant
 polynomial equations and are closed under the operations.
 Other degree-zero predicates still belong at degree one.
 
-The numerical bounds are primitive recursive jointly
-in $j,F$. To see this, take $F_i=U^{\circ i}(F)$ for
-$i=0,\ldots,j$, start with $e_0(F_j)$, and successively
-apply $b\mapsto V(F_i,b)$ for $i=j-1,\ldots,0$.
-This is primitive recursion on finite lists, and
-bounds all the asserted quantities for stage $j\ge1$.
+Take $F_i=U^{\circ i}(F)$ for $0\le i\le j$ and
+$H=\max(1,C(F_j))$ before consulting $e_0$. For $b\ge0$
+we have $(2+b)^H\ge H+1$, hence
+$2+V(F_i,b)\le 2+H(1+b)^H\le(2+b)^{2H}$.
+Start at $e_0(F_j)$ and apply $V(F_i,\cdot)$ for
+$i=j-1,\ldots,0$. Thus at stage $j\ge1$ each exponent
+in Lemma~\ref{lem:uniformstage} has joint primitive-recursive bound
+\[
+           (2+e_0(F_j))^{(2H)^j}.
+\]
 
 \paragraph{Substitution costs.}
 Here are bounds for converting a block of the
@@ -3459,20 +3572,23 @@ positive-cost sets from stage $j$ at their stage degrees
 and formats enlarged to at least $j$. The union of the
 stages is the desired structure since each scalar
 entry is a projection of a block graph. For an expression
-of cost $(F,D)$ translate all its leaves into one common
-stage $s\ge1$, bounded primitive recursively in $F$,
-using retention of positive costs. For an extra atom
-the stage bound just specified suffices. After simplifying
-constants, the sum over at most $D$ leaves is controlled,
-and there are at most $F$ cylinders per path. The
-translated cost is controlled by the sharp rules.
-Apply the common stage's component and sharp cell
-bounds. For a family at a common pair $(F,D)$,
-translate each separately into that same stage, using
-a monotone bound for $s$ depending only on $F$.
+of cost $(F,D)$ take $s=\max(1,F,s_0(F))$ with $s_0$
+made monotone. By retention of positive costs the leaves
+are available at stage $s$. Use increasing bounds $u(F)\ge F$
+and $(D+2)^{v(F)}$ for their costs there. Each path
+uses at most $F$ cylinders. After simplifying constants
+there are at most $D$ positive leaves. The sharp rules
+at stage $s$ give format $K=u(F)+F$ and degree
+$D'=D(D+2)^{v(F)}$.
+At $D=0$ only empty and full sets occur. For a family
+at $(F,D)$, use this pair separately for every member.
+Apply the stage bounds at $K$. Since
+$N+D'+2\le(N+D+2)^{v(F)+2}$, both the total count
+and, taking $N=0$ in this inequality, the individual
+degree have the required polynomial bounds.
 The resulting definable cells are allowed as stage
 leaves at controlled individual costs, enlarging
-format to include $s$ and using positive degree.
+format to $\max(s,U(K))$ and using positive degree.
 This proves Theorem~\ref{thm:relative}.\hfill$\square$
 
 \paragraph{Passing to a reduct.}
@@ -3488,6 +3604,7 @@ Section~\ref{sec:direct} constructs the cells in the
 reduct. Merely restricting a sharp filtration need
 not supply the same cells.
 
+\newpage
 \section{Binyamini's original formats}\label{sec:finish}
 
 \subsection{The log-Noetherian base}\label{sec:lnbase}
@@ -3852,9 +3969,10 @@ of Section~\ref{sec:geometry}, one may alternatively
 use Section~\ref{sec:geometric5} in the direct
 transfer.
 Original LN graphs retain their costs by the
-base-leaf convention. The exponential graph may be
-admitted here at $(2,1)$ since its domain and
-rule are fixed. Theorem~\ref{thm:exp} establishes
+base-leaf convention. In the full Pfaffian expansion
+or a reduct defining the exponential, its graph may be
+admitted at $(2,1)$ since its domain and rule are fixed.
+Theorem~\ref{thm:exp} establishes
 this separately in $\RLexp$.
 Every finite single-index Pfaffian derivation from
 the admitted atoms converts primitive recursively.
@@ -3886,8 +4004,8 @@ costs. Single-valuedness matters in both arguments.
 On $\mathbb R^m$ the chain $f(x)=x_j$ has constant
 rules and the identity output, all with literal
 witnesses. Its graph $y=x_j$ is an unrestricted
-Pfaffian atom. At this level the literal operations
-therefore suffice for first-order formulas. To test an $a$-ary
+Pfaffian atom. In a selection containing all such atoms the
+literal operations suffice for first-order formulas. To test an $a$-ary
 predicate $A$ on selected coordinates of a
 $b$-tuple, take $r\ge\max(a,b,1)$ and form
 $\mathbb R^r\times(A\times\mathbb R^{r-a})$.
@@ -4686,14 +4804,22 @@ single-index derivations in \cite[(7)]{BinLN} is a separate
 argument in this paper. Nested terms are charged after expanding
 each evaluation into a graph condition. Lean does not resolve
 the meaning of $U$ in (147) or justify charging an arbitrary
-restriction.
+restriction. The Lean format counts point coordinates.
+Section~\ref{sec:productcharts} compares the two length
+conventions on paper.
 
 \paragraph{Relative and branch results.}
 In \texttt{relative\_extension} the base needs an effective
 sharp \emph{cell} estimate, available for $\RLN$.
 Theorem~\ref{thm:relative} starts with the unary component
-estimate. Lean requires degree zero normalized as in
-Section~\ref{sec:iteration}. The Lean conclusion names
+estimate. One can pass to the enlarged base filtration of
+Section~\ref{sec:direct} once, before applying the Lean result,
+and normalize degree zero as in Section~\ref{sec:iteration}.
+The enlarged base has cell bounds and retains every old
+positive pair. One plus the sum of the original degrees
+bounds each input degree even after moving some from zero
+to one. This passage for arbitrary bases is a written
+argument. The Lean conclusion names
 all joint graphs and tests in \texttt{Chain.Graphs}.
 A reduct gives any subfamily. See the
 \href{https://github.com/agerko1729/o-minimality/blob/main/docs/SharpPfaffian.md}{Pfaffian proof guide}.
@@ -4819,6 +4945,12 @@ J. Pure Appl. Algebra \textbf{164} (2001), 179--197.
 R.~M.~Hardt, P.~Lambrechts, V.~Turchin and I.~Voli\'c.
 \href{https://arxiv.org/pdf/0806.0476v3}{\emph{Real homotopy theory of semi-algebraic sets}}.
 arXiv:0806.0476v3.
+\bibitem{Multiplicity}
+A.~G.~Khovanskii.
+\href{https://www.math.toronto.edu/askold/1982\%20Arnold\%20Vol\%201\%20english.pdf}{\emph{The local multiplicity of a holomorphic map}}.
+In V.~I.~Arnold, S.~M.~Gusein-Zade and A.~N.~Varchenko,
+\emph{Singularities of Differentiable Maps}, vol.~I, \S5,
+Birkh\"auser, 1985, 84--114.
 \bibitem{Khov}
 A.~G.~Khovanskii. \emph{Fewnomials}.
 Translations of Mathematical Monographs, vol.~88.

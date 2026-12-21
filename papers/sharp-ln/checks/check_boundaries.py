@@ -1,6 +1,6 @@
 """Exact checks accompanying the audit.  Python 3, standard library only.
 
-See Sections 2 and 4 of the manuscript. The cubical and simplicial calculations
+See Sections 2, 4 and 5 of the manuscript. The cubical and simplicial calculations
 test signs on finite complexes. The chart inequalities use exact rational
 interval bounds. The script does not verify o-minimality.
 """
@@ -8,7 +8,7 @@ interval bounds. The script does not verify o-minimality.
 from collections import defaultdict
 from fractions import Fraction as F
 from itertools import combinations
-from math import prod
+from math import ceil, prod
 
 
 def sgn(x):
@@ -27,13 +27,15 @@ def solve(a, b, y):
     return (F(det(y, b), det(a, b)), F(det(a, y), det(a, b)))
 
 
-def square(y):
+EDGE_RAYS = ((1, -1), (1, -1), (1, F(3, 2)), (1, 1))
+VERTEX_RAYS = ((1, 0), (1, 0), (1, 0), (1, F(3, 4)))
+
+
+def square(y, edge_dir=EDGE_RAYS, vertex_dir=VERTEX_RAYS):
     """Signed densities of H(x,t)=(x,xt) plus cones. None on a wall."""
     x, u = y
     # Images of the corners and rays, in counterclockwise boundary order.
     points = ((0, 0), (1, 0), (1, 1), (0, 0))
-    edge_dir = ((1, -1), (1, -1), (1, F(3, 2)), (1, 1))
-    vertex_dir = ((1, 0), (1, 0), (1, 0), (1, F(3, 4)))
     top = int(0 < x < 1 and 0 < u < x)
     edges = vertices = through_left = 0
     if x in (0, 1) or u == 0 or x == u:
@@ -79,6 +81,43 @@ def test_square():
     print(f"Square at (5/8, 1/4) gives {test[:3]}.")
     print(f"Square identity holds at {count} grid points outside walls.")
     print(f"Pruning flags through the collapsed edge fails at {failures} of them.")
+
+
+def test_square_with_palette():
+    """The two flags through the left side contribute a negative sector."""
+    # Positive rescaling of a ray has no effect on a signed density.
+    e1 = ((1, 0), (4, 1))
+    edges = (e1[1], e1[0], e1[0], e1[0])
+    vertices = ((6, 1), (6, 1), (6, 1), (3, 1))
+
+    def clears(a, b, c):
+        norm2_a = sum(x*x for x in a)
+        norm2_b = sum(x*x for x in b)
+        return det(a, b)**2 >= c**2 * norm2_a * norm2_b
+
+    # The left tangent image is zero. All others are lines.
+    for a, tangent in zip(edges[:3], ((1, 0), (0, 1), (-1, -1))):
+        assert clears(a, tangent, F(1, 64))
+    for a in vertices:
+        for b in e1:
+            assert clears(a, b, F(1, 96))
+
+    count = failures = outside = 0
+    for ix in range(-12, 44):
+        for iy in range(-16, 37):
+            x, u = F(ix, 17), F(iy, 19)
+            row = square((x, u), edges, vertices)
+            if row is None:
+                continue
+            top, edge, vertex, dropped = row
+            assert top + edge + vertex == 0, (x, u, row)
+            assert dropped == -int(x > 0 and x/6 < u < x/3), (x, u, row)
+            failures += dropped != 0
+            outside += dropped != 0 and x > 1
+            count += 1
+    assert 0 < outside < failures < count
+    print(f"With the Section 2 directions the identity holds at {count} points.")
+    print(f"Pruning fails at {failures} points, including {outside} beyond x=1.")
 
 
 def simplex(s):
@@ -174,8 +213,21 @@ def test_intervals():
     print("Rational clearance bounds hold on the full parameter interval.")
 
 
+def test_radius_format():
+    """The two length-zero ceilings in Binyamini (18) are separate."""
+    inner, outer, delta = F(11, 10), F(3, 2), F(9, 10)
+    extended = (delta * inner, outer / delta)
+    assert extended == (F(99, 100), F(5, 3))
+    assert extended[0] < inner < outer < extended[1]
+    assert 2 + ceil(inner) + ceil(outer) == 6
+    assert 2 + sum(map(ceil, extended)) == 5
+    print("The annulus with integer radius costs has format 6 before extension and 5 after.")
+
+
 if __name__ == "__main__":
     test_square()
+    test_square_with_palette()
     test_complexes()
     test_directions()
     test_intervals()
+    test_radius_format()
