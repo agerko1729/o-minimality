@@ -11,6 +11,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from scripts import check_extensions as checks
+from scripts import check_period_subset as subset
 
 
 class ReplayTests(unittest.TestCase):
@@ -156,6 +157,66 @@ class ReplayTests(unittest.TestCase):
         abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
         meta = (root / "metadata.txt").read_text(encoding="utf-8")
         self.assertEqual(" ".join(abstract.split()), meta.split("Abstract\n")[1].split("\n\n")[0])
+
+
+class PeriodSubsetTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(chdir(checks.ROOT))
+        self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.manifest = (subset.SOURCES / "targets.txt").read_text(encoding="utf-8")
+        self.roots = subset.ROOTS.read_text(encoding="utf-8").splitlines()
+
+    def test_membership(self):
+        with redirect_stdout(io.StringIO()):
+            files, _, names = subset.prepare(self.tmp)
+        self.assertEqual((len(self.roots), len(files), len(names)), (135, 3261, 828))
+        self.assertEqual(sum(p is not None for p in names.values()), 126)
+        self.assertEqual(names["SharpPeriods.theorem11"], "SharpPeriods.Theorem11")
+        full = checks.read_targets(subset.SOURCES / "targets.txt")
+        omitted = full.keys() - names.keys()
+        self.assertEqual(len(omitted), 19)
+        self.assertTrue(all(full[name] is not None for name in omitted))
+        self.assertIn("SharpPeriods.SaitoResults.verified", omitted)
+        expanded = subset.expand_groups(files, names)
+        self.assertEqual(len(expanded), 926)
+        self.assertEqual(sum(p is not None for p in expanded.values()), 224)
+        self.assertTrue(expanded.keys().isdisjoint(omitted))
+        with self.assertRaisesRegex(SystemExit, "Inconsistent type"):
+            subset.expand_groups(files, {"SharpPeriods.WeylKatz.verified": "Wrong"})
+
+    def test_manifest_edits(self):
+        with self.assertRaisesRegex(SystemExit, "original targets"):
+            subset.select_targets(self.manifest + "\n")
+        # Changing the selection without changing its size must also fail.
+        with patch.object(subset, "OMITTED", subset.OMITTED ^ {817, 818}):
+            with self.assertRaisesRegex(SystemExit, "selected targets"):
+                subset.select_targets(self.manifest)
+
+    def test_missing_sources(self):
+        with self.assertRaisesRegex(SystemExit, "import list"):
+            subset.load_sources(self.roots[1:])
+        with patch.object(subset, "SOURCES", self.tmp):
+            with self.assertRaisesRegex(SystemExit, "supplementary sources"):
+                subset.load_sources(self.roots)
+
+    def test_replay_plan(self):
+        # Test the Lake configuration and command order without running Lean.
+        with (patch.object(subprocess, "run") as run,
+              patch.object(checks, "export_targets"),
+              patch.object(checks, "export_digest", return_value=subset.EXPORT_SHA),
+              patch.object(checks, "check_export") as check,
+              patch.object(checks, "CACHE", self.tmp),
+              redirect_stdout(io.StringIO())):
+            names = {"example": "Claims"}
+            modules = {"PeriodGeometricResults.Arithmetic": "", "PeriodGeometricResults.Bundles": ""}
+            subset.replay(self.tmp, modules, self.tmp / "targets.txt", names)
+            check.assert_called_once_with(self.tmp / "period-subset.ndjson", names)
+            cfg = tomllib.loads((self.tmp / "review.toml").read_text(encoding="utf-8"))
+            self.assertEqual(cfg["lean_lib"][-1]["roots"], [subset.ENTRY])
+            calls = [c.args[0][3:5] for c in run.call_args_list]
+            self.assertEqual(calls, [["build", "+" + subset.ENTRY], ["env", "lean"],
+                                     ["env", "leanchecker"], ["env", "lean4lean"]])
+            self.assertTrue(all(c.kwargs["check"] for c in run.call_args_list))
 
 
 if __name__ == "__main__":
