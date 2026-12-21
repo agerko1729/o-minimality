@@ -2219,22 +2219,21 @@ $m=0$ by the same subgraph argument.
 
 \subsection{A bounded Gauss--Manin calculation for volumes}\label{sec:search}
 
-In \eqref{eq:weighted} each change of sign of a square root
-negates the form. We compute only the part of cohomology with
-this symmetry. Allowing a bounded pole at infinity will reduce
-both the choice of a basis and differentiation in that basis
-to linear algebra over a rational function field.
+Each root flip negates the form in \eqref{eq:weighted}.
+A bounded pole at infinity reduces both the cohomology in
+this character and differentiation in a basis to linear
+algebra over a rational function field.
 
-Scheiblechner \cite[Theorem~1.1]{SchAff} bounds the degrees of
-de Rham representatives on smooth affine varieties. His
-bounded \v Cech complexes for smooth projective varieties
-\cite[\S5]{SchProj} enter Urbanik's computation of the
-Gauss--Manin connection for a smooth projective family over a
-smooth base, defined over a computable field
-\cite[Theorem~2.4 and Lemma~2.6]{Urb}. Here we use two
-prescribed degree cutoffs on the affine part of our cover.
-At each cutoff we also need to detect \emph{all} exact forms
-in the chosen character by a bound on their primitives.
+Scheiblechner bounds degrees of representatives on smooth
+affines \cite[Theorem~1.1]{SchAff} and also controls primitives
+off a smooth hyperplane section \cite[Theorem~4.2]{SchProj}.
+Urbanik \cite[Theorem~2.4 and Lemma~2.6]{Urb} uses the
+projective \v Cech construction of \cite[\S5]{SchProj}.
+We need all relations at two given polynomial cutoffs.
+Crossings require care. Off $xy=0$, the exact form
+$x^{-s-2}y^{-s-2}\,dx\wedge dy$ has no primitive with pole
+order $\le s+1$ on each axis ($s\ge1$). Each partial
+derivative can raise only one order.
 
 \begin{lemma}\label{lem:volume}
 There is an explicit primitive recursive procedure on the integer
@@ -2335,17 +2334,15 @@ for increasing $k$ induces isomorphisms.
 
 Let $\pi:Y\to\mathbb P^m$ be the projective multicover,
 $H'=\pi^{-1}H$ and $D_*=H\cup\bigcup_i\{\widehat P_i=0\}$.
-Then $H'$ is smooth and $V=Y\setminus H'$. Compute open
-de Rham cohomology by the complex
+Then $H'$ is smooth and $V=Y\setminus H'$. Use
 $\Omega_Y^\bullet(\log H')(kH')$ with meromorphic exterior
-derivative. Indeed the quotient at each pole increment
-$k\ge1$ is locally contractible. In coordinates with
-$H'=\{z=0\}$ the Lie derivative along $z\partial_z$
-acts on this quotient as $-k$, so contraction divided by
-$-k$ gives the homotopy. The union over $k$ allows arbitrary
-poles and computes the cohomology of $V$, since the open
-immersion is affine. One may pass to this union on a finite
-affine \v Cech cover.
+derivative and residue $-k$ on the twist \cite[II.3.14--15]{Del}.
+Indeed for $H'=\{z=0\}$ the Lie derivative along $z\partial_z$
+acts as $-k$ on the quotient by the preceding pole level ($k\ge1$).
+Thus contraction divided by $-k$ gives a local homotopy to zero.
+The union allows arbitrary poles and computes de Rham cohomology
+of $V$ since the open immersion is affine. Pass to the union
+on a finite affine \v Cech cover.
 
 The $\chi$-part of each term after finite pushforward by $\pi$
 is
@@ -2367,8 +2364,9 @@ generators spans the summand $\mathcal O(-\delta)$ in
 $\pi_*\mathcal O_Y$, giving the indicated twist.
 
 For $k\ge k_0$ the right side of \eqref{eq:volumelog} has no
-higher cohomology. Filter by the number of logarithmic factors.
-Iterated residues in normal crossings coordinates identify the
+higher cohomology. Filter each bundle separately by the number
+of logarithmic factors. In the fixed label order the iterated
+residues \cite[(3.1.5.2)]{DelHodge} identify the
 graded terms with sums of $\Omega_Z^q(k-\delta)$ on smooth
 intersections $Z$ of labeled divisors, including $\mathbb P^m$.
 The sum of their defining degrees is at most $2\delta+1$.
@@ -6409,6 +6407,10 @@ P.~Deligne.
 \href{https://publications.ias.edu/sites/default/files/Number9.pdf}{\emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers}}.
 Lecture Notes in Mathematics 163, Springer, 1970.
 \href{https://publications.ias.edu/book/export/html/355}{Errata}.
+\bibitem{DelHodge}
+P.~Deligne.
+\href{https://publications.ias.edu/sites/default/files/Number15.pdf}{\emph{Th\'eorie de Hodge II}}.
+Publ. Math. IH\'ES \textbf{40} (1971), 5--57.
 \bibitem{DLS}
 G.~Dong, C.~Liu and Y.~Sun.
 \href{https://arxiv.org/abs/2612.22725v1}{\emph{A polynomial bound for the zeros of Abelian integrals}}.

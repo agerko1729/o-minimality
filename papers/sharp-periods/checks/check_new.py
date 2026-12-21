@@ -190,6 +190,37 @@ def test_arithmetic():
     assert add(mul(add(A,[3]),H),scale(add(add(H,A),[2]),-1))==mul(add(A,[2]),add(H,[-1]))
     print("Recursion, affine budgets, Legendre example and rescaling arithmetic passed.")
 
+def test_crossing_poles():
+    """Test two transverse lines in P^2 with pole limits s, s+1, s+2."""
+    def monomials(degree):
+        return {(i, j) for i in range(degree + 1) for j in range(degree + 1 - i)}
+
+    previous = set()
+    for s in range(1, 26):
+        # A target (i,j) means x^i y^j dx ^ dy / (xy)^(s+2).
+        target = monomials(2*s + 1)
+        image = set()
+        # Euler sequence and Koszul relations of (X,Y,Z). On Z=1 all
+        # one-forms are spanned by x^a y^b times dx, dy, x dy - y dx.
+        # Every differential is zero or a scalar times one monomial.
+        for i, j in monomials(2*s):
+            a, b = i-s-1, j-s-1
+            for coefficient, slot in (
+                (-b, (i+1, j)),
+                (a, (i, j+1)),
+                (a+b+2, (i+1, j+1)),
+            ):
+                if coefficient:
+                    image.add(slot)
+        assert image == target - {(0, 0)}, s
+        # Inclusion multiplies the numerator by xy. Even the previously
+        # missing class is now a boundary.
+        assert {(i+1, j+1) for i, j in previous} <= image, s
+        previous = target
+    print("Crossing poles give one extra class at each cutoff 1 to 25. "
+          "All 24 maps in degree two vanish.")
+
+
 def test_slot_cells():
     # The change x = (1-cos(pi*u))/2 conjugates 4x(1-x) to
     # min(2u, 2-2u) on [0,1]. At 1/2 the two coordinates agree.
@@ -208,6 +239,7 @@ def test_slot_cells():
 
 if __name__=="__main__":
     test_cover()
+    test_crossing_poles()
     test_lattice()
     test_legendre()
     test_slot_cells()
