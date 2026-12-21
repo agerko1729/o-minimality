@@ -36,6 +36,9 @@ definable sets and detects which periodic orbits are limit cycles.
 Theorems 1.1 and 1.2 address questions of Dmitry Novikov and an
 [earlier programme of Kaiser, Rolin and Speissegger](https://arxiv.org/pdf/math/0612745#page=2).
 The Lean proof uses a second construction of the expansion.
+Appendix A.1 shows that for compatible choices of domains this
+expansion defines every endpoint named by the first construction.
+The converse is open here.
 A [supplementary proof](papers/speissegger/formal/AnalyticSaddle.lean)
 of Theorem 8.2 handles analytic topological saddles directly from an orbital
 chart, in that formal expansion. It needs no planar resolution.
@@ -93,7 +96,9 @@ The preservation result for other eligible normalized solutions applies
 individually. [Two distinct solutions](papers/kneser/checks/Simultaneous.lean)
 cannot both be definable in the same o-minimal expansion. Section
 8.5 gives a [counterexample](papers/kneser/REVIEW.md#can-the-two-edge-images-certify-univalence)
-to testing injectivity on the chord alone. This argument is outside Lean.
+to testing injectivity on the chord alone. [Section 8.6](papers/kneser/REVIEW.md#a-repair-for-this-particular-region)
+proves uniqueness from a uniform bound on interior preimages and the
+two endpoint limits. Both arguments are outside Lean.
 
 ## Sharp o-minimality for log-Noetherian and Pfaffian structures
 
@@ -115,6 +120,9 @@ for LN graphs with unrestricted exponentiation. The
 [scalar example](papers/sharp-ln/README.md#scalar-equations-in-lean)
 shows why a charge on just a small restriction of each derivative rule
 cannot give a uniform bound for an entire family.
+For expressions built solely from polynomial equations, [§9.4](papers/sharp-ln/REVIEW.md#can-the-component-polynomial-have-small-degree)
+gives the optimal degree $2^{F-1}$ of the component bound on the line.
+The lower bound applies to every sharp filtration.
 
 ## Sharp o-minimality for algebraic periods
 
@@ -136,6 +144,10 @@ semialgebraic functions. Finding a suitable diagram or stratification
 from raw singular equations has no stated cost. The [elliptic example](papers/sharp-periods/checks/ScopeCheck.lean)
 has format at most 11 and degree at most $4d+8$ when the
 substitution and weight polynomials have degree at most $d\ge1$.
+The [written Pfaffian estimate](papers/sharp-periods/REVIEW.md#what-is-the-price-of-the-smaller-degree)
+bypasses the large exponent of the general filtration. For a test of
+degree $r$, the zero set on the fixed oval has at most
+$2d+1+8d(d+1)r(2d+r+5)^3$ components.
 
 The [geometric comparison](docs/SharpPeriods.md#geometric-periods)
 constructs the regular algebraic Gauss–Manin bundle on each smooth

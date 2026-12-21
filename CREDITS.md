@@ -79,6 +79,9 @@ The finite proof in §6.5 uses
 Its [algebraic height count](papers/kneser/checks/Simultaneous/Height.lean)
 adapts the saturation argument of the Abel project. The counterexample
 in §8.5 uses [Carleman approximation with interpolation by Manne, Wold and Øvrelid](https://doi.org/10.1007/s00208-010-0605-4).
+The uniqueness argument in §8.6 uses [Shimizu's spherical-area method](https://doi.org/10.3792/pia/1195581551)
+and compares the growth test for periodic functions in [Mejdi, Theorem 3.5](https://zenodo.org/records/21994940).
+Section 1 also points to [Unal's preprint on finite Julia systems](https://zenodo.org/records/25332789).
 Sections 1 and 10 of the [paper](papers/kneser/paper.pdf) describe the
 mathematical and formal contributions and the use of OpenAI Codex.
 
@@ -88,6 +91,9 @@ The [paper](papers/sharp-ln/README.md) addresses [Binyamini's Conjecture 4](http
 It discusses the earlier [Conjecture 29 of Binyamini and Novikov](https://doi.org/10.4171/ICM2022/117).
 It uses Binyamini's log-Noetherian presentation formats and the
 [sharp filtrations and decomposition results of Binyamini, Novikov and Zak](https://arxiv.org/abs/2209.10972).
+Section 9.4 uses [McCallum, Parusiński and Păunescu's proof of Lazard's method](https://arxiv.org/pdf/1607.00264#page=11)
+and the [iteration method of Davenport and Heintz](https://doi.org/10.1016/S0747-7171%2888%2980004-X)
+to bound the number of components sharply in the polynomial case.
 The [review](papers/sharp-ln/REVIEW.md) compares the original costs and
 the estimates shared with the period paper. The [LN](docs/SharpLN.md#sources)
 and [Pfaffian](docs/SharpPfaffian.md) proof guides give the formal sources.
@@ -106,6 +112,11 @@ Earlier qualitative results include the definability of
 The [review](papers/sharp-periods/REVIEW.md#earlier-work) also compares
 quantitative bounds for planar Abelian integrals, parameter integration,
 local monodromy and the role of Saito's mixed Hodge modules.
+The explicit estimate for the Legendre oval uses the Riccati substitution
+discussed by [Bianconi](https://arxiv.org/pdf/1611.06090#page=10) and
+[Khovanskii's Pfaffian bound](https://www.math.purdue.edu/~gabriea/GV02.pdf#page=6).
+The real example on the cost of rational coefficients is a variant of
+[the Euler example of Binyamini, Novikov and Yakovenko](https://arxiv.org/pdf/1108.1847#page=6).
 The [Lean proof guide](docs/SharpPeriods.md) identifies the shared
 analytic estimates and the formal scope of the geometric comparison.
 
