@@ -1,14 +1,53 @@
 # Algebraic periods in Lean
 
 [`SharpPeriods.theorem11 : SharpPeriods.Theorem11`](../papers/sharp-periods/formal/PeriodTheorem11.lean)
-is the closed Lean theorem for the [main result](../papers/sharp-periods/paper.tex#L100).
+is the closed Lean theorem for the [Theorem 1.1](../papers/sharp-periods/paper.tex).
 The real field with geometric scalar period graphs admits an
 effectively sharp filtration and effective sharp cell decomposition.
 In that filtration the [graph and zero bounds](#realized-periods)
 hold for the three period presentations and for absolutely convergent
 parameter integrals of real-valued semialgebraic functions. The
 theorem takes no realization, resolution, nilpotence or mixed
-Hodge hypothesis as input.
+Hodge hypothesis as input. The conditions on an individual
+generator and on a presentation with a specified cost are
+different. In particular, there is no uniform bound here for
+constructing a diagram from equations for a singular pair.
+
+## Reading the theorem
+
+The [adversarial review](../papers/sharp-periods/REVIEW.md)
+compares the proofs and gives counterexamples to stronger readings.
+Four links explain the quantifiers in the closed theorem.
+
+1. [`GeometricScalar.language`](../papers/sharp-periods/formal/PeriodGeometricScalar/Graphs.lean)
+   labels every scalar generator of arity $n$ by $(n,1)$.
+   These labels select the **language**. They give no uniform
+   sharp format or degree. Even a point fiber can have the
+   section $t(t-1)\cdots(t-r)$ for arbitrarily large $r$.
+2. [`Common.Restricted` and `Common.Sharp`](../papers/sharp-periods/formal/PeriodCommon/Restricted.lean)
+   require both definability in that language and a rescaled
+   analytic cost to retain a charge. The final filtration
+   exhausts exactly the sets definable with real parameters.
+3. [`FullConclusion`](../papers/sharp-periods/formal/PeriodLocalPeriods/Results.lean#L235)
+   chooses one filtration `B` and one component exponent `G`
+   **before** the presentation, the class or the test polynomial.
+   [`Realized.Results`](../papers/sharp-periods/formal/PeriodRealized/Estimates.lean)
+   then gives estimates with both `periodFormat` and
+   `Counts.upper 630`. The compatibility statement concerns
+   the same definable sets and the same costs. It makes no
+   uniqueness claim for `B`.
+4. [`Review.geometric_legendre`](../papers/sharp-periods/checks/ScopeCheck.lean)
+   retains the whole of `Theorem11`. Its second conjunct gives
+   the cost $(11,4d+8)$ of Proposition 2.3 for **every** `B,G`
+   satisfying `Common.Sharp Rper B G`. The semialgebraic integral
+   criterion provides membership of the Legendre graph in the
+   geometric expansion. `Review.legendre_positive` checks that
+   for $p=X$, $q=1$ this graph has a positive value over every
+   $0<v<1$. `Review.legendre_zero_bound` gives the component
+   bound $(4d+r+10)^e$ for a degree-$r$ polynomial test on
+   this period. A single $e$ works for all $d\ge1$, both
+   polynomials $p,q$ of degree at most $d$, and all tests and $r$.
+   The [commands below](#verification) also check these examples.
 
 The [comparison on a geometric stratum](#geometric-periods) and
 the closed scalar theorem were already proved in
@@ -154,7 +193,7 @@ every such pair is not asserted.
 
 ### Mixed Hodge data
 
-The [manuscript](../papers/sharp-periods/paper.tex#L1226) defines
+[Section 3.4 of the manuscript](../papers/sharp-periods/paper.tex) defines
 the de Rham bundle by the underlying left differential module of
 a smooth mixed Hodge module. Lean constructs the regular realization
 directly. [Full faithfulness](../papers/sharp-periods/formal/PeriodPerverseMorphisms/README.md)
@@ -394,7 +433,7 @@ may vary with the point.
 
 #### What remains open
 
-The [manuscript](../papers/sharp-periods/paper.tex#L1229-L1249)
+[Section 3.4 of the manuscript](../papers/sharp-periods/paper.tex)
 uses Saito’s direct-image theorem to obtain a smooth mixed Hodge
 module on each stratum. A full comparison would produce the
 filtered mixed direct image of **every** algebraic pair, identify
@@ -529,13 +568,19 @@ These estimates apply to [real-valued semialgebraic integrands](../papers/sharp-
 on their absolute convergence loci as well as to the three period
 presentations. Take $A=K(N)$. In all four cases it also suffices to
 take $A=L_0^{\circ 630}(2^{20}+N)$, where $L_0(t)=2^{(t+1)^4}$.
-The manuscript's [elementary estimate](../papers/sharp-periods/paper.tex#L119)
-uses 917,504 iterations of $L_0$. The
+The manuscript's [elementary estimate in Lemma 4.5](../papers/sharp-periods/paper.tex)
+uses 917,504 iterations of $L_0$. The proof in Lean uses
+[moment equations](#flat-equations-for-weighted-volumes)
+and the [log-Noetherian theorem](SharpLN.md). It gives a
+separate upper bound for the formal input descriptions. It
+does not establish (4.3) for the manifold used in the
+paper or the bound on the size of the records in Lemma 4.5.
+The
 [calculator](../papers/sharp-periods/README.md#calculate-a-bound)
 prints the 630-iteration formula with `--lean-bound`.
 The optimal bound is unknown.
 For a polynomial of degree at most $d$ the number of components of
-its zero set along a branch is at most $(D+d+2)^{G(A)}$,
+its zero set along a branch on the real line is at most $(D+d+2)^{G(A)}$,
 with the same primitive recursive $G$ across all the presentations.
 The estimates do not depend on the initial cycle class. Quantified
 cuts have a separate bound using the number of auxiliary variables.
@@ -1135,7 +1180,13 @@ from the repository root.
 ~~~sh
 python scripts/check_extensions.py periods --replay
 python scripts/check_extensions.py sharp-periods --replay
+lake -f .lake/sharp-periods.toml env lean -DautoImplicit=false -DwarningAsError=true papers/sharp-periods/checks/ScopeCheck.lean
 ~~~
+
+The last command checks the separate Legendre example and prints
+its axioms. The example is outside the exported manifest. The
+dated export checks below refer to the supplement as it stood
+on the date shown.
 
 With compatible `lean4lean` and `nanoda_bin` installed, use
 `--three-kernels` in place of `--replay` to run all three checks.

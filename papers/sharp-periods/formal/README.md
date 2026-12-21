@@ -1,7 +1,7 @@
 # Lean proofs for the period paper
 
 Start with [`SharpPeriods.theorem11`](PeriodTheorem11.lean), the
-closed statement for [Theorem 1.1](../paper.tex#L100).
+closed statement for [Theorem 1.1](../paper.tex).
 It proves effective sharp o-minimality and cell decomposition for
 the geometric scalar period language. The underlying regular
 algebraic differential module is constructed on each smooth Betti
@@ -20,10 +20,14 @@ closed statement. In arbitrary dimension the rank equality in degree
 one and the existence of canonical mixed direct images in general
 remain open.
 
-The supplement also proves [Proposition 2.1](../paper.tex#L451)
-on the polydisc expansion and [Proposition 2.3](../paper.tex#L553)
+The supplement also proves [Proposition 2.1](../paper.tex)
+on the polydisc expansion and [Proposition 2.3](../paper.tex)
 on Legendre ovals. The bounds cover Legendre families with arbitrarily
 many real parameters and semialgebraic branch restrictions.
+The proof of the main costs uses different equations for the
+volume integrals from those of §4.4. The
+[review](../REVIEW.md) identifies the parts of the manuscript
+that still require independent mathematical scrutiny.
 
 ## What to check first
 
@@ -43,6 +47,10 @@ contains the quantitative estimates. The
 [full statement](PeriodLocalPeriods/Results.lean#L235) uses the same
 filtration `B` and exponent `G` for both the manuscript's
 `periodFormat` and the smaller 630-iteration bound.
+The separate [Legendre example](../checks/ScopeCheck.lean)
+combines both with the small cost of Proposition 2.3. See
+[verification](../../../docs/SharpPeriods.md#verification)
+for the command to check it.
 
 ```lean
 import PeriodTheorem11
@@ -127,11 +135,11 @@ and `SharpPeriods.Boxes.cells_verified` proves `Boxes.CellClaims`.
 | Result | Lean statement | Scope |
 | --- | --- | --- |
 | Proposition 2.1 | [`Boxes.proposition_2_1`](PeriodFiltration.lean) | The expression filtration $\Psi$ exhausts the sets definable in the polydisc language over real parameters. It has effective polynomial bounds on components in all dimensions and on unary interval partitions. |
-| [Lemma 2.2, reduct and cell decomposition](../paper.tex#L493) | [`Boxes.sharp_reducts`](PeriodFiltration.lean), [`Reduct.Sharp.cells_in`](PeriodBoundaries.lean) | For any generator class within the rescaled $\Psi$ budget, a filtration of exactly that expansion has sharp cells and retains the original costs. |
-| Proposition 2.3 | [`Legendre.graph_cost` and `Legendre.proposition_2_3`](../../../SharpPeriods/LegendreCost.lean) | The graph has expression cost at most $(11,4d+8)$, hence also $(259,4d+30)$. [`Boxes.legendre_cost`](PeriodPsi.lean) transfers the whole proof to $\Psi$. |
+| [Lemma 2.2, reduct and cell decomposition](../paper.tex) | [`Boxes.sharp_reducts`](PeriodFiltration.lean), [`Reduct.Sharp.cells_in`](PeriodBoundaries.lean) | For any generator class within the rescaled $\Psi$ budget, a filtration of exactly that expansion has sharp cells and retains the original costs. |
+| Proposition 2.3 | [`Legendre.graph_cost`](../../../SharpPeriods/LegendreCost.lean), [`Boxes.legendre_cost`](PeriodPsi.lean), [`Review.geometric_legendre`](../checks/ScopeCheck.lean) | The graph has cost at most $(11,4d+8)$ in $\Psi$ and in the geometric filtration of Theorem 1.1. The name `Legendre.proposition_2_3` retains the earlier, weaker conclusion $(259,4d+30)$. |
 | Legendre substitutions | [`Boxes.ovalFamily_cost`](PeriodFamilies.lean) and [`Boxes.families_effective`](PeriodFiltration.lean) | For $b$ real parameters and positive sign budget $D$, one sharp filtration charges every such graph $(b+16,D)$. |
-| [§4.6, index-zero obstruction](../paper.tex#L2890) | [`index_zero_obstruction`](../../../SharpPeriods/Partition.lean), [`partition_exists`](PeriodPartitions.lean) | Double-exponential lower bound and existence of finite common cylindrical partitions for the quadratic example. |
-| [§4.7, assembly and rescaling](../paper.tex#L2957) | [`Boxes.assembly`](PeriodAssembly.lean), [`Boxes.degree_budget`](PeriodDegree.lean), [`Boxes.sharp_of_presentations`](PeriodFiltration.lean) | Assembly requires a costed value relation over each realized region. The resulting generator bound suffices for sharp decomposition in the reduct. |
+| [§4.6, index-zero obstruction](../paper.tex) | [`index_zero_obstruction`](../../../SharpPeriods/Partition.lean), [`partition_exists`](PeriodPartitions.lean) | Double-exponential lower bound and existence of finite common cylindrical partitions for the quadratic example. |
+| [§4.7, assembly and rescaling](../paper.tex) | [`Boxes.assembly`](PeriodAssembly.lean), [`Boxes.degree_budget`](PeriodDegree.lean), [`Boxes.sharp_of_presentations`](PeriodFiltration.lean) | Assembly requires a costed value relation over each realized region. The resulting generator bound suffices for sharp decomposition in the reduct. |
 
 Names in the table are relative to `SharpPeriods`. There are three
 first-order languages, all with ordered ring operations. They name,
@@ -141,6 +149,10 @@ polynomial Legendre graphs, and the semialgebraic Legendre families.
 language by the generated filtration. `Boxes.Effective` includes a
 monotone primitive recursive exponent $e$ and a primitive recursive list
 of coefficients for the bound $(D+2)^{e(F)}$.
+For Lemma 2.2 the listed Lean statements deal with the concrete
+analytic structure and its reducts. The manuscript invokes
+Binyamini, Novikov and Zak for the general enlargement of an
+arbitrary effectively sharp filtration.
 
 `Boxes.Claims` additionally gives **one ambient LN-exponential filtration**
 retaining all three types of costs. Its
@@ -190,15 +202,15 @@ $v(1-v)K''+(1-2v)K'-K/4=0$ for every real $v<1$.
 The Lean proof uses reduction of order. The angular kernel has positive
 real part on the complex unit disc, giving a
 [zero-free holomorphic solution](../../../SharpPeriods/LegendreComplex.lean).
-With $a(x)=K(0)^2/((1-x)K(x)^2)$, let $p$ be a holomorphic primitive of
+With $a(x)=K(0)^2/((1-x)K(x)^2)$, let $H$ be a holomorphic primitive of
 $(a(x)-1)/x$ after removing the singularity at zero. The
 [weighted Wronskian](../../../SharpPeriods/LegendreReflection.lean) is
 constant. Consequently $K(1-x)/K(x)$ is a real affine function of
-$p(x)+\log x$ on $(0,1)$.
+$H(x)+\log x$ on $(0,1)$.
 
 Put $x=2z/3$ and $B=xK'(x)$. The
 [five holomorphic entries](../../../SharpPeriods/LegendreChain.lean)
-are $(1-x)^{-1}$ and a common nonzero multiple of $K,B,Kp,Bp+Ka$.
+are $(1-x)^{-1}$ and a common nonzero multiple of $K,B,KH,BH+Ka$.
 On $|z|<5/4$ they are bounded by six. Their polynomial Euler rules
 meet level eight, including the sum of coefficient norms. The two
 charts $v=x$ and $1-v=x$ use the same tuple. In each chart the
@@ -211,7 +223,7 @@ degrees at most $d\ge1$.
 ## From tuples to all expressions
 
 [`Boxes.Tuple`](PeriodBoxes.lean) uses the real box and bounded holomorphic
-extension of [§2.1](../paper.tex#L424). The variables of each rule are
+extension of [§2.1](../paper.tex). The variables of each rule are
 the arguments followed by the tuple entries. For each differentiation
 variable the coefficient norm sums over all outputs.
 [`Tuple.presentation`](PeriodChains.lean) adds coordinate functions as
@@ -230,11 +242,11 @@ nested intersections and unions.
 parameters and the two real slots $v,q$. It returns the value of
 `Legendre.oval` only for $0<v<1$. A sign budget $D$ bounds both the
 number and the maximum degree of the test polynomials. The
-[budget in §1.1](../paper.tex#L237) suffices. The statement also
+[budget in §1.1](../paper.tex) suffices. The statement also
 allows multivalued relations. The cost of the relation in the three
 variables $(I,v,q)$ is at most $(15,16)$. This supplies the required
 [`Cellwise`](PeriodAssembly.lean) input, with $A=b+16$, for the
-[expression bound of §4.7](../paper.tex#L2984).
+[expression bound of §4.7](../paper.tex).
 
 ## Partition lower bound
 

@@ -51,8 +51,9 @@ def quantified(N,D,a,b,r,*,elementary=False,lean_bound=False):
     return F,"("+F+"+3)*("+F+"+"+str(D+2)+")**("+H+")","max("+F+","+str(a+b+r)+")",D
 
 def example(d):
+    """Legendre.graph_cost, using the five-entry chain of Proposition 2.3."""
     if d<1:raise ValueError("choose d >= 1")
-    return 259,4*d+30
+    return 11,4*d+8
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

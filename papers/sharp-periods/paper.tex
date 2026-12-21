@@ -3,7 +3,7 @@
 \ifdefined\pdftexversion
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
-  \usepackage{microtype}
+  \IfFileExists{microtype.sty}{\usepackage{microtype}}{}
 \fi
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xcolor}
@@ -60,49 +60,49 @@
 \maketitle
 \vspace{-3.8em}
 \begin{abstract}
-We propose a proof of effective sharp o-minimality for the real
-field expanded by single-valued algebraic period branches.
-Graph format has an elementary bound in the fiber
-equations and a supplied de Rham representative. At fixed format
-we bound graph degree polynomially in the cost of the coefficient
-map and branch domain. The analytic estimate counts isolated
-zeros with multiplicities on a polydisc. For bounded
-holomorphic chains with ordinary and Euler derivatives, it is
-polynomial in the test degree at fixed extension margin and
-fixed bounds on the chain and the equations.
-It yields component bounds for quantified sets and effective
-sharp cell decomposition. To obtain costs from algebraic data
-we express volumes as limits of projective periods and compute
-the relevant Gauss--Manin equations by bounded linear algebra.
+The real field expanded by single-valued scalar algebraic periods on
+semialgebraic domains admits an effective sharp filtration and sharp
+cylindrical cell decomposition. Given charts and de Rham forms on
+smooth fibers, we bound graph format by an elementary function of
+the presentation size. At fixed format the number of components
+of a polynomial zero locus along a branch on the line is polynomially
+bounded in the test degree and the cost of the coefficient map and
+cuts. The bound is uniform in the initial cycle. For singular pairs
+the quantitative input includes a diagram realizing the pairing.
+We reduce periods to integrals over simplices and volumes to limits of
+smooth projective periods. A polynomial zero estimate for bounded
+holomorphic chains with ordinary and Euler derivatives controls the
+resulting differential systems.
 \end{abstract}
 
 \section{Main result}\label{sec:main}
 
-Consider a single-valued branch on a semialgebraic domain $U$
-in an algebraic base,
+Over a smooth stratum $S$ take a separated finite-type complex
+algebraic family $X\to S$ with $Z$ closed in $X$ and stable
+integral transport (\S\ref{sec:realization}). Consider
 \[
                     I(t)=\int_{\gamma_t}\omega_t,\qquad t\in U,
 \]
-where the de Rham section is algebraic. We allow a flat
-cycle class or path-independent continuation of the scalar
-germ from an initial class by flat transport. Write $\Rper$
-for the ordered real field expanded by all such graphs on
-Gauss--Manin strata, allowing real parameters. Use two real
-coordinates for a complex value.
+with $\omega$ an algebraic de Rham section of the Gauss--Manin bundle.
+On each connected component of the semialgebraic $U\subset S$
+transport a class $\gamma_{t_0}\in H_k(X_{t_0},Z_{t_0};\mathbb C)$
+from a base point $t_0$.
+The \emph{value} at each endpoint must be path independent.
+The class may have monodromy. Write $\Rper$ for the real field
+with all such graphs in real and imaginary coordinates. Allow real parameters.
 
-Dmitry Novikov posed the sharpness question for periods
-\cite{Nov}. To state a bound, separate the fiber and form
-description of size $N$ from the map supplying its $a$ real
-coefficients as functions of $b$ real parameters. The graph of
-this map, including all branch restrictions, has quantifier-free sign budget $D$
-(\S\ref{sec:size}).
+Dmitry Novikov proposed sharpness for Abelian integrals and
+periods \cite[p.~44]{Nov}. For these scalar branches let $N$
+bound the fiber and form description. A map of $b$ real
+parameters supplies the $a$ real coefficients. Its graph and
+the cuts have quantifier-free sign budget $D$ (\S\ref{sec:size}).
 
 \begin{theorem}\label{thm:main}
-There is an effectively sharp filtration $\Omega$ on $\Rper$
-with effective sharp cell decomposition. For a smooth fiber
-with a global form, a smooth pair with relative forms, or a
-supplied diagram with a cocycle as in Appendix~\ref{sec:diagrams},
-the graph of the specified period branch admits the bounds
+There exists an effectively sharp filtration $\Omega$ on $\Rper$
+with effective sharp cell decomposition. For every presentation
+in \S\ref{sec:size} by a smooth fiber with a global closed form,
+a smooth pair with relative forms, or a supplied diagram with
+a cocycle as in Appendix~\ref{sec:diagrams}, the graph has costs
 \begin{equation}\label{eq:budget}
  \begin{aligned}
        F_\Psi,\ F_\Omega&\le K(N),\\
@@ -113,8 +113,8 @@ the graph of the specified period branch admits the bounds
 Here $\Psi$ is the analytic filtration of \S\ref{sec:plan} and
 $K$ is given by \eqref{eq:rawK}. The size $N$ includes any cover,
 diagram and cocycle used. The bounds are uniform in the
-transported class. They apply also to absolutely convergent
-semialgebraic parameter integrals.
+transported class. They hold also for the absolute convergence
+locus of a real semialgebraic parameter integral and its graph there.
 \end{theorem}
 
 \newpage
@@ -129,8 +129,8 @@ Lemma~\ref{lem:major} gives the elementary bound
 $L_0^{\circ 917504}(2^{20}+N)$.
 Either this bound or the individual budget $A_T$ in
 \eqref{eq:K} can replace $K(N)$ throughout \eqref{eq:budget}.
-Index one is least for our sum over a common cylindrical
-partition of slot space. Optimal graph costs are unknown.
+The lower bound in \S\ref{sec:ledger} concerns only the cost of
+a prescribed cylindrical partition. Optimal graph costs are unknown.
 For a much smaller bound for an elliptic period see
 Proposition~\ref{prop:elliptic}.
 
@@ -238,7 +238,7 @@ For a quantifier-free sign description use
                    D=1+\sum_{P\ {\rm used}}(1+\deg P).
 \end{equation}
 Count distinct polynomials, treating zero as a constant. Include
-tests for every subdivision of $U$ across which the germ
+tests for every subdivision of $U$ across which the value
 or the class can be chosen anew. With a single
 template, pieces given by Boolean combinations of these tests
 need no additional charge in $N$. On each piece the
@@ -288,16 +288,27 @@ indices and powers. Summing $a$ terms and restoring the
 remaining syntax gives the bound. Using the actual tree size
 generally gives a smaller $N$.
 
-\paragraph{Scope.}
-A flat branch on a connected domain is determined by continuation
-of a germ. The full relation of all continuations of
+\paragraph{Why the cuts count.}
+For the constant family of a single point, integrate the $0$-form
+$1$ against the point or the zero cycle. Switching between these
+two classes on successive subintervals can give arbitrarily many
+components of the zero set. The fiber data stay fixed. Charging
+the subdivision in $D$ is therefore essential. Allowing every
+continuation at once is more drastic. The full relation of
+all continuations of
 $\int_1^t dz/z$ has fiber $\log 2+2\pi i\mathbb Z$ at $t=2$
-and fails ordinary o-minimality. For an abstract de Rham class
+and fails ordinary o-minimality.
+
+\paragraph{Why the representative counts.}
+For an abstract de Rham class
 the uniform estimate uses the size of an algebraic representative.
 For instance $H^2_{\rm dR}(\mathbb P^1)$ is one-dimensional
 but $\mathbb P^1$ has no nonzero regular $2$-form. One can use
 an affine \v{C}ech representative, counting it and the cover.
-The estimate gives no bound from Betti or Hodge numbers alone. No zero test for period constants is asserted.
+Even on the constant point family, the regular section
+$\prod_{j=1}^r(t-j)$ gives $r$ zeros. Neither the Betti nor the
+Hodge numbers see the degree of the section. Nor do our estimates
+decide whether a period constant vanishes.
 
 \paragraph{Organization.}
 Section~\ref{sec:plan} describes the analytic filtration.
@@ -342,8 +353,10 @@ bounds for planar Abelian integrals \cite{BNY}. For a fixed
 Q-system they distinguish rational expressions in a fundamental
 matrix from linear combinations of its entries with rational
 function coefficients \cite[Theorems~3.7 and~4.1]{BNYQ}.
-Binyamini and Dor give an explicit upper bound linear in the
-form degree at bounded Hamiltonian degree \cite[Theorem~5]{BD}.
+The Petrov--Khovanskii bound is linear in the form degree
+at fixed Hamiltonian. Binyamini and Dor make this estimate
+explicit and uniform at bounded Hamiltonian degree
+\cite[Theorems~3--5]{BD}.
 A recent preprint of Dong, Liu and Sun
 \cite[Theorem~1.1]{DLS} claims a polynomial bound in both
 degrees for polynomial one-forms on regular real ovals.
@@ -353,6 +366,18 @@ here concerns the tests, the coefficient map and the branch
 domain. It extends to systems and to quantified formulas at
 fixed format. Linear graph degree after rescaling does not
 imply a linear zero count.
+
+\paragraph{Which periods?}
+Taking a period matrix to the flag it represents and then passing
+to an arithmetic quotient involves two distinct operations. For
+definability of the resulting period maps see Bakker, Klingler
+and Tsimerman \cite[Theorem~1.3]{BKT} in the pure polarized case
+and Bakker, Brunebarbe, Klingler and Tsimerman
+\cite[Theorem~4.4]{BBKT} in the admissible mixed case.
+Our costs apply to specified scalar branches before passage to
+the quotient. In particular \eqref{eq:budget} gives no estimate
+for the number of translates of a fundamental set needed to
+describe the image. See \cite[Remark~53]{BinLN}.
 
 \paragraph{Restricted Noetherian functions.}
 Proposition~\ref{prop:box} would also give the sharpness
@@ -364,9 +389,13 @@ Normalize by affine maps. With $s=0$ in \eqref{eq:chain}, each
 restriction has some finite level. Finitely many boxes cover
 the original one. Restrict their graphs to it, take the union
 and use Lemma~\ref{lem:reduct}. This gives no bound on the
-extension margins in terms of the equations alone. For a
-different one-dimensional sharp estimate under arithmetic and
-trajectory hypotheses, see \cite[Corollary~2]{BSal}.
+extension margins in terms of the equations alone. For foliations
+over number fields, Binyamini's polynomial intersection bound
+\cite[Theorem~1]{Bfol} includes height and distance to an
+exceptional locus. Binyamini and Salant \cite{BSal} give
+trajectory bounds involving heights and a global $D$-property.
+Here we allow arbitrary test coefficients and charge the
+size and domain of the differential system.
 
 \paragraph{Other sharpness questions.}
 For Q-functions \cite[\S4.5, Conjecture~33]{BNsurvey},
@@ -374,11 +403,10 @@ Propositions~\ref{prop:box} and~\ref{prop:flat} treat the case
 of branches of global algebraic connections satisfying
 \S\ref{sec:periods}, including their restrictions to cut
 polydiscs. The bound \eqref{eq:budget} uses period data.
-It gives no uniform cost for arbitrary local Q-systems,
-or for period maps into arithmetic quotients
-\cite[Remark~53]{BinLN}. Our analytic class uses products of
-discs with fixed radii. The full log-Noetherian Pfaffian
-conjecture \cite[Conjecture~4]{BinLN} has broader scope.
+It gives no uniform cost for arbitrary local Q-systems.
+Our analytic class uses products of discs with fixed radii.
+The full log-Noetherian Pfaffian conjecture
+\cite[Conjecture~4]{BinLN} has broader scope.
 
 \paragraph{Companion manuscript.}
 The companion research draft \cite{Comp} treats log-Noetherian
@@ -393,6 +421,31 @@ chains using related compact-limit arguments \cite[\S\S6--9]{Comp}.
 We prove the estimates needed here independently of the
 companion's theorems. Our additional task is to derive graph
 costs directly from the period data in \S\ref{sec:size}.
+
+\paragraph{The Lean theorem and the proof in this paper.}
+The
+\href{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/sharp-periods/formal/PeriodTheorem11.lean}{Lean supplement}
+proves the scalar conclusion as \texttt{SharpPeriods.theorem11}.
+It constructs a regular algebraic realization of the relative
+Betti system on the given smooth stratum. It does not construct
+Saito's general mixed Hodge module direct image, which we invoke
+in \S\ref{sec:realization}. Lean also proves that scalar periods
+and absolutely convergent real semialgebraic integrals generate
+the same definable sets. For an arbitrary period it proves the
+existence of a finite diagram without bounding its size.
+On the explicit presentations, Lean
+also gives the graph bounds with $L_0^{\circ630}(2^{20}+N)$ in
+place of $K(N)$, in one filtration for all sizes. It uses moment
+equations for weighted volumes, arithmetic regularity and the
+log-Noetherian formalization. In particular, this separate proof
+does not verify our character quotient \eqref{eq:volumequot}
+or the size of the records in Lemma~\ref{lem:major}.
+See the \href{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/docs/SharpPeriods.md}{archived proof guide}
+for the formal hypotheses and the original verification record.
+The separate file \texttt{checks/ScopeCheck.lean} gives the
+elliptic graph and zero bounds of Proposition~\ref{prop:elliptic}
+in the same geometric filtration. Neither proof bounds the cost
+of finding a smooth diagram of a singular pair from equations.
 
 \section{Filtrations and differential systems}\label{sec:plan}
 
@@ -539,12 +592,16 @@ The same reduction transfers the component bound.
 Let $p,q$ be real polynomials of degree at most $d\ge1$ in one
 variable. On $0<p(t)<1$ take the oval above $0\le x\le p(t)$
 of $y^2=x(x-1)(x-p(t))$ and the form $q(t)\,dx/y$. Use the
-orientation with increasing $x$ on the upper sheet. The
+orientation with increasing $x$ on the upper sheet.
+At each branch point $dx/y=2\,dy/\partial_x[x(x-1)(x-p(t))]$
+extends regularly along the fiber. The
 substitution $x=p(t)u^2$ gives the real period
 \[
  I(t)=4q(t)\,\mathrm K(p(t)),\qquad
  \mathrm K(v)=\int_0^1\frac{du}{\sqrt{(1-u^2)(1-vu^2)}} .
 \]
+Here $v$ is the square of the elliptic modulus. For the classical
+expansions at the two endpoints see \cite[\S\S19.5, 19.12]{DLMF}.
 Use $c_1=p(t),c_2=q(t),c_1>0,1-c_1>0$. Then $D\le 2d+7$
 by \eqref{eq:D}.
 There is also a small explicit bound in the same final filtration,
@@ -552,53 +609,66 @@ using a direct estimate of the analytic presentation.
 
 \begin{proposition}\label{prop:elliptic}
 The real graph $\{(t,I(t)):0<p(t)<1\}$ has cost at most
-$(259,4d+30)$ in $\Psi$ and in the filtration of
-Theorem~\ref{thm:main}.
+$(11,4d+8)$ in $\Psi$ and in the filtration of
+Theorem~\ref{thm:main}. Thus for any real polynomial $P$ of
+degree at most $r$, the locus $P(t,I(t))=0$ in this domain
+has at most $(4d+r+10)^{e(11)}$ components, with a fixed
+exponent independent of both degrees.
 \end{proposition}
 \begin{proof}
-The Taylor coefficients $a_j$ of $\mathrm K$ at zero satisfy
+We use the reduction of order in the Lean supplement. Write
+$f(x)=\mathrm K(x)$. For $|x|<1$ use the principal square
+root in the defining integral. The real part of
+$(1-xu^2)^{-1/2}$ is positive, so $f$ has no zeros there.
+It is holomorphic by locally uniform integrable domination.
+The Taylor coefficients satisfy
 $(j+1)^2a_{j+1}=(j+1/2)^2a_j$ by binomial expansion and the
-beta integral. Thus $v(1-v)f''+(1-2v)f'-f/4=0$ for
-$f=\mathrm K(v)$, also in the variable $1-v$. Put $x=v$ or
-$x=1-v$, and $x=2z/3$. The column $(f,xf_x)$ satisfies
-$z\partial_z Y=A Y$ with
+beta integral. Thus $[x(1-x)f']'=f/4$. Reflection
+$x\mapsto1-x$ preserves the equation.
+
+Set
 \[
-              A=\begin{pmatrix}0&1\\ xw/4&xw\end{pmatrix},
-                      \qquad w=(1-x)^{-1}.
+  w(x)=\frac1{1-x},\qquad
+  a(x)=\frac{f(0)^2}{(1-x)f(x)^2},\qquad
+  H'(x)=\frac{a(x)-1}{x},\qquad H(1/2)=0.
 \]
-On $|z|<5/4$, $|w|\le6$ and the maximum absolute row sum
-of $A$ is less than $7$. The return matrix on a shrinking
-circle tends to $\exp(2\pi i A(0))$ by continuous dependence
-in the angular equation. These matrices are conjugate for
-all radii. Since $A(0)$ is nilpotent the monodromy is
-unipotent. As in \S\ref{sec:charts} take a fundamental
-matrix $Y$ with monodromy $\exp(2\pi i L)$ where $L$ is
-strictly upper triangular with entries of modulus at most one.
-After multiplying by a nonzero scalar,
-$G=z^{12}Y\exp(-L\log z)$ extends holomorphically with entries
-of absolute value at most one on $|z|<5/4$. The radial growth
-exponent for $Y$ is at most $7$, and the extra factor grows at
-most logarithmically at zero. Away from zero there is room
-to extend since the next pole is at $z=3/2$.
+Since $a(0)=1$, $H$ is holomorphic on $|x|<1$ and real on
+$(0,1)$. For $g(x)=f(1-x)$ on that interval, the equation
+gives $[x(1-x)(fg'-gf')]'=0$. Thus $(g/f)'$ is a constant
+multiple of $a(x)/x=H'(x)+1/x$. For some real $b,c$,
+\[
+               f(1-x)=f(x)\big(b+c(H(x)+\log x)\big).
+\]
+This puts the entire logarithmic singularity in one explicit term.
 
-The list consists of $w$ and the eight real and imaginary parts
-of $G$. Its rules are $z\partial_z w=xw^2$ and the two real
-parts of $z\partial_z G=AG+12G-GL$. Each of the eight
-scalar rules has coefficient norm less than $20$, and the
-degree is at most three. Level $256$ suffices. Since $L^2=0$,
-on either real chart there are real linear forms $L_1,L_2$
-in this list such that $4 z^{12} f=L_1+\log z\,L_2$.
+Let $B=xf'$, $L=fH$, $M=BH+fa$. Take $x=2z/3$. For the
+tuple $(w,f,B,L,M)$ the rules for $z\partial_z=x\partial_x$ are
+\[
+       \big(xw^2,\ B,\ xw(f/4+B),\ M-f,\ xw(L/4+M)-B\big).
+\]
+For the last rule use $xa'=a(xw-2B/f)$.
+Multiplying the last four entries by one common positive
+constant preserves these rules. Choose it small enough that
+all four have norm at most one on $|x|\le5/6$. There
+$|w|\le6$. The rules in $z$ have degree at most three and
+summed coefficient norm $19/3$. Thus level eight suffices on
+$|z|<5/4$. Call the scaled entries $\tilde f,\tilde B,\tilde L,\tilde M$.
 
-In the coordinate order $(t,h,\ell,z,\text{list})$ take the
-list graph with three free coordinates in front, impose
-$e^\ell=z$, $p(t)=2z/3$ or $1-p(t)=2z/3$ according to
-the chart, and
-$h z^{12}=q(t)(L_1+\ell L_2)$. Both graph conditions use
-only free cylinders. Project successively to $(t,h)$.
-The two charts cover precisely $0<p(t)<1$. Their union
-costs at most $259$ in format and
-$2(d+\max(13,d+2)+2)\le4d+30$ in degree. The restriction
-of $\Psi$ is retained in \S\ref{sec:format}.
+Use two charts, $p(t)=2z/3$ and $1-p(t)=2z/3$, each with
+$0<z<1$. Their union covers exactly $0<p(t)<1$. In each,
+$4f(p(t))=A\tilde f+C(\tilde L+\tilde f\log z)$ with
+chart-dependent real constants $A,C$. On the first chart $C=0$.
+In the order $(t,h,\ell,z,w,\tilde f,\tilde B,\tilde L,\tilde M)$
+use the tuple graph with three free coordinates in front and
+the graph of $e^\ell=z$ with free coordinates on either side.
+Impose the chart equation and
+$h=q(t)(A\tilde f+C(\tilde L+\ell\tilde f))$. Project to
+$(t,h)$. Per chart, format is at most $8+3=11$ and degree
+at most $1+1+d+(d+2)$. Union adds the degrees.
+The semialgebraic integrand for $I(t)$, set to zero at $u=1$,
+is $O_t((1-u^2)^{-1/2})$. Thus Proposition~\ref{prop:vol}
+gives definability in $\Rper$, and Section~\ref{sec:format}
+retains the $\Psi$-cost.
 \end{proof}
 
 \subsection{Bounds for finite descriptions}\label{sec:prtools}
@@ -1056,11 +1126,14 @@ test regular singularity or compute monodromy.
 \section{Period branches on algebraic bases}\label{sec:periods}
 
 Let $S$ be smooth and quasi-projective over $\mathbb C$.
-A branch on a semialgebraic $U\subset S(\mathbb C)$ means
-path-independent continuation of a fixed germ on each connected
-component. For example, one may use a simply connected $U$.
-Sections called algebraic are regular on the relevant strata.
-We use algebraic charts of varieties and algebraic frames of bundles.
+For a horizontal section of a flat bundle, its value at a point
+determines its horizontal germ. Thus a branch on a semialgebraic
+$U\subset S(\mathbb C)$ is obtained by continuing one horizontal
+germ on each connected component, independently of the path.
+After pairing with an algebraic section, agreement of scalar
+values on $U$ suffices (\S\ref{sec:realization}). We use
+algebraic charts and frames. Algebraic sections are regular
+where used.
 
 \begin{proposition}\label{prop:flat}
 Let $(E,\nabla)$ be an algebraic flat connection on $S$, regular
@@ -1068,6 +1141,17 @@ singular at infinity and with quasi-unipotent local monodromy
 around the boundary. The graph of any single-valued horizontal
 branch on $U$ is definable in $\Bstr$.
 \end{proposition}
+
+Two rank-one tests help separate the hypotheses. On
+$\mathbb A^1$ the equation $y'=iy$ has trivial monodromy
+and is irregular at infinity. Its solution $e^{it}$ on the
+real line has infinitely many isolated zeros of its imaginary
+part. Thus an analytic identification with the constant
+Betti system does not suffice. On $\mathbb G_m$ the equation
+$ty'=iy$ is regular singular, with monodromy $e^{-2\pi}$
+around zero. Now $\Im(t^i)=\sin(\log t)$ has infinitely many
+isolated zeros on $(0,1)$. In particular one cannot omit
+all restrictions on monodromy.
 
 \subsection{Algebraic logarithmic coordinates}
 
@@ -1208,14 +1292,14 @@ Algebraic frame changes and finite unions conclude the proof of
 Proposition~\ref{prop:flat}. Compare \cite[Proposition~52]{BinLN}
 and \cite[\S4]{EK}.
 
-\subsection{Why this applies to periods}
+\subsection{Why this applies to periods}\label{sec:realization}
 
 For a smooth projective family the Gauss--Manin bundle is
 algebraic and its dual horizontal local system is fiber homology
 with complex coefficients. The connection is regular singular
 and local monodromies are quasi-unipotent. The same statements
 hold for smooth open families on strata where de Rham comparison
-and base change hold. See \cite[II.6--7, III.2]{Del} and
+and base change hold. See \cite[II.4.4, II.4.6, II.6--7, III.2]{Del} and
 \cite[Theorems~14.1, 14.3]{Katz}, applied on algebraic curves,
 in particular transversals to the boundary. For a smooth pair
 use the long exact sequence in cohomology. For a relative normal
@@ -1223,41 +1307,146 @@ crossings boundary use also the complex of the intersections
 of its smooth components. Subquotients and extensions preserve
 regular singularities and quasi-unipotence.
 
-For general algebraic pairs take the geometric Gauss--Manin
-bundles on smooth strata. For a closed inclusion $i:Z\hookrightarrow X$
-apply derived direct image along $X\to S$ to
-$\operatorname{Cone}(\mathbb Q_X\to i_*\mathbb Q_Z)[-1]$,
-using its mixed Hodge module realization. Stratify a relative
-compactification compatibly with $X,Z$ by algebraic Whitney strata.
-After shrinking the base the map is submersive on every remaining
-stratum. The first isotopy lemma gives local triviality of the
-pair, hence the cohomology sheaves of the direct image are the
-local systems $V^k$ of relative cohomology. For $d=\dim S$,
-$V^k[d]$ underlies perverse cohomology in degree $k+d$, a smooth
-mixed Hodge module \cite[Theorems~1--2 and Corollary~1]{Saito}.
-Extend by open direct image to a smooth projective compactification.
+For a separated finite-type complex family of pairs,
+\emph{restrict the family first}. Write $p:X\to S$ on a
+smooth stratum of pure dimension $d$, $i:Z\hookrightarrow X$
+for the closed immersion, and
+\[
+  K_S=Rp_*\,\operatorname{Cone}(\mathbb Q_X\to i_*\mathbb Q_Z)[-1].
+\]
+Here $i_*$ is exact because $Z$ is closed in the total space
+$X$. For instance, using the same formula for
+$\mathbb C^*\subset\mathbb C$ over a point would give the
+zero cone since punctured discs are connected. Yet
+$H^2(\mathbb C,\mathbb C^*;\mathbb Q)\simeq\mathbb Q$
+by the long exact sequence of the pair.
+
+Even for a smooth surjection, restricting the original direct
+image can give incorrect fiber stalks. Project
+$\mathbb A^2\setminus\{(0,0)\}$ to the second coordinate.
+The central fiber $\mathbb G_m$ has first Betti number one.
+The preimage of any open disc about $0$ is a punctured real
+$4$-cell, homotopy equivalent to $S^3$. Hence
+$(R^1p_*\mathbb Q)_0=0$ for the unrestricted projection.
+
+We allow either local topological products of pairs or the
+following stability condition, used also in Lean. On a basis
+of open sets of $S$, each fiber inclusion into the pair above
+the open set induces isomorphisms on integral relative
+homology in every degree. The same holds over the interval
+after pulling back along any path in $S$. Thus
+$V^k=\mathcal H^k(K_S)$ is a local system of the rational
+relative fiber cohomology. Indeed on the basis opens the
+restriction maps to the fibers are isomorphisms by universal
+coefficients. Restriction to a common fiber then identifies
+the cohomology on nested such opens. Over a path segment in
+one of them, both endpoint maps factor through the pullback
+pair. This identifies parallel transport and preserves the
+integral lattice.
+
+Finite strata with local products suffice. Use Nagata's
+compactification theorem \cite[Theorem~38.33.8]{Stacks} and
+an algebraic Whitney stratification of the compactification
+compatible with $X,Z$. Over a dense smooth open of each
+irreducible base component every remaining stratum maps
+submersively. Thom's first isotopy lemma
+\cite[Proposition~11.1]{Mather} for the proper map gives local
+products preserving $X,Z$. Repeat on the closed remainder
+and use a finite affine cover if the base is not quasi-projective.
+
+Rational fiber comparison alone need not preserve the
+fiberwise integral lattice. Take $p(u,v)=u^m v$ on
+$\mathbb A^1\times\mathbb G_m$, $m\ge2$. Over a disc about
+$0$ the total space retracts onto the central fiber by
+shrinking $u$. On a nearby fiber $t\ne0$ one has $v=t/u^m$.
+Inclusion followed by retraction acts by $-m$ on $H_1$
+in these coordinates. It is a rational isomorphism with
+image of index $m$ on integral homology. Compare the elliptic
+surface example in \cite[\S5]{FBK}.
+
+Take the mixed Hodge module realization of the above cone and
+direct image on the reduced varieties \cite[\S4]{MHM},
+\cite[Theorems~1--2 and Corollary~1]{Saito}.
+On local systems the perverse normalization shifts by $d$
+\cite[Definition~2.1.2]{BBD}. Thus $V^k[d]$ underlies perverse cohomology in degree $k+d$,
+a smooth mixed Hodge module. Working on affine opens if needed,
+extend this module by open direct image to a smooth projective
+compactification with normal crossings boundary.
 Zeroth perverse cohomology gives a regular holonomic extension,
 hence regularity also at infinity. Integral cohomology modulo
 torsion supplies a lattice, inducing lattices on the rational
 weight-graded pieces. These are polarizable variations. On a
 transverse punctured disc their monodromies have root-of-unity
 eigenvalues by Borel's lemma \cite[Lemma~4.5]{Schmid}. The full monodromy has
-the same eigenvalues by the invariant filtration. Repeat on
-the complement with the restricted family by Noetherian induction.
+the same eigenvalues by the invariant filtration.
 Here the de Rham bundle means the flat bundle of the underlying
-left algebraic $\mathcal D$-module on the smooth stratum. This
-qualitative argument needs no size bound on a resolution.
-The estimate for a singular pair uses a diagram realizing
-this pairing and transport, as specified in Appendix~\ref{sec:diagrams}.
+left algebraic $\mathcal D$-module on the smooth stratum.
 
+\paragraph{If only rational transport is stable.}
+Suppose the basis and path tests above hold with rational
+coefficients in every degree. More generally, suppose all
+$V^k$ are local systems and the natural restrictions
+$V^k_t\to H^k(X_t,Z_t;\mathbb Q)$ are isomorphisms
+identifying parallel transport with the prescribed transport.
+The same mixed Hodge module
+construction gives a regular connection. The extension across
+the boundary implies admissibility of the variation relative
+to the compactification \cite[Theorem~3.27 and the following
+remark]{MHM}. On transverse punctured discs this includes
+quasi-unipotence \cite[(1.8.2), (1.9.2)]{Kashi}.
+This argument requires no identification of the integral
+lattices at exceptional fibers.
+
+These branches give the same definable sets as the language
+with integral stability. Indeed, on the product strata above
+the base change map for $K_S$ induces isomorphisms since both
+stalk evaluations onto fiber cohomology are isomorphisms.
+Full faithfulness for regular connections identifies the
+restricted algebraic bundle with that of the restricted pair.
+Transport the original class to one point of each semialgebraic
+cell of the branch domain in a product stratum, then continue
+within that cell. Its values agree with the given branch, so
+a finite union recovers the graph. The same
+argument in degree $k$ works if one is already given a regular
+bundle realizing $V^k$ with these restriction isomorphisms and
+transport in that degree alone. No complexity bound on this refinement
+or on finding a smooth diagram is used. For a singular pair
+the estimate requires a supplied diagram realizing the pairing
+and transport (Appendix~\ref{sec:diagrams}).
+
+Equal ranks do not suffice even in degree zero. Over
+$\mathbb A^1$ take the disjoint union of the open inclusion
+$\mathbb G_m\hookrightarrow\mathbb A^1$ and
+$(u,v)\mapsto uv$ on $\mathbb A^2\setminus\{0\}$, with no
+marking. Both summands have connected preimages of small discs.
+For a disc about zero in the second summand the part with
+$uv\ne0$ is connected and dense. Thus $V^0$ is constant
+of rank two. Every fiber also has two components. At zero
+both punctured axes belong to the second summand, so
+restriction sends $(a,b)$ to $(b,b)$.
+
+\paragraph{Scalar evaluation.}
 A period is the evaluation of such a section on a flat dual vector.
 In algebraic frames it has the form $a(t)Y(t)c$, with $a$ algebraic
 and $Y$ a fundamental matrix for the dual. This puts its graph
-in $\Bstr$. The argument also applies if only the continued scalar
-germ is single-valued, since on a connected sector overlap the
-germ can be transported from one initial vector. Algebraic
-operations on period matrices, such as passing to flag coordinates
-of a lifted period map, preserve definability.
+in $\Bstr$ even when only the scalar values are single-valued.
+On each connected component of the intersection of $U$ with a
+sector, transport the initial class to one point. Continue
+inside the component. In the sector frame this uses a single
+constant vector $c$. Value independence identifies the resulting
+function with $I$ everywhere on the component.
+Algebraic operations on such period matrices, including passage
+to flag coordinates wherever defined, preserve definability.
+
+For example, take $X_{t,s}=\{y^2=t\}$ for $t\ne0$, the
+$0$-form $s y$ and the class of one point. On $U=\{s=0\}$
+the value is always zero. A loop around $t=0$ interchanges
+the two points and changes the ambient scalar germ from
+$s\sqrt t$ to $-s\sqrt t$. Requiring agreement of ambient
+germs would exclude this choice of class. On each cell of
+a semialgebraic subdivision of a general $U$, a flat class
+suffices because the cell is contractible. Hence the smaller
+language using flat classes on cells defines the same sets.
 
 \paragraph{Planar Hamiltonians.}
 For $(\dot x,\dot y)=(H_y,-H_x)$ with $H$ polynomial, the
@@ -1811,9 +2000,15 @@ periods of the input family by integrals on simplices of
 controlled description. Only the first reduction needs a
 Gauss--Manin computation.
 
-For volumes and constructibility under integration see
-\cite{LR,CM}, and for integrability loci see
-\cite[Theorem~1.2]{CMloc}. Lairez, Mezzarobba and Safey El Din
+Volumes of globally subanalytic families are constructible on
+their finiteness loci by the work of Lion and Rolin \cite{LR}
+and Comte, Lion and Rolin \cite{CLR}. Here constructible
+functions are generated by globally subanalytic functions and
+logarithms of positive ones. Cluckers and Miller proved stability
+under parameter integration \cite[Theorem~1.3]{CMstab} and
+described the integrability loci \cite{CM,CMloc}. These results
+already give ordinary $\mathbb R_{\rm an,\exp}$-definability in
+our setting. Lairez, Mezzarobba and Safey El Din
 \cite[Theorem~9]{LMS} use periods to compute volumes by
 one-parameter slicing. We need a simultaneous family in all
 coefficient variables. The first step places its volume
@@ -1929,6 +2124,14 @@ left side has exactly one value above that coefficient tuple,
 the desired volume. Taking this closure and substituting the
 original coefficient functions are first-order operations.
 
+The preliminary test for an identically zero polynomial is
+essential to uniqueness in this closure. For example take
+$m=l=d_1=1$, $P_1=\pm\epsilon(1+x^2)$ and
+$Q=\epsilon(2+x^8)$ with $\epsilon>0$. Both choices belong
+to $U$ and tend to $(0,0)$ as $\epsilon\to0$. For the minus
+sign the integral is zero. For the plus sign it is the
+positive constant $\int_{-1}^1\sqrt{(1-x^4)/(2+x^8)}\,dx$.
+
 \subsection{Improper integrals}
 
 For an unbounded fiber take its intersection with the ball
@@ -1949,11 +2152,17 @@ negates the form. We compute only the part of cohomology with
 this symmetry. Allowing a bounded pole at infinity will reduce
 both the choice of a basis and differentiation in that basis
 to linear algebra over a rational function field.
-For a smooth projective family over a smooth base defined over
-a computable field, Urbanik \cite[Theorem~2.4]{Urb} computes
-the connection on an affine cover. Here we use the affine
-part of our branched cover in a single character with two
-prescribed degree cutoffs.
+
+Scheiblechner \cite[Theorem~1.1]{SchAff} bounds the degrees of
+de Rham representatives on smooth affine varieties. His
+bounded \v Cech complexes for smooth projective varieties
+\cite[\S5]{SchProj} enter Urbanik's computation of the
+Gauss--Manin connection for a smooth projective family over a
+smooth base, defined over a computable field
+\cite[Theorem~2.4 and Lemma~2.6]{Urb}. Here we use two
+prescribed degree cutoffs on the affine part of our cover.
+At each cutoff we also need to detect \emph{all} exact forms
+in the chosen character by a bound on their primitives.
 
 \begin{lemma}\label{lem:volume}
 There is an explicit primitive recursive procedure on the integer
@@ -1992,8 +2201,8 @@ handle the nonvanishing labels. At infinity the first $m$ columns
 test independence on $H$ itself, by the homogeneous Euler identity.
 Off $H$ they are the affine derivative columns after setting $X_0=1$.
 
-Every nonzero maximal minor has degree at most $2\delta$ and
-is homogeneous. The degree-$L$ monomial multiples of these
+Every nonzero maximal minor using $r$ derivative columns is
+homogeneous of degree $2\delta-r$. The degree-$L$ monomial multiples of these
 minors span all homogeneous polynomials of degree $L$ over
 $\mathbb Q(s)$. To see this, first take all multiples by
 monomials giving degree $2\delta$. They have no common
@@ -2048,7 +2257,8 @@ $f\mapsto [f\theta]$ induces the isomorphism
  \ \simeq\ H^m_{\rm dR}(V)_\chi .
 \end{equation}
 Here we work on one fiber, either generic or specialized at any
-transverse arrangement. In particular inclusion of polynomials
+arrangement transverse in projective space, including $H$.
+In particular inclusion of polynomials
 for increasing $k$ induces isomorphisms.
 
 Let $\pi:Y\to\mathbb P^m$ be the projective multicover,
@@ -2123,16 +2333,24 @@ exactly the conditions for this field to exist. Exterior
 differentiation of the contraction gives
 $(\operatorname{div} b-\sum_i c_i/2)\theta$.
 
-At a generic point over infinity, $\theta$ has order
-$\delta-m$ in a logarithmic top frame. In the chart
+No branch divisor contains $H$. Since $\pi$ is finite and $H'$
+is a smooth divisor, each component of $H'$ dominates $H$.
+At its generic point $\pi$ is therefore \'{e}tale and $\theta$
+has order $\delta-m$ in a logarithmic top frame. In the chart
 $z=1/x_m$, $v_a=x_a/x_m$ for $a<m$, the fields
-$z^{-1}\partial_{x_a}$ for $1\le a\le m$ give a frame of
-logarithmic tangent fields. Thus the pole allowance $k$
-gives exactly $\deg f\le t$ and $\deg b\le t+1$.
+$z^{-1}\partial_{x_a}$ lift to a logarithmic tangent frame.
+In these coordinates they are $\partial_{v_a}$ for $a<m$
+and $-z\partial_z-\sum_{a<m}v_a\partial_{v_a}$ for $a=m$.
+Thus the bound on the pole order of a contraction applies
+separately to each coefficient $z b_a$. This gives exactly
+$\deg f\le t$ and $\deg b\le t+1$.
 The equations then give $\deg c_i\le t$. These tests at
 generic points of $H'$ suffice since the logarithmic bundles
 are locally free on smooth $Y$, and the forms are regular on
-$V$. This proves \eqref{eq:volumequot}.
+$V$. Computing by global sections proves both assertions in
+\eqref{eq:volumequot}. Every class has a representative at
+this cutoff, and every exact representative there has a
+primitive with the same pole allowance.
 
 \paragraph{Differentiation and cost.}
 At $k=k_0$ compute the denominator space in
@@ -2149,7 +2367,9 @@ forms, gives
  \right)\theta .
 \]
 For each $f_\nu$ reduce this at $k=k_0+B$ in the same basis
-of cohomology, obtaining matrices $A_j$.
+of cohomology, obtaining matrices $A_j$. Indeed the displayed
+coefficient has degree at most $t+B$ in $x$, and inclusion
+identifies the two quotients.
 Write $p=l+2$ and $N_j=\binom{m+j}{m}$. The first spanning
 matrix has $N_L$ rows and at most $\binom{m+p}{p}N_L$ columns.
 At either cutoff $t$ the equations for $b,c_i$ have at
@@ -2176,7 +2396,8 @@ $dv=(\sum_j A_j\,ds_j)v$ is the dual flat system in the
 indicated character. For compatibility with topological
 transport and regularity see \cite[II.7.6--7 and II.7.9]{Del}.
 The same comparison and connecting map commute with
-pullback to smooth curves. Apply \cite[Theorem~14.3]{Katz}
+pullback to smooth curves. Apply Deligne's open local monodromy
+theorem \cite[Theorem~14.3]{Katz}
 on curves transverse to general points of divisors at
 infinity to get quasi-unipotent boundary monodromies.
 On $W=U\cap S$ the column $v=\int_\Gamma\beta$ solves this
@@ -2234,6 +2455,41 @@ Indeed $P_0\mid bP'_0$ and $Q\mid 1+bQ'$.
 Adding $Gw$ to $b$ changes the derivative of $f\theta$
 by the boundary with polynomial $fw$, whenever the
 degrees fit the cutoff.
+
+In two variables with one further sign condition take
+$P_1=1-2x^2-3y^2$, $Q=10+x^{10}+2y^{10}$. At $t=69,139$
+the quotient dimension is $125$ and inclusion induces
+an isomorphism. The supplementary file \texttt{checks/check\_surface.js}
+computes ranks modulo a prime. The matching rational bounds
+appear in \texttt{REVIEW.md}. An independent calculation there
+by compactly supported cohomology gives the rank
+$[z^m](1-z)^m\prod_{i=0}^{l+1}(1-2d_i z)^{-1}$
+for every transverse arrangement, with $d_{l+1}=e$.
+
+\paragraph{Why check infinity?}
+With transversality only in affine space, \eqref{eq:volumequot}
+can fail at \emph{every} large cutoff. Take $P_0=1-x^2-y^2$
+and $Q=y+g(x)$ with
+$g=2+x^8+x^6$. Then $Q>P_0$ on the ball. The affine
+intersections are transverse since $g(x)^2+x^2-1$ is
+squarefree (as a monic polynomial in $x^2$ its derivative
+is $1$ modulo $2$ and its constant term is $3$).
+But the projective closure of $Q=0$ is singular at infinity.
+
+In the denominator of \eqref{eq:volumequot} tangency gives
+$b_y=(y+g)c_Q-g'b_x$. Comparing coefficients of $y^{t+1}$
+gives $[y^{t+1}]b_x=0$ and
+$[y^{t+1}]b_y=[y^t]c_Q=C$, a constant. Write
+$[y^t]b_x=a+dx$. The next coefficient gives
+$\deg_x(Cg-(a+dx)g')\le1$, so $a=0$ and $C=8d=6d=0$.
+Tangency to $P_0$ then gives $[y^t]c_0=0$.
+Thus the coefficient of $y^t$ vanishes on all allowed
+boundaries. It detects a class at cutoff $t$ outside the
+image of any smaller cutoff. Yet on the smooth affine cover
+the unbounded polynomial calculation still computes a
+finite-dimensional cohomology group. For all large $t$,
+$y^t\theta$ is cohomologous to a form of lower degree,
+and their difference has no primitive at the prescribed cutoff.
 
 \subsection{From the given family to integrals over simplices}\label{sec:hard}
 
@@ -2510,7 +2766,7 @@ argument only subdivides chains belonging to the stated
 smooth or semialgebraic complexes.
 
 \paragraph{Variants.}
-In the case of a single-valued continued scalar germ, it
+For a single-valued scalar branch, it
 suffices that one can transport a representing class along
 paths and that all continuations give the same value. Start
 at a point of the piece and use the transported class there
@@ -3471,8 +3727,12 @@ finite fiber samples.
 
 Gabrielov and Khovanskii \cite{GK} bound the multiplicity
 of a single isolated Noetherian intersection. Here we count
-regular zeros across a whole polydisc with a fixed domain
-of extension.
+regular zeros across a whole polydisc with a fixed domain of
+extension. Binyamini \cite[\S\S1.2--1.4]{BinLN} already gives
+effective bounds for isolated zeros of systems, including the
+logarithmic case. In this section and the next we keep the
+chain parameters fixed and vary the degree of the polynomial
+tests. The extra assertion is polynomial growth in that degree.
 
 A regular zero of a square holomorphic system has invertible
 complex Jacobian. The norm $\|G\|_\infty$ is the maximum
@@ -3675,7 +3935,8 @@ there is at most one point. Let \(n\ge1\) and take
 Take any finite sample of isolated zeros in the closed unit polydisc.
 Isolation is for the ambient holomorphic germ. By local multiplicity
 we mean the local holomorphic mapping degree, equivalently the
-length of the local algebra of the isolated zero. Take disjoint
+length of the local algebra of the isolated zero
+\cite[\S5.2, Theorems~1--2]{Multiplicity}. Take disjoint
 closed balls, each in \(\Delta_{1+b}^n\) and containing just its
 sampled zero in its interior and none on its boundary. This works
 even for samples on the faces of the closed unit polydisc.
@@ -3909,19 +4170,34 @@ Thus there are no corners. The surface contains every point
 still to count in this group.
 
 \paragraph{Counting boundary windings.}
-The argument principle on \(T\) bounds the number of zeros of
-\(F_n\) by the sum of absolute winding numbers of \(F_n\) on
-its boundary loops. A compact component without boundary cannot
-occur by the maximum principle for the ambient coordinates.
-For a generic unit complex number \(c_0\), that sum is bounded
-by the total number of points on the cuts of the surface satisfying
+All zeros of $F_n|_C$ on $T$ are interior by the choice of cuts.
+They are simple because the full translated tuple has invertible
+differential there. A component of $T$ without boundary is
+impossible by the maximum principle for the ambient coordinates.
+Orient each boundary loop $\gamma$ by $T$. Since $y$ is a local
+holomorphic coordinate at the cuts, the outer loops project
+counterclockwise and the inner loops clockwise. In the central
+disc there is no inner cut, and $F_n$ is holomorphic across $y=0$.
+Write $\varphi=F_n/|F_n|$ on $\partial T$. Excising small discs
+about the zeros and applying Stokes gives
+\[
+  \#\{p\in T:F_n(p)=0\}
+   =\frac{1}{2\pi i}\int_{\partial T}\frac{dF_n}{F_n}
+   =\sum_\gamma\deg(\varphi|_\gamma).
+\]
+Indeed each simple zero contributes $2\pi i$ on a positively
+oriented small circle. Choose $\zeta\in S^1$ so that both
+$\zeta$ and $-\zeta$ are regular values of $\varphi$ on all
+loops. Sard's theorem allows this even for constant phases.
+On each loop the signed count over either value equals the
+degree. Thus the total size of the two fibers bounds the sum
+of the absolute degrees. Set $c_0=\bar\zeta$. Together the
+fibers consist of the points on $\partial T$ satisfying
 \begin{equation}\label{eq:log-phase}
 \operatorname{Re}F_j=\operatorname{Im}F_j=0\quad(1\le j<n),
 \qquad \operatorname{Im}(c_0 F_n)=0.
 \end{equation}
-In fact one may choose a regular phase value of \(F_n/|F_n|\)
-on all boundary loops whose antipode is also regular. There are
-no boundary zeros. The real differential of the first \(2n-2\)
+The real differential of the first \(2n-2\)
 rows has kernel \(T C\) of real dimension two. Restriction to
 \(|y|=r\) preserves the rank because \(d|y|\) is nonzero on
 \(T C\), leaving a one-dimensional kernel tangent to the loop.
@@ -5156,11 +5432,17 @@ Write $K^{\le p}$ for the complex of the first $p+1$ columns
 at $c_*$ and $K^{<p}$ for the preceding complex. Begin with
 the zero complex. At each stage store rational basis cycles
 in all degrees and the data to reduce any cycle to basis
-coordinates plus an explicit total boundary. It suffices
-to store bases up to $l$ plus the largest node model
-dimension (zero if all models are empty), by the successive
-quotients above. Empty lists give zero bases. This cutoff
-applies only to bases. Keep the full degrees and descriptions
+coordinates plus an explicit total boundary. Iterating the
+long exact sequences for the successive quotients gives
+\[
+ \dim_{\mathbb Q} H_k(K_\bullet(c_*))\le
+ \sum_{p=0}^l\dim_{\mathbb Q}H_{k-p}(X_p(c_*);\mathbb Q).
+\]
+Thus for $k>l$ plus the largest node model dimension
+(zero if all models are empty), take the zero value graph.
+In lower degrees the rank bounds the number of complex
+coefficients needed for a class. To construct representatives,
+we must still account for the full degrees and descriptions
 of fillers and homotopies.
 
 For each basis cycle of the nodes in column $p$, place it
@@ -5247,8 +5529,8 @@ inclusions. Hence transport along the path preserves the
 constructed basis. On each semialgebraically path-connected
 piece of $\Sigma$ over $B$ with the transport of
 \S\ref{sec:size}, the period uses a constant complex
-linear combination of the basis pairings. The scalar-germ
-variant follows as in \S\ref{sec:hard}.
+linear combination of the basis pairings. For scalar continuation
+argue as in \S\ref{sec:hard}.
 
 \paragraph{Graph costs.}
 The $l+1$ steps moving a representative use only prisms,
@@ -5761,17 +6043,14 @@ $k$. Decisions about maps return bits. Pivots and
 zero tests on coefficients may be chosen during the
 rational calculation.
 
-The sum of the node basis sizes is at most $t$.
-The sum of the homology dimensions of any prefix
-over all degrees is at most that sum, by the successive
-exact sequences. Building all columns therefore reduces
-at most $t$ node basis boundaries. Each reduction uses
-at most $2(l+1)$ column steps, with at most $t$ node
-calls per step. The number of final basis cycles to
-transport is at most $t$. Even allowing a traversal per
-degree, the number of node reductions, column steps,
-splittings and transport steps is below $(4t)^8$.
-Reduction of a boundary never rebuilds an earlier table.
+The sum of the node basis sizes is at most $t$. By successive
+exact sequences this bounds the total homology dimension of
+any prefix. We reduce at most $t$ node basis boundaries and
+transport at most $t$ final basis cycles. One reduction uses
+at most $2(l+1)$ column steps of at most $t$ node calls each
+and reuses all earlier tables. Even with a traversal per degree,
+fewer than $(4t)^8$ node reductions, column steps, splittings and
+transport steps suffice.
 
 For one signed operator allow $F$ terms per input
 label and sum them into at most $F$ positions. This
@@ -5794,16 +6073,13 @@ Thus $F^{64}$ bounds the entire number of gates and
 entries. This bound is independent of all rational
 magnitudes computed along the way.
 
-Starting with the input weights, evaluate the sequence
-of gates actually used, regardless of the pivot choices.
-For numerator and denominator magnitudes bounded by
-$u'\ge2$, one field operation increases the bound to
-at most $2(u')^2\le(u')^3$. With $w=F^{64}$ all
-initial magnitudes are at most $w$. Thus every magnitude
-is at most $w^{3^w}\le E_2(w)\le E_{23}(t)$. Attaching full
-map descriptions to all resulting entries and
-renumbering costs less than $E_{32}(t)$. This finishes
-the last direct estimate.
+One field operation increases a bound $u'\ge2$ on numerator
+and denominator magnitudes to at most $2(u')^2\le(u')^3$.
+Now $w=F^{64}$ bounds both the input magnitudes and the number
+of operations for any pivot choices. Hence every magnitude
+is at most $w^{3^w}\le E_2(w)\le E_{23}(t)$. Including full
+map descriptions and renumbering leaves the total below
+$E_{32}(t)$.
 
 \clearpage
 \section{Lists and independent calls for Lemma~\ref{lem:major}}\label{sec:writes}
@@ -5916,9 +6192,10 @@ calculations is charged as a list of independent calls.
 \clearpage
 \paragraph{Acknowledgments.}
 This manuscript and \cite{Comp} develop arguments from
-the same earlier drafts. For the overlap see \S\ref{sec:prior}. OpenAI Codex
-was used in developing the arguments, preparing the manuscript
-and checking the proposed proof.
+the same earlier drafts. For the overlap see \S\ref{sec:prior}.
+OpenAI Codex assisted with the arguments, the manuscript,
+the Lean proofs and the internal review. This draft awaits
+independent peer review.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}
@@ -5931,6 +6208,14 @@ and checking the proposed proof.
 M.~Aschenbrenner.
 \href{https://www.mat.univie.ac.at/~maschenbrenner/pdf/ideal2.pdf}{\emph{Ideal membership in polynomial rings over the integers}}.
 J. Amer. Math. Soc. \textbf{17} (2004), 407--441.
+\bibitem{BBKT}
+B.~Bakker, Y.~Brunebarbe, B.~Klingler and J.~Tsimerman.
+\href{https://arxiv.org/abs/2006.12403}{\emph{Definability of mixed period maps}}.
+arXiv:2006.12403.
+\bibitem{BKT}
+B.~Bakker, B.~Klingler and J.~Tsimerman.
+\href{https://arxiv.org/abs/1810.04801}{\emph{Tame topology of arithmetic quotients and algebraicity of Hodge loci}}.
+arXiv:1810.04801.
 \bibitem{BM}
 B.~Bakker and S.~Mullane.
 \href{https://arxiv.org/abs/2201.02144}{\emph{Definable structures on flat bundles}}.
@@ -5943,6 +6228,10 @@ arXiv:2407.13586v2.
 S.~Basu, R.~Pollack and M.-F.~Roy.
 \href{https://doi.org/10.1007/3-540-33099-2}{\emph{Algorithms in Real Algebraic Geometry}}.
 Second edition, Springer, 2006.
+\bibitem{BBD}
+A.~A.~Beilinson, J.~Bernstein and P.~Deligne.
+\href{https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/faisceaux_pervers.pdf}{\emph{Faisceaux pervers}}.
+Ast\'erisque \textbf{100} (1982).
 \bibitem{BS}
 A.~Berarducci and T.~Servi.
 \href{https://doi.org/10.1016/j.apal.2003.08.001}{\emph{An effective version of Wilkie's theorem of the complement and some effective o-minimality results}}.
@@ -5955,6 +6244,10 @@ arXiv:2511.07639.
 G.~Binyamini.
 \href{https://arxiv.org/abs/1406.1858}{\emph{Multiplicity estimates: a Morse-theoretic approach}}.
 arXiv:1406.1858, Corollary~1.
+\bibitem{Bfol}
+G.~Binyamini.
+\href{https://arxiv.org/abs/2009.00892}{\emph{Point counting for foliations over number fields}}.
+Forum Math. Pi \textbf{10} (2022), e6.
 \bibitem{BinLN}
 G.~Binyamini.
 \href{https://arxiv.org/abs/2405.16963v1}{\emph{Log-Noetherian functions}}.
@@ -5999,6 +6292,10 @@ arXiv:2004.06411.
 C.~W.~Brown and J.~H.~Davenport.
 \href{https://doi.org/10.1145/1277548.1277557}{\emph{The complexity of quantifier elimination and cylindrical algebraic decomposition}}.
 Proceedings of ISSAC 2007, 54--60.
+\bibitem{CMstab}
+R.~Cluckers and D.~J.~Miller.
+\href{https://arxiv.org/abs/0911.4373}{\emph{Stability under integration of sums of products of real globally subanalytic functions and their logarithms}}.
+arXiv:0911.4373.
 \bibitem{CM}
 R.~Cluckers and D.~J.~Miller.
 \href{https://doi.org/10.1093/imrn/rnr133}{\emph{Loci of integrability, zero loci, and stability under integration for constructible functions on Euclidean space with Lebesgue measure}}.
@@ -6007,6 +6304,10 @@ Int. Math. Res. Not. \textbf{2012} (2012), 3182--3191.
 R.~Cluckers and D.~J.~Miller.
 \href{https://arxiv.org/abs/1209.3439}{\emph{Lebesgue classes and preparation of real constructible functions}}.
 arXiv:1209.3439.
+\bibitem{CLR}
+G.~Comte, J.-M.~Lion and J.-P.~Rolin.
+\href{https://doi.org/10.1215/ijm/1255984698}{\emph{Nature log-analytique du volume des sous-analytiques}}.
+Illinois J. Math. \textbf{44} (2000), 884--888.
 \bibitem{DH}
 J.~H.~Davenport and J.~Heintz.
 \href{https://doi.org/10.1016/S0747-7171(88)80004-X}{\emph{Real quantifier elimination is doubly exponential}}.
@@ -6024,6 +6325,10 @@ arXiv:2612.22725v1.
 H.~Esnault and M.~Kerz.
 \href{https://arxiv.org/abs/2506.07498}{\emph{Algebraic flat connections and o-minimality}}.
 arXiv:2506.07498.
+\bibitem{FBK}
+J.~Fern\'andez de Bobadilla and J.~Koll\'ar.
+\href{https://doi.org/10.5427/jsing.2012.5f}{\emph{Homotopically trivial deformations}}.
+J. Singularities \textbf{5} (2012), 85--93.
 \bibitem{Gab}
 A.~Gabrielov.
 \href{https://doi.org/10.1007/PL00009371}{\emph{Frontier and closure of a semi-Pfaffian set}}.
@@ -6052,6 +6357,10 @@ arXiv:0806.0476.
 A.~Huber.
 \href{https://arxiv.org/abs/2204.01402}{\emph{The period isomorphism in tame geometry}}.
 arXiv:2204.01402.
+\bibitem{Kashi}
+M.~Kashiwara.
+\href{https://ems.press/journals/prims/articles/3317}{\emph{A study of variation of mixed Hodge structure}}.
+Publ. Res. Inst. Math. Sci. \textbf{22} (1986), 991--1024.
 \bibitem{Katz}
 N.~M.~Katz.
 \href{https://web.math.princeton.edu/~nmk/old/nilpconn.pdf}{\emph{Nilpotent connections and the monodromy theorem}}.
@@ -6064,6 +6373,12 @@ J. Math. Kyoto Univ. \textbf{8} (1968), 199--213.
 A.~G.~Khovanskii.
 \href{https://doi.org/10.1007/BF01077822}{\emph{Real analytic varieties with the finiteness property and complex abelian integrals}}.
 Funct. Anal. Appl. \textbf{18} (1984), 119--127.
+\bibitem{Multiplicity}
+A.~G.~Khovanskii.
+\href{https://www.math.toronto.edu/askold/1982\%20Arnold\%20Vol\%201\%20english.pdf}{\emph{The local multiplicity of a holomorphic map}}.
+In V.~I.~Arnold, S.~M.~Gusein-Zade and A.~N.~Varchenko,
+\emph{Singularities of Differentiable Maps}, vol.~I, \S5,
+Birkh\"auser, 1985, 84--114.
 \bibitem{Few}
 A.~G.~Khovanskii.
 \emph{Fewnomials}.
@@ -6082,6 +6397,14 @@ J.~Ma\v{r}\'{\i}kov\'a.
 real field generated by the standard part map on an o-minimal expansion of a real
 closed field}}.
 Israel J. Math. \textbf{171} (2009), 175--195.
+\bibitem{Mather}
+J.~Mather.
+\href{https://doi.org/10.1090/S0273-0979-2012-01383-6}{\emph{Notes on topological stability}}.
+Bull. Amer. Math. Soc. \textbf{49} (2012), 475--506.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/19.5}{\emph{Elliptic integrals}, \S19.5}
+and \href{https://dlmf.nist.gov/19.12}{\S19.12}.
 \bibitem{Nov}
 D.~Novikov.
 \href{https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf}{\emph{Sharply o-minimal structures}}.
@@ -6094,18 +6417,31 @@ Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{26} (1998), 719--735.
 A.~Parusi\'nski and G.~Rond.
 \href{https://arxiv.org/abs/1103.2559}{\emph{The Abhyankar--Jung theorem}}.
 arXiv:1103.2559.
+\bibitem{MHM}
+M.~Saito.
+\href{https://ems.press/journals/prims/articles/3552}{\emph{Mixed Hodge modules}}.
+Publ. Res. Inst. Math. Sci. \textbf{26} (1990), 221--333.
 \bibitem{Saito}
 M.~Saito.
 \href{https://arxiv.org/abs/1307.2140}{\emph{On the definition of mixed Hodge modules}}.
 arXiv:1307.2140.
+\bibitem{SchProj}
+P.~Scheiblechner.
+\href{https://arxiv.org/abs/0905.2212}{\emph{Castelnuovo--Mumford regularity and computing the de Rham cohomology of smooth projective varieties}}.
+Found. Comput. Math. \textbf{12} (2012), 541--571.
+\bibitem{SchAff}
+P.~Scheiblechner.
+\href{https://arxiv.org/abs/1203.5706}{\emph{Effective de Rham cohomology --- The general case}}.
+Commun. Contemp. Math. \textbf{21} (2019), 1850067.
 \bibitem{Schmid}
 W.~Schmid.
 \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf}{\emph{Variation of Hodge structure: the singularities of the period mapping}}.
 Invent. Math. \textbf{22} (1973), 211--319.
 \bibitem{Stacks}
 The Stacks Project Authors.
-\href{https://stacks.math.columbia.edu/tag/0FD4}{\emph{Bertini theorems}}.
-The Stacks Project, \S33.47, tag 0FD4.
+The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0FD4}{\emph{Bertini theorems}}
+and \href{https://stacks.math.columbia.edu/tag/0F41}{\emph{Nagata compactification}}.
 \bibitem{Urb}
 D.~Urbanik.
 \href{https://arxiv.org/abs/2109.07663}{\emph{Sets of special subvarieties of bounded degree}}.

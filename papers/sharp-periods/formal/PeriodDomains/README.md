@@ -1,6 +1,6 @@
 # Quantified domains and geometric period bounds
 
-[Theorem 1.1](../../paper.tex#L100) has Lean proofs for transported
+[Theorem 1.1](../../paper.tex) has Lean proofs for transported
 zero-form pairings and for the exact relative one-forms described
 below. The general domain and degree argument is also available
 for other periods once the costs of their basis evaluations are known.
@@ -88,13 +88,13 @@ a quantifier-free formula, counting every test occurrence in it.
 [`quantified_decomposition`](Decomposition.lean) constructs a common
 cylindrical partition before the formulas are selected. The cell count
 and the sum of the description costs, including repetitions across all
-levels, satisfy the bound in [§5.1](../../paper.tex#L3087).
+levels, satisfy the bound in [§5.1](../../paper.tex).
 The [continuous root walls](Roots.lean) produce [recursive cells](Shapes.lean)
 with local regular polynomial equations. [Vertical projection](Contraction.lean)
 is a homotopy equivalence, so each cell is contractible.
 
 [`quantified_assembly`](Assembly.lean) and [`branch_cost`](Branches.lean)
-give the [§4.7](../../paper.tex#L2957) expression bound. Only cells at
+give the [§4.7](../../paper.tex) expression bound. Only cells at
 level $b+a$ enter the expression, so the analytic format is independent
 of $r$. [`transported_cost`](Transport.lean) uses composition of transport,
 scalar independence from an initial class, and bounded tables of basis

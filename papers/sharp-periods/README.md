@@ -1,26 +1,43 @@
 # Effective sharp o-minimality of algebraic period functions
 
-[Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Review and verification record](REVIEW.md)
+[Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Adversarial review](REVIEW.md) · [Lean proof and verification record](../../docs/SharpPeriods.md)
 
-This research draft addresses [Dmitry Novikov’s question about periods](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44). It proposes an effectively sharp filtration for the real field expanded by **single-valued algebraic period branches on semialgebraic domains**. The period paper has had internal AI reviews and example checks. External peer review is pending.
+This research draft addresses [Dmitry Novikov’s question about periods](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44) for **single-valued scalar algebraic periods on semialgebraic domains**. The scalar value must agree along all paths to the same endpoint. The cycle may have monodromy. The theorem concerns one filtration of the resulting expansion of the real field with real parameters. External peer review is pending.
 
 **[Theorem 1.1 has a Lean proof for geometric periods.](formal/PeriodTheorem11.lean)**
 The closed theorem `SharpPeriods.theorem11` gives effective sharp
 o-minimality and cell decomposition. In that same filtration Lean
 proves the graph and zero bounds for smooth absolute periods, smooth
 relative periods, supplied finite diagrams and absolutely convergent
-parameter integrals of real-valued semialgebraic functions. For
-these explicit inputs the [calculator](#calculate-a-bound) also
-gives a smaller bound.
+parameter integrals of real-valued semialgebraic functions. The
+cost requires a presentation including the forms and branch
+restrictions. For singular pairs it includes a diagram realizing
+the pairing and transport. The [calculator](#calculate-a-bound)
+compares the bounds from two proofs.
+
+The two proofs use different differential equations for volumes.
+Lean proves the simultaneous estimates for its specified inputs.
+It does not certify the paper’s character calculation in (4.3),
+the size estimate for its records in Lemma 4.5 or the general
+mixed Hodge module theorem used in §3. The new
+[elliptic example in Lean](checks/ScopeCheck.lean) places the
+cost $(11,4d+8)$ of Proposition 2.3 in the geometric filtration
+of Theorem 1.1. For this example the zero-set bound is
+$(4d+r+10)^e$ with one exponent for every substitution and
+weight of degree at most $d\ge1$ and every test of degree at most $r$.
 
 The [geometric comparison](../../docs/SharpPeriods.md#geometric-periods)
 constructs the regular algebraic differential module on the entire
 smooth Betti stratum of an arbitrary pair, using the relative rational
 direct image with the perverse shift by the dimension of the stratum.
+The family is first restricted to a stratum with local products or
+stable integral relative homology over neighborhoods and paths.
 Every regular realization gives exactly the same scalar graphs, even
 when the cycle has monodromy. The proof needs no input of a mixed
 Hodge structure. Intrinsic scalar periods of smooth locally trivial
 affine families already [define all the same sets](formal/PeriodMixedLanguage/README.md).
+
+## Additional results in Lean
 
 For [prescribed mixed Hodge data](../../docs/SharpPeriods.md#mixed-hodge-data),
 Lean gives a [necessary and sufficient condition](formal/PeriodHodgeArcs/README.md)
@@ -54,7 +71,7 @@ for the dependency audit, kernel checks and export checksum.
 
 ## Reading the paper
 
-The [companion log-Noetherian manuscript](https://github.com/agerko1729/o-minimality/tree/ade139c338ec91cee69dcf8412bd0aa5afc3d408/papers/sharp-ln) treats a broader class of differential systems. Section 1.2 explains which arguments the papers share. This paper gives the proofs it needs and derives costs from the original period data.
+The [companion log-Noetherian manuscript](../sharp-ln/README.md) treats a broader class of differential systems. Section 1.2 identifies the arguments the papers share and the [version used for comparison](https://github.com/agerko1729/o-minimality/tree/ade139c338ec91cee69dcf8412bd0aa5afc3d408/papers/sharp-ln).
 
 - **Theorem 1.1 and §1.1** specify the data, including a de Rham representative, the coefficient map and all branch cuts. Singular pairs require a smooth diagram realizing the pairing and its transport.
 - **§1.2** compares earlier results, including the different degrees in planar Abelian-integral bounds. **Proposition 2.3** gives a small direct estimate for a Legendre period.
@@ -69,7 +86,7 @@ From this directory, run the following command three times. The references and t
 pdflatex -no-shell-escape -halt-on-error paper.tex
 ```
 
-The checks use Python 3.8+ and Node.js 18+ with no external packages.
+For the Lean proof, follow the [build and replay instructions](../../docs/SharpPeriods.md#verification) from the repository root. The smaller checks below use Python 3.8+ and Node.js 18+ with no external packages.
 
 ```sh
 python checks/check_index.py --all --test-mutations
@@ -103,4 +120,4 @@ The calculator prints $K(N)=L_1(2^{20}+N)$ symbolically. For
 The choice changes the format and the degree before rescaling.
 The calculator does not check the presentation, run Lean, evaluate
 periods or compute the zero-count exponent. For `elliptic 5` the
-direct bound on format and degree is `(259, 50)`.
+direct bound on format and degree is `(11, 28)`.

@@ -3,6 +3,7 @@
 Finite tests, not a proof checker. No nonstandard dependencies.
 """
 from fractions import Fraction as F
+from math import comb
 from period_bounds import affine, example, formula, hierarchy_capped
 
 def pol(a):
@@ -87,6 +88,41 @@ def test_lattice():
                 v=[-i*p*x+(v[i-1] if i else 0) for i,x in enumerate(v)]
     print("56 triangular examples attain the r-1 logarithmic word bound.")
 
+def test_legendre():
+    """Check all five Euler equations of Proposition 2.3 through z^32."""
+    size = 33
+    x = [0, F(2, 3)]  # x = 2z/3
+    w = [F(2, 3)**j for j in range(size)]
+    # Divide f, B, L and M by K(0). Start from the binomial coefficients
+    # of K(x)/K(0), independently of the differential equations.
+    f = [F(comb(2*j, j), 4**j)**2 * w[j] for j in range(size)]
+
+    def product(p, q):
+        return pol(mul(p, q)[:size])
+
+    def euler(p):
+        return pol(j*c for j, c in enumerate(p))
+
+    # a*f^2 = w, with constant coefficient one in f^2.
+    square = product(f, f)
+    a = []
+    for j in range(size):
+        a.append(w[j] - sum(square[j-i]*a[i] for i in range(j)))
+    B = euler(f)
+    xw = product(x, w)
+    assert euler(w) == product(xw, w)
+    assert euler(B) == product(xw, add(scale(f, F(1, 4)), B))
+    # The equations hold for any additive constant in H.
+    for constant in (F(0), F(-5, 2)):
+        H = [constant] + [a[j]/j for j in range(1, size)]
+        L = product(f, H)
+        M = add(product(B, H), product(f, a))
+        assert euler(L) == add(M, scale(f, -1))
+        last = product(xw, add(scale(L, F(1, 4)), M))
+        assert euler(M) == add(last, scale(B, -1))
+        assert euler(M) != add(last, B)
+    print("Legendre Euler equations agree through degree 32 for two constants of integration.")
+
 def test_arithmetic():
     for i in range(65):
         assert hierarchy_capped(i,1,1<<90)==(1<<16)
@@ -96,7 +132,14 @@ def test_arithmetic():
     assert affine(1,2,3,1,1,20,2,7)==(26873856,72,8,1)
     assert formula(6,2,2,1)==('L[1](1048582)','(L[1](1048582)+3)*(L[1](1048582)+4)**(1000**5)',2)
     assert formula(*affine(1,2,3,1,1,20,2,7))[0]=='L[1](27922432)'
-    assert example(5)==(259,50)
+    assert example(1)==(11,12)
+    assert example(5)==(11,28)
+    try:
+        example(0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Proposition 2.3 requires a positive degree bound")
     from period_bounds import quantified
     for a,b,r in [(0,0,0),(1,1,0),(1,1,9),(2,3,100000)]:
         N=a+b+2
@@ -144,5 +187,6 @@ def test_slot_cells():
 if __name__=="__main__":
     test_cover()
     test_lattice()
+    test_legendre()
     test_slot_cells()
     test_arithmetic()
