@@ -1,3 +1,0 @@
-# Isotrivial source curves with varying identifications
-
-`SharpPeriods.DeligneCurveQuotients.verified` proves `Claims`. The base may be any finite-type complex scheme. The target is a separated family with fibers of dimension at most one. A finite family of proper maps from isotrivial sources with nonempty fibers must have a unique joint preimage away from the marking and a closed exceptional locus. Finitely many extra exceptional points are allowed per fiber. Both admissibility conditions and identification of all integer Hodge and weight steps on the original pair follow on a common finite stratification. The ambient target family need not itself be isotrivial.

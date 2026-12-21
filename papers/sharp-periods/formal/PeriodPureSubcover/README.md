@@ -1,7 +1,0 @@
-# Change of Čech cover for the form filtration
-
-The declaration `SharpPeriods.PureSubcover.verified` in [PeriodPureSubcover.lean](../PeriodPureSubcover.lean) assembles the results.
-
-For the completed Čech model of an algebraic pair, `flag A k p` is the image of degree-`k` cocycles whose terms of form degree less than `p` vanish. Strictness asks for a filtered primitive whenever a homogeneous boundary lies in that step. Restricting to a subcover gives a filtered cohomology isomorphism and preserves and reflects strictness. The hypothesis `Good` requires zero or unit completion ideals, an injective choice of retained opens, isomorphisms on the retained rings and the affine local covering condition. For affine regions of an actual scheme pair the rings have zero completion ideal. Restricting from the union of two covers gives the comparison in `Schemes.lean`.
-
-The proof uses horizontal acyclicity on the deleted intersections. It supplies a primitive in the same form degree, then eliminates successive rows in the total complex. The local constructions adapt the affine localization and Čech homotopy arguments from [Augment](../PeriodAffineDescent/Augment.lean), [Corners](../PeriodSubcover/Corners.lean) and [Rows](../PeriodLeray/Rows.lean). The restriction arguments work over an arbitrary complex base algebra. These assertions concern the independence of a filtration and of strictness. Additional Hodge theory is needed to prove strictness and opposition in general.

@@ -67,7 +67,9 @@ on semialgebraic domains admits effective sharp cell decomposition.
 The paper derives graph bounds from descriptions of the fibers and
 forms. For singular pairs these descriptions include a supplied diagram.
 The [bounds calculator](papers/sharp-periods/README.md#calculate-a-bound)
-gives a numerical example for an elliptic integral.
+gives a numerical example for an elliptic integral. Browse the
+[Lean proofs by topic](papers/sharp-periods/formal/README.md#guides-by-topic)
+or [look up a module](papers/sharp-periods/formal/guides/modules.md).
 
 ## Builds, sources and licenses
 

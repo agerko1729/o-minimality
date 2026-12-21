@@ -1,5 +1,0 @@
-# Primitive polarization of a limiting period map
-
-`SchmidPrimitive.verified` strengthens the opposition theorem of `SchmidPure`. On the primitive part of each monodromy grade the form obtained by inserting \((iN)^k\) in the second argument of the initial Hermitian form is well defined. Distinct Hodge types are orthogonal. On each type of index \(p\) its product with \((-1)^p\) is strictly positive away from the preceding weight step. The conventions here use the normalized Hodge indices and the period map generator for which the deck transformation is \(\exp N\).
-
-The proof works in the rescaled limit. Write \(Z\) for the degree \(-2\) part of \(iN\). For primitive \(x\) of degree \(k\), the expansion of \(\exp(2Z)x\) stops at degree \(k\). This puts \(\exp(Z)x\) in a single summand of the rescaled positive polarized structure. Sliding the exponential across its form, degree orthogonality leaves just the term with coefficient \(2^k/k!\). The last step descends the resulting identities to arbitrary representatives of the original grade.

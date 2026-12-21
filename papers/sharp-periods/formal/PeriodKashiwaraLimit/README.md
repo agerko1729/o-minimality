@@ -1,7 +1,0 @@
-# Opposition on the limit from the original weight grades
-
-[The theorem](Theorem.lean) concerns a nilpotent operator N, original weights W, relative monodromy weights M, and two decreasing flags. N lowers both flags by one. Opposition for M on each original weight grade is equivalent to opposition on every W step, and also to opposition on the whole space, each step and each subquotient together with strict compatibility of the three filtrations. The subquotients are represented by the inverse images of their subspaces. The original weight indices may be nonconsecutive. There is no assumption of a splitting.
-
-The argument uses the injectivity and surjectivity bounds for relative monodromy as in [Kashiwara, §3.1](https://content.ems.press/assets/public/full-texts/serials/prims/22/5/3317/online/10.2977-prims-1195177264.pdf#page=9). [Strict](Strict.lean) derives strictness on a single opposed grade. [Compatibility](Compatibility.lean) gives an induction descending in monodromy degree. Below the center, it lifts the intersection through a higher degree by surjectivity. Above the center, it maps the obstruction to a lower degree and uses injectivity on the previous weights. [Opposition](Opposition.lean) then proves opposition on the extension. [Quotient](Quotient.lean) treats all intervals of original weights.
-
-This is a linear algebra theorem. It leaves the existence of relative monodromy and the pure limit theorem for each original weight grade as separate questions.

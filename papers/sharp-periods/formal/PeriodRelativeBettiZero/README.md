@@ -1,7 +1,0 @@
-# Degree-zero geometric periods
-
-The closed target is `SharpPeriods.RelativeBetti.Zero.verified` in [Theorem.lean](Theorem.lean). For every stable geometric pair of degree zero on a smooth stratum, there are finitely many transport maps along paths between any two fixed points. In particular its monodromy is finite. The pairing on cohomology is the sum of products of component values. It is integral on the Betti lattice, symmetric, positive on a nonzero vector paired with its rational conjugate, and invariant under transport.
-
-[Components.lean](Components.lean) constructs the basis of relative zeroth homology over an arbitrary commutative ring. [Topology.lean](Topology.lean) identifies the index set with Mathlib's ordinary path components disjoint from the marked image. [Mapping.lean](Mapping.lean) identifies the integral and complex basis vectors under extension of scalars. In [Path.lean](Path.lean) the two fiber inclusions into the pair over a path send surviving point classes to surviving point classes. Injectivity, equality of the images of transported classes, and linear independence recover the permutation. Finiteness follows from the finite generation of integral Betti homology.
-
-[Dot.lean](Dot.lean) shows that the conjugation fixed by the lattice acts by ordinary complex conjugation on component values. [Form.lean](Form.lean) supplies `form P h` for the degree-zero equality `h`. The argument requires no Hodge or monodromy hypotheses. It uses stability and finiteness on each stratum.

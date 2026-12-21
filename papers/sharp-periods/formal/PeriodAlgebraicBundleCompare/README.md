@@ -1,7 +1,0 @@
-# Smooth affine algebraic de Rham comparison
-
-The closed theorem `SharpPeriods.AlgebraicBundleCompare.verified : Claims` gives a natural complex-linear isomorphism from the cohomology of the Kähler differential complex to ordinary complex singular cohomology for every smooth complex algebra in Mathlib's sense. The comparison map restricts in any finite presentation to integration of algebraic forms on semialgebraic singular simplices. It commutes with pullback along every algebra homomorphism. Smoothness includes finite presentation. The spaces of complex points carry the topology of pointwise evaluation. In the complexes, the cochains of all nonnegative degrees are grouped into a product with a square-zero differential. Integration and restriction preserve degree.
-
-`Sheet` proves comparison by induction on the number of coordinates of an affine sheet. It uses the arithmetic, line-comparison, fibration and residue calculations in `PeriodAlgebraicBundleSlice` and `PeriodAlgebraicBundleThom`. `Affine` constructs integration directly on the Kähler complex, proves Stokes and naturality, and invokes binary principal-open Mayer–Vietoris descent from `PeriodSmoothDescent`. It transfers the resulting isomorphism to all continuous singular simplices using `PeriodCochains`.
-
-The map itself is defined for arbitrary finite presentations, including singular rings. Its bijectivity in this theorem requires smoothness. No comparison isomorphism, monodromy condition, compatible system of primitives or regularity hypothesis is supplied as input.

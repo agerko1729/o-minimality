@@ -1,3 +1,0 @@
-# Agreement with the derived realization
-
-`SharpPeriods.DeligneImages.verified` takes a simultaneous algebraic frame, a transport-compatible identification of the original diagram homology with ordinary scheme homology, and a smooth restricted base on which the ordinary pair supports homological transport. It constructs the arithmetic direct image in `GeometricPeriods.Image`. The comparison on a character is exactly the dual of scheme-theoretic base change, composed with the original comparison. Its value on every regular frame section is evaluation of the same vector in the original geometric input.

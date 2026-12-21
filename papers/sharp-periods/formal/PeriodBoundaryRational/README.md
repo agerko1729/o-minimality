@@ -1,7 +1,0 @@
-# Forgetting the labels of a singular rational curve
-
-[Theorem.lean](Theorem.lean) gives `SharpPeriods.BoundaryRational.verified : Claims`. Consider a pair of complex schemes over a smooth base. Suppose its pullback to a proper surjective étale affine cover admits a [labeled moving normalization](../PeriodBoundaryCurves/README.md). Each fiber of the starting pair has one affine coordinate ring and topological identification, and the fibers of the normalization diagram give finite birational algebraic presentations in those coordinates. These are the geometric inputs `Site` and `Covered`. The original relative marking may be empty.
-
-The family of pairs downstairs has local topological products. Its relative degree-one cohomology has algebraic, graded-polarizable rational mixed filtrations passing both disc tests, in every regular perverse realization. In each fiber the flags are the intrinsic ones for **every** rational normalization chart of the indicated affine curve. This supplies the sheet invariance required by [trace descent](../PeriodBoundaryTrace/README.md). No Hodge or weight flags occur in the input.
-
-[Sites.lean](Sites.lean) and [Comparison.lean](Comparison.lean) compare the actual relative cohomology maps, including the enlarged marking, with the common affine coordinates. [Pair.lean](Pair.lean) descends local products and proves invariance. [Theorem.lean](Theorem.lean) constructs the variation and proves the fiber formulas. This group assumes the existence of the cover and its algebraic fiber models.

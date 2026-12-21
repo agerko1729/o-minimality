@@ -1,6 +1,6 @@
 # Effective sharp o-minimality of algebraic period functions
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](formal/README.md) · [Review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/README.md) · [Guides by topic](formal/README.md#guides-by-topic) · [Review](REVIEW.md)
 
 How often can a polynomial relation hold along a branch of a period integral? **Theorem 1.1** gives a bound on the number of connected components of the zero set on the real line. An interval of zeros counts once.
 

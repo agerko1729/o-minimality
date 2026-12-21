@@ -1,5 +1,0 @@
-# Internal degrees in a diagram of pure complexes
-
-`SharpPeriods.DeligneShift.verified` constructs a `DeligneGeometry.Resolution` from graded complexes at the nodes of a finite diagram. The assumptions are degreewise strictness and opposedness for the individual form filtrations, a comparison through filtered maps on the diagram, and coefficient conjugation on ordinary singular cochains. The real involution on a node is determined by the comparison. No real involution on differential forms is assumed.
-
-`lift` builds comparisons from maps inducing isomorphisms in each internal degree. Such comparisons can be composed and inverted. `Pure.resolution` and `realizes` give strictness of the total form filtration and identify the shifted weights. In cohomological degree $k$, weight $n$ is computed by cochains supported at diagram levels at least $k-n$. The form filtration uses the internal form degrees without a shift. This criterion is for ordinary pure nodes. Open terms with mixed cohomology generally need their own internal weights.

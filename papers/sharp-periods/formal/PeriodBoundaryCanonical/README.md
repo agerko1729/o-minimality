@@ -1,9 +1,0 @@
-# Intrinsic filtrations on reducible affine curves
-
-The closed certificate is `SharpPeriods.BoundaryCanonical.verified : SharpPeriods.BoundaryCanonical.Claims`. The construction takes place on degree-one relative singular cohomology with its integral Betti lattice. The definition of the two candidate steps uses only the complex affine coordinate ring and the relative marking.
-
-* `Probes` tests pullbacks by every algebraic map from a marked punctured line. It uses the absolute-loop annihilator for weight zero and the span of logarithmic classes for the first Hodge step. For every finite enlargement of the marking, a class must admit a lift satisfying the corresponding tests. The resulting subspaces are functorial for regular maps respecting the marking.
-* `Normalization` proves a calculation rule. Suppose finitely many normalized components cover the curve properly, their full auxiliary marking contains all multiple fibers, and every probe factors through a component. Integral relative excision on the enlarged pair identifies its cohomology with the product on the components. The weight and Hodge steps span it. On forgetting auxiliary marks the kernel lies in weight zero. Enlarging the marking preserves the calculation, which identifies the projected steps with the intrinsic ones.
-* `Theorem` expresses each intrinsic step as the sum of the projections of the component steps. They are complementary. Weight zero is rational, and the resulting mixed Hodge structure is graded-polarizable and mixed Tate. Algebraic maps of such pairs preserve both filtrations.
-
-`Cover` includes the factorization, properness and finite normalization presentation. The statement about a general ring is the intrinsic definition and its functoriality. The mixed structure requires the geometric presentation or the corresponding `Ready` properties. No claim of identification with arbitrary singular mixed Hodge modules is made.

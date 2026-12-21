@@ -1,5 +1,0 @@
-# Deligne specialization and the Betti limit
-
-[The theorem](Theorem.lean) identifies both specializations of the filtered left module of a marked affine line with the limiting mixed Hodge structure on its actual relative cohomology. It works in every realization, on every meromorphic germ in every chart. On sufficiently small discs it gives fundamental solutions. For each solution and every positive power covering it gives a unipotent chart and proves the comparison in every such chart.
-
-[Ramification](Ramification.lean) proves that the normalized residue is the covering degree times the unramified logarithmic residue. [Generic](Generic.lean) computes the specialization of any subset of a logarithmic period frame, transported back by the horizontal comparison. [Filtrations](Filtrations.lean) applies this formula to the integrated basis and identifies all the integer Hodge steps and the weight steps. In particular the [rational splitting test](../PeriodMarkedLimit/Leading.lean) applies to the limiting filtration of the canonical extension.

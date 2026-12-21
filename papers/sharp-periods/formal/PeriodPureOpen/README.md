@@ -1,7 +1,0 @@
-# Mixed Hodge structures on open curves
-
-`SharpPeriods.PureOpen.verified` starts with any smooth integral projective complex curve and any finite set of points, possibly empty. On the actual degree-one Betti cohomology of the complement, `F` has the periods of logarithmic differentials in step one. `W` has the pullback of the compact curve in weight one. The atlas and the meridians may be chosen arbitrarily within their stated conditions. The resulting steps and meridian period map are independent of these choices. `PeriodPureComplement` identifies this cohomology with that of the open subscheme.
-
-`Result` gives the short exact sequence over the complex numbers, strictness at every step, and the induced lattice on each grade. If the genus is g and there are m punctures, the ranks of cohomology and of step one are 2g + max(m−1, 0) and g + max(m−1, 0). The two grades are polarized integrally by the oriented cup product on the compact curve and the dot product of meridian periods. The second grade has type (1,1). The mixed flags use ordinary conjugation of integral periods.
-
-The proof uses the geometric polarization on the compact curve, Stokes on the complement, and algebraic differentials with prescribed residues from `PeriodPureThirdKind`. This group establishes that the image lattice in the zero-sum hyperplane is full and integral. It does not compute its index. It concerns individual open curves and assumes no variation or degeneration data.

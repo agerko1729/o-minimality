@@ -1,9 +1,0 @@
-# Actual Čech pairs and the weighted diagram pairing
-
-For a family of pairs over an affine base, the coordinate rings of the intersections define `diagram`. The signs and cancellation come from ordinary ordered Čech restrictions, including the relative vertex. The Hartshorne class restricts along the polynomial ambient presentation to the intersection rings. At these rings the defining ideal is zero, so first jets determine ordinary relative forms uniquely. Differentiation uses a lift one order higher. `class_eq` identifies the resulting graded Kähler class independently of the cochain representative.
-
-`Display` identifies the character and Euclidean chart models on fibers and over paths. `linear` augments the chart chains and identifies the Betti groups with those of the actual scheme pair. `link` intertwines transport in both directions. `Compare.represents` gives an ordinary singular cochain representative equal to integration on every selected simplex. `Form.same` verifies equality of the two integrands almost everywhere, including the relative tangent readings. The final equality `period` holds on every fiber without a smoothness hypothesis on the terms.
-
-`Move.covers` proves endpoint surjectivity for arbitrary locally trivial topological families of pairs by successively moving a cutoff on the path. Stable integral homology gives the same surjectivity. The result passes through arbitrary base change, the Čech augmentation, and the chart identifications.
-
-For any affine test scheme of a geometric pair, `patch`, `value` and `paths` supply the actual homology comparison, its integration formula and the path surjectivity required by the extension theorem. `SharpPeriods.AlgebraicBundleCech.verified` proves the closed proposition `SharpPeriods.AlgebraicBundleCech.Claims`.

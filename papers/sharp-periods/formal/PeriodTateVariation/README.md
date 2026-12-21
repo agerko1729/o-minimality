@@ -1,5 +1,0 @@
-# Constructing a polarized mixed Tate variation
-
-[`SharpPeriods.TateVariation.verified`](Theorem.lean) concerns a geometric pair in any degree. Begin with parallel rational weight steps. [Grade.lean](Grade.lean) constructs transport of their quotients before choosing a polarization. Finite monodromy on each quotient is necessary and sufficient for parallel positive integral forms there. [Pairing.lean](Pairing.lean) obtains one by summing over the finite orbit of a lattice pairing on each path component. A mixed system can have infinite monodromy even when every graded quotient has finite monodromy.
-
-[Flags.lean](Flags.lean) tests a Hodge filtration at the two cuts around each Tate type. [Polarization.lean](Polarization.lean) constructs the rational graded-polarizable system. It satisfies the relative monodromy condition on all meromorphic discs. The Hodge filtration still has to vary holomorphically, be algebraic and satisfy transversality for acceptance on a regular realization. The construction alone does not establish boundary freeness.

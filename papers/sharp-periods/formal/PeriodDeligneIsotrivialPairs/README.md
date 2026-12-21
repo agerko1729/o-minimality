@@ -1,3 +1,0 @@
-# Admissibility for isotrivial families of singular curves
-
-`SharpPeriods.DeligneIsotrivialPairs.verified` proves `Claims`. For a separated morphism of finite-type complex schemes, suppose jointly surjective finite-type algebraic base changes make the ambient family a product with a separated scheme of dimension at most one. The models may differ across these maps. For every closed algebraic marking, the original relative cohomology carries its intrinsic admissible graded-polarized mixed systems on one finite smooth stratification in all degrees. The proof derives the dimension bound on fibers and reduces to fixed curves via multisections. It applies to arbitrary finite étale twists. Joint surjectivity refers to scheme points, including the generic points.

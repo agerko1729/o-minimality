@@ -1,7 +1,0 @@
-# Finite differential lattices
-
-`SharpPeriods.ApparentLattice.verified` gives a finite module with flat connection on the base algebra whose localization is the prescribed free flat system. It assumes exact differential coordinates, a smooth complex base algebra and a principal localization at a nonzerodivisor. Its remaining hypothesis `Apparent` is a pointwise condition on jets of numerators. This module proves the algebraic part of the construction.
-
-For each point and each transverse coordinate direction the exponent used to clear poles may depend on the point. It must work for all sufficiently large exponents and all orders of the covariant derivative. `lift_rows` uses the countable vanishing lemma to make this estimate uniform on the divisor. `common` produces a finite stable module from bounds on the powers of finitely many separate commuting operators. The set of elements with finite cyclic span for one operator is a module stable under every commuting differential operator.
-
-The chosen equation may cut out additional points of the original principal open. `localized_span` proves that the lattice nevertheless generates the original system throughout that open. The ideal of coordinate polynomials that send the entire localized module into the span is nonzero and stable under all partial derivatives. Its simplicity gives the assertion. `Extension.horizontal` records compatibility with the original differential operators.

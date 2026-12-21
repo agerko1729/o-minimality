@@ -1,3 +1,0 @@
-# Mixed structures and polarizations through finite modifications
-
-`SharpPeriods.DeligneFiniteModification.verified` proves `Claims`. The source of a finite modification carries mixed structures for finite markings, with weight-zero kernel in degree one, trivial degree zero, integral graded polarizability, and compatibility with enlargement. There are unique complex lifts off a finite exceptional set. All these are inputs. Excision with the enlarged marking gives an integral isomorphism with the source. Forgetting the auxiliary marks gives an effective graded-polarizable structure on the original cohomology. Integral graded polarizability also descends under any surjection of mixed structures or restriction along any injection.

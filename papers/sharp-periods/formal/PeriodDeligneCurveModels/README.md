@@ -1,3 +1,0 @@
-# Independence of smooth models of a singular curve
-
-`SharpPeriods.DeligneCurveModels.verified` proves `Claims`. Any separated integral complex curve locally of finite type has a finite modification by an open subset of an integral smooth projective curve. The induced mixed structures on the relative Betti cohomology of the original scheme agree in all degrees for all such modifications and all admissible finite enlargements of the marks. If the original scheme is already smooth, they agree with direct integration in any compactification. Regular morphisms preserve the two filtrations. No comparison maps between compactifications or modifications are inputs.

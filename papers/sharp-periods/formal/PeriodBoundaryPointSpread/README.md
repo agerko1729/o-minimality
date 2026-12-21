@@ -1,7 +1,0 @@
-# Generic affine pairs of rational curves
-
-`A` and `R` are finite type complex algebras, with a fixed morphism `Spec R → Spec A` and a closed marking cut out by `I`. `C` is an integral affine test base mapping to `Spec A`. `Generic` is a condition on the base change of `R` to an algebraic closure of the fraction field of `C`. Each irreducible component meeting the complement of the marking must be a point or have rational function field in one variable. Entirely marked components are unrestricted.
-
-`Transfer` arranges relative Betti stability after shrinking and carries higher-degree vanishing through the finite étale cover, the removal of wholly marked components, the change of marking by isolated points and the change of base. `openAt` constructs a nonempty smooth principal open on which `BoundaryDegrees.All` holds, also on every smaller nonempty principal open. Degree one has graded-polarizable mixed flags identified on the actual reduced fibers. Relative cohomology in degree zero has type (0,0), and all higher degrees vanish. The systems satisfy both disc conditions for every corresponding regular realization. The conclusion is generic in the integral base.
-
-`SharpPeriods.BoundaryPointSpread.verified : SharpPeriods.BoundaryPointSpread.Claims` also proves that the pointwise complex fiber condition implies `Generic`. The generic construction itself requires no condition on the exceptional complex fibers and takes no flags or period presentations as input.

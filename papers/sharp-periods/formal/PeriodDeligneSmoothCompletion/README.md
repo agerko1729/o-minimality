@@ -1,3 +1,0 @@
-# Projective completion of any separated smooth integral curve
-
-`SharpPeriods.DeligneSmoothCompletion.verified` proves `Claims`. A separated complex scheme smooth of relative dimension one and integral embeds openly into an integral smooth projective curve, with finite complement on complex points. A proper such scheme is projective. The proof completes one affine chart and extends its map across all missing points. On every other chart the extended map agrees with the isomorphism between the two projective completions determined by their common dense open. No compactification or projective embedding of the input is assumed.

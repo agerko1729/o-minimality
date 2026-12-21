@@ -1,5 +1,0 @@
-# The compact periods as equations on the open family
-
-`SharpPeriods.PureDualRows.verified` treats a flat duality with a marked period model whose Hodge generators follow local primitive corrections along algebraic moving labels. The labels take values in a smooth universally closed variety. Every regular realization of the companion then has trivial deck transformation along the tested discs. The equations given by pairing with the compact Hodge columns have regular algebraic coordinates on every chart.
-
-`Interior` evaluates both sides in local Betti frames and solves an analytic linear system. `Primitive` uses the proper extension of the labels on each disc. The equations continue holomorphically in horizontal coordinates with changes contained in the span of the endpoint covectors. `Deck` proves that the compact generators are fixed around the disc. Opposedness on the compact side and flat duality then fix all the open classes. The root file returns to algebraic coordinates and applies the scalar arc criterion.

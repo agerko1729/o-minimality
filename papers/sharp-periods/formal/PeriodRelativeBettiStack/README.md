@@ -1,9 +1,0 @@
-# Betti descent for a finite algebraic diagram
-
-`SharpPeriods.Hyperdescent.Stack.verified : Claims` applies to every weighted diagram of affine algebras of finite type over ℂ, over a common finite-type base algebra. Its formal weighted composites cancel in the sense of `AlgebraicBundleDiagram.Rings`. The input algebras can be singular. The theorem constructs a finite diagram of absolutely smooth affine algebras. For truncation height `N`, one diagram serves every degree `k` with `k+2 ≤ N`.
-
-The original node and the simplicial degree label the nodes of the stack. The degree-zero layer projects to the original diagram. `Ladder.cancellation` gives a formal identity for every test on the actual composite arrows. `Block.Hom.solve` lifts the two boundary equations by descending induction on the height of the original column. `Tower.computes` applies this argument to the singular chains of augmented simplicial spaces. Exactness for the algebraic resolution follows from the matching maps after base change to each complex parameter and the descent theorem of `PeriodRelativeBettiHyper`.
-
-For any layout, `DiagramStack.Layout.linear` is a linear isomorphism on total Betti classes over **every** base character. `Computes.classOf` computes the isomorphism on a given representative. `Layout.forward` preserves transport along any path. `Layout.strata` gives one frontier partition of the base into pure-dimensional smooth affine strata on which transport is equivalent in both directions. Over a domain, `Layout.generic` supplies a nonempty principal open with the same two-way comparison.
-
-Here transport is equality of endpoint images in total homology over the actual pulled-back path. The proof needs no choices of paths to specify the class isomorphism. Absolute smoothness of the new terms is over ℂ. Smoothness over the parameter algebra, interpretation of de Rham cocycles and estimates on the sizes of the new diagrams are separate questions.
