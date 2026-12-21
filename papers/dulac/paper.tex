@@ -1503,15 +1503,21 @@ fallen to $-9/(8\lambda)$. Neither coordinate is monotone
 through a full turn, so $2\pi k>9/(8\lambda)$ in (3).
 
 \paragraph{Testing each fixed puncture separately.}
-For $0<\lambda\le1$ dilate this field and target by
-$(x,y)\mapsto\lambda(x,y)$. Multiplying the resulting field
-by $\lambda^4$ makes its coefficients polynomial in $\lambda$.
-The trace has radii in $[\lambda,2\lambda]$, so each fixed
-puncture is missed for all sufficiently small $\lambda$.
-For $\lambda$ bounded away from zero the angle stays bounded.
-Restricted sine and cosine then define the trace. Thus
-$R_Z$ is definable for each fixed $Z$. The moving puncture
-$(\lambda\sqrt{2},0)$ still detects $1/(2\pi n)$.
+Keep $W$ fixed. For $0<\lambda\le1$ put
+$u=x-1+\lambda$, $s=u^2+y^2$, $a=\lambda^2$ and $b=(1+\lambda)^2$.
+Take the field $s^2(u,y)+2((a+b)s-2ab)(-y,u)$.
+Now $\dot s=2s^3$ and the angle about $(1-\lambda,0)$
+from $P=(1,0)$ is $\theta(s)=(s-a)(s-b)/s^2$.
+The only return runs from $s=a$ to $s=b$.
+
+At any point $Z\ne P$ on the trace we have $|Z-P|\le2\sqrt s$,
+so $|\theta|\le b/s\le16/|Z-P|^2$. Restricted sine and
+cosine suffice for the test. Thus each fixed $R_Z$ is even
+semialgebraic, since only $\lambda$ varies and deleting $P$
+has no effect. At $s=2a$ the angle is $(2-b/a)/4$.
+The moving point $(1+(\sqrt2-1)\lambda,0)$ therefore lies
+on the trace exactly for $\lambda=(\sqrt{2+8\pi n}-1)^{-1}$,
+$n\ge1$. The joint test fails.
 
 \begin{center}
 \setlength{\unitlength}{1pt}\small
@@ -1599,7 +1605,7 @@ $(\lambda\sqrt{2},0)$ still detects $1/(2\pi n)$.
 \end{picture}
 
 \smallskip
-Before dilation, at $\lambda=1/(2\pi)$ the path from $P=(1,0)$ to $Q=(2,0)$
+For the first quintic at $\lambda=1/(2\pi)$ the path from $P=(1,0)$ to $Q=(2,0)$
 has made one clockwise turn at $Z=(\sqrt2,0)$.
 It reverses angular direction at $s=5/2$ and returns to angle zero.
 \end{center}

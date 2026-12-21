@@ -39,15 +39,25 @@ The [closed Lean theorem for fixed field and target](checks/DisconnectedReturn/F
 
 Fixing the outlet alone does not suffice for first hits. For the fixed expanding linear focus the singleton $(1,0)$ admits no returns. The inlet radii whose trajectories hit it are $e^{-2\pi n}$, $n\ge1$. Earlier crossings of that inlet are permitted for such a first hit. This is why adding the entire inlet to the target would change the problem.
 
-There is a trap even with two fixed points. In the [quintic example](checks/DisconnectedReturn/Marks.lean) at the end of §7 the angular velocities on the inner and outer parts cancel. The unmarked return agrees with one constant ordered pair for all positive parameters. Membership of a single intermediate point detects the parameters $1/(2\pi n)$, $n\ge1$. Merely checking unrestricted endpoint graphs would miss this failure. Deleting the point from the allowed set recovers it. The [converse argument](checks/DisconnectedReturn/Interiors.lean) quantifies the deleted point as an extra parameter.
+There is a trap even with two fixed points. In the [quintic example](checks/DisconnectedReturn/Marks.lean) at the end of §7 the angular velocities on the inner and outer parts cancel. The unmarked return agrees with the constant ordered pair $P=(1,0)$ to $Q=(2,0)$ for all positive parameters. Membership of a single intermediate point detects the parameters $1/(2\pi n)$, $n\ge1$. Merely checking unrestricted endpoint graphs would miss this failure. Deleting the point from the allowed set recovers it. The [converse argument](checks/DisconnectedReturn/Interiors.lean) quantifies the deleted point as an extra parameter.
 
-**Can we check every fixed puncture separately?** The dilated example in §7 tests precisely this quantifier. For $0<\lambda\le1$ the target is $\{(\lambda,0),(2\lambda,0)\}$. In physical coordinates put $s=x^2+y^2$. The field is
+**Can we check every fixed puncture separately?** No, even with the same fixed target $\{P,Q\}$ and every individual test semialgebraic. The second quintic in §7 moves the center to $C=(1-\lambda,0)$ for $0<\lambda\le1$. Put $s=|Z-C|^2$, $a=|P-C|^2$ and $b=|Q-C|^2$. Two checks on the trajectory are
+
+$$
+t(s)=\frac{a^{-2}-s^{-2}}4,\qquad
+2s^3\frac{d}{ds}\left(1-\frac{a+b}s+\frac{ab}{s^2}\right)
+=2((a+b)s-2ab).
+$$
+
+The first shows that the passage takes finite positive time, although the time is unbounded in the family. The second gives the lifted angle $\theta(s)$ with zero value at both ends. The exceptional set for a fixed $Z\ne P,Q$ is given by $a<s<b$ and $Z-C=\sqrt{s}(\cos\theta,\sin\theta)$. Here $|Z-P|\le\sqrt{s}+\lambda\le2\sqrt{s}$ and $|\theta|=(1-a/s)(b/s-1)\le16/|Z-P|^2$. This is a globally subanalytic subset of the **parameter line**, hence a finite union of points and intervals. At the moving point $Z=P+((\sqrt{2}-1)\lambda,0)$ we have $\theta(2a)=(2-b/a)/4$. The interior contains the point precisely for $\lambda=(\sqrt{2+8\pi n}-1)^{-1}$ with $n\ge1$. So the joint unmarked puncture test fails even with a linear choice of puncture.
+
+**Can the entire trace collapse to a point?** Dilate the first quintic instead. For $0<\lambda\le1$ the target is $\{(\lambda,0),(2\lambda,0)\}$. In physical coordinates put $s=x^2+y^2$. The field is
 
 $$
  \lambda^5(x,y)+s(2s-5\lambda^2)(-y,x).
 $$
 
-Dividing space by $\lambda$ and multiplying elapsed time by $\lambda^4$ recovers the original trajectories. The origin is never on the trace. Any other fixed point $Z$ is missed for $\lambda<|Z|/2$. For $\lambda\ge|Z|/2$ the absolute lifted angle is at most $9/(4|Z|)$. Restricted trigonometric functions therefore define the puncture test separately for each $Z$. The joint test fails already along the semialgebraic choice $Z=(\sqrt2\lambda,0)$. This variant is outside Lean. It also gives a family with bounded polynomial coefficients and bounded traces.
+Dividing space by $\lambda$ and multiplying elapsed time by $\lambda^4$ recovers the original trajectories. The origin is never on the trace. Any other fixed point $Z$ is missed for $\lambda<|Z|/2$. For $\lambda\ge|Z|/2$ the absolute lifted angle is at most $9/(4|Z|)$. Restricted trigonometric functions therefore define the puncture test separately for each $Z$. The joint test fails already along the semialgebraic choice $Z=(\sqrt2\lambda,0)$. Both variants have bounded polynomial coefficients and bounded traces. They are written arguments outside Lean.
 
 ## Checks on the proof
 
