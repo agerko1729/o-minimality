@@ -472,8 +472,13 @@ finitely many such definitions.
 
 We fix the expansion of Proposition~\ref{prop:structure},
 including every ray function that passes the test, and
-denote it throughout by $\M$. For Theorem~\ref{thm:A}(i) alone, the endpoint structure of \cite[Proposition~2.2]{D}
+denote it throughout by $\M$. For Theorem~\ref{thm:A}(i)
+alone, the endpoint structure of \cite[Proposition~2.2]{D}
 suffices.
+
+The test of Proposition~\ref{prop:structure} will be useful for
+naming new rays. It is stronger than definability, as we show in
+Appendix~\ref{sec:compare}.
 
 \section{Almost regular germs}\label{sec:statement}
 
@@ -3739,12 +3744,6 @@ The joint first-hit graph is nondefinable in any o-minimal
 expansion of the real field. This rules out allowing extra
 circuits solely on the basis of spatial proximity.
 
-The formal expansion uses $\M_{\rm code}$ from
-\cite[Appendix~A]{D}. It remains open whether it defines
-the same sets as the expansion by endpoint pullbacks and
-ray functions in Section~\ref{sec:input}, or whether the
-endpoint pullbacks alone suffice for the germ result.
-
 \paragraph{Repository supplement.}
 \lean{Extensions.verified} gives \lean{Extensions.Claims}.
 The same radii and symbols
@@ -3773,6 +3772,60 @@ The checks exclude the final polynomial cycle bounds and test
 the stated independence of the Puiseux proof. Six deliberately
 altered definitions were rejected. The ancillary \lean{README.txt}
 gives revisions, exclusions and replay instructions.
+
+\newpage
+\subsection{Comparing the two expansions}\label{sec:compare}
+
+The formal expansion uses $\M_{\rm code}$ from
+\cite[Appendix~A]{D}. For each endpoint model choose a
+domain allowed by \cite[Definition~4.6 and Theorem~10.3]{H}
+inside the one given for the same equation by \lean{Hilbert16.Interior.Bridge.Supply}.
+Shrink the bounded boxes and adjust the two additive thresholds.
+The long box $L>1$ fits the formal range $L>1/2$.
+Uniqueness identifies the solutions, so both expansions define
+these restricted endpoints. For each $G$ in
+Theorem~\ref{thm:common}, that theorem and
+\lean{Regular.definable\_ray} give a common late ray. Earlier
+compact subintervals on which $G$ extends analytically
+are handled in $\Ran$.
+
+Thus adjoining just these endpoints and real tails to $\Ranexp$
+gives a common reduct up to definitions with real parameters.
+It already suffices for the almost regular germs. This comparison
+does not address all the rays passing the test of
+Proposition~\ref{prop:structure} or all the multivariate functions
+named by $\M_{\rm code}$. Equality of the definable sets of the
+two expansions is open here. So is sufficiency of the endpoint
+pullbacks alone for the germ result.
+
+\paragraph{The scalar condition in a formal chart.}
+Lean tests iterated directional derivatives followed by a
+linear functional $p$ on the output. For a scalar ray and
+directions $v_1,\ldots,v_j$ the result is
+$p(1)v_1\cdots v_j\,g^{(j)}$. Taking unit directions and
+$p$ the identity recovers the ordinary derivative. Thus
+with the \emph{same} charts and rings these tests are
+equivalent. Identifying the full classes of allowed actions
+in the two constructions would be a further step.
+
+\paragraph{Why the test is only sufficient.}
+A nonzero ray germ passing the test must satisfy
+\[
+               g(t)\sim c\,t^\alpha e^{\beta t}
+    \qquad (t\to+\infty)
+\]
+for some real $\alpha,\beta$ and $c\ne0$. Indeed, take
+$t_n=n+b+1$ and two nodes, $\log t$ free and $t$ dependent,
+with no ordinary variables. This flag is saturated since
+$\log\log t=o(\log t)$, and $t$ is itself a linear selection.
+At order zero, \cite[Definition~6.7(2) and Theorem~9.71]{H}
+give either the zero germ or a leading signed monomial times
+a nonzero constant along the sequence. Analyticity excludes
+the first alternative. The quotient by the monomial is now
+definable in $\M$, so its limit along the sequence is its
+limit on the ray by o-minimal monotonicity. Both
+$e^{e^t}$ and $e^{-t^2}$ are definable even in the real
+exponential field, yet neither passes the test.
 
 \paragraph{Acknowledgements and use of AI.}
 The proofs build on Lean, Mathlib, the Hilbert16 and Dulac

@@ -456,10 +456,10 @@ definable, so this adds no definable sets. The order matters
 because the zero extensions need not be smooth.
 \end{proof}
 
-We call this
-expansion $\M_{\rm end}$ and use $\M=\M_{\rm end}$ in the main
-text. The appendix gives a second choice of $\M$ from the Lean
-source.
+We use $\M=\M_{\rm end}$ for this expansion in the main text.
+With suitable choices of the endpoint domains, every set it
+defines is also definable in the Lean expansion of
+Appendix~\ref{sec:atoms}. We do not know the converse.
 
 \section{Analytic preparation of the planar field}\label{sec:prep}
 
@@ -1829,7 +1829,7 @@ even while the rule parameters must stay fixed. Declaration names link
 to files at the cited revision. Identify finite-dimensional
 real vector spaces with Euclidean spaces in fixed linear coordinates.
 
-\subsection{Two classes of atoms}
+\subsection{Two classes of atoms}\label{sec:atoms}
 In the namespace \textsf{Hilbert16.Interior.Bridge}, an
 \idecl{BridgeAtom}{Atom} consists of an open argument set and a
 function analytic near every point of its closure. Given a class
@@ -1890,6 +1890,44 @@ has independent $L,W>0$. Thus the total endpoint pullbacks have
 Code over $\T$ and the endpoints are $\M$-definable on the
 smaller domains.
 
+\paragraph{Comparing the expansions.}
+Use the same representative of each analytic kernel in both
+constructions. Here is how to match the five equations of
+\cite[Definitions~4.1--4.5]{H}.
+\begin{itemize}
+  \item In \idecl{Nonvanishing}{Box.model} put unused gain slots
+  at zero and a dummy $W$ at $1$. Use $\lambda=1$ when unweighted.
+  The short range is $0<L<2$ in both versions. The written long
+  range $L>1$ lies in the supplied range.
+  \item In \idecl{Damping}{Damped.encode} take the unweighted rule
+  with unit $1$. The coefficients of $z$ and the kernel difference
+  are $-W$ and $L$.
+  \item In the two-clock model use slow rate pairs $(0,s_i)$ and
+  fast pairs $(\alpha_j,\beta_j)$. The cone is unchanged and the
+  lattice condition holds with scale $1$.
+  \item For the additive root set \textsf{endAt} to true for a
+  profile based at time zero. This is the lower end on an increasing
+  traversal and the upper end on a decreasing one.
+  \idecl{LargeRoot}{Additive.rescale} multiplies each upper-base
+  amplitude by $(v_+/p_+)^r$, giving the power $(v/p_+)^r$.
+  \item For the additive annulus the signed rate in
+  \idecl{Fast}{Additive.exponent} is $-4r$ at the lower end
+  and $4r$ at the upper end. The power exponent is $\beta$
+  at either end.
+\end{itemize}
+For each model take a common smaller parameter box and smaller
+amplitude, state and gain intervals. In the additive cases take
+the larger lower threshold and the smaller detuning width.
+This retains the written clock inequalities.
+By \cite[Definition~4.6 and Theorem~10.3]{H} these choices
+are allowed in Section~\ref{sec:analytic}. Uniqueness of the
+initial-value problem identifies the two endpoints there.
+Thus every generator of $\M_{\rm end}$ for these choices
+is definable with real parameters in $\M_{\rm code}$.
+This argument leaves open the comparison for preassigned larger
+domains.
+
+\paragraph{Why change the class of atoms?}
 The class $\T$ supplies the finiteness theorem. For the geometric
 argument we need atoms with definable domains and graphs.
 Let $\J$ consist of the resulting endpoint atoms. Their analytic
@@ -1903,6 +1941,14 @@ domains and graphs for the geometric construction. No inclusion
 between $\T$ and $\J$ is needed. Lean takes the larger
 class \textsf{defAtoms} of all atoms with definable graphs
 on their specified domains.
+
+In fact $\T$ need not consist of definable atoms. Take the
+identically zero function with open argument set
+$\bigcup_{n\ge1}(1/(2n+1),1/(2n))$.
+Every jet is zero and passes the
+\decl{Insertion/Channels}{channel test}. But the graph on
+that argument set projects onto infinitely many disjoint
+intervals. Naming this graph would destroy o-minimality.
 
 \subsection{The two individual endpoint equations}
 \decl{Flags/Intrinsic/Bound}{supply\_source} proves
