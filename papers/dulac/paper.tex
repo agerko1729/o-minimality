@@ -1883,8 +1883,9 @@ above zero and decrease the detuning width below $1/2$.
 The remaining domain conditions have the interval and cone forms
 of Section~\ref{sec:analytic}. See \idecl{Kit}{Box.Kit},
 \idecl{RootRules}{Damped.Kit} with the unweighted rule,
-\idecl{LargeRule}{Additive.Kit}, \idecl{TwoRates}{TwoClock.Cone}
-and \idecl{AnnulusData}{Annulus.Kit}. For example, the long
+\idecl{LargeRule}{Additive.Kit},
+\idecl{Cone}{TwoClock.Cone.mem\_region} and
+\idecl{AnnulusData}{Additive.Annulus.Kit.mem\_dom}. For example, the long
 ordinary box here has $L>1/2$, and the unweighted damped root
 has independent $L,W>0$. Thus the total endpoint pullbacks have
 Code over $\T$ and the endpoints are $\M$-definable on the
@@ -1895,22 +1896,28 @@ Use the same representative of each analytic kernel in both
 constructions. Here is how to match the five equations of
 \cite[Definitions~4.1--4.5]{H}.
 \begin{itemize}
-  \item In \idecl{Nonvanishing}{Box.model} put unused gain slots
-  at zero and a dummy $W$ at $1$. Use $\lambda=1$ when unweighted.
+  \item In \idecl{Nonvanishing}{Box.model} use the independent slots
+  $(L,b,B,c,W)$ of \idecl{Model}{Model.field}. Keep $b$ in either
+  short rule, $b,c$ in the long unweighted rule and $B$ in the long
+  weighted rule. Set unused gains to zero, $W=1$ and, when unweighted,
+  $\lambda=1$. The physical substitution \textsf{Box.coeff} would
+  tie gains together.
   The short range is $0<L<2$ in both versions. The written long
   range $L>1$ lies in the supplied range.
   \item In \idecl{Damping}{Damped.encode} take the unweighted rule
   with unit $1$. The coefficients of $z$ and the kernel difference
   are $-W$ and $L$.
   \item In the two-clock model use slow rate pairs $(0,s_i)$ and
-  fast pairs $(\alpha_j,\beta_j)$. The cone is unchanged and the
-  lattice condition holds with scale $1$.
+  fast pairs $(\alpha_j,\beta_j)$. The additional slow margins
+  $s_i W>0$ follow from $s_i>0$ and $W>0$. Thus the cone is
+  unchanged. The lattice condition holds with scale $1$.
   \item For the additive root set \textsf{endAt} to true for a
   profile based at time zero. This is the lower end on an increasing
   traversal and the upper end on a decreasing one.
   \idecl{LargeRoot}{Additive.rescale} multiplies each upper-base
-  amplitude by $(v_+/p_+)^r$, giving the power $(v/p_+)^r$.
-  \item For the additive annulus the signed rate in
+  amplitude by $(V/p_+)^r$, giving the power $(v/p_+)^r$,
+  where $V$ is the uncorrected upper endpoint of Section~3.
+  \item For the additive annulus the speed is $V-q$. The signed rate in
   \idecl{Fast}{Additive.exponent} is $-4r$ at the lower end
   and $4r$ at the upper end. The power exponent is $\beta$
   at either end.
@@ -1922,7 +1929,9 @@ This retains the written clock inequalities.
 By \cite[Definition~4.6 and Theorem~10.3]{H} these choices
 are allowed in Section~\ref{sec:analytic}. Uniqueness of the
 initial-value problem identifies the two endpoints there.
-Thus every generator of $\M_{\rm end}$ for these choices
+Compose with the parametrizations of Section~\ref{sec:analytic}
+to obtain total analytic functions with Code. Thus every
+generator of $\M_{\rm end}$ for these choices
 is definable with real parameters in $\M_{\rm code}$.
 This argument leaves open the comparison for preassigned larger
 domains.
