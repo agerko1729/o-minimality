@@ -1,6 +1,16 @@
 # Review of the Kneser preprint
 
-21 December 2026 · [Version reviewed](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/kneser) · [Verification of this revision](../../docs/AdversarialReview.md)
+21 December 2026 · [Version before the first review](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/kneser) · [Verification record](../../docs/AdversarialReview.md)
+
+## Follow-up on readability and attribution
+
+I reviewed the [manuscript at fb3934c](https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/kneser/paper.tex) again. The following objections prompted changes to the exposition and references. The numbered results and equations are unchanged.
+
+* **How closely did Padgett anticipate Theorem 1.1?** Her [January 2022 talk, slide 2](https://www.fields.utoronto.ca/talk-media/1/51/88/slides.pdf#page=2) proposed proving o-minimality of precisely this expansion. Her [Hardy field theorem](https://arxiv.org/pdf/2211.06736#page=2) gives eventual ordering of one-variable terms in a language with derivatives and their inverses. Section 1 understated this connection. The revision credits her formulation, explains why zeroing the tetration symbol below 0 gives the same definable sets, and disclaims quantifier elimination in her language. It identifies [Fu’s compatible, locally finite triangulation assumption](https://arxiv.org/pdf/2604.03477v2#page=13), credits van den Dries and Miller for [o-minimality of the base](https://doi.org/10.1007/BF02758635) and cites their [correction concerning exponential bounds](https://doi.org/10.1007/BF02762093). [Krapp–Kuhlmann](https://doi.org/10.1016/j.apal.2024.103541) is cited by journal edition and the version used for theorem numbering.
+* **Whose proof is being adapted?** The citations left readers to find the corresponding arguments among hundreds of Lean files. Sections 1–6 now link the theorem and seven proof steps to the [public source revision](https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6), using the [joint attribution](https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md). The reading guide precedes the literature discussion. Readers skipping the longer descent now get the induction’s conclusion in §6.5 itself and a worked example extracting three separated growth rates from a size variable and two derivatives.
+* **What does the complex part add?** The discussion of finite Julia systems omitted [Paulsen’s original polynomials, pp. 86–87](https://koreascience.or.kr/article/JAKO201611639306363.pdf#page=6). It now distinguishes those from [Unal’s convergence announcement](https://zenodo.org/records/25332789). Sections 8–9 credit the [earlier characterization and transition map](https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf#page=4) and isolate the failed inference on p. 71. They explain how the steps in [Kneser’s construction](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=8) change the functional equation and why the series correction leaves Satz 9 intact.
+
+Two limits remain. The shifted-exponential manuscript is private, so the comparison concerns its public formalization. Lean checks a specified interpretation of Kneser’s domain and branch. The reader still has to compare that specification with the German text. Section 10 links to a [fixed revision of the proof guide](https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/kneser/lean/PROOF.md) and individual Lean modules. Section 10.2 gathers the additional claims proved only on paper.
 
 ## Assessment of the revised manuscript
 
@@ -89,8 +99,13 @@ requires the imaginary part of the normalized Abel map along the
 initial curve to increase strictly from $-\infty$ to $+\infty$.
 This gives Criterion 2 on a rectifiable curve. Indeed the image is a
 graph over the imaginary axis, disjoint from its translate by $1$.
-The false step on p. 71 is the implication from Criterion 2 to
-injectivity throughout the region in Criterion 1.
+The false step on [p. 71](https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf#page=7)
+is the inference from injectivity on the two open edges to injectivity
+throughout the region. The authors invoke Theorem 4.8 of
+[Markushevich’s *Theory of Functions of a Complex Variable*, their reference 8](https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf#page=12).
+I have not checked that edition. The counterexamples concern this
+inference with the two vertices omitted. They leave the uniqueness
+theorem under Criterion 1 intact.
 
 #### An elementary example in a strip
 

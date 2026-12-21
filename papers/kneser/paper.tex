@@ -29,6 +29,8 @@
 \newcommand{\ii}{\mathrm i}
 \newcommand{\reg}{\mathrm{reg}}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\abelref}[2]{\href{https://github.com/archernikov/abel-formalization/blob/acf1a5a138aa966e1380e4af3100e6c286d00fe6/AbelFormalization/#1.lean}{#2}}
+\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/kneser/#1}{#2}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -46,33 +48,29 @@
 \begin{abstract}
 We prove that adjoining Kneser's real base-$e$ tetration to the ordered
 real field with restricted analytic functions and the full exponential
-preserves o-minimality. More generally, the same holds for any one solution
+preserves o-minimality. The same holds for any one solution
 of $T(0)=1$ and $T(t+1)=\exp(T(t))$ on $t>-2$ that is analytic with
 positive derivative at every point of $[0,1]$. No o-minimal expansion
-can define two distinct normalized solutions. The proof of
-preservation adapts the argument of Chernikov, Kaplan and
-Padgett for the shifted exponential $x\mapsto e^x-1$.
-We give two proofs of the codimension bound. The shorter one
-uses Boshernitzan's logarithmic derivatives and gives a sharp
-cutoff on the depths to be compared. Separately,
-we construct the normalized holomorphic Abel map by solving a
-contractive integral equation on an edge of Kneser's fundamental
-region. We prove univalence and uniqueness there and show
-by example why a test on the chord alone fails. Lean proves
-existence and o-minimality for the
-geometric specification. A separate Lean theorem compares it with
-the linearization and uniformization we extract from Kneser's
-1950 text.
+can define two distinct normalized solutions. We adapt the proof
+of Chernikov, Kaplan and Padgett for $x\mapsto e^x-1$ and use
+Boshernitzan's growth estimates to give a shorter proof of the
+key bound on algebraic relations. Independently, we construct
+Kneser's inverse tetration by a contractive integral equation.
+Among holomorphic Abel maps on his fundamental region, normalization
+and injectivity in the interior single out this map. We disprove
+a proposed boundary test for injectivity. Lean verifies preservation
+and agreement with a formalization of Kneser's construction.
+The stronger uniqueness tests and the counterexample are on paper.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Iteration of the exponential at noninteger heights raises two
-different questions. Which interpolation does one obtain, and how
-complicated are the sets it defines? Real analyticity and the
-functional equation alone leave infinitely many choices. The
-preservation theorem applies to each eligible interpolation
-separately. A complex-analytic construction singles out Kneser's.
+Base-$e$ tetration interpolates $1,e,e^e,e^{e^e},\ldots$
+at heights $0,1,2,3,\ldots$ so that increasing the height by one
+exponentiates the value. Even real analyticity and strict increase
+leave infinitely many choices. We ask two questions. How complicated
+are the sets definable with one such function? Which interpolation
+is Kneser's?
 
 Write $\Rae$ for the ordered real field with the unrestricted
 exponential and every real analytic function on a neighborhood of
@@ -106,15 +104,15 @@ The two-sided germs of $T$ at $0$ and $1$ are part of the hypothesis.
 Remark~\ref{rem:phase} gives counterexamples for two weakenings of
 the assumptions and explains why we may name only one solution.
 
-Kneser's real-variable conclusions and left-limit normalization
-\cite[p.~66, Satz 9 and the preceding paragraph]{Kneser}
-already give Theorem~\ref{thm:main} from
-Theorem~\ref{thm:preservation}. His Abel function $\Psi$
-has range $(0,\infty)$ and $\Psi(1)=2$, so
-$T_K(t)=\Psi^{-1}(t+2)$. For readers taking Satz 9 as given,
-Section~\ref{sec:descent} completes the o-minimality proof.
-The second part constructs the coordinate independently and
-identifies the particular function named in the formal theorem.
+The inverse $A=T^{-1}$ is an \emph{Abel coordinate}. It
+converts exponentiation into translation, $A(e^x)=A(x)+1$.
+Kneser~\cite[p.~66, Satz~9 and the preceding paragraph]{Kneser}
+constructed such a coordinate $\Psi$ with positive derivative,
+range $(0,\infty)$ and $\Psi(1)=2$. Thus $T_K(t)=\Psi^{-1}(t+2)$.
+Accepting this result, one obtains Theorem~\ref{thm:main} from
+Theorem~\ref{thm:preservation} alone. The second part gives an
+independent construction and identifies the function named in
+the Lean theorem.
 
 Let $\zeta=a+\ii b$
 be the solution of $e^\zeta=\zeta$ with $0<b<\pi$, put $R=e^a$,
@@ -127,10 +125,10 @@ Here $R=|\zeta|$ and $a<1<R$. The open vertical chord has
 parametrization $u_t=a+\ii t$, $-b<t<b$. Exponentiation maps it
 bijectively onto the open circular arc. If $z,e^z\in\Omega$,
 then $e^{\Re z}=|e^z|\le R$ forces $\Re z=a$. Thus the chord
-equation below covers every exponential pair in the region.
-By holomorphic on $\Omega$
-we mean holomorphic in a neighborhood of each of its points,
-including each point of the two edges.
+equation covers every exponential pair in the region
+(pictured in \S\ref{sub:paired}). By \emph{holomorphic on $\Omega$}
+we mean holomorphic in a neighborhood of each point, including
+those on either edge.
 
 \begin{theorem}[Normalized Abel map]\label{thm:complex}
 There exists a unique holomorphic injection $F$ on $\Omega$ that is
@@ -143,128 +141,118 @@ bijection $A_K\colon\R\to(-2,\infty)$ with $A_K'>0$ and
 $A_K(e^x)=A_K(x)+1$. Then $T_K=A_K^{-1}$.
 \end{theorem}
 
-Uniqueness is on $\Omega$. Section~\ref{sec:history} compares
-the two constructions on the upper half of this region and
-proves $A_K=\Psi-2$.
+\pdfbookmark[2]{Reading guide}{intro.guide}
+\subsection*{Reading guide}
 
+\emph{Preservation.}
+Sections~\ref{sec:real} and~\ref{sec:criterion} reduce the problem
+to counting nonsingular zeros of systems built from $T^{-1}$.
+Infinitely many zeros would give exact polynomial relations of
+codimension at least $p+m$ on a sequence of zeros
+(Proposition~\ref{prop:lower}). Here $p$ counts bounded variables
+and $m$ counts Abel arguments tending to infinity. We show that
+even allowing errors smaller than every inverse power of the
+largest argument leaves the codimension strictly below $p+m$.
+For the shorter proof, read through~\eqref{eq:upper} and
+continue at \S\ref{sub:finite}. The intervening proof
+follows the logarithmic descent used in Lean.
+
+\emph{Identification.}
+Sections~\ref{sec:integral} through~\ref{sub:unique} construct
+$F$ and prove its uniqueness on $\Omega$.
+Sections~\ref{sub:lin}--\ref{sub:uniform} identify $F$ with
+$\Psi-2$. For refinements and a counterexample see
+\S\S\ref{sub:chord}, \ref{sub:valence} and~\ref{sub:vertexseries}.
+Section~\ref{sec:formal} gives the scope of the Lean proofs.
+
+\pdfbookmark[2]{Background and contribution}{intro.background}
 \subsection*{Background and contribution}
 
-Van den Dries and Miller~\cite[Section 5.5]{DM} asked whether
-an o-minimal expansion of the real field can define a function
-growing faster than every finite iterate of $\exp$. The
-exponential bound for $\Rae$ proved by van den Dries, Macintyre
-and Marker~\cite{DMM}, together with Corollary~\ref{cor:growth},
-shows that our expansion defines strictly more sets than $\Rae$.
-Marker and Miller~\cite[p.~245]{MM} suggested seeking
-o-minimal expansions by solutions of the tetration or
-half-iteration equation. Both occur here in one structure,
-since $x\mapsto T_K(A_K(x)+1/2)$ squares under composition
-to $\exp$.
+\emph{Growth and definability.}
+Van den Dries and Miller proved o-minimality
+of $\Rae$~\cite{vdDMexp} and asked whether an o-minimal
+expansion of the real field can define a function growing
+faster than every finite iterate of $\exp$~\cite[remark after 5.5]{DM}.
+Such growth is called \emph{transexponential}.
 
-Real existence also follows from Bonet and Doma\'nski's
-theorem~\cite[Theorem 4.2]{BD}. Indeed $\exp$ has neither fixed
-nor critical points on $\R$, so it admits a real analytic Abel
-coordinate without critical points. Since $e^x>x$, the Abel
-equation forces the derivative to be positive. This argument
-does not select Kneser's coordinate.
+The exponential bound for $\Rae$ proved by van den Dries,
+Macintyre and Marker~\cite{DMM} rules out $T_K$ in $\Rae$
+(Corollary~\ref{cor:growth}). Marker and Miller~\cite[p.~245]{MM}
+suggested expansions by tetration or by a half-iterate of
+$\exp$. Both occur here, since $x\mapsto T_K(A_K(x)+1/2)$
+squares under composition to $\exp$.
 
-Boshernitzan's theorem~\cite[Theorem 1.4]{Bos} implies that the
-germ at infinity of each solution in Theorem~\ref{thm:preservation}
-belongs to a Hardy field.
-Padgett~\cite[Theorem 1.2]{Padgett} proved that the germs at
-$+\infty$ of one-variable terms in her language with Kneser's
-solution form a Hardy field closed under composition.
-Ordering these terms does not control projections of zero sets
-in several variables, which arise from existential quantifiers.
-In a seminar abstract~\cite{Leeds} she described joint work with
-Bagayoko and Kaplan on applying Lion's criterion to systems of
-transexponential equations. Fu~\cite[Theorems 1.1 and 2.8]{Fu}
-reduced o-minimality
-over $\Rae$ for an analytic Abel function of the ordinary
-exponential to a condition on regular values.
+By Boshernitzan~\cite[Theorem~1.4]{Bos}, the germ at infinity
+of each $T$ in Theorem~\ref{thm:preservation} belongs to a Hardy field,
+a field of germs closed under differentiation.
+In her
+\href{https://www.fields.utoronto.ca/talk-media/1/51/88/slides.pdf\#page=2}{January
+2022 Fields Institute talk (slide~2)},
+Padgett proposed proving o-minimality of $(\Rae,T_K)$ by
+quantifier elimination and eventual ordering of one-variable terms.
+Her preprint sets the tetration symbol to zero below $0$.
+This gives the same definable sets, since for $-2<t<0$ we
+recover $T_K(t)=\log\log T_K(t+2)$.
+In her language with $\log$, derivatives and functional inverses,
+the term germs form a Hardy field closed under
+composition~\cite[pp.~1--2, Theorem~1.2]{Padgett}.
+We do not prove quantifier elimination in that language.
 
+Padgett's seminar abstract~\cite{Leeds} describes joint
+work with Bagayoko and Kaplan on applying Lion's criterion
+to transexponential equations. Fu~\cite[Theorems 1.1 and 2.8]{Fu}
+obtained a conditional result over $\Rae$ assuming a compatible,
+locally finite triangulation of a set of regular values. We
+use Lion's criterion without that assumption.
+
+\emph{The shifted exponential.}
 Artem Chernikov, Elliot Kaplan and Adele Padgett~\cite{Chernikov}
-answered the growth question with an Abel function for
-$x\mapsto e^x-1$. The public Lean
-formalization is the source of our model-theoretic argument.
-Their main theorem names $A(1+x^2)$ over the ordered real field,
-where $A$ solves the shifted equation on $(0,\infty)$. The
-formalization already handles analytic coefficients in the
-induction on regular zeros. We follow their use of $A(1+x^2)$,
-adjunction of exponentials and merging of pairs of arguments.
-We also adapt their interpolation, height estimates,
-Lie calculation and passage to first-order definability.
-The shifted map fixes $0$, so its Abel equation cannot hold
-there. Here the Abel coordinate is analytic on the whole line.
-We work with $x\mapsto e^x$ and include all restricted analytic
-functions in the language (Section~\ref{sec:criterion}).
-Section~\ref{sub:jet} compares the derivative formulas.
+answered the growth question. Their
+\abelref{Statement}{o-minimality theorem} names $A_-(1+x^2)$
+over the ordered real field, where $A_-(e^x-1)=A_-(x)+1$ on
+$(0,\infty)$. Their proof already allows analytic coefficients.
+We adapt their reduction to regular zeros, adjunction of
+exponentials, merging of arguments, interpolation and height
+estimates. The shifted map fixes $0$, making its Abel equation
+impossible there. Section~\ref{sub:jet} explains the change
+in the derivatives and in the domains of the inverse iterates.
 
-The cited formalization groups the arguments by bounded
-differences of Abel values, proves stabilization for an iteration
-on whole ideals and propagates lower bounds back through the
-groups. Our descent takes the largest argument at each step.
-Once the ideals of coefficient relations stabilize by
-Noetherianity, we follow a single polynomial through changes
-of its jet variables (Section~\ref{sec:descent}).
-The September 2026 revision we used credited Chernikov alone.
-The project's December 19, 2026 authorship statement lists all
-three authors and describes the underlying manuscript as
-private~\cite{Chernikov}. Our comparison is with the public
-formalization alone.
+They group arguments by bounded differences of Abel values and
+prove stabilization for an iteration on ideals. We take the
+largest argument at each step. Once the coefficient ideals
+stabilize, we follow one polynomial and adapt their Lie algebra
+calculation. Our second proof uses Boshernitzan's growth rates.
+The comparison is with their public Lean development, as the
+manuscript it formalizes is private.
 
-For the complex part, Trappmann and Kouznetsov~\cite[Theorems 1 and 5]{TK}
-use the same region and compare Abel maps by continuing their
-transition map across integer translates. Their Criterion 1 requires
-the translates of the image to cover the plane. Their proposed
-tests on the chord alone do not imply injectivity, even for
-the exponential (Proposition~\ref{prop:chord}). We prove
-tiling for the map we construct. For a competitor,
-interior injectivity alone suffices (Corollary~\ref{cor:interior}). Even
-a uniform finite bound on interior preimages suffices if
-the imaginary part has the two prescribed infinite limits
-on the chord (Proposition~\ref{prop:valence}).
-Paulsen and Cowgill~\cite{PC} give
-uniqueness conditions on tetration itself. For a different
-construction by finite Julia systems, see the convergence
-result announced by Unal~\cite{Unal}.
+\emph{Selecting a coordinate.}
+Bonet and Doma\'nski~\cite[Theorem~4.2]{BD} also give a
+real analytic Abel coordinate with nonvanishing derivative
+since $\exp$ has no fixed or critical points on $\R$.
+Trappmann and
+Kouznetsov~\cite[Theorems~1 and~5]{TK} already characterized
+Kneser's Abel map by injectivity on $\Omega$ and coverage
+of the plane by integer translates of the image.
+Their proposed chord tests fail to ensure injectivity
+(Proposition~\ref{prop:chord}). For a competing normalized
+Abel map, interior injectivity suffices here
+(Corollary~\ref{cor:interior}). So does a uniform finite
+bound on interior preimages with the two prescribed infinite
+limits along the chord (Proposition~\ref{prop:valence}).
 
-Kouznetsov~\cite[(4.5)]{Kouz} computed tetration numerically using
-a Cauchy integral equation on the imaginary axis. He also
+For uniqueness of tetration on a slit plane~\cite[p.~67]{TK},
+Paulsen and Cowgill~\cite{PC} give conditions for real
+bases above $e^{1/e}$. Unal~\cite{Unal} announces convergence
+for base $e$ of Paulsen's~\cite[pp.~86--87]{Julia} polynomial
+approximations to Julia's equation.
+
+Kouznetsov~\cite[(4.5)]{Kouz} used a Cauchy integral for
+tetration and in 2008
 \href{https://www.tetrationforum.org/printthread.php?tid=211}{suggested}
-a linear integral equation of the second kind for the inverse in
-a forum post of November 24, 2008. Carleman's kernel for
-paired boundary points~\cite[p.~148]{Carleman} gives that of
-Section~\ref{sub:kernel} after a change of variables. Here the
-unknown is a density on the finite chord. The kernel concentrates
-at the omitted endpoints. We bound its integral norm strictly
-below one to prove existence without a uniformization theorem.
-
-\subsection*{Plan of the proof}
-
-Section~\ref{sec:real} passes from $T$ to an Abel coordinate $A$.
-Section~\ref{sec:criterion} reduces arbitrary formulas to counting
-nonsingular zeros of square systems. If infinitely many such zeros
-existed, a sequence of them would yield two incompatible bounds.
-Interpolation and the Jacobian give an ideal of exact relations of
-height at least $p+m$, where $p$ counts bounded variables and $m$
-counts arguments of $A$ tending to infinity. A descent through
-logarithmic scales gives height strictly less than $p+m$ even for
-the larger ideal of relations vanishing faster than every inverse
-power of the largest argument. For the shorter proof, read
-Sections~\ref{sec:systems}--\ref{sec:jets} and the definitions
-through~\eqref{eq:upper}, then jump to
-Section~\ref{sub:finite}. The intervening proof follows
-the logarithmic descent more closely related to the Lean argument.
-
-The construction in Sections~\ref{sec:integral}--\ref{sec:univalence}
-can be read independently. An integral along the chord and arc
-produces a holomorphic function whose increment across the two edges
-is exactly one. Control at the omitted vertices then implies that
-the integer translates of the image of a half-open region partition
-the plane. This proves injectivity and gives a comparison with any
-other candidate. Section~\ref{sec:formal} describes the Lean statements,
-their independent reformulation, and the checks on the proof terms.
+a linear integral equation for its inverse.
+Section~\ref{sub:kernel} derives our kernel on the chord from
+Carleman's~\cite[p.~148]{Carleman}. We prove contraction
+despite the endpoint singularities.
 
 \section{The real Abel coordinate}\label{sec:real}
 
@@ -298,12 +286,14 @@ $x\to-\infty$, and $A(E^{\circ n}(1))=n$. Inverting gives the
 desired identities and the positive derivative.
 \end{proof}
 
-Fix such an $A$ until the end of Section~\ref{sec:descent}. A
-convenient total analytic function is
+Fix such an $A$ through Section~\ref{sec:descent}. Following
+Chernikov, Kaplan and Padgett~\cite{Chernikov}, use the single
+total analytic function
 \[
                          C(v)=A(1+v^2).
 \]
-In the ordered field with $C$ we can recover $A(y)$ for $y\ge1$
+In $C$ all inputs to $A$ lie on a positive ray. This loses
+no definable sets. Indeed, from $C$ we recover $A(y)$ for $y\ge1$
 by taking $v=\sqrt{y-1}$, and then $T$ for $t\ge0$ by exchanging
 coordinates. For $x\ge1$ we have $e^x=T(A(x)+1)$. This defines
 the exponential for every $x$, by $e^x=e^{x+v}/e^v$ for any
@@ -371,9 +361,10 @@ bounded above. Since the agreement set is the projection of the
 intersection of the two graphs, no o-minimal expansion can define
 both graphs unless they coincide.
 
-For the freedom of periodic reparametrization, see
-Szekeres~\cite[p.~302]{Szekeres} and
-Bonet and Doma\'nski~\cite[Theorem B]{BD}. For example, set
+Periodic perturbations explain the freedom here
+(\cite[p.~302]{Szekeres}, \cite[Theorem~B]{BD}).
+If $h(t)-t$ has period one, $h\circ A$ still satisfies the translation
+equation. For example, set
 $A_\delta=A+\delta\sin(2\pi A)$. For $0<\delta<1/(2\pi)$
 it satisfies \eqref{eq:abel} and has positive derivative,
 giving a continuum of choices. Boshernitzan~\cite[Remark 1.6]{Bos}
@@ -389,10 +380,12 @@ Adjoining the inverses of $A$ and $A_\delta$ defines
 
 A \emph{regular zero} of a differentiable map $f$ between open
 subsets of $\R^n$ is a point $x$ with $f(x)=0$ and $\det Df(x)\ne0$.
-We use the smooth case of Ambro\.zy's theorem~\cite[p.~1]{Ambrozy}.
-We give the reduction to explain exactly where uniformity and
-closure under complements enter. Neither follows just from
-isolation of the zeros.
+For a fixed system such zeros are isolated, but there could be
+infinitely many. The criterion below is the smooth case of
+Ambro\.zy's theorem~\cite[p.~1]{Ambrozy}. We recall how she
+combines Lion's uniform bound on fibers with a complement
+theorem to pass from finiteness for each system to arbitrary
+formulas.
 
 \begin{proposition}[Smooth finiteness criterion]\label{prop:criterion}
 For each dimension $n$ let $\mathcal G_n$ be an algebra of smooth
@@ -432,20 +425,23 @@ number of components. This gives all six conditions of
 \cite[Definition 1.6]{Ambrozy}. A single smooth defining function
 for each lifted zero set has graph in $\mathcal S$ and works for
 every differentiability order in \cite[Definition 1.7]{Ambrozy}.
-The complement theorem of Wilkie~\cite{Wilkie} and Karpinski and
-Macintyre~\cite{KM}, in the form of \cite[Theorem 1.8]{Ambrozy},
+Wilkie's complement theorem~\cite{Wilkie}, generalized by
+Karpinski and Macintyre~\cite{KM} and stated in
+\cite[Theorem 1.8]{Ambrozy},
 gives an o-minimal structure containing $\mathcal S$. In particular
 it contains the sets obtained by arbitrary first-order operations
 on the named graphs, with real parameters.
 \end{proof}
 
-\subsection{Smooth parametrizations of the cube}
+\subsection{Representing restricted analytic functions by smooth graphs}
+The criterion requires total smooth functions. A restricted
+analytic function, extended by zero, may jump at the cube's
+boundary. We parametrize its graph on the closed cube in two steps.
 Let $\beta(v)=v/(1+v^2)$ and $\gamma(w)=3w-4w^3$.
 The image of $\beta$ is $[-1/2,1/2]$, and $\gamma$ maps both
-this interval and $[-1,1]$ onto $[-1,1]$. In particular boundary
-values of restricted functions will occur with bounded variables
-strictly inside the larger box. This matters because a restricted
-function extended by zero can be discontinuous at a face of the cube.
+this interval and $[-1,1]$ onto $[-1,1]$. Thus even a value at
+a face of the cube is reached with the intermediate coordinate
+$w=\beta(v)$ strictly inside $(-1,1)$.
 
 Use the algebra generated by polynomials and the functions
 \[
@@ -463,17 +459,22 @@ Indeed, writing $\rho=\gamma\circ\beta$ coordinatewise,
 $(\rho(u),h(\rho(u)))$ parametrizes the entire graph on the cube.
 Off the cube use the zero branch.
 
-\subsection{The systems to be counted}
+\subsection{The induction parameters}
+Following the
+\abelref{RestrictedRegularZeroInduction}{regular-zero induction}
+of~\cite{Chernikov}, we count separately the arguments of $A$
+and the exponentials adjoined to the equations.
 Take coordinates $(s,w,z)$ on
 \[
        \mathcal D=(r_0,\infty)^m\times B\times\R^l,\qquad n=m+p+l ,
 \]
-with $B$ a bounded open box in $\R^p$. The variables $s$ are the
-arguments of $A$, the $w$ are bounded, and the $z$ are free.
+with $B$ a bounded open box in $\R^p$. Each $s_i$ may occur in
+several arguments of $A$ differing by bounded shifts. The $w$
+are bounded auxiliary variables and the $z$ are unrestricted.
 Let $\Aa_0$ be the algebra generated, over the functions of $w$
 analytic near $\overline B$, by $s,z$ and all expressions
 $A^{(r)}(s_i+d(w))$ for $r\ge0$ and $d$ analytic near $\overline B$.
-Each element uses only finitely many generators. Successively allow
+Each element uses only finitely many generators. For $j=1,\ldots,q$ put
 $\Aa_j=\Aa_{j-1}[e^{g_j}]$ for any $g_j\in\Aa_{j-1}$. Each algebra
 is closed under partial differentiation. Although the initial
 application has $q=0$, combining two Abel arguments will require
@@ -511,9 +512,12 @@ will prove Theorem~\ref{thm:preservation}.
 
 \section{Height and the induction on systems}\label{sec:systems}
 
-We first record how independent rows of a Jacobian force high
-codimension. The same calculation will start the induction and
-supply a lower bound at its difficult step.
+At each fixed $m$ we reduce all $q$ to $q=0$. The step from
+$m-1$ to $m$ has two cases. If two arguments are close after
+taking logarithms, we combine them. Otherwise we need height
+estimates. We begin with the
+\abelref{AnalyticRegularZeroElimination}{Jacobian argument}
+of~\cite{Chernikov}, also needed for the base case.
 
 \subsection{Height in polynomial rings of germs}\label{sub:height}
 Write $\Oa=\R\{w-w_*\}$ for the ring of real analytic germs at
@@ -529,20 +533,24 @@ values up to eventual equality. All statements about evaluations below
 are made in this sense. When an identity is used, only finitely many
 germs need to be represented on a common neighborhood.
 
-Write $\htp I$ for the minimum height of a prime containing an ideal
-$I$, and $\htp(1)=\infty$. Height measures codimension. We use the
-following facts for Noetherian rings $D$ and polynomial variables
-$V=(V_1,\ldots,V_e)$.
+The \emph{height} of a prime is the supremum of the lengths
+of strict chains of primes ending there. For an ideal $I$ let
+$\htp I$ be the minimum height of a prime containing it, with
+$\htp(1)=\infty$. This measures the smallest codimension imposed
+by the equations in $I$. In particular adding equations can
+only raise height. We need three facts for a Noetherian ring $D$
+and polynomial variables $V=(V_1,\ldots,V_e)$.
 
 \paragraph{Extension and contraction.}
-Extending an ideal to $D[V]$ preserves height. Contracting any ideal
-$I$ of $D[V]$ to $D$ gives
+Extending an ideal to $D[V]$ preserves height. To eliminate
+$V$ from $I\subset D[V]$, keep exactly the equations in $D$.
+This \emph{contraction} satisfies
 \[
                  \htp(I\cap D)\ \ge\ \htp I-e.
 \]
 Indeed a prime $\mathfrak q$ over $\mathfrak p=\mathfrak q\cap D$
-has height $\htp\mathfrak p$ plus its height in the fiber
-$\kappa(\mathfrak p)[V]$, by the flat dimension formula
+has height $\htp\mathfrak p$ plus its height in the polynomial ring
+over the residue field $\kappa(\mathfrak p)$, by the flat dimension formula
 \cite[Tag 00ON]{Stacks}.
 The latter height lies between $0$ and $e$ and is $0$ for the extended
 prime. For any $\mathfrak p'\supset I\cap D$, localize at
@@ -561,7 +569,8 @@ $\sqrt I$ to $I$. The unit ideal is immediate.
 
 \paragraph{Saturation.}
 Write $I:v^\infty=\{f\mid v^k f\in I\text{ for some }k\ge0\}$.
-This is the contraction of the extension of $I$ after inverting $v$.
+These are the equations implied by $I$ after dividing by
+powers of $v$. Equivalently, extend $I$ to $D[1/v]$ and contract to $D$.
 Every minimal prime above the contraction avoids $v$. Indeed its
 radical is the intersection of the contractions of the finitely
 many minimal primes above the localized ideal, all avoiding $v$.
@@ -599,13 +608,16 @@ distinct regular zeros admits a subsequence with $w\to w_*\in\overline B$.
 Lemma~\ref{lem:jac} with $V=z$ gives full height. It forces $w=w_*$
 eventually and each $z_i$ into a finite set, a contradiction.
 
-For the step in $q$ we use the curve argument of the
-Khovanskii--Rolle method \cite[pp.~42--51]{Khovanskii},
-as in the exponential adjunction in \cite{Chernikov}.
-We cut the curve where the determinant vanishes so that
-$y e^{-g}$ has no critical point on what remains. Counting
-the components then reduces to counting minima of a different
-function, using equations one level lower in the tower.
+To remove the last exponential $e^g$, replace it by a free
+variable $y$. We use the curve argument of the
+Khovanskii--Rolle method (\cite{Khovanskii},
+\href{https://www.math.toronto.edu/askold/1983\%20Congress\%20Warsaw.pdf\#page=6}{Warsaw
+ICM lecture, \S4}),
+as in the \abelref{RestrictedExponentialAdjunctionStep}{adjunction
+step} of \cite{Chernikov}. After removing a determinant zero set,
+each curve component meets $y=e^g$ at most once. We count the
+components using minima that satisfy equations one level lower
+in the tower.
 
 \begin{lemma}\label{lem:adj}
 For each $m$, $P(m,q)$ implies $P(m,q+1)$.
@@ -657,7 +669,9 @@ each $s_i$ tending to a finite limit or to $+\infty$.
 If $s_i$ has a finite limit, make it an extra bounded coordinate.
 Its shifted derivatives are analytic coefficients on a small box
 about the limit, since $A$ is analytic on the whole line. This contradicts $P(m-1,0)$.
-Hence every $s_i\to+\infty$.
+Hence every $s_i\to+\infty$. The next argument adapts the
+\abelref{RestrictedPairMergeLowerCountContradiction}{merging of
+two arguments} in~\cite{Chernikov}.
 
 \begin{lemma}[Separation]\label{lem:sep}
 For $i\ne j$ and fixed $d,e\in\N$,
@@ -725,10 +739,13 @@ depths as the sequence index tends to infinity.
 
 \section{Interpolation and the lower height bound}\label{sec:jets}
 
-To apply Lemma~\ref{lem:jac} we must represent the shifted
-derivatives exactly by polynomials. The logarithmic descent
-will instead need derivatives at the unshifted points. We
-construct polynomial variables that serve both purposes.
+We follow the \abelref{HermiteBeforeRankPolynomialSubstitution}{use
+of Hermite interpolation} before the Jacobian estimate
+in~\cite{Chernikov}. Each interpolant represents the shifted
+derivatives \emph{exactly}, as needed for Lemma~\ref{lem:jac}.
+Its coefficients also \emph{approximate} the unshifted derivatives
+after division by factorials. This second property will let us
+compare different logarithmic scales.
 
 \subsection{Taylor coefficients under a logarithm}\label{sub:jet}
 For a smooth function $f$, its jet of order $d$ at $x$ consists of
@@ -798,8 +815,8 @@ sequence of zeros
 \end{equation}
 \end{lemma}
 \begin{proof}
-For nodes $v_0,\ldots,v_j$ the Hermite--Genocchi formula for
-the Newton divided difference is
+The Hermite--Genocchi formula~\cite[(52)]{deBoor} for the
+divided difference at nodes $v_0,\ldots,v_j$ is
 \[
  [v_0,\ldots,v_j]f=\int_{\Delta_j}
           f^{(j)}\Big(\sum_{h=0}^j\lambda_h v_h\Big)
@@ -811,8 +828,9 @@ and extends to repeated nodes. This proves smooth dependence
 for $f(v)=A(s_i+v)$. On a fixed bounded closed interval
 containing the nodes, the Newton basis polynomials
 $\prod_{h<j}(v-v_h)$ have uniformly bounded coefficients.
-The interpolation operator into monomial coefficients is
-therefore bounded in the $C^{d_i}$ norm uniformly in the nodes.
+Thus each coefficient of the interpolant is bounded by a
+constant times $\|f\|_{C^{d_i}}$ on that interval. The constant
+is uniform even as nodes coalesce.
 
 Subtract the degree-$d_i$ Taylor polynomial at $0$.
 Taylor's theorem for each derivative and Lemma~\ref{lem:est}
@@ -839,22 +857,15 @@ in the stated ideal.
 
 \section{Descent through logarithmic scales}\label{sec:descent}
 
-We now prove an upper bound incompatible with
-Proposition~\ref{prop:lower}. Taking the logarithm of the
-largest argument lets us remove its size variable and convert
-its derivatives using \eqref{eq:jet}. The gap between the
-old and new scales absorbs the error in \eqref{eq:inter}.
-
-Why remove some indices first? Take $s_i(\nu)=T(i\nu)$ for
-$1\le i\le m$. At any fixed depths the arguments become
-$T(i\nu-k_i)$. Each is eventually at least the exponential
-of its predecessor. Thus $m$ is selected at \emph{every} step.
-We will remove the indices selected infinitely often and
-restart with the others at their current finite depths.
+The Jacobian gave a lower bound on the height of the ideal of
+exact relations. We give two proofs of a smaller upper bound,
+both valid even for relations with very small errors. To compare
+the bounds we must specify the error scale and the ring of
+polynomials at each logarithmic depth.
 
 \subsection{One change of scale}\label{sub:onestep}
 
-The upper bound needs no system of equations. With $A$ as in
+We no longer need the equations defining the zeros. With $A$ as in
 Section~\ref{sec:real}, take any sequence with $w\to w_*$ and
 $s_i\to+\infty$ for which the eventual ordering and power gaps of
 Lemma~\ref{lem:sep} hold at all fixed depths. Take $d_i\ge1$ and
@@ -875,7 +886,9 @@ over $\Oa$ with the following symbols and evaluations for each $i\in I$.
 \item If $k_i=0$, keep $X_i=x_i$ and the initial values $Y_{ir}$.
 \item If $k_i>0$, omit $X_i$ and evaluate $Y_{ir}$ at $a_r(x_i)$.
 \end{itemize}
-Each fixed stage uses fixed finite depths. With $M=\max_{i\in I}x_i$,
+Use $X_i$ for an indeterminate and $x_i$ for its value. At positive
+depth $x_i$ still sets a scale even though $X_i$ is absent.
+With $M=\max_{i\in I}x_i$,
 every polynomial evaluates to $O(M^d)$ for some $d$. Let $H$ be the
 ideal of all polynomials evaluating to $o(M^{-N})$ for every integer
 $N\ge0$. The growth bound ensures it is an ideal. Call these evaluations
@@ -885,8 +898,16 @@ stage needs to be specified. We will prove
                          \htp H_{I,k}<p+|I|.
 \end{equation}
 
-The example $s_i=T(i\nu)$ attains $p+|I|-1$ at every stage.
-Indeed take $w=w_*$ and exact jets. Fix $h\in I$. Since
+Section~\ref{sub:finite} proves \eqref{eq:upper} directly from
+these definitions by counting growth rates. In the proof that
+follows we repeatedly take the logarithm of the largest
+argument. Two examples explain the strict inequality and the
+need to allow unequal depths.
+
+Take $s_i(\nu)=T(i\nu)$, $w=w_*$ and exact jets. At fixed depths
+$x_i=T(i\nu-k_i)$, so each argument is eventually at least the
+exponential of its predecessor. Even with gaps this large, the
+height can reach $p+|I|-1$. Fix $h\in I$. Since
 $t_i=i\nu$, the $p$ coordinate germs of $w-w_*$ and the
 $|I|-1$ independent linear forms $h t_i-i t_h$ for $i\ne h$
 belong to $H$. They generate an ideal of height $p+|I|-1$.
@@ -911,9 +932,12 @@ $(M')^N=o(M)$ for every fixed $N>0$, and $\htp H'\ge\htp H$.
 \begin{proof}
 The scale bound follows from Lemma~\ref{lem:sep} for the other
 indices and from $(\log M)^N=o(M)$ for $i$ itself.
-For the height bound we construct an ideal $K_0$ with
-$\htp K_0\ge\htp H$ and $K_0\subseteq H'$. The first assertion
-is algebraic. The second uses the change of scale.
+For height we use the
+\abelref{SaturatedSpecializationHeight}{specialization of a
+saturated ideal} from~\cite{Chernikov}. Set $\tau=1/x_i$
+in the change of variables. We will set $\tau=0$ in the resulting
+relations only after removing common powers of $\tau$. This
+retains height and creates an error negligible at scale $M'$.
 
 Adjoin $X_i$, evaluated at $x_i$, to the old ring if it is
 missing. Call the resulting ring $\widetilde{\mathcal R}$.
@@ -974,8 +998,9 @@ Thus contraction retains both independent equations.
 \subsection{A single polynomial after stabilization}\label{sub:stable}
 
 Keep $I$ fixed and apply Lemma~\ref{lem:one} repeatedly, always
-choosing the eventually largest argument. Each finite prefix
-requires only finitely many of our eventual comparisons.
+choosing the eventually largest argument. Some indices may
+never be chosen. In the example $s_i(\nu)=T(i\nu)$ the largest
+index is chosen at every finite depth because $\nu\to\infty$ first.
 Let $U\subseteq I$ consist of the indices chosen infinitely
 often. It is nonempty. Past some finite stage each $i\in U$ has been
 chosen at least once and all indices outside $U$ have stopped changing.
@@ -998,8 +1023,10 @@ We show that
                                H_j=P\,D[Y].
 \end{equation}
 
-In other words, every coefficient of a negligible polynomial
-in these derivative variables must itself be negligible.
+Thus no cancellation between the different monomials in $Y$
+can make a polynomial negligible unless all its coefficients
+are already negligible. If this fails, we follow one offending
+polynomial until it stops changing.
 
 In block $i\in U$ give $Y_{ir}$ weight $r$ and all variables
 of other blocks weight zero. Let $\inm_i f$ be the sum of terms
@@ -1077,8 +1104,11 @@ $1$ infinitely often.
 
 \subsection{Removing higher derivatives}
 
-We specialize the Lie calculation of~\cite{Chernikov} to a
-single homogeneous invariant.
+We adapt the \abelref{TerminalInvariantDerivations}{Lie algebra
+calculation} of~\cite{Chernikov} to a single polynomial.
+The idea is to turn invariance under substitution into
+differential equations for the polynomial, then eliminate the
+variables in descending order.
 
 \begin{lemma}[Invariants]\label{lem:inv}
 Over any commutative $\mathbb Q$-algebra, a polynomial
@@ -1111,7 +1141,8 @@ $W_1^2/8+W_2/12$. To check the latter on $g$, expand the inner
 argument as $v-\lambda v^2/2+\lambda^2 v^3/3+\cdots$ and use
 $W_1^2g=2v^3g'+v^4g''$. The product rule gives the same formulas
 on every polynomial. Invariance implies $W_1 f=W_2 f=0$.
-Directly on the generators,
+On the generators, the commutator $[W_j,W_k]=W_jW_k-W_kW_j$
+satisfies
 \[
                  [W_j,W_k]=(j-k)W_{j+k}.
 \]
@@ -1203,11 +1234,15 @@ reciprocal grows at most polynomially in $x$. With several
 blocks the Abel values themselves can satisfy exact relations,
 as in the example following \eqref{eq:upper}.
 
-\subsection{A shorter proof and the required depths}\label{sub:finite}
+\newpage
+\subsection{A finite proof by counting growth rates}\label{sub:finite}
 
-Starting from the stage ring of Section~\ref{sub:onestep},
-we extract several growth rates from each jet. In bounded
-coordinates each rate accounts for one unit of codimension.
+This proof starts from \eqref{eq:upper} as the desired
+inequality. Each jet gives variables with distinct rates
+of growth. Passing to their reciprocals lets us build a chain
+of ideals \emph{above} the negligible relations, gaining one
+unit of height per rate. The dimension of the ambient ring
+then bounds how high the chain can start.
 
 \begin{proposition}[Finite depth]\label{prop:finite}
 At a fixed stage $(I,k)$ the bound $\htp H_{I,k}<p+|I|$
@@ -1227,8 +1262,10 @@ the $|D_i|+|D_{i'}|-1$ pairs where at least one depth is maximal.
 Increase both depths until one is maximal, then exponentiate
 back. Indeed $U^2=o(V)$ gives $e^{NU-V}\to0$ for each fixed $N$
 as $U,V\to\infty$. Write $R=\mathcal R_{I,k}=\Oa[V_1,\ldots,V_n]$,
-$H=H_{I,k}$ and $M=\max_{i\in I}x_i$. We seek $h=n-|I|+1$
-rates giving $\htp H+h\le p+n$.
+$H=H_{I,k}$ and $M=\max_{i\in I}x_i$. Here $n$ counts the
+indeterminates in this ring. We seek $h=n-|I|+1$ rates giving
+$\htp H+h\le p+n$. There are $n-|I|$ variables other than
+the Abel values $t_i$. We will need one of those values too.
 
 \emph{Growth rates inside one block.}
 For $u$ large let $v=A(u)$,
@@ -1239,9 +1276,10 @@ $\partial=d/dv$. Define
 \]
 For $f_0=T$ and $f_{j+1}=f_j'/f_j$ we have
 $q_j(v)=f_{j+1}(v+1)$ since $T'(v+1)/T(v+1)=T'(v)$.
-Boshernitzan proved $q_j\sim b_j$
-\cite[Proposition~3.12 and (3.13)]{Bos}. Here are the
-estimates, including control of errors in the input jets.
+Boshernitzan~\cite[Proposition~3.12 and (3.13)]{Bos} proved
+$q_j\sim b_j$. Each logarithmic derivative therefore detects
+the growth at a new depth. We give the estimates for exact
+derivatives first, then account for interpolation errors.
 
 By Lemma~\ref{lem:est}, $b_j=1/A'(u_j)$ satisfies
 $c u_j\le b_j\le C u_j^2$ on a tail, with $c,C>0$.
@@ -1266,7 +1304,7 @@ The last term and all its fixed derivatives tend to zero.
 The first equals $b_{j+2}+\partial\log b_{j+2}$, giving the
 claimed bounds by powers of $u_{j+2}$.
 
-\emph{Changing variables.}
+\emph{Recovering the rates from a jet.}
 Use formal Taylor coefficients $\alpha_r$ for $a_r(u)$.
 Starting with $q_0=1/\alpha_1$, perform the recursion
 with $\partial\alpha_r=(r+1)\alpha_{r+1}/\alpha_1$.
@@ -1298,19 +1336,31 @@ If $k_i=0$ keep $X_i$ and put
 \]
 By \eqref{eq:jet} and \eqref{eq:inter}, this is the jet at
 $u=Lx_i$ up to $O(1/x_i)=O(e^{-u})$. In each block replace
-the $d_i$ jets by $q_0,\ldots,q_{d_i-1}$ and retain $t_i$.
+the $d_i$ derivative variables by $q_0,\ldots,q_{d_i-1}$
+and retain $t_i$.
 
+For instance, at depth zero with $d_i=2$, the three variables
+other than $t_i$ become
+\[
+       X_i,\qquad q_0=\frac1{X_iY_{i1}},\qquad
+       q_1=-\frac{2X_i^2Y_{i2}+X_iY_{i1}}{(X_iY_{i1})^2}.
+\]
+Cancellation in the last numerator reveals a slower rate.
+The three variables lie between $cU$ and $CU^2$ for
+$U=x_i$, $\log x_i$ and $\log\log x_i$, respectively.
+
+\emph{Preserving height.}
 The old variables are Laurent polynomials in the new ones,
 using $Y_{ir}=X_i^{-r}S_r(\alpha)$ when $k_i=0$. Thus the
-$n$ new variables are algebraically independent over the
-fraction field of $\Oa$. Let $D$ be the polynomial ring
+$n$ new variables generate the same rational function field
+over the fraction field of $\Oa$ and are algebraically
+independent as formal symbols. Let $D$ be the polynomial ring
 over $\Oa$ in their \emph{reciprocals}. Its Laurent ring
 $\Lambda$ is also a localization of $R$. Indeed invert each
 $X_i$ present and each $t_i$, then $\alpha_1$ and the successive
 $q_j$ of each block. Since each denominator is already a unit,
 this just inverts numerators. No arbitrary germ is inverted.
 
-\emph{Counting separated rates.}
 All new variables tend to infinity and grow at most polynomially
 at scale $M$. Hence evaluations in $D$ are bounded and those
 in $\Lambda$ grow at most polynomially at $M$.
@@ -1320,6 +1370,7 @@ Indeed localization preserves the heights of surviving primes
 of $R$, and the minimal primes over the contraction to $D$
 survive localization by saturation.
 
+\emph{Counting separated rates.}
 Each new variable other than a $t_i$ lies between $cU$ and
 $CU^2$ for one of the numbers $U=L^{\circ j}s_i$, $j\in D_i$,
 with one variable per number. The required power gaps
@@ -1351,10 +1402,13 @@ strict since the latter avoids $B_j$. Counting these increases gives
 as required.
 \end{proof}
 
-For the contradiction with Proposition~\ref{prop:lower}, take
-all $k_i=0$. In Lemma~\ref{lem:sep} one need order only
-finitely many pairs on a subsequence. Separation two logarithms
-deeper still gives their power gaps.
+To finish the shorter proof, take all $m$ indices at depth
+zero. Now $H$ contains the exact relations, contradicting
+Proposition~\ref{prop:lower}. This proves $P(m,0)$.
+Lemma~\ref{lem:adj} gives all $P(m,q)$ and
+Section~\ref{sec:criterion} gives Theorem~\ref{thm:preservation}.
+Here Lemma~\ref{lem:sep} need only order finitely many pairs,
+using separation two logarithms deeper for their power gaps.
 
 \paragraph{The cutoff at depth zero is sharp.}
 Take $p=0$, two indices, $k_1=k_2=0$, $d_1=d_2=d$
@@ -1388,15 +1442,17 @@ in the proposition is at depths $(0,d)$, yet $\htp H=2$.
 \clearpage
 \section{Construction of the holomorphic Abel map}\label{sec:integral}
 
-We turn to Theorem~\ref{thm:complex}. Integrate the same density
-upwards on both edges. The interior lies to the right of the
-oriented chord and to the left of the oriented arc. Thus when
-subtracting the chord value from the arc value, the two Cauchy
-boundary terms contribute a full jump. The regular parts give
-an operator of norm less than one. We prove the jump identity
-for the solution of the integral equation in Lemma~\ref{lem:edge}.
+We now construct $F$ in Theorem~\ref{thm:complex}. The desired
+increment is the value on the arc minus the value on the chord.
+We take the \emph{sum} of two Cauchy integrals with the same
+density $g$, oriented upwards. The interior lies to the right
+of the chord and to the left of the arc. Thus the half-jumps
+contribute $g$ to the increment. The remaining terms contribute
+$-\mathcal K g$ for an explicit integral operator. The task is
+to solve $g-\mathcal K g=1$ despite the singularities at the
+ends. Lemma~\ref{lem:edge} verifies this jump calculation directly.
 
-\subsection{The region and the paired edges}
+\subsection{The region and the paired edges}\label{sub:paired}
 
 \noindent
 \begin{minipage}[c]{.70\linewidth}
@@ -1442,8 +1498,9 @@ $\sin b\cos b<b<\tan b$. Thus the solution is unique.
 \end{picture}
 \end{minipage}
 
-We use $0.315<a<0.322$, $1.33<b<1.35$ and $1.37<R<1.38$.
-For reproducibility, at $t=1.337$ and $1.338$ respectively,
+The contraction estimate needs only $0.315<a<0.322$,
+$1.33<b<1.35$ and $1.37<R<1.38$. To check the bounds,
+at $t=1.337$ and $1.338$ respectively,
 $t\cot t$ lies in $(0.31840,0.31842)$ and $(0.31722,0.31725)$.
 At the same points $e^{t\cot t}\sin t-t$ lies in
 $(0.0005,0.0006)$ and $(-0.0018,-0.0016)$. These bounds follow
@@ -1462,12 +1519,9 @@ $g$ on $[-b,b]$ is
            \left(\frac1{u_t-z}+\frac{v_t}{v_t-z}\right)\,dt
                  \qquad(z\in\Omega^\circ).
 \]
-We take $F=\mathcal P g-\mathcal P g(1)$ for the solution of an integral equation.
-After verifying the boundary identity and controlling $\mathcal P g$ near
-the two omitted points, we show that each complex number has a unique
-representation $F(z)+k$ with $z\in\Omega$, $|z|<R$ and $k\in\Z$.
+We take $F=\mathcal P g-\mathcal P g(1)$ to enforce $F(1)=0$.
 
-\subsection{A kernel estimate}\label{sub:kernel}
+\subsection{Carleman's kernel and its real part}\label{sub:kernel}
 Let $\theta$ exchange the two edges by $\exp$ on the chord
 and the principal $\log$ on the arc. It reverses the contour
 orientation and fixes the vertices. The desired boundary
@@ -1503,8 +1557,9 @@ $C_\theta(u,w)$ the kernel is unbounded. Put
 \]
 We will show that $\mathcal P g(v_y)-\mathcal P g(u_y)=g(y)-(\mathcal K g)(y)$
 for the density constructed below, taking both limits from the
-interior. The required increment is $1$, so we seek
-$g=1+\mathcal K g$.
+interior. The norm estimate requires integrating $|K|$, but
+we can integrate $\Re K$ explicitly. The key is that all
+values of $K$ lie in a narrow sector about the positive real axis.
 
 \begin{lemma}\label{lem:kernel}
 For $|t|\le b$ and $|y|<b$, one has
@@ -1627,7 +1682,7 @@ Conjugating the equation and reversing
 $t$ and $y$ shows by uniqueness that $g(-t)=\overline{g(t)}$.
 \end{proof}
 
-\subsection{Holomorphic continuation at the edges}
+\subsection{The Cauchy jump and continuation across the edges}
 
 \begin{lemma}[Edge identity]\label{lem:edge}
 The function $F=\mathcal P g-\mathcal P g(1)$ is holomorphic across
@@ -1636,8 +1691,9 @@ open chord. The symmetry of $g$ gives
 $F(\bar z)=\overline{F(z)}$. In particular $F$ is real on $[a,R]$.
 \end{lemma}
 \begin{proof}
-Use the density $g$ from Lemma~\ref{lem:density}. For $w$ near any point $u_y$
-of the open chord let
+We verify the sign in the Sokhotski--Plemelj jump formula.
+First the integral equation itself extends the density
+holomorphically along the open chord. Near $u_y$ let
 \[
   h(w)=1+\frac1{2\pi}\int_{-b}^b g(t)K(u_t,w)\,dt,\qquad
   V(w)=\frac1{2\pi}\int_{-b}^b g(t)\frac{v_t}{v_t-w}\,dt .
@@ -1689,9 +1745,12 @@ integral and using Lemma~\ref{lem:density}.
 
 \section{The vertices, tiling and uniqueness}\label{sec:univalence}
 
-We prove a logarithmic asymptotic to prevent loss of preimages
-at the two missing points. We then count preimages modulo the
-edge identification, starting with the real axis.
+So far we have the Abel identity without injectivity. We
+count representations $F(z)+k$, $k\in\Z$, treating paired
+edge points as a single representative. The vertex estimate prevents
+representatives of bounded values from escaping through the
+two missing points. We find one regular representative over
+each real value and extend this count to the whole plane.
 
 \subsection{Behavior at the omitted vertices}
 Kneser~\cite[p.~67]{Kneser} announced a more detailed expansion
@@ -1819,9 +1878,10 @@ in $D\times\Z$ write
 \[
                           \Phi(z,k)=F(z)+k .
 \]
-A point of the omitted arc with index $k$ is represented by its
-logarithm on the chord with index $k+1$. We use local disks to
-track these representatives without assuming injectivity of $F$.
+The arc has been omitted from $D$ because
+$F(e^{u_t})+k=F(u_t)+(k+1)$. We give $D\times\Z$ local
+coordinates that join the edges of consecutive copies.
+Injectivity of $F$ is still to be proved.
 
 At $z\in\Omega^\circ$ the disk parameter $w$ represents $(w,k)$.
 At $z$ on the open chord a sufficiently small disk about $z$
@@ -1929,11 +1989,15 @@ On $[a,R]$ the map increases since $G(R)=G(a)+1$.
 Thus $\Im G>0$ on the upper half of $\Omega$, by connectedness
 and a point of positive derivative on $(a,R)$.
 
-Define $W(F(z)+k)=G(z)+k$ for $z\in D$, $k\in\Z$.
-This is entire by the regular local inverses in Section~\ref{sub:disks}.
+We use the transition map of Trappmann and
+Kouznetsov~\cite[Theorem~1]{TK}, extending it using only
+the tiling for $F$. Define $W(F(z)+k)=G(z)+k$ for $z\in D$,
+$k\in\Z$. The regular local inverses in \S\ref{sub:disks}
+make $W$ entire.
 At the chord use the germ identity for $G$, which follows from
 its edge identity by holomorphy. The map $W$ preserves the
-upper half-plane and is real on $\R$. Write
+upper half-plane and is real on $\R$. To see why this forces
+$W$ to be affine, write
 $W(z)=\sum_{j\ge0}c_jz^j$ with real coefficients.
 For $r>0$ and $j\ge1$, sine orthogonality and
 $|\sin(j\theta)|\le j\sin\theta$ on $[0,\pi]$ give
@@ -1969,14 +2033,16 @@ up to the historical identification in Section~\ref{sec:history}.
 
 \subsection{Can injectivity be tested on the chord?}\label{sub:chord}
 
-In \cite[p.~71]{TK}, Criterion~3 requires the imaginary part
-on the initial curve to increase strictly from $-\infty$ to
-$+\infty$. This gives Criterion~2 for a rectifiable initial curve,
-since the image is simple and disjoint from its translate by
-one. The further inference to injectivity on the whole
-region (Criterion~1) fails. The following counterexample
-uses the same exponential, chord and region as in \cite{TK}.
-This subsection is independent of the proof of the main theorems.
+One might try to check the sign or the vertex limits just
+on the chord. Trappmann and Kouznetsov~\cite[pp.~68, 70--71]{TK}
+propose a stronger boundary test. Their Criterion~3 requires
+the imaginary part along the initial curve to increase
+strictly from $-\infty$ to $+\infty$. On a rectifiable initial
+curve this gives Criterion~2, since the image is simple and
+disjoint from its translate by one. The inference on p.~71
+from Criterion~2 to Criterion~1 fails, even for $\exp$
+and its chord. This leaves their uniqueness result under
+Criterion~1 untouched, since that criterion assumes injectivity.
 
 \begin{proposition}\label{prop:chord}
 Fix $z_0$ in the interior of $\Omega$ with $\Im z_0>0$,
@@ -1988,10 +2054,13 @@ Yet $G(z_0)=G(\bar z_0)=\lambda$.
 \end{proposition}
 
 \begin{proof}
-Add to $F$ a holomorphic function $h$ of $V=\exp(2\pi\ii F)$.
-The increment is unchanged. We need to prescribe values at
-two interior points, keep the derivative small on the real
-interval and control growth on the entire chord.
+Limits on the edges need not hold when one approaches
+an omitted vertex from inside the region.
+Set $V=\exp(2\pi\ii F)$ and $G=F+h\circ V$. Since the two
+edges have the same $V$-image, any holomorphic $h$ on the
+punctured plane preserves the increment. We will arrange
+a collision in the interior while controlling $G'$ on the
+real interval and the imaginary part of $G$ on the entire chord.
 
 \emph{Where to approximate.}
 By Proposition~\ref{prop:tile}, $V$ identifies precisely
@@ -2036,8 +2105,11 @@ $K=E_\delta\cup\{p,Jp\}$ prescribe zero on the annulus,
 $q(p)=\lambda-F(z_0)$ and $q(Jp)=\overline{q(p)}$.
 
 \emph{Approximation with interpolation.}
-We use $C^1$ Carleman approximation on the Stein manifold
-$X$ \cite[Theorem~3.1 (i), (i)$'$, (iv)]{MWO}.
+We need the approximation error to be arbitrarily small even
+far out on the noncompact curve $\Gamma$. Manne, Wold and
+{\O}vrelid~\cite[Theorem~3.1 (i), (i)$'$, (iv)]{MWO} give
+$C^1$ Carleman approximation with a positive continuous
+error tolerance and finite interpolation on the Stein manifold $X$.
 For the convexity hypotheses take compact subarcs exhausting
 $\Gamma$, and annuli $E_d$ with $d\uparrow b$ exhausting $X$.
 A subarc alone, or joined to an annulus, has no relatively
@@ -2049,7 +2121,8 @@ Thus $\Gamma$ and $K\cup\Gamma$ are holomorphically convex
 and $\Gamma$ has bounded exhaustion hulls. Indeed the hull
 of $E_d\cup\Gamma$ adds no points.
 
-The curve is totally real. Extend the data smoothly to $X$,
+The curve is totally real, since its tangent is a real line
+in a complex line. Extend the data smoothly to $X$,
 locally constant near $K$ and with complex-linear differential
 on $\Gamma$. In the local holomorphic coordinate $s+\ii l$
 inverting the complexification of $v$, extend $g=q\circ v$
@@ -2095,12 +2168,13 @@ real continuation of $G$. Varying $\lambda$ gives distinct
 continuations by the identity theorem. Their inverses qualify
 for Theorem~\ref{thm:preservation} individually.
 
-\subsection{A sufficient bound on the number of preimages}\label{sub:valence}
+\subsection{Uniqueness under a bound on the number of preimages}\label{sub:valence}
 
-For each $G$ in Proposition~\ref{prop:chord} and each integer
-$N$, some value has more than $N$ distinct interior preimages.
-This follows from the second uniqueness test below. The first
-removes the reality requirement for a competing injection.
+How badly must the boundary test fail? The second test below
+implies that for \emph{every} $G$ in Proposition~\ref{prop:chord}
+the number of distinct interior preimages is unbounded as the
+target varies. The first test removes the reality assumption
+for a competing injection.
 
 \begin{proposition}\label{prop:valence}
 Let $G$ be holomorphic on $\Omega$ with $G(1)=0$ and
@@ -2122,11 +2196,12 @@ holomorphic function $h$ on $\C\setminus\{0\}$,
 \[
              W(w)=w+h(e^{2\pi\ii w}).
 \]
-In these coordinates the bound used by
-Mejdi~\cite[Theorem~3.5]{Mejdi} is
-$|W(w)-w|\le Ce^{c\Im w}$ high in the upper half-plane,
-with $c<2\pi$. It makes zero removable for $h$. Here we
-derive finite exponential type and obtain a Laurent polynomial.
+Mejdi~\cite[Theorem~3.5]{Mejdi} uses this coordinate to show
+that a bound $|W(w)-w|\le Ce^{c\Im w}$ with $c<2\pi$ high
+in the upper half-plane makes zero removable for $h$. Here
+the preimage count will bound the spherical area of $W$ on
+disks. This limits $h$ to a Laurent polynomial. The two
+tests then rule out its poles by different arguments.
 
 Proposition~\ref{prop:vertex} and compactness away from the
 vertices give $|\Re F|\le C(1+|\Im F|)$ on $\Omega$.
@@ -2187,26 +2262,27 @@ sequences in the proof violate even these one-sided bounds.
 
 \section{Identification with Kneser's construction}\label{sec:history}
 
-Kneser~\cite{Kneser} sought a real analytic compositional square
-root of the exponential. His construction uses a linearizing
-coordinate $\chi$ at $\zeta$ (his $c$), a branch $\psi=\log\chi$, and a
-conformal map of a union of translated cells onto the upper
-half-plane $\HH$. We compare this construction directly with $F$.
-In particular the comparison gives regularity of the composite
-at $1$, where the intermediate coordinates are singular.
+Kneser~\cite[p.~56]{Kneser} sought a real analytic square
+root of $\exp$ under composition. His construction makes
+three changes of coordinate. Near $\zeta$ (his $c$), $\chi$
+turns exponentiation into multiplication by $\zeta$. The
+logarithm $\psi=\log\chi$ turns this into translation by
+$\zeta$. A conformal map $\rho$ to the upper half-plane $\HH$
+converts that translation into a shift by $1$. We identify
+the resulting $\Psi=\rho\circ\psi$ with $F+2$, even at $1$
+where the intermediate coordinates are singular.
 
-\subsection{The linearizing coordinate and the cells}
+\subsection{The linearizing coordinate and the cells}\label{sub:lin}
 
-Let $\Omega^+=\Omega\cap\HH$, write $E(z)=e^z$ also for complex
-arguments and use the principal logarithm $L$ on $\HH$. Its iterates converge locally uniformly to $\zeta$.
-Indeed, conjugate $L$ to a self-map of the disk fixing $0$.
-Since the multiplier $1/\zeta$ has modulus less than one, the
-Schwarz lemma gives a uniform contraction of modulus towards
-$0$ on each smaller closed concentric disk.
+Put $\Omega^+=\Omega\cap\HH$, $E=\exp$ and $L=\log$ (principal
+branch). Iterates of $L$ on $\HH$ converge locally uniformly
+to $\zeta$. Indeed, conjugate $L$ to a disk map fixing $0$.
+Since $|L'(\zeta)|=1/|\zeta|<1$, Schwarz's lemma gives uniform
+contraction of modulus on smaller closed concentric disks.
 
-The Koenigs linearization is normalized by
-$\chi(\zeta)=0$, $\chi'(\zeta)=1$ and $\chi(Lz)=\chi(z)/\zeta$.
-For clarity, near $\zeta$ it is the limit
+Koenigs' solution~\cite{Koenigs} of Schr\"oder's equation
+$\chi(Lz)=\chi(z)/\zeta$, normalized by $\chi(\zeta)=0$
+and $\chi'(\zeta)=1$, is given near $\zeta$ by
 \[
                       \chi(z)=\lim_{n\to\infty}
                               \zeta^n(L^{\circ n}(z)-\zeta).
@@ -2223,8 +2299,9 @@ remainder gives $\widetilde\chi=\chi$. The functional equation
 extends $\chi$ uniquely to $\HH$. This identifies Kneser's
 coordinate \cite[Satz 6, p.~62]{Kneser}.
 
-The local inverse $P$ at zero extends to an entire
-function by $P(\zeta v)=e^{P(v)}$, using
+Kneser~\cite[(14), p.~62]{Kneser} extends the local inverse
+$P$ at zero to an entire function by $P(\zeta v)=e^{P(v)}$.
+Put
 $P(v)=E^{\circ n}(P(v/\zeta^n))$ for large $n$.
 By the identity theorem $P\circ\chi=\mathrm{id}$ on $\HH$.
 Hence $\chi$ is injective there with only one zero. For $z\in\HH$
@@ -2233,7 +2310,8 @@ and $n\ge0$, the inverse branches used below are fixed by
          P(\chi(z)/\zeta^n)=P(\chi(L^{\circ n}z))=L^{\circ n}z .
 \]
 
-The branch in this assertion matters. For $z,e^z\in\HH$,
+The choice of logarithm restricts the forward equation.
+For $z,e^z\in\HH$,
 the identity $\chi(e^z)=\zeta\chi(z)$ holds exactly when
 $L(e^z)=z$, by injectivity and the equation for $L$. Thus
 it holds for $0<\Im z<\pi$. The sentence before Satz~6
@@ -2267,8 +2345,8 @@ there, as in \cite[\S5, (15)--(16), p.~64]{Kneser}.
 The scan repeats the label (16) on p.~66 for the unit
 increment of $\Psi$. Satz~9 calls that equation (17).
 
-Kneser includes the real sides in his central cell
-\cite[pp.~62--65]{Kneser}. With the vertex deleted, take
+Kneser omits $1$ from his central region on p.~62 and removes
+the vertex just before Satz~8 on p.~64~\cite{Kneser}. The result is
 \[
            C_*=\Omega^+\cup [a,1)\cup (1,R].
 \]
@@ -2289,8 +2367,8 @@ neighborhood disjoint from all the cells except itself and
 its two neighbors.
 \end{lemma}
 \begin{proof}
-We detail the separation argument of
-\cite[Satz 8 and pp.~64--65]{Kneser}. If
+We give details of Kneser's separation argument
+\cite[Satz~8, Fig.~5 and pp.~64--65]{Kneser}. If
 $\psi(w)=\psi(z)+\zeta$ for $z,w\in C_*$, exponentiation
 and application of $P$ give $w=e^z$. Since
 $|w|\le R=e^a$ and $\Re z\ge a$, $z$ must lie on the chord
@@ -2322,15 +2400,16 @@ $V_{-1}^+\cap V_1^-$ contains $S_0$ and excludes all these
 distant cells. Translate to get the assertion for any $k$.
 \end{proof}
 
-\subsection{Uniformization and the additive constant}
+\subsection{Uniformization and the additive constant}\label{sub:uniform}
 
 Write $S_k^+=\psi(\Omega^+)+k\zeta$. We claim that
 \begin{equation}\label{eq:interior}
            U=\bigcup_{k\in\Z}S_k^+
              =\operatorname{int}\Big(\bigcup_{k\in\Z}S_k\Big).
 \end{equation}
-We prove openness by giving a conformal bijection $B\colon\HH\to U$.
-Set
+We interpret the open domain of Kneser's uniformizer as
+this interior. To prove the equality, match the two systems of
+translates point by point. Define $B\colon\HH\to U$ by
 \begin{equation}\label{eq:B}
              B(F(z)+k)=\psi(z)+k\zeta,\qquad
                     z\in D\cap\HH,\quad k\in\Z .
@@ -2359,8 +2438,7 @@ the same for the real sides of every cell. This proves
 \eqref{eq:interior} without any claim about accumulation
 outside the union.
 
-We take the open domain of uniformization in Kneser's construction
-to be the interior in \eqref{eq:interior}. Start with any
+To see how much freedom the uniformization leaves, start with any
 conformal bijection $\rho_0:U\to\HH$, for example $B^{-1}$.
 Then $M=\rho_0\circ B$ is a real M\"obius automorphism of
 $\HH$. In the $\rho_0$ coordinate translation by $\zeta$
@@ -2408,9 +2486,9 @@ Lemma~\ref{lem:edge}. Reflection gives the extension $F+d$
 on $\Omega$. The same agreement propagates by the Abel
 equation to $\Psi=A_K+d$ on the whole real axis.
 
-Kneser chooses the additive constant so that
-$\lim_{x\to-\infty}\Psi(x)=0$ immediately before
-\cite[Satz 9, p.~66]{Kneser}. The Abel identity at the left
+Just before Satz~9 Kneser~\cite[p.~66]{Kneser} chooses the
+additive constant so that $\lim_{x\to-\infty}\Psi(x)=0$.
+The Abel identity at the left
 limit gives $\Psi(0)=1$, then $\Psi(1)=2$. Consequently
 \begin{equation}\label{eq:shift}
                   \Psi=A_K+2,\qquad T_K(t)=\Psi^{-1}(t+2)
@@ -2435,11 +2513,15 @@ directly to the inverse in \eqref{eq:shift}.
 \subsection{Kneser's vertex series and injectivity in the interior}
 \label{sub:vertexseries}
 
-Kneser~\cite[p.~67]{Kneser} gives a convergent expansion of
-$\Psi$ without proof. Its printed range $0\le m\le n$ would
-omit a necessary linear term. We give the range and a proof
-using the periodic correction discussed by
-Levenstein~\cite{Lev} and Paulsen~\cite[(4)--(5)]{Paulsen}.
+Kneser~\cite[p.~67]{Kneser} announced an expansion of
+$\Psi$ without proof. Its printed range $0\le m\le n$
+omits a necessary linear term. This issue has no bearing on
+Satz~9. The periodic correction used below appears in the
+numerical constructions of Levenstein~\cite{Lev} and
+Paulsen~\cite[(4)--(5)]{Paulsen}. We prove convergence by
+using the tiling already obtained from the leading asymptotic
+alone. The resulting series describes the shape of the tile
+at each end, which we need for interior injectivity.
 
 \begin{proposition}\label{prop:vertexseries}
 Write $s=z-\zeta$ and $\tau=2\pi\ii/\zeta$. Near the upper
@@ -2454,12 +2536,13 @@ absolutely on a sufficiently small slit disk. For $\Psi$
 add $2$ to the constant term.
 \end{proposition}
 \begin{proof}
-By \eqref{eq:B}, $w-B(w)/\zeta=p(e^{2\pi\ii w})$ for a
+By \eqref{eq:B} the function $w-B(w)/\zeta$ has period one
+on $\HH$. Thus $w-B(w)/\zeta=p(e^{2\pi\ii w})$ for a
 holomorphic $p$ on the punctured unit disk. As $\Im w\to\infty$
 write $w=F(z)+k$. Then $z\to\zeta$ by compactness away
 from the vertices and Proposition~\ref{prop:vertex}.
-The integer cancels. Since $\psi(\zeta+s)=\log s+A(s)$
-with $A(s)=\log(\chi(\zeta+s)/s)$ holomorphic at zero,
+The integer cancels. Since $\psi(\zeta+s)=\log s+\ell(s)$
+with $\ell(s)=\log(\chi(\zeta+s)/s)$ holomorphic at zero,
 the same proposition gives
 $F(z)-\psi(z)/\zeta=o(\Im w)$. Thus $p(\xi)$ grows at
 most logarithmically as $\xi\to0$, a removable singularity.
@@ -2469,11 +2552,11 @@ $\xi\mapsto\xi\exp(-2\pi\ii p(\xi))$. Substituting
 $\xi=e^{2\pi\ii F(z)}$ shows that the correction to
 $\zeta^{-1}\log s$ is the value at $v=s^\tau$ of
 \[
-                A(s)/\zeta+p\big(J(v e^{\tau A(s)})\big).
+                \ell(s)/\zeta+p\big(J(v e^{\tau\ell(s)})\big).
 \]
-Expand in a bidisk at $(0,0)$. We have
-$\Re\tau=2\pi b/|\zeta|^2>1$: the equation for $b$ in
-\S7.1 gives $b>\pi/4$, so $a<b$. On the slit disk
+Expand in independent powers of $s$ and $v$ in a bidisk at
+$(0,0)$. The bounds in \S\ref{sub:paired} give
+$\Re\tau=2\pi b/|\zeta|^2>1$. On the slit disk
 $|s^\tau|\le e^{\pi|\Im\tau|}|s|^{\Re\tau}$.
 The series converges as claimed by shrinking the disk.
 
@@ -2491,7 +2574,9 @@ on $\Omega^\circ$ suffices. Holomorphy at the edges and
 the Abel identity there are still required.
 \end{corollary}
 \begin{proof}
-The area argument gives $W(w)=w+h(e^{2\pi\ii w})$ with
+The area argument of Proposition~\ref{prop:valence} uses
+only the bound on interior preimages. With $N=1$ it gives
+$W(w)=w+h(e^{2\pi\ii w})$ with
 $h$ a Laurent polynomial. We show that any pole at zero
 or infinity forces the images of the two ends of the
 \emph{same open tile} to overlap.
@@ -2515,8 +2600,10 @@ shared. In particular disks of fixed positive radius about
 \]
 lie in the open tile for large $T$.
 
-At an end with a pole let $c e^{-2\pi\ii\sigma j w}$,
-$j\ge1$, be the leading term of $W$. For large $r$ set
+Fix an end $\sigma$ with a pole of order $j\ge1$ and leading
+term $c e^{-2\pi\ii\sigma j w}$. We choose the height $T$ so
+this term at $p_\sigma(T)$ has modulus $r$. Its argument
+$\theta_\sigma$ then varies linearly with $\log r$,
 \[
  T=\frac{\log(r/|c|)}{2\pi j},\qquad
  \theta_\sigma(r)=\arg c-2\pi\sigma j\beta+
@@ -2546,21 +2633,29 @@ injectivity. Hence $h$ is constant and $W(0)=0$ gives $W(w)=w$.
 
 \section{Formal statements and verification}\label{sec:formal}
 
-The arXiv ancillary files contain the original proof and a
-separately specified challenge. The GitHub repository also contains
-the comparison theorem for Section~\ref{sec:history} and a short
-proof about simultaneous expansions. The main conclusions have
-closed proposition types. Neither the existence of the
-holomorphic map nor a finiteness or complement theorem is an
-external hypothesis of the o-minimality result.
+There are three questions to check in Lean. Does the geometric
+description determine a function? Does the o-minimality theorem
+use the full language in Section~\ref{sec:intro}? Does the
+function agree with the inverse from Section~\ref{sec:history}?
+The arXiv source package contains the proof and a second
+formulation of the first two questions. The
+\projectref{formal/README.md}{GitHub supplement} treats the
+third. The \projectref{lean/PROOF.md}{proof guide} locates
+the Lean sources for each step. The main result assumes neither
+existence of the holomorphic map nor an unproved finiteness or
+complement theorem.
 
 \subsection{Which map and which language?}
+\emph{Original theorem.}
 In the namespace \code{Short.Kneser},
-\code{map\_exists} and \code{map\_unique} give existence and uniqueness
+\projectref{lean/Short/KneserConstruction.lean}{\code{map\_exists}}
+and \projectref{lean/Short.lean}{\code{map\_unique}}
+give existence and uniqueness
 on \eqref{eq:region} under exactly the edge and normalization
 conditions of Theorem~\ref{thm:complex}. The definition of the
 canonical inverse uses a graph specified by a real coordinate
-extending to a tiling of $\C$. The theorem \code{realization}
+extending to a tiling of $\C$. The theorem
+\projectref{lean/Short.lean}{\code{realization}}
 supplies this coordinate, proves its uniqueness and identifies
 the graph at every real pair by
 \[
@@ -2574,14 +2669,17 @@ an empty graph if no such coordinate existed. It is
 The declarations \code{tetration\_oMinimal} and
 \code{graph\_oMinimal} give both presentations.
 The general Theorem~\ref{thm:preservation} is
-\code{Short.Full.real\_tetration\_oMinimal}. Its input $T$ is
+\projectref{lean/Short/Results.lean}{\code{Short.Full.real\_tetration\_oMinimal}}.
+Its input $T$ is
 a total function. Analyticity at each point of $[0,1]$ concerns
 $T$ itself, and the language ignores its values at $t\le-2$
 by returning zero there. Arbitrary values outside the domain
 could encode a discrete subset of the line.
 
-A second statement, \code{KneserChallenge.Statement} in
-\code{CrossCheck/Challenge.lean}, imports only Mathlib. Its
+\emph{Independently stated theorem.}
+The second statement, \code{KneserChallenge.Statement} in
+\projectref{lean/CrossCheck/Challenge.lean}{\code{CrossCheck/Challenge.lean}},
+imports only Mathlib. Its
 predicate \code{Coordinate} requires a real analytic Abel
 function $\Psi$ with $\Psi(1)=2$ and an injection holomorphic
 on \eqref{eq:region} that agrees with $\Psi$ on $[a,R]$ and
@@ -2619,17 +2717,20 @@ The statement quantifies over unary sets definable with all real
 parameters using Mathlib's first-order semantics. The output is a
 finite union of singletons, bounded open intervals, open rays and
 copies of the whole line. This includes the empty union. The theorem
-\code{KneserChallenge.verified} identifies the coordinate and the
+\projectref{lean/CrossCheck/ChallengeProof.lean}{\code{KneserChallenge.verified}}
+identifies the coordinate and the
 inverse by uniqueness. It proves o-minimality by mapping symbols
 to the original language, checking their interpretations and
 transporting definability with parameters. This checks agreement
 of the formal statements. It reuses the mathematical proof.
 
-\subsection{The comparison theorem}
+\subsection{Historical comparison and scope of the supplements}
 
-In the GitHub supplement, \code{Short.Kneser.History.identification}
-proves the closed proposition \code{Identification} in
-\code{formal/KneserHistoryQuestion.lean}. It constructs a geometric
+The theorem
+\projectref{formal/KneserComparison.lean}{\code{Short.Kneser.History.identification}}
+proves the proposition \code{Identification} in
+\projectref{formal/KneserHistoryQuestion.lean}{\code{formal/KneserHistoryQuestion.lean}}.
+It constructs a geometric
 witness $(\zeta,F,A)$ and proves the existence of a normalized
 linearization $\chi$ and branch $\psi$. For every such choice it
 proves the interior identity \eqref{eq:interior} and the existence
@@ -2647,54 +2748,66 @@ Jordan curve argument in Section~\ref{sec:history}. Comparing the
 specifications of the branch, domain and uniformizer with Kneser's
 printed text still requires reading that text.
 
-The separate \code{KneserScope.simultaneous} proves the
+In \projectref{checks/Simultaneous.lean}{\code{checks/Simultaneous.lean}},
+\code{KneserScope.simultaneous} proves the
 two-graph obstruction in Remark~\ref{rem:phase} in any
 first-order structure on $\R$ satisfying the unary conclusion
 above. In the same file \code{forward\_iff\_strip} and
 \code{forward\_fails\_at\_translate} take the logarithm
 equation and injectivity on $\HH$ proved in the comparison.
 They check the precise strip and the failure of the forward
-equation off it. The endpoint and derivative counterexamples,
-the one-variable consequence of Proposition~\ref{prop:upper}
-and the two results about the chord and finite valence
-(Propositions~\ref{prop:chord} and~\ref{prop:valence})
-are arguments on paper. So are both results of
-Section~\ref{sub:vertexseries}.
+equation off it.
 
-In \code{checks/Simultaneous/Height.lean} the theorem
+In \projectref{checks/Simultaneous/Height.lean}{\code{checks/Simultaneous/Height.lean}}
+the theorem
 \code{localized\_scales\_height} checks the last height count in
 Section~\ref{sub:finite}. Its inputs include the two localizations,
 bounded evaluations in the second ring, negligibility of the
 transported ideal at the fastest scale, the gaps, reciprocal
-identities and an ambient dimension bound. The Laurent substitutions,
-jet estimates and optimality example there are on paper.
+identities and an ambient dimension bound.
+
+\emph{Results proved only in the text.}
+These include the endpoint and derivative counterexamples in
+Remark~\ref{rem:phase}, the one-variable consequence of
+Proposition~\ref{prop:upper}, the Laurent substitutions,
+jet estimates and optimality example of \S\ref{sub:finite},
+the chord counterexample and preimage tests
+(Propositions~\ref{prop:chord} and~\ref{prop:valence}), and
+both results of \S\ref{sub:vertexseries}.
 
 \subsection{Differences between the proofs}
 
-In \code{Short/Regular.lean} the hypothesis \code{IsAbel}
+In \projectref{lean/Short/Regular.lean}{\code{Short/Regular.lean}}
+the hypothesis \code{IsAbel}
 concerns only the positive ray. The regular-zero statement
 requires every $s_i+d(w)>0$ throughout $\overline{\mathcal D}$.
-In \code{Short/Analytic.lean} the shifts vanish and $r_0=1/2$
+In \projectref{lean/Short/Analytic.lean}{\code{Short/Analytic.lean}}
+the shifts vanish and $r_0=1/2$
 suffices. Proposition~\ref{prop:count} allows all real arguments
 because we have already extended $A$ to $\R$.
 
-The argument on paper uses published forms of the complement
-and finiteness theorems. The formal development includes their
-proofs in the needed form, with projection arguments of
-Charbonnel~\cite{Charbonnel} and Maxwell~\cite{Maxwell}.
-It uses derivations and prime chains for the
+The argument in Section~\ref{sec:criterion} invokes published
+complement and finiteness theorems. For their proofs in Lean
+we use the library of Chernikov, Kaplan and Padgett~\cite{Chernikov},
+including projection arguments of Charbonnel~\cite{Charbonnel}
+and Maxwell~\cite{Maxwell}.
+
+The formal induction uses derivations and prime chains for the
 Jacobian bound, generic squared distance on a closed lifted
-curve for exponential adjunction, and an ultrapower for comparisons
-of scales. It uses contour interpolation with a common padded
-jet order. Multiplying the Taylor coefficients $a_r$ by $r!$
+curve for exponential adjunction, and an ultrapower to compare
+scales where we pass to a subsequence. A contour integral
+gives the Hermite interpolants, with one common upper bound
+on the derivative orders. Multiplying $a_r$ by $r!$
 gives the derivative variables used for the signed Stirling
 matrix in the formal version of \eqref{eq:jet}. The transformed interpolation error $O((1+\log M)/M)$ is still
 negligible at the new scale. After stabilization, the formal
 Lie calculation extracts a first-derivative monomial with nonzero
 coefficient in the ideal generated by the invariant polynomial.
 This suffices for the cancellation in Section~\ref{sec:descent}.
-See \code{Short/RankStep.lean} for Lemma~\ref{lem:one} and
-\code{Short/Descent.lean} for the stabilization in Lemma~\ref{lem:fixed}.
+See \projectref{lean/Short/RankStep.lean}{\code{Short/RankStep.lean}}
+for Lemma~\ref{lem:one} and
+\projectref{lean/Short/Descent.lean}{\code{Short/Descent.lean}}
+for the stabilization in Lemma~\ref{lem:fixed}.
 
 For the vertex limit, Lean proves that the leading coefficient
 has positive imaginary part. Proposition~\ref{prop:vertex}
@@ -2710,22 +2823,28 @@ constructed map.
 \subsection{Reproducibility}
 
 The \code{AbelFormalization} library has 568 modules. Of these,
-515 match~\cite{Chernikov} up to line endings, 51 are adaptations
-and two are additions. The file \code{UPSTREAM.md} lists the
-changes. The \code{Short} library uses this code for the ordinary
+515 match the September 2026 revision of~\cite{Chernikov}
+up to line endings, 51 are adaptations and two are additions.
+The inventory \projectref{lean/UPSTREAM.md}{\code{UPSTREAM.md}}
+preserves that revision's
+attribution to Chernikov alone. We follow the joint credit
+in the authors' update of December 19, 2026. The \code{Short} library
+uses this code for the ordinary
 exponential and the analytic language and adds the Kneser construction.
 
-The original project pins Lean 4.35.0 and Mathlib revision
+\emph{Original release.}
+The project pins Lean 4.35.0 and Mathlib revision
 \code{56a005855ea1}. For the archived verification run the project
 was built in an empty directory from the released source archive,
 using the pinned third-party dependency cache. The statement
 modules were compiled again with the project proof modules
 excluded from the search path. The separate challenge sees only
 third-party libraries and the Lean toolchain. The program
-\code{CheckExport.lean} checks 17 literal closed theorem types,
-including \code{KneserChallenge.verified}, and calls Lake's
-comparator on the proposition definitions, their dependencies
-and the kernel primitives. It checks the axiom declarations
+\code{CheckExport.lean} checks that 17 theorem statements
+(including \code{KneserChallenge.verified}) have exactly the
+specified types. Lake's comparator also compares the definitions
+used by those statements, their dependencies and the kernel
+primitives. The program checks the axiom declarations
 in the export and traverses the dependencies of 49 theorems,
 allowing only \code{propext}, \code{Classical.choice} and
 \code{Quot.sound}.
@@ -2733,10 +2852,10 @@ Lean's reference kernel, \code{lean4lean} and \code{nanoda}
 each checked the combined export, including the challenge theorem,
 with the project and Mathlib removed from the search path.
 
-The \href{https://github.com/agerko1729/o-minimality/tree/main/papers/kneser}{project on GitHub}
-includes the individual sources, verification record and instructions.
-From \code{papers/kneser/lean}, with the pinned toolchain, Git,
-Python and the four export and checking tools listed in the guide, run
+Work in \code{papers/kneser/lean} with the pinned toolchain, Git,
+Python and the four tools listed in the
+\projectref{README.md}{verification instructions}.
+Run
 \begingroup\small
 \begin{verbatim}
   python CrossCheck/cache.py
@@ -2759,7 +2878,8 @@ The SHA-256 digest of \code{sources.json} is
 6f58e6171e3f1eda656acb7a15d61bee4bfd69286aa8f64348260cea2b26a11c
 \end{center}
 
-That digest and the 49-target check exclude the GitHub additions.
+\emph{Additional proofs on GitHub.}
+The digest and the 49-target check exclude these additions.
 To check the comparison, the two-graph obstruction, the
 strip restriction and the height count, use Python 3.11
 or later and run from the repository root
@@ -2770,7 +2890,8 @@ or later and run from the repository root
 \end{verbatim}
 \endgroup
 The commands audit the dependencies and replay the comparison
-and the seven review targets in separate exports.
+and the \projectref{checks/targets.txt}{seven review targets}
+in separate exports.
 
 \paragraph{Acknowledgment of AI assistance.}
 OpenAI Codex was used in developing the arguments, adapting
@@ -2781,6 +2902,7 @@ and license for the work adapted from \cite{Chernikov}.
 
 \begin{thebibliography}{99}
 \interlinepenalty=10000
+\setlength{\itemsep}{1pt plus 1pt}
 \bibitem{Ambrozy}
 Z.\ Ambro\.zy,
 \href{https://doi.org/10.4064/ba61-1-1}{A note on a theorem of Lion}.
@@ -2826,9 +2948,12 @@ power series}. \emph{J.\ London Math.\ Soc.\ (2)} \textbf{56}
 (1997), 417--434.
 
 \bibitem{DM}
-L.\ van den Dries and C.\ Miller, Geometric categories and
-o-minimal structures. \emph{Duke Math.\ J.} \textbf{84}
-(1996), 497--540.
+L.\ van den Dries and C.\ Miller,
+\href{https://doi.org/10.1215/S0012-7094-96-08416-1}{Geometric
+categories and o-minimal structures}. \emph{Duke Math.\ J.}
+\textbf{84} (1996), 497--540.
+\href{https://people.math.osu.edu/miller.1987/newg.pdf\#page=18}{Revised
+version (2001), 5.5}.
 
 \bibitem{Fu}
 Y.\ Fu, Towards trans-exponential o-minimal expansion of
@@ -2837,12 +2962,13 @@ Preprint, \href{https://arxiv.org/abs/2604.03477v2}{arXiv:2604.03477v2} (2026).
 
 \bibitem{KM}
 M.\ Karpinski and A.\ Macintyre,
-A generalization of Wilkie's theorem of the complement, and an
-application to Pfaffian closure. \emph{Selecta Math.\ (N.S.)}
+\href{https://doi.org/10.1007/s000290050055}{A generalization of
+Wilkie's theorem of the complement, and an application to
+Pfaffian closure}. \emph{Selecta Math.\ (N.S.)}
 \textbf{5} (1999), 507--516.
 
 \bibitem{Khovanskii}
-A.\ G.\ Khovanskii, \emph{Fewnomials}.
+A.\ G.\ Khovanskii, \href{https://doi.org/10.1090/mmono/088}{\emph{Fewnomials}}.
 Transl.\ Math.\ Monogr.\ \textbf{88}, Amer.\ Math.\ Soc., 1991.
 
 \bibitem{Kneser}
@@ -2860,11 +2986,16 @@ $F(z+1)=\exp(F(z))$ in complex $z$-plane}.
 \emph{Math.\ Comp.} \textbf{78} (2009), 1647--1670.
 
 \bibitem{KK}
-L.\ S.\ Krapp and S.\ Kuhlmann, Ordered transexponential fields.
-\href{https://arxiv.org/abs/2305.04607v2}{arXiv:2305.04607v2} (2023).
+L.\ S.\ Krapp and S.\ Kuhlmann,
+\href{https://doi.org/10.1016/j.apal.2024.103541}{Ordered
+transexponential fields}. \emph{Ann.\ Pure Appl.\ Logic}
+\textbf{176} (2025), 103541.
+\href{https://arxiv.org/pdf/2305.04607v2\#page=9}{Theorem numbering
+as in arXiv:2305.04607v2}.
 
 \bibitem{Lion}
-J.-M.\ Lion, Finitude simple et structures o-minimales.
+J.-M.\ Lion, \href{https://doi.org/10.2178/jsl/1190150303}{Finitude
+simple et structures o-minimales}.
 \emph{J.\ Symbolic Logic} \textbf{67} (2002), 1616--1622.
 
 \bibitem{MM}
@@ -2876,7 +3007,8 @@ o-minimal structures}. \emph{Rev.\ Mat.\ Univ.\ Complut.\ Madrid}
 \bibitem{Lev}
 S.\ Levenstein,
 \href{https://tetrationforum.org/showthread.php?tid=487}{Equations
-for Kneser sexp algorithm}. Tetration Forum, August 8, 2010.
+for Kneser sexp algorithm}. Tetration Forum, August 8, 2010
+(posted as \texttt{sheldonison}).
 
 \bibitem{Maxwell}
 S.\ Maxwell,
@@ -2887,11 +3019,11 @@ completeness result for expansions of the real ordered field}.
 \bibitem{Mejdi}
 D.\ Mejdi,
 \href{https://zenodo.org/records/21994940}{Uniqueness of the
-canonical half-iterate}. Preprint, August 2026.
+canonical half-iterate}. Preprint, August 18, 2026.
 
 \bibitem{Padgett}
 A.\ Padgett, Sublogarithmic-transexponential series.
-\href{https://arxiv.org/abs/2211.06736}{arXiv:2211.06736} (2022).
+Preprint, \href{https://arxiv.org/abs/2211.06736v1}{arXiv:2211.06736v1} (2022).
 
 \bibitem{Leeds}
 A.\ Padgett,
@@ -2937,18 +3069,20 @@ of exponentially growing functions}.
 
 \bibitem{TK}
 H.\ Trappmann and D.\ Kouznetsov,
-\href{https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf}{Uniqueness of
+\href{https://doi.org/10.1007/s00010-010-0021-6}{Uniqueness of
 holomorphic Abel functions at a complex fixed point pair}.
 \emph{Aequationes Math.} \textbf{81} (2011), 65--76.
+\href{https://mizugadro.mydns.jp/PAPERS/2011uniabel.pdf\#page=7}{Published text}.
 
 \bibitem{Unal}
 E.\ Unal,
 \href{https://zenodo.org/records/25332789}{Kneser's tetration
-from finite Julia systems}. Preprint, December 2026.
+from finite Julia systems}. Preprint, version 1.0.0, December 17, 2026.
 
 \bibitem{Wilkie}
-A.\ J.\ Wilkie, A theorem of the complement and some new o-minimal
-structures. \emph{Selecta Math.\ (N.S.)} \textbf{5} (1999), 397--421.
+A.\ J.\ Wilkie, \href{https://doi.org/10.1007/s000290050052}{A theorem
+of the complement and some new o-minimal structures}.
+\emph{Selecta Math.\ (N.S.)} \textbf{5} (1999), 397--421.
 
 \bibitem{ZL}
 E.\ I.\ Zverovich and G.\ S.\ Litvinchuk,
@@ -2956,5 +3090,29 @@ E.\ I.\ Zverovich and G.\ S.\ Litvinchuk,
 problems with a shift for analytic functions and singular functional
 equations}. \emph{Russian Math.\ Surveys} \textbf{23}, no.~3
 (1968), 67--124.
+
+\bibitem{deBoor}
+C.\ de Boor, \href{https://arxiv.org/pdf/math/0502036\#page=19}{Divided
+differences}. \emph{Surv.\ Approx.\ Theory} \textbf{1} (2005), 46--69.
+
+\bibitem{Koenigs}
+G.\ Koenigs,
+\href{https://www.numdam.org/articles/10.24033/asens.247/}{Recherches
+sur les int\'egrales de certaines \'equations fonctionnelles}.
+\emph{Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (3)} \textbf{1} (1884), suppl., 3--41.
+
+\bibitem{Julia}
+W.\ Paulsen,
+\href{https://doi.org/10.11568/kjm.2016.24.1.81}{Finding the natural
+solution to $f(f(x))=\exp(x)$}.
+\emph{Korean J.\ Math.} \textbf{24} (2016), 81--106.
+
+\bibitem{vdDMexp}
+L.\ van den Dries and C.\ Miller,
+\href{https://doi.org/10.1007/BF02758635}{On the real exponential
+field with restricted analytic functions}. \emph{Israel J.\ Math.}
+\textbf{85} (1994), 19--56.
+\href{https://doi.org/10.1007/BF02762093}{Correction},
+ibid., \textbf{92} (1995), 427.
 \end{thebibliography}
 \end{document}
