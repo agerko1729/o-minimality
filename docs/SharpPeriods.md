@@ -237,12 +237,15 @@ Betti spaces at every complex point.
   [canonical comparison](../papers/sharp-periods/formal/PeriodMixedGlobal/README.md)
   respects the specified polarizations and the lattice.
 * [At a noncritical zero](../papers/sharp-periods/formal/PeriodTransverseBetti/README.md)
-  of a regular function, normalized analytic nearby cycles for
-  the smooth system agree with restriction shifted by $d-1$.
+  of a regular function, suppose the coefficient system is locally
+  constant **across** the zero divisor. Normalized analytic nearby
+  cycles then agree with restriction shifted by $d-1$.
   The comparison with the supported algebraic grade detects the
-  specified filtrations. Monodromy is trivial there and the
-  vanishing-cycle cone is zero. Comparison at critical zeros
-  falls outside this result.
+  specified filtrations. Every deck translation acts trivially on
+  these nearby cycles and the vanishing-cycle cone is zero.
+  The extension hypothesis matters even for $g(t)=t$. The
+  anti-invariant line for $u^2=t$ on the punctured disc has
+  monodromy $-1$ despite $dg(0)\ne 0$.
 * [Degree zero](../papers/sharp-periods/formal/PeriodFiniteHodge/README.md)
   has a constructed rational polarized structure of type $(0,0)$ for
   arbitrary pairs. Finite monodromy also permits a polarized structure
@@ -278,7 +281,7 @@ the weight quotients.
 | Scope | Result in Lean |
 | --- | --- |
 | Degree zero, arbitrary pairs | [Effective structure of weight zero](../papers/sharp-periods/formal/PeriodDeligneDegreeZero/README.md), integral polarization and admissibility over a stable smooth base. |
-| All degrees, $\dim X\le 1$ | [Unique functorial mixed structures](../papers/sharp-periods/formal/PeriodDeligneCurves/README.md). The scheme may be singular, reducible, noncompact or nonreduced. The marking may contain whole components. |
+| All degrees, $\dim X\le 1$ | [Functorial mixed structures](../papers/sharp-periods/formal/PeriodDeligneCurves/README.md) uniquely characterized by the component and logarithmic-period comparisons. The scheme may be singular, reducible, noncompact or nonreduced. The marking may contain whole components. |
 | Degree one, arbitrary dimension | [Intrinsic candidate flags and exact existence criterion](../papers/sharp-periods/formal/PeriodCurvePullbacks/README.md). The equality below is proved for [products of curves](../papers/sharp-periods/formal/PeriodCurveWeights/README.md) and further classes. |
 | All degrees, a resolving diagram with pure terms and compatible affine covers | [Construction and independence of charts](../papers/sharp-periods/formal/PeriodDeligneCanonical/README.md), [strict naturality and independence under comparison of resolutions](../papers/sharp-periods/formal/PeriodDeligneNatural/README.md). |
 
@@ -346,8 +349,10 @@ A graded-polarized system on a stable smooth stratum is
 when its rational weight steps are increasing and parallel and
 its Hodge filtration is algebraic and satisfies Griffiths
 transversality in the regular realization. The following are further conditions on a meromorphic
-punctured disc, in the convention of
-[Saito, §3.1.5–6](https://arxiv.org/pdf/1605.00435#page=13).
+punctured disc. Here C1 and C2 refer to
+[Saito, (3.1.5)–(3.1.6)](https://arxiv.org/pdf/1605.00435#page=13).
+The same labels have a different meaning in his
+[definition of mixed Hodge modules](https://arxiv.org/pdf/1307.2140#page=1).
 
 1. **C1.** After a finite cover making the monodromy unipotent,
    the extended flag steps on the Deligne lattice give locally free
@@ -366,6 +371,11 @@ punctured disc, in the convention of
    can use $T^e-1$ on the original stalk. When $M$ exists, the
    unique rational filtration complexifies to $M$ step by step.
 
+[Two examples on relative cohomology](../papers/sharp-periods/REVIEW.md#prescribed-flags-and-geometric-flags)
+show that either condition may fail while the other holds. Even
+passing both need not identify prescribed flags with the intrinsic
+flags of the fibers.
+
 [Both conditions](../papers/sharp-periods/formal/PeriodBoundaryMixed/README.md)
 on all discs can be tested on [algebraic arcs](../papers/sharp-periods/formal/PeriodBoundaryDense/README.md)
 lying in any given Zariski dense open near the puncture. The arc
@@ -373,11 +383,13 @@ need not extend into the stratum at the puncture.
 With logarithmic charts and extended flags there is also a
 [normal-crossings criterion](../papers/sharp-periods/formal/PeriodBoundaryOverlap/README.md).
 
-* [The limit theorem](../papers/sharp-periods/formal/PeriodSchmidDisc/README.md)
-  proves that C1 and C2 on a disc are equivalent to the existence of a
-  unique mixed Hodge structure on the rational nearby Betti space.
-  Its Hodge flag is the limit on the Deligne lattice, its weight
-  flag is $M$, and each step of the original $W$ is a substructure.
+* In [the limit theorem](../papers/sharp-periods/formal/PeriodSchmidDisc/README.md)
+  fix the unipotent cover and the identification with the rational
+  nearby Betti space. C1 and C2 on the disc are equivalent to the
+  existence of a mixed Hodge structure there with the prescribed
+  gluing properties. These determine it uniquely. Its Hodge flag
+  is the limit on the Deligne lattice, its weight flag is $M$, and
+  each step of the original $W$ is a substructure.
   The proof establishes opposition on the pure grades by
   [the one-variable estimates of Sabbah and Schnell](https://www.math.stonybrook.edu/~cschnell/pdf/papers/VHS-disk.pdf)
   and passes to the mixed case by
@@ -443,8 +455,8 @@ smooth strata. The supplement does not yet construct Saito’s general
 category or its direct-image functors. It does not supply a
 resolving diagram of pure schemes, prove the rank equality in
 degree one, or supply admissible presentations for every pair.
-Even on curves, unrestricted degree-one admissibility for varying
-marked families remains open. A limit on nearby cohomology is
+Even on curves, the supplement lacks a general degree-one
+admissibility theorem for varying marked families. A limit on nearby cohomology is
 not identified here with the cohomology of an arbitrary singular
 boundary fiber. See [Saito’s definition of mixed Hodge modules](https://arxiv.org/pdf/1307.2140#page=2).
 
@@ -608,8 +620,11 @@ integrals on the path components of sign cells.
 
 [`GeometricExtension.verified`](../papers/sharp-periods/formal/PeriodGeometricExtension.lean)
 applies the [relative Pfaffian theorem](SharpPfaffian.md#other-closed-results)
-to any sharp filtration for geometric periods, including the one
-from Theorem 1.1. [`PfaffianExtension.verified`](../papers/sharp-periods/formal/PeriodPfaffian.lean)
+to every base filtration satisfying
+[`Common.Sharp Rper B G`](../papers/sharp-periods/formal/PeriodCommon/Restricted.lean),
+including the one from Theorem 1.1. This hypothesis includes effective
+decomposition and retention of the rescaled analytic costs.
+[`PfaffianExtension.verified`](../papers/sharp-periods/formal/PeriodPfaffian.lean)
 gives the intrinsic version. Adjoin the joint
 graphs of all finite $C^1$ chains on open domains. The domains and
 partial derivative rules must be definable in the base structure.

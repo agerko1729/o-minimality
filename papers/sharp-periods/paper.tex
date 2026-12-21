@@ -2783,22 +2783,22 @@ of a flat class therefore remain constant.
 \end{proof}
 
 \paragraph{Integration on the simplices.}
-We give the comparison needed here for smooth semialgebraic
-manifolds with smooth semialgebraic charts. See also \cite{Huber}
-for the general tame integration problem. First let
-$\sigma:\Delta^j\to X$ be a continuous semialgebraic simplex.
-For the proof, subdivide it affinely so that each closed
-subsimplex maps inside one chart. The coefficients of a
-smooth form are bounded on each compact image in that chart.
-Every $j$-row minor of the derivative of the coordinate map
-is absolutely integrable. Indeed apply the area formula on
-the open $C^1$ locus to the corresponding $j$ target
-coordinates. Regular preimages are isolated in their fibers
-and their number is uniformly bounded by semialgebraic
-finiteness. The image is bounded, and the rank-deficient
-part contributes zero to this minor. This proves absolute
-convergence with multiplicities even for noninjective maps.
-The case $j=0$ is evaluation.
+Take a continuous semialgebraic $\sigma:\Delta^j\to X$ in a
+smooth semialgebraic manifold with smooth semialgebraic charts
+(see \cite{Huber} for tame integration). Subdivide affinely
+for the proof so each closed piece maps into one chart.
+By the chain rule the full densities agree almost everywhere
+with those in the first available chart. Individual terms can
+diverge. With $u=1/x,\ v=y+1/x$ along $(x,y)=(t,t)$ near $0^+$,
+neither $du$ nor $dv$ is integrable, yet $dy=dv-du=dt$.
+On each compact image in the subdivision chart the form
+coefficients are bounded. Each $j$-row Jacobian minor is
+absolutely integrable by the area formula on the open $C^1$
+locus for those $j$ target coordinates. The image is bounded,
+regular preimages are isolated and uniformly bounded in
+number by semialgebraic finiteness, and the minor vanishes
+at critical points. This includes multiplicities. For $j=0$
+use evaluation.
 
 For Stokes use \cite[Definition~2.1 and Theorem~3.5]{HLTV}
 on each closed simplex mapping into a coordinate chart.
@@ -5590,48 +5590,47 @@ on each simplex as $c$ varies. It preserves chains
 supported over $c$ and satisfies
 $\partial P+P\partial=1-(i_c r_{p,c})_*$.
 
-Starting with a basis cycle $z$ over $B$, process the columns
-in decreasing order. Subtract the total boundary of the
-chain with only entry $(-1)^p P_{p,c}z_p$ in column $p$.
-This leaves higher columns fixed. The new entry in column
-$p$ is
+Process a basis cycle $z$ over $B$ in descending column
+order. Subtract the total boundary of $(-1)^p P_{p,c}z_p$
+in column $p$. Higher columns stay fixed. Since
+$\partial_{\rm tot}z=0$, the new entry in column $p$ is
 \[
           (i_c r_{p,c})_*z_p
              +(-1)^{p+1} P_{p,c}\delta_{p+1}z_{p+1},
 \]
-by $\partial_{\rm tot}z=0$. Use this expression for the
-actual list of simplices. Both terms lie over $c$ since the
-higher column has already moved there. Keep the correction
-$(-1)^{p+1}\delta_p P_{p,c}z_p$ in column $p-1$ for the next
-step, using the old $z_p$. Since inclusion is injective on
-chains, the final list is a cycle in the fiber complex.
-Its simplex maps vary continuously and semialgebraically
-with $c$, and its class maps to the initial one under $i_c$.
+where both terms lie over $c$ since the higher column is
+already there. Use this list of simplices and add
+$(-1)^{p+1}\delta_p P_{p,c}z_p$ to column $p-1$ using
+the old $z_p$ if $p>0$. Inclusion is injective on chains,
+so the final list is a fiber cycle representing the initial
+class under $i_c$. Its maps vary continuously and
+semialgebraically with $c$.
 
-Over a path in $B$ the pullback nodes are again products.
-Both endpoint inclusions induce isomorphisms for ordinary
-total chains over the path by the column argument.
-Projection to the diagram over $B$ commutes with these
-inclusions. Hence transport along the path preserves the
-constructed basis. On each semialgebraically path-connected
-piece of $\Sigma$ over $B$ with the transport of
-\S\ref{sec:size}, the period uses a constant complex
-linear combination of the basis pairings. For scalar continuation
-argue as in \S\ref{sec:hard}.
+For instance take $\delta_1[\mathrm{pt}]=[c]-[0]$ on
+$\mathbb A^1$ for $0<c<1$. At $c_*$ the point and the path
+$c_*\to0$ form a total cycle. Moving the nodes separately
+leaves the path starting at $c_*$. The retracted correction
+$+\delta_1 P_{1,c}z_1$ adds $c\to c_*$ up to constant simplices.
+
+Over a path in $B$ the nodes remain products, so the column
+argument gives isomorphisms on ordinary total homology
+at both ends. Projection to the diagram over $B$ commutes
+with the endpoint inclusions. Thus transport preserves this
+basis. On each semialgebraically path-connected piece of
+$\Sigma$ over $B$ the coefficients for a class transported
+as in \S\ref{sec:size} are constant. For scalar continuation
+use \S\ref{sec:hard}.
 
 \paragraph{Graph costs.}
-The $l+1$ steps moving a representative use only prisms,
-finite sums and compositions of the stored graph formulas.
-Apply the simplex integration procedure of \S\ref{sec:hard}
-to the resulting lists, including the same conventions for
-invalid slots. Count the actual cell descriptions, integral
+The $l+1$ steps use prisms, sums and compositions of stored
+graph formulas. Integrate as in \S\ref{sec:hard}, including
+the invalid-slot conventions. Count the actual cell descriptions, integral
 templates and linear combinations in \S\ref{sec:format},
 using two real constants per complex branch coordinate.
-All these calculations are primitive recursive on the
-original template. Only the restriction to the pieces of
-$\Sigma$ and the final union involve $D$. This proves
-\eqref{eq:budget} for these diagrams, with the same majorant
-\eqref{eq:rawK} by the calculation in \S\ref{sec:ledger}.
+These calculations are primitive recursive on the template.
+Only restriction to the pieces of $\Sigma$ and final union
+involve $D$. Section~\ref{sec:ledger} gives
+\eqref{eq:budget} with the same majorant \eqref{eq:rawK}.
 
 \clearpage
 \section{Size estimates for the dependent iterations}\label{sec:sweeps}
@@ -5916,8 +5915,10 @@ Its output is a single sampling problem for a radius
 $\epsilon$ on a given sample fiber. It works for \emph{all}
 the reductions used to build the tables there. The
 compactness required for this assertion is in spaces of
-maps on this one fiber. No uniformity across the slot cell
-is required.
+maps on this one fiber. A common modulus of continuity
+over the whole slot cell may fail even for the automorphisms
+$[X:Y]\mapsto[X:cY]$ of $\mathbb P^1$ as $c\downarrow0$.
+The nearby points $[0:1]$ and $[c:1]$ have fixed distinct images.
 
 Write $s:|L|\to X$, $r:X\to|L|$ and $H_X:X\times[0,1]\to X$
 for the inclusion, retraction and retraction homotopy of
