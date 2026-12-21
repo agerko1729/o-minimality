@@ -626,6 +626,8 @@ Only incident pieces occur. Indeed integration on bounded smooth
 semialgebraic pieces gives semialgebraic chains and their current
 boundaries are semialgebraic chains
 \cite[Proposition~3.4 and Corollary~3.7]{HLTV}.
+Use the compact closure of the stratified set as ambient
+space for these chains. The closure of a piece may be singular.
 The boundary is supported on the frontier. The frontier
 condition isolates each codimension-one face locally.
 In oriented face coordinates the boundary has an integrable
@@ -658,6 +660,19 @@ of regular preimages. Fixing $x$ makes $h(x)$ a constant.
 Thus the preimages counted are isolated points cut out in
 $\sigma$ by affine equations and one quadratic. Semialgebraic
 component bounds give the polynomial, also at a vertex.
+
+For example, embed the open annulus by
+$(r,z)\mapsto(z^m,rz)$ in $\mathbb C^2$, where $0<r<1$,
+$|z|=1$ and $m\ge3$. Orient it by $dr\wedge d\arg z$.
+The inner circle $C_0$ has $m$ sheets meeting there in the
+closure. The outer curve $\Gamma$ is simple. Stokes on the
+closed parameter cylinder gives
+$\partial[\sigma]=[\Gamma]-m[C_0]$ with both curves oriented
+by increasing angle of their parameters. Projection to the
+second coordinate collapses $C_0$. The map
+$(u,v)\mapsto(1+|v|^2)u$ instead covers $1<|w|<2$ exactly
+$m$ times with positive sign. Unit incidence coefficients
+would give the wrong inner boundary.
 
 \subsection{A lemma about factorizations of differentials}
 
@@ -1210,7 +1225,7 @@ one terminal strip of smaller width. This contains the range of
 $y$ in $P_{1+b}$. The half-open convention counts the area of
 a curve component at a constant endpoint only once. Set
 \[
-    \epsilon=\frac{b^2}{2^{14}(1+q)^4},\qquad
+    \epsilon=\frac{b^2}{256q},\qquad
     M=\frac{(n+s)\pi(1+6b)^2q}{\epsilon}.
 \]
 By \eqref{eq:log-area}, at most $M$ full strips have area
@@ -1259,71 +1274,52 @@ arbitrarily large. Only the group count and the individual strips
 charged above enter the final bound.
 
 \subsection{Avoiding all lateral boundaries}
-Write \(\delta=2\sqrt{\epsilon}\). Every point \(p\in C\) with
-\(y(p)\in H\) and \(\|\xi(p)\|_\infty\le 1+4b\) is within
-Euclidean distance \(\delta\) of a point of \(C\cap U\) on a cut.
-Otherwise the portion of \(C\cap\{y\in H\}\) inside the open ball
-of radius \(\delta\) about \(p\) is a closed complex curve there.
-This is an ambient ball in $\mathbb C^{n+s}$, contained in the
-open polydisc of radius $1+6b$ since $|y|,|w_1|\le1+2b$
-and $\delta<b$. Closedness follows from \eqref{eq:aug} and
-absence of cut points. Area monotonicity gives
-area at least \(\pi\delta^2\), contradicting \eqref{eq:log-band}.
-
-For completeness, let \(h=|\iota(z)-\iota(p)|\) on this curve and let \(A(t)\)
-be its area inside \(h<t\). In a local holomorphic parameter,
-the induced metric is conformal and \(\Delta_C h^2=4\).
-On regular levels \(t<\delta\), the divergence theorem and coarea
-give
+Fix a lateral coordinate $g=\xi_i$ and let $I=(1+2b,1+3b)$.
+We will choose $R\in I$ for which the face $|g|=R$
+misses the part of the curve we need, including on the cuts.
+In the metric of \eqref{eq:aug}, $|g|$ is $1$-Lipschitz.
+Thus the radii attained on the cuts in $C\cap U$ occupy length
+at most $2L$ by \eqref{eq:log-cut}. For the interior put
 \[
-4A(t)=2t\int_{h=t}|\nabla_C h|\,d\ell
-\le 2t\int_{h=t}|\nabla_C h|^{-1}\,d\ell
-=2t A'(t)
+   D_R=C\cap U\cap\{y\in H,\ |g|=R\}.
 \]
-for almost every \(t\), since \(|\nabla_C h|\le 1\).
-The area function is locally absolutely continuous on
-\((0,\delta)\) by coarea, as the critical set has area zero
-by real analyticity and \(\Delta_C h^2=4\). Thus \(A(t)/t^2\)
-is nondecreasing, with limit \(\pi\) at zero by smoothness.
-
-Any connected component of a cut curve meeting
-\(\|\xi\|_\infty\le1+5b\) is a compact smooth loop. Indeed its
-length is bounded by \(L<b\), by \eqref{eq:log-cut}, so it stays
-a positive distance from the boundary of \(U\). It is closed
-there and the level is regular. On each loop \(y\) maps by a
-local diffeomorphism to the cut circle since \(y\) is holomorphic
-and the modulus is regular. Hence it maps onto the entire circle.
-Each compact loop gives a finite covering. Over any one point
-of a cut circle the intersections are transverse. Thus the
-\emph{sum of the covering degrees} of these loops is at most
-$q$ per cut, and in particular there are at most $q$ loops.
-
-Choose one sample point on each such loop, at most \(2q\) points
-in all. For a point with $y\in H$ and
-$\|\xi\|_\infty\le1+4b$, the nearby cut point from the ball
-argument satisfies $\|\xi\|_\infty\le1+5b$. It belongs to
-one of the sampled loops. This uses only ambient distance,
-even when the two points lie on different local sheets.
-Including points on the cuts themselves, every point of $C$
-with $y\in\overline H$ and $\|\xi\|_\infty\le1+4b$ is within
-$\delta+L$ of a sample point. For each lateral coordinate
-$\xi_i$, choose $R_i\in(1+2b,1+3b)$
-at distance greater than $\delta+L$ from the moduli of the
-sample coordinates \(|\xi_i|\). This is possible because
+Coarea and \eqref{eq:log-band} give
 \[
-   4q(\delta+L)
-      \le \frac{4q(2+6\sqrt q)b}{128(1+q)^2}\le b/4 .
+  \int_I \operatorname{length}(D_R)\,dR
+  =\int_{C\cap U\cap\{y\in H,\ |g|\in I\}}
+        \bigl|\nabla_C |g|\bigr|\,dA\ \le\ 2\epsilon .
 \]
-In particular both \(\delta,L<b\), as used above. The radii
-can be chosen separately in each group. Hence the compact
-bordered Riemann surface
+The set of radii with level length at least $b$ has measure at
+most $2\epsilon/b$. We can avoid both sets and still choose
+a regular value of $|g|$ on $C\cap U$ by Sard's theorem, since
 \[
-T=C\cap\{y\in\overline H,\ |\xi_i|\le R_i\ \text{for all }i\}
+          2L+2\epsilon/b
+             = b\left(\frac{\sqrt{2\pi}}4+\frac{1}{128q}\right)<b .
 \]
-has boundary only on the cuts. Even at a cut there is no
-point of $T$ with a lateral equality. Therefore every
-boundary component is a whole cut loop. The surface contains
-every point still to count in this group.
+
+What if the chosen $D_R$ meets $\|\xi\|_\infty\le1+4b$?
+The component through such a point has diameter less than $b$
+by its length. It stays in $\|\xi\|_\infty\le1+5b$,
+and $|y|,|w_1|\le1+2b$ on the band. Its closure is compact
+inside $U$ by \eqref{eq:aug}, and cannot meet a cut by the
+choice of $R$. So the component itself is a compact regular
+one-manifold without boundary. On it $g$ maps locally
+diffeomorphically to the circle of radius $R$, by holomorphy
+and regularity of $|g|$. Its image is open and closed in
+the circle, hence has diameter $2R$. This is impossible
+since $g$ is $1$-Lipschitz and $b<2R$.
+
+Choose such an $R_i$ separately for each lateral coordinate.
+Then the compact bordered Riemann surface
+\[
+       T=C\cap\{y\in\overline H,\ |\xi_i|\le R_i\ \text{for all }i\}
+\]
+has boundary only on the cuts. There are no corners, and the
+surface contains every point still to count. This also holds
+when there are no lateral coordinates. On each boundary loop
+$y$ is a finite covering of the corresponding cut circle.
+The sum of the absolute covering degrees is at most
+$q$ per cut, by slicing at a single point of that circle.
 
 \paragraph{Counting boundary windings.}
 Compare the variation-of-argument estimates on LN fibers
@@ -1439,7 +1435,7 @@ sum of the original sample is at most
 No term here depends on a log width. To make the recursion
 precise, a one-step bound on the new parameter $B$, the number
 of charts in either calculation of $W,V$, and the factor in
-$M\le U(B)(1+q)^5$, is
+$M\le U(B)q^2$, is
 \[
                         U(B)=(10^8 B)^{8B}.
 \]
@@ -1462,13 +1458,13 @@ $H_0$. Set $x=d+2$ and let $e$ majorize the child exponents.
 The coordinate restrictions leave test degree at most $d$,
 so take $q=x^e$. Since $2d+2\le x^2$ we have
 \[
-       W,V\le H_0 x^{2e},\qquad M\le32 H_0 x^{5e}.
+       W,V\le H_0 x^{2e},\qquad M\le H_0 x^{2e}.
 \]
 Substituting in \eqref{eq:anncount} gives at most
 \[
-           (9M+5)H_0 x^{2e}\le 293 H_0^2 x^{7e}.
+           (9M+5)H_0 x^{2e}\le 14 H_0^2 x^{4e}.
 \]
-Iterate $e\mapsto 7e+9+2H_0$ for $h_0$ steps to absorb this
+Iterate $e\mapsto 4e+4+2H_0$ for $h_0$ steps to absorb this
 factor, using $x\ge2$ and $H_0\le2^{H_0}$. These are bounded
 maxima and iterations of fixed primitive-recursive functions.
 More explicitly, at step $i$ the exponent covers all nodes

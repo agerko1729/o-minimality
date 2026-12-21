@@ -58,6 +58,22 @@ The one-ray current on $e$ vanishes. The determinant with the edge ray first and
 
 The repository's [original square check](checks/check_boundaries.py) used different slopes. The new test in the same script uses the directions above, verifies the distance inequalities by squaring, and tests the signed identity off the walls using rational arithmetic. Deleting the left edge and its flags breaks the identity at 173 of the 2,754 tested points, including 148 with first coordinate greater than one.
 
+An independent proof checks the sign and the dependence on the direction. [Hardt, Lambrechts, Turchin and Volić, Proposition 3.4](https://arxiv.org/pdf/0806.0476#page=11) permit a singular closure compact in the ambient set. Their [Corollary 3.7 and Proposition 3.8](https://arxiv.org/pdf/0806.0476#page=14) give the boundary and product rules for the source chains. Write $C_\sigma=g_*[\sigma]$. For a current $U$ supported in $x_1\ge c$, push the product of the positive ray with $U$ forward by $(t,x)\mapsto x+tv$, ray first, and call the result $R_vU$. The support maps properly because $v_1>1/2$. Stokes gives $\partial R_vU=-U-R_v\partial U$. Starting with the vertices, define
+
+$$
+U_\sigma=C_\sigma+\sum_\tau a_{\sigma\tau}R_{v_\tau}U_\tau .
+$$
+
+Induction gives
+
+$$
+\partial U_\sigma=\sum_\tau a_{\sigma\tau}(C_\tau-U_\tau)
+=-\sum_\nu\left(\sum_\tau a_{\sigma\tau}a_{\tau\nu}\right)
+R_{v_\nu}U_\nu=0 .
+$$
+
+Expansion gives exactly the flag sum. The top current $U_S$ on $\mathbb R^k$ is constant as a distribution since it is closed, and it vanishes sufficiently far to the left. This proves the identity. Even if $C_\tau=0$, $U_\tau$ can be nonzero. The annulus in §2.1 also exhibits an inner circle of incidence $-m$ for any $m\ge3$. A sign alone does not represent such an incidence.
+
 ### 3. Can perturbation preserve multiplicity inside the counting product?
 
 It need not. Take $a_1=1$ and $F(y,z)=((y-1)^2-z^3,z)$, with $z$ ordinary. The first row cuts out a cusp at $(1,0)$. The second forces $z=0$, leaving a double root in $y$. The target $(t^2,0)$ smooths the first level and gives two roots $(1\pm t,0)$ with determinants $\pm2t$. For $0<t<b/(1+b)$ both leave the counting circle $|y|=1$, but both lie in $P_{1+b}$. Their **real** Jacobians are both $4t^2$. This is why degree in an ambient ball, simultaneous regularity of the first rows and of the full tuple, and the enlarged counting product occur together. The period proof uses the same degree argument on faces of the closed polydisc. [Khovanskii, §5.2, Theorems 1 and 2](https://www.math.toronto.edu/askold/1982%20Arnold%20Vol%201%20english.pdf#page=3) identify the local mapping degree with the dimension of the local algebra at an isolated zero of a square holomorphic system. The Lean multiplicity statement uses nearby regular fibers. The comparison to the algebraic length is external.
@@ -74,9 +90,11 @@ $$
 
 Both this area and the outer length tend to zero. The curve escapes at $|z|=t^2/R$, so treating the outer loop as its entire boundary would miss the root. The omitted coordinate $w_z=t^2/z$ contributes $\pi(R^2-t^2)$ by mapping the band once onto $t<|w_z|<R$. The actual metric therefore keeps this band out of the small-area case. Truncating at $|w_z|=R_z$ with $1<R_z<R$ exposes a clockwise inner loop in $y$ on which $G-1/2$ winds once **positively**.
 
-For a genuine small-area group, §4.3 uses $\delta=2\sqrt\epsilon$. A ball of that radius containing no cut would force area at least $\pi\delta^2=4\pi\epsilon>2\epsilon$. Including the reciprocal coordinates makes the curve closed in the ambient ball. At most $q$ loops per cut reach the region of interest, since each covers the same circle at least once. For each lateral radius, the intervals excluded by the samples have total length at most $4q(\delta+L)$. With $\sqrt\epsilon=b/(128(1+q)^2)$ and $2\sqrt{2\pi}<6$, this is at most $bq(2+6\sqrt q)/(32(1+q)^2)\le b/4$ for $q\ge1$. The exclusions apply on the cuts too.
+For a genuine small-area group the revised §4.3 uses a second coarea estimate. Fix a lateral coordinate, **including each reciprocal**. Excluding the moduli it attains on the cuts costs at most $2L$, regardless of the number of loops. In the open band the radii for which the entire level has length at least $b$ cost at most $2\epsilon/b$. Take $\epsilon=b^2/(256q)$. The excluded share of the $b$-wide interval is at most $\sqrt{2\pi}/4+1/(128q)<1$. Pick a remaining regular radius. Any component meeting the region of interest stays in the ambient product by its diameter bound and cannot accumulate on a cut. It is compact. The holomorphic coordinate must cover the whole circle there, contradicting the same diameter bound. The circle argument has a counterpart in [the original Lean proof](../../SharpLN/LateralEscape.lean), which uses planar measures. The previous proof on paper used area monotonicity, then one sample per relevant cut loop. Its smaller threshold wasted three powers of $q$.
 
-LN §4.3 and period §7 now state the signed argument principle. On the compact surface, the sum of the induced phase degrees counts the translated simple zeros. The preimages of either of two opposite regular phases suffice to dominate the absolute degree on each loop. The equation using the imaginary part includes both phases, so both must be regular for the Jacobian argument. In the polydisc proof the infinite tail includes $y=0$ and needs only an outer cut. Holomorphy on the filled disc excludes the missing-wall example there. The final strip and cut counts explain the constants $293$ and $292$. At most $M$ large strips and $2M+1$ groups require at most $5M+2$ individual strips and $4M+2$ cuts. LN adds one possible partial strip. Substituting the factor $32$ from $(1+q)^5\le32q^5$ gives $9\cdot32+5$ in LN and $9\cdot32+4$ in periods.
+LN §4.3 and period §7 now state the signed argument principle. On the compact surface, the sum of the induced phase degrees counts the translated simple zeros. The preimages of either of two opposite regular phases suffice to dominate the absolute degree on each loop. The equation using the imaginary part includes both phases, so both must be regular for the Jacobian argument. In the polydisc proof the infinite tail includes $y=0$ and needs only an outer cut. Holomorphy on the filled disc excludes the missing-wall example there.
+
+The revised count has $M\le H_0 q^2$ large strips and at most $2M+1$ groups. This gives at most $5M+2$ individual strips and $4M+2$ cuts. LN adds one possible partial strip. With $q=(d+2)^e$ the two induction calls cost at most $H_0(d+2)^{2e}$ each. The LN count is thus at most $14H_0^2(d+2)^{4e}$ and the period count at most $13K_0^2(d+2)^{4e}$ in the notation of that article. The improvements from $7e$ apply to the **written induction step**. They give no small numerical value for the full sharpness exponents.
 
 The existing [inner-wall check](checks/test_metric.py) uses the same band with last test $1-2G$. Multiplication by $-2$ preserves zeros and winding. The check gives rational area bounds for $0<t\le10^{-9}$ and evaluates the oriented counts at six choices of $t$ and wall radius.
 

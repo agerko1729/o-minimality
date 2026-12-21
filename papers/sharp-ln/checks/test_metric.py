@@ -25,15 +25,18 @@ def test_charts():
     assert 2*L/10 < 1                        # Cartesian bound < 1+4b
     # Packing beta-separated centers in a disc or an interval, using pi<4.
     assert h + 2*(1 + 3*B) < 20 and h + 8 < 100
-    # For q>=1, sqrt(q)<=q and 2<=2q. Thus 4q(delta+length)/b
-    # is at most (1/4)*q^2/(1+q)^2.
-    assert 4*2*4 < 6**2 and Q(4*(2+6), 128) == Q(1, 4)
+    # epsilon=b^2/(256q), L=2 sqrt(2 pi q epsilon), q>=1, pi<4.
+    # Upper bounds for (2L/b)^2 and 2 epsilon/b^2, respectively.
+    assert Q(4**2 * 2*4, 256) < Q(3, 4)**2
+    assert Q(3, 4) + Q(2, 256) < 1
+    # (5M+3) W + (4M+2) V with M<=H q^2, W,V<=H q^2, H>=1.
+    assert (5+4) + (3+2) == 14 <= 2**4
 
 
 def test_inner_wall():
     b, q = Q(1, 500), 1
     R = 1 + 6*b
-    epsilon = b**2 / (2**14 * (1+q)**4)
+    epsilon = b**2 / (256*q)
     t_max = Q(1, 10**9)
     # Universal for 0<t=sqrt(a)<=t_max and any wall |w2|=S, 1<=S<R.
     # H has radii t^3,t. In H, |y|, |z|, |w1|<t, each with valency 1.

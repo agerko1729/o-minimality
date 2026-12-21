@@ -3465,7 +3465,9 @@ Only incident pieces occur. Indeed integration on bounded smooth
 semialgebraic pieces gives semialgebraic chains and their current
 boundaries are semialgebraic chains
 \cite[Proposition~3.4 and Corollary~3.7]{HLTV}.
-They are integer rectifiable with finite mass. The boundary is
+Use the compact closure of the stratified set as ambient
+space. The chains are integer rectifiable with finite mass
+even for singular closures of pieces. The boundary is
 supported on the frontier by local Stokes on the manifold
 without boundary. On each open face of
 codimension one its multiplicity is constant. Indeed the frontier
@@ -4034,7 +4036,7 @@ A component with constant \(y\) can charge a strip endpoint
 with positive area. The half-open convention counts it once,
 including in the next test. Set
 \[
-    \epsilon=\frac{b^2}{2^{14}(1+q)^4},\qquad
+    \epsilon=\frac{b^2}{256q},\qquad
     M=\frac{n\pi(1+6b)^2q}{\epsilon}.
 \]
 Count separately the strips with area on \(C\) greater than
@@ -4107,67 +4109,52 @@ controls the intervening strips.
 \end{center}
 
 \paragraph{Avoiding the other boundaries.}
-Write \(\delta=2\sqrt{\epsilon}\), with $\|z'\|_\infty=0$ if $n=1$.
-Every point \(p\in C\) with
-\(y(p)\in H\) and \(\|z'(p)\|_\infty\le 1+4b\) is within
-Euclidean distance \(\delta\) of a point of \(C\cap U\) on a cut.
-Otherwise the portion of \(C\cap\{y\in H\}\) inside the open ball
-of radius \(\delta\) about \(p\) is a closed complex curve there.
-The ball lies in \(U\) for \(\delta<b\). Area monotonicity gives
-area at least \(\pi\delta^2\), contradicting \eqref{eq:log-band}.
-
-For completeness, let \(h=|z-p|\) on this curve and let \(A(t)\)
-be its area inside \(h<t\). In a local holomorphic parameter,
-the induced metric is conformal and \(\Delta_C h^2=4\).
-On regular levels \(t<\delta\), the divergence theorem and coarea
-give
+Fix a lateral coordinate $g=z_i$ and let $I=(1+2b,1+3b)$.
+We will choose $R\in I$ for which the face $|g|=R$
+misses the part of the curve we need, including on the cuts.
+In the induced Euclidean metric, $|g|$ is $1$-Lipschitz.
+Thus the radii attained on the cuts in $C\cap U$ occupy length
+at most $2L$ by \eqref{eq:log-cut}. For the interior put
 \[
-4A(t)=2t\int_{h=t}|\nabla_C h|\,d\ell
-\le 2t\int_{h=t}|\nabla_C h|^{-1}\,d\ell
-=2t A'(t)
+   D_R=C\cap U\cap\{y\in H,\ |g|=R\}.
 \]
-for almost every \(t\), since \(|\nabla_C h|\le 1\).
-The area function is locally absolutely continuous on
-\((0,\delta)\) by coarea, as the critical set has area zero
-by real analyticity and \(\Delta_C h^2=4\). Thus \(A(t)/t^2\)
-is nondecreasing, with limit \(\pi\) at zero by smoothness.
-
-The regular cut in \(U\) is a closed smooth real one-manifold
-in that open set. Each of its components is closed there
-and has diameter at most its length, hence at most \(L<b\).
-A component meeting \(\|z'\|_\infty\le1+5b\) therefore lies
-a positive distance from all faces of \(U\), since \(|y|\le r_0\).
-It is compact, hence a loop. On it \(y\) maps locally
-diffeomorphically to the cut circle by holomorphy and regularity
-of the modulus. Its image is both open and closed in that circle.
-Every such loop thus contributes a transverse point to the same
-slice \(y=r\), giving at most \(q\) loops per cut.
-
-Choose one sample point on each such loop, at most \(2q\) points
-in all. Every point of \(C\) with \(y\in\overline H\) and
-\(\|z'\|_\infty\le 1+4b\) is within \(\delta+L\) of a sample
-point. For each \(j=2,\ldots,n\), choose \(R_j\in(1+2b,1+3b)\)
-at distance greater than \(\delta+L\) from the moduli of the
-sample coordinates \(|z_j|\). This is possible because
+Coarea and \eqref{eq:log-band} give
 \[
-   4q(\delta+L)
-      \le \frac{4q(2+6\sqrt q)b}{128(1+q)^2}\le b/4 .
+  \int_I \operatorname{length}(D_R)\,dR
+  =\int_{C\cap U\cap\{y\in H,\ |g|\in I\}}
+        \bigl|\nabla_C |g|\bigr|\,dA\ \le\ 2\epsilon .
 \]
-Here \(2\sqrt{2\pi}<6\) and \(2+6\sqrt q\le8q\) for \(q\ge1\).
-In particular both \(\delta,L<b\), as used above. From an interior
-point with \(\|z'\|_\infty\le1+4b\) the nearby cut point is in
-\(\|z'\|_\infty\le1+5b\), so the sample from its loop does apply.
-If there are no such loops there are no interior points to count.
-The radii may vary from group to group. Hence the compact
-bordered Riemann surface
+The set of radii with level length at least $b$ has measure at
+most $2\epsilon/b$. We can avoid both sets and still choose
+a regular value of $|g|$ on $C\cap U$ by Sard's theorem, since
 \[
-T=C\cap\{y\in\overline H,\ |z_j|\le R_j,\ 2\le j\le n\}
+          2L+2\epsilon/b
+             = b\left(\frac{\sqrt{2\pi}}4+\frac{1}{128q}\right)<b .
 \]
-has boundary only on the cuts. Indeed a point on any lateral
-face here has \(\|z'\|_\infty\le1+3b\) and would contradict
-the separation of its face radius from the sample moduli.
-Thus there are no corners. The surface contains every point
-still to count in this group.
+
+What if the chosen $D_R$ meets $\|z'\|_\infty\le1+4b$?
+The component through such a point has diameter less than $b$
+by its length. It stays in $\|z'\|_\infty\le1+5b$,
+and $|y|\le1+2b$ on the band. Its closure is compact
+inside $U$, and cannot meet a cut by the
+choice of $R$. So the component itself is a compact regular
+one-manifold without boundary. On it $g$ maps locally
+diffeomorphically to the circle of radius $R$, by holomorphy
+and regularity of $|g|$. Its image is open and closed in
+the circle, hence has diameter $2R$. This is impossible
+since $g$ is $1$-Lipschitz and $b<2R$.
+
+Choose such an $R_i$ separately for each lateral coordinate.
+Then the compact bordered Riemann surface
+\[
+       T=C\cap\{y\in\overline H,\ |z_i|\le R_i\ (2\le i\le n)\}
+\]
+has boundary only on the cuts. There are no corners, and the
+surface contains every point still to count. When $n=1$ there are no lateral faces. For the central
+disc only the outer cut contributes. On each boundary loop
+$y$ is a finite covering of the corresponding cut circle.
+The sum of the absolute covering degrees is at most
+$q$ per cut, by slicing at a single point of that circle.
 
 \paragraph{Counting boundary windings.}
 All zeros of $F_n|_C$ on $T$ are interior by the choice of cuts.
@@ -4280,7 +4267,7 @@ for the original sample is at most
 \[
                   (5M+2) W(d) + (4M+2) V(d).
 \]
-Here \(M=2^{14}n\pi(1+6b)^2 q(1+q)^4/b^2\).
+Here \(M=256 n\pi(1+6b)^2 q^2/b^2\).
 It remains to bound the exponent through the induction.
 
 Set \(T_0(B)=(10^8 B)^{8B}\). This bounds the data of each
@@ -4302,7 +4289,7 @@ The number of charts for any strip or cut is also at most
 region per occupied grid square of side \(\beta/2\).
 For angles use a mesh of size at most \(\beta\).
 These choices can be made with at most \((100/\beta)^{2n}\)
-product charts. Also \(M\le T_0(B)(1+q)^5\).
+product charts. Also \(M\le T_0(B)q^2\).
 
 For a bound starting with the parameter \(B\), put
 \[
@@ -4315,12 +4302,12 @@ where the maximum runs over integers and the superscript
 respective bounds at most \(K_0\). If \(e\) bounds the exponents
 of the children, take \(q=(d+2)^e\). Then
 \[
-  W,V\le K_0(d+2)^{2e},\qquad M\le32K_0(d+2)^{5e},
+  W,V\le K_0(d+2)^{2e},\qquad M\le K_0(d+2)^{2e},
 \]
 since the test degree increases to at most \(2d\). Thus the
-total is at most \(292K_0^2(d+2)^{7e}\). Take
+total is at most \(13K_0^2(d+2)^{4e}\). Take
 \[
-   e_{i+1}=7e_i+9+2K_0,\qquad E(B)=e_{h_0}.
+   e_{i+1}=4e_i+4+2K_0,\qquad E(B)=e_{h_0}.
 \]
 This dominates the count from the leaves upward since every
 child has strictly smaller height. These iterations and
