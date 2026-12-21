@@ -1,0 +1,2 @@
+SharpPeriods.Example.marked_log SharpPeriods.Example.MarkedLog
+SharpPeriods.Example.marked_log_zeros SharpPeriods.Example.MarkedLogZeros

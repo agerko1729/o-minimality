@@ -30,7 +30,7 @@
 \newcommand{\reg}{\mathrm{reg}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\abelref}[2]{\href{https://github.com/archernikov/abel-formalization/blob/acf1a5a138aa966e1380e4af3100e6c286d00fe6/AbelFormalization/#1.lean}{#2}}
-\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/kneser/#1}{#2}}
+\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/kneser/#1}{#2}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,10 +41,19 @@
 
 \title{O-minimality of $\mathbb R_{\mathrm{an},\exp}$ with Kneser's tetration}
 \author{}
-\date{}
+\date{\small 21 December 2026 \quad Review edition 1\\
+Prepared with OpenAI Codex \quad
+\projectref{lean/CrossCheck/Challenge.lean}{Lean statement} \quad
+\href{https://github.com/agerko1729/o-minimality/tree/main/papers/kneser}{Project and current edition}}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\Large\bfseries\@title\par}
+    \medskip\@date\par
+  \end{center}}
+\makeatother
 \begin{document}
 \maketitle
-\vspace{-2.4em}
 \begin{abstract}
 We prove that adjoining Kneser's real base-$e$ tetration to the ordered
 real field with restricted analytic functions and the full exponential
@@ -153,9 +162,10 @@ codimension at least $p+m$ on a sequence of zeros
 and $m$ counts Abel arguments tending to infinity. We show that
 even allowing errors smaller than every inverse power of the
 largest argument leaves the codimension strictly below $p+m$.
-For the shorter proof, read through~\eqref{eq:upper} and
-continue at \S\ref{sub:finite}. The intervening proof
-follows the logarithmic descent used in Lean.
+Section~\ref{sub:finite} proves the upper bound by counting
+finitely many growth rates. With Satz~9 this finishes the title
+theorem. Appendix~\ref{app:long} gives a second proof of the
+bound by the logarithmic descent used in Lean.
 
 \emph{Identification.}
 Sections~\ref{sec:integral} through~\ref{sub:unique} construct
@@ -374,6 +384,14 @@ Adjoining the inverses of $A$ and $A_\delta$ defines
 \[
         \{t>-2\mid A_\delta(T(t))=t\}=\tfrac12\Z\cap(-2,\infty).
 \]
+More generally the expansions $(\Rae,A_\delta^{-1})$ are
+pairwise incomparable by inclusion of definable sets, even
+allowing real parameters. Indeed $A_\delta$ has the same range
+as $A$ and fixes its normalization at $1$. The coordinates for
+different $\delta$ differ at $T(1/4)$, so their inverses differ.
+Each expansion is o-minimal by Theorem~\ref{thm:preservation}.
+An inclusion in either direction would put both graphs in one
+o-minimal expansion, just ruled out above.
 \end{remark}
 
 \section{From first-order formulas to square systems}\label{sec:criterion}
@@ -855,7 +873,7 @@ cost of at most $l$ in height. The contracted ideal is contained
 in the stated ideal.
 \end{proof}
 
-\section{Descent through logarithmic scales}\label{sec:descent}
+\section{Counting growth rates at finitely many depths}\label{sec:descent}
 
 The Jacobian gave a lower bound on the height of the ideal of
 exact relations. We give two proofs of a smaller upper bound,
@@ -863,7 +881,7 @@ both valid even for relations with very small errors. To compare
 the bounds we must specify the error scale and the ring of
 polynomials at each logarithmic depth.
 
-\subsection{One change of scale}\label{sub:onestep}
+\subsection{The ideal of negligible relations}
 
 We no longer need the equations defining the zeros. With $A$ as in
 Section~\ref{sec:real}, take any sequence with $w\to w_*$ and
@@ -899,9 +917,9 @@ stage needs to be specified. We will prove
 \end{equation}
 
 Section~\ref{sub:finite} proves \eqref{eq:upper} directly from
-these definitions by counting growth rates. In the proof that
-follows we repeatedly take the logarithm of the largest
-argument. Two examples explain the strict inequality and the
+these definitions. Appendix~\ref{app:long} instead takes
+successive logarithms of the largest remaining argument.
+Two examples explain the strict inequality and the
 need to allow unequal depths.
 
 Take $s_i(\nu)=T(i\nu)$, $w=w_*$ and exact jets. At fixed depths
@@ -924,318 +942,7 @@ eliminate $t_2$ and $Y_{11}$. Thus \eqref{eq:upper} fails in
 this example. Already at depths $(0,1)$ the arguments coincide.
 This is precisely a pair combined in Lemma~\ref{lem:sep}.
 
-\begin{lemma}[One logarithm]\label{lem:one}
-Choose $i$ with eventually largest $x_i=M$ and increase $k_i$ by
-one. Let $M'$ and $H'$ denote the new scale and ideal. Then
-$(M')^N=o(M)$ for every fixed $N>0$, and $\htp H'\ge\htp H$.
-\end{lemma}
-\begin{proof}
-The scale bound follows from Lemma~\ref{lem:sep} for the other
-indices and from $(\log M)^N=o(M)$ for $i$ itself.
-For height we use the
-\abelref{SaturatedSpecializationHeight}{specialization of a
-saturated ideal} from~\cite{Chernikov}. Set $\tau=1/x_i$
-in the change of variables. We will set $\tau=0$ in the resulting
-relations only after removing common powers of $\tau$. This
-retains height and creates an error negligible at scale $M'$.
-
-Adjoin $X_i$, evaluated at $x_i$, to the old ring if it is
-missing. Call the resulting ring $\widetilde{\mathcal R}$.
-Extension preserves the height of $H$ and every element of the
-extended ideal still evaluates negligibly at scale $M$.
-Write $\mathcal R'$ for the new ring, using $Z_r$ in place of
-$Y_{ir}$. There is an isomorphism
-$\widetilde{\mathcal R}[X_i^{-1}]\to\mathcal R'[\tau,\tau^{-1}]$
-given by
-\begin{equation}\label{eq:change}
-           X_i\mapsto\tau^{-1},\qquad Y_{ir}\mapsto\tau^r S_r(Z)
-\end{equation}
-and fixing the other symbols. Indeed $S$ is invertible.
-
-Extend $H$ to $\widetilde{\mathcal R}[X_i^{-1}]$ and take its
-image under \eqref{eq:change}. Contract this ideal to
-$\mathcal R'[\tau]$, obtaining $K$. Every minimal prime of $K$
-avoids $\tau$ by saturation. Localizing at an element outside
-a prime preserves its height since every smaller prime also
-avoids that element. Thus $\htp K\ge\htp H$. Write $K_0$ for
-the image of $K$ under specialization at $\tau=0$. For
-each prime $P\supset K_0$ of $\mathcal R'$, $(P,\tau)$ strictly
-contains a minimal prime above $K$ and has height $\htp P+1$
-by Section~\ref{sub:height}. Hence $\htp K_0\ge\htp K$.
-
-It remains to prove $K_0\subseteq H'$. Put $\tau=1/x_i$ and
-temporarily evaluate $Z$ at $S^{-1}((\tau^{-r}Y_{ir})_r)$
-using the old evaluations on the right. This makes
-\eqref{eq:change} exact. Every element of $K$ is negligible
-at scale $M$ because Laurent multipliers are polynomially
-bounded there. By \eqref{eq:jet} and \eqref{eq:inter}, the
-temporary $Z$ differs from the new jet $(a_r(Lx_i))_r$ by
-$O(M^{-1})$. Indeed multiplication by $\tau^{-r}$ costs at
-most $M^{d_i}$ and $S^{-1}$ is linear. After the first step
-in this block the change of jets is exact.
-
-All retained symbols are polynomially bounded at scale $M'$.
-In particular the unchanged $t_i$ equals $A(Lx_i)+k_i+1$
-with $k_i$ the old depth. In any fixed polynomial of
-$\mathcal R'[\tau]$, using the true jet and setting $\tau=0$
-therefore changes the value by $O(M^{-1}(M')^d)$ for some $d$.
-By the scale bound this error is negligible at scale $M'$,
-as is the old value. This proves the inclusion.
-\end{proof}
-
-\begin{remark}
-For instance the relation $Y_{i2}=0$ would become
-$\tau^2(Z_2-Z_1/2)=0$. Substituting $\tau=0$ immediately loses the whole
-relation. Contraction after inverting $\tau$ retains $Z_2-Z_1/2=0$.
-It matters that we contract the whole ideal. Consider the two
-generators $Y_{i2}$ and $Y_{i2}+Y_{i3}$. Even after dividing each
-transformed generator by $\tau^2$, the rows $S_2$ and
-$S_2+\tau S_3$ specialize to the same row $S_2$. Subtracting
-and dividing by $\tau$ before specialization recovers $S_3$.
-Thus contraction retains both independent equations.
-\end{remark}
-
-\subsection{A single polynomial after stabilization}\label{sub:stable}
-
-Keep $I$ fixed and apply Lemma~\ref{lem:one} repeatedly, always
-choosing the eventually largest argument. Some indices may
-never be chosen. In the example $s_i(\nu)=T(i\nu)$ the largest
-index is chosen at every finite depth because $\nu\to\infty$ first.
-Let $U\subseteq I$ consist of the indices chosen infinitely
-often. It is nonempty. Past some finite stage each $i\in U$ has been
-chosen at least once and all indices outside $U$ have stopped changing.
-
-The ring now has the fixed form $D[Y]$, with $Y$ the positive-order
-jets for $U$. The coefficient ring $D$ consists of $\Oa$, all symbols
-for $I\setminus U$, and the original $t_i$ for $i\in U$. Each of its
-elements has fixed evaluations along the sequence, independent of the
-stage. The evaluations of $Y$ continue to change. Let $H_j$ be the ideal of negligible evaluations at stage $j$.
-
-We require monotonicity only for the contractions to $D$.
-The coefficient ideals $P_j=H_j\cap D$ increase, since each new
-scale is eventually smaller than the preceding one and the
-coefficient evaluations are unchanged. No inclusion
-$H_j\subseteq H_{j+1}$ in $D[Y]$ has been proved. The $P_j$
-stabilize at some $P$ by Noetherianity of $D$. In the rest of
-this subsection and the next, take $j$ beyond stabilization.
-We show that
-\begin{equation}\label{eq:ext}
-                               H_j=P\,D[Y].
-\end{equation}
-
-Thus no cancellation between the different monomials in $Y$
-can make a polynomial negligible unless all its coefficients
-are already negligible. If this fails, we follow one offending
-polynomial until it stops changing.
-
-In block $i\in U$ give $Y_{ir}$ weight $r$ and all variables
-of other blocks weight zero. Let $\inm_i f$ be the sum of terms
-of least $i$-weight of $f$. Write $\sigma_i$ for substitution of the
-triangular forms in \eqref{eq:jet} in block $i$ alone.
-
-\begin{lemma}[Stabilization of a polynomial]\label{lem:fixed}
-If \eqref{eq:ext} fails at a stage $j_0$ after the coefficient
-ideals stabilize, then for some $j\ge j_0$ the image of $H_j$ in $(D/P)[Y]$
-contains a nonzero polynomial homogeneous for each block weight
-and invariant under every $\sigma_i$, $i\in U$.
-\end{lemma}
-\begin{proof}
-Start at $j=j_0$ with a nonzero $f$ in the image. At stage $j$,
-from a lift in $H_j$ delete all terms with coefficients in $P$.
-This is allowed since $P\,D[Y]\subseteq H_j$, and the resulting
-lift and $f$ have identical support. When the chosen index is $i$,
-carry forward
-\begin{equation}\label{eq:move}
-                               \sigma_i(\inm_i f).
-\end{equation}
-Indeed apply \eqref{eq:change} to the lift, divide by $\tau$ to
-the power of its least $i$-weight, and specialize at zero. Before
-specialization the polynomial belongs to $K$ in the proof of
-Lemma~\ref{lem:one}. After specialization it belongs to $H_{j+1}$
-and reduces to \eqref{eq:move}, which is nonzero by invertibility
-of $\sigma_i$. Delete terms with coefficients in $P$ again at every
-step, so that least weights are computed on identical supports.
-This works even if $D/P$ has zero divisors.
-
-Sum the \emph{maximum} weights of $f$ in the blocks of $U$ to
-get $W^+$, and the \emph{minimum} weights to get $W^-$. Each
-change of polynomial in \eqref{eq:move} decreases the pair
-$(W^+,W^-)$ lexicographically. Indeed, if $f$ is inhomogeneous
-in block $i$, its maximum there drops to its old minimum.
-No other maximum increases.
-
-If $f$ is homogeneous in that block, the step is just $\sigma_i$.
-In every other block it preserves weights and, being invertible,
-cannot annihilate a nonzero weight component. In block $i$ the
-top component stays exactly $f$. Any change adds a lower
-component, decreasing $W^-$ at fixed $W^+$.
-
-Since $0\le W^-\le W^+$, even the integer
-$W^+(W^++1)/2+W^-$ drops at every change. Its initial value
-bounds the number of changes. Eventually the polynomial
-stays fixed. Each block recurs after that stage, so the
-polynomial is homogeneous in each and fixed by every $\sigma_i$.
-\end{proof}
-
-\paragraph{A cancellation followed through three logarithms.}
-With one argument $x$ and exact jets, suppose $(xA'(x))'$
-were negligible along a sequence $x\to\infty$. Its polynomial
-$2XY_2+Y_1$ becomes $2\tau Z_2$ under \eqref{eq:change}.
-Indeed the two first-derivative terms cancel. Divide by
-$\tau$ and specialize at zero as in Lemma~\ref{lem:one}.
-Renaming the jets at each new depth gives successive
-negligible polynomials
-\[
-  \begin{array}{c|cccc}
-   \text{argument}&x&Lx&L^{\circ 2}x&L^{\circ 3}x\\ \hline
-   \text{polynomial}&2XY_2+Y_1&2Y_2&2Y_2-Y_1&-Y_1 .
-  \end{array}
-\]
-The last step keeps only weight one. At $v=L^{\circ 3}x$
-it asserts $A'(v)=o(v^{-2})$, contradicting
-Lemma~\ref{lem:est}. This example needs no stabilization.
-
-The quotient $D/P$ can have zero divisors. Take one argument $s\to\infty$
-with exact jets and let a bounded coordinate $w$ alternate
-between $0$ and $1/t$, where $t=A(s)\to\infty$.
-Then $w\to0$ and $(wt)(wt-1)\in P$ although neither factor
-belongs to $P$. At every fixed depth each has absolute value
-$1$ infinitely often.
-
-\subsection{Removing higher derivatives}
-
-We adapt the \abelref{TerminalInvariantDerivations}{Lie algebra
-calculation} of~\cite{Chernikov} to a single polynomial.
-The idea is to turn invariance under substitution into
-differential equations for the polynomial, then eliminate the
-variables in descending order.
-
-\begin{lemma}[Invariants]\label{lem:inv}
-Over any commutative $\mathbb Q$-algebra, a polynomial
-homogeneous for each block weight and invariant under each
-$\sigma_i$ is a coefficient times a monomial in the $Y_{i1}$.
-\end{lemma}
-\begin{proof}
-In a single block omit the index $i$, put $d=d_i$ and write
-$g(v)=\sum_{r=1}^d Y_r v^r$ modulo $v^{d+1}$. The substitution $S$
-acts by $g(v)\mapsto g(\log(1+v))$. A homogeneous $f$ fixed by $S$
-is fixed by the substitutions
-\[
-    S_\lambda\colon g(v)\mapsto
-          g\big(\lambda^{-1}\log(1+\lambda v)\big).
-\]
-The inner expression at $\lambda=0$ is defined by the truncated
-polynomial expansion, which gives $v$ there.
-Indeed each term lowering the weight by $j$ acquires the factor
-$\lambda^j$, and all components of positive weight drop already
-vanish. This is a polynomial identity in $\lambda$.
-
-Define derivations $W_j$ for $j\ge1$ by
-\[
- W_j g(v)=v^{j+1}g'(v),\qquad
- W_jY_r=\begin{cases}(r-j)Y_{r-j}&r>j,\\0&r\le j.\end{cases}
-\]
-The coefficient of $\lambda$ in $S_\lambda$ as an operator on
-polynomials is $-W_1/2$. The coefficient of $\lambda^2$ is
-$W_1^2/8+W_2/12$. To check the latter on $g$, expand the inner
-argument as $v-\lambda v^2/2+\lambda^2 v^3/3+\cdots$ and use
-$W_1^2g=2v^3g'+v^4g''$. The product rule gives the same formulas
-on every polynomial. Invariance implies $W_1 f=W_2 f=0$.
-On the generators, the commutator $[W_j,W_k]=W_jW_k-W_kW_j$
-satisfies
-\[
-                 [W_j,W_k]=(j-k)W_{j+k}.
-\]
-Taking $j=1$ and $k\ge2$ yields $W_j f=0$ for all $j\ge1$.
-
-For $d\ge2$, $W_{d-1}f=Y_1\partial_{Y_d} f=0$. Multiplication by
-an indeterminate is injective, and positive integers are invertible
-in the coefficient ring. Thus $f$ does not involve $Y_d$.
-Descending in $d$ removes all $Y_r$ with $r\ge2$.
-Apply this in each block and use homogeneity.
-\end{proof}
-
-The coefficient $1/12$ matters. For instance, substitution of
-$v+c_2v^2+c_3v^3+\cdots$ in $g$ adds
-$(c_3-c_2^2)Y_1^2$ to $Y_1Y_3-Y_2^2$. This homogeneous
-polynomial survives if $c_3=c_2^2$. For $\log(1+v)$ the
-difference is $1/3-1/4=1/12$.
-
-We can now prove \eqref{eq:ext}. If it fails, Lemmas~\ref{lem:fixed}
-and~\ref{lem:inv} give a nonzero $u\prod_{i\in U}Y_{i1}^{e_i}$,
-$u\in D/P$, in the image of some later $H_j$. Lift it to
-$H_j$ with the same support. Here $Y_{i1}=A'(x_i)$ and
-$1/Y_{i1}=O(M^2)$ by Lemma~\ref{lem:est}. The negligible
-value of the product forces its lifted coefficient to evaluate
-negligibly too. That coefficient belongs to $H_j\cap D=P$,
-contradicting $u\ne0$.
-
-\subsection{The upper bound and the contradiction}
-
-\begin{proposition}[Strict height bound]\label{prop:upper}
-For any sequence with the convergence, ordering, power gaps
-and initial estimates specified at the start of this section,
-$\htp H_{I,k}<p+|I|$ for every nonempty $I$ and every vector
-of finite depths.
-\end{proposition}
-\begin{proof}
-Use strong induction on $|I|$. Suppose $\htp H_{I,k}\ge p+|I|$
-at the given stage. Lemma~\ref{lem:one} preserves this lower
-bound until \eqref{eq:ext} holds. Then $\htp P=\htp H_j\ge p+|I|$.
-
-If $U=I$, $P\subset\Oa[t_i\mid i\in I]$ has full height.
-By Section~\ref{sub:height} it contains a nonzero real
-polynomial in one $t_i$. Its value must tend to zero, but
-$t_i=A(s_i)\to+\infty$, which is impossible.
-
-Otherwise let $J=I\setminus U$ and let $k'$ be the vector of
-current depths restricted to $J$. Then
-$D=\mathcal R_{J,k'}[t_i\mid i\in U]$. Contract $P$ to
-$\mathcal R_{J,k'}$ by eliminating these $|U|$ symbols.
-The resulting ideal has height at least $p+|I\setminus U|$.
-Its elements are still negligible at the smaller or equal scale
-of the remaining indices. They belong to the ideal of negligible
-evaluations for $I\setminus U$ at the current depths, contrary
-to the induction hypothesis. This argument includes the base
-case since $U$ is nonempty.
-\end{proof}
-
-Return to the sequence of regular zeros and its interpolation
-coefficients. At depth zero with all $m$ indices, identify $X_i$ with $s_i$.
-Then $H$ contains the ideal
-of exact relations from Proposition~\ref{prop:lower}. Its
-height is therefore both at least $p+m$ and strictly less
-than $p+m$. This rules out the sequence of regular zeros
-and proves $P(m,0)$. Lemma~\ref{lem:adj} completes the proof
-of Proposition~\ref{prop:count}. The reduction in
-Section~\ref{sec:criterion} now proves
-Theorem~\ref{thm:preservation}.
-
-\paragraph{Comparison in one variable.}
-Fix $d\ge0$ and take $p=0$, $m=1$, $d_1=\max\{1,d\}$
-and exact Taylor coefficients.
-At depth zero the polynomial ring is a domain, so the height
-bound forces $H=0$. Consequently, for every nonzero real
-polynomial $Q$ in $d+2$ variables there is an integer $N\ge0$
-such that for all sufficiently large $x$,
-\[
-        |Q(x,A(x),A'(x),\ldots,A^{(d)}(x))|\ge x^{-N}.
-\]
-Otherwise choose $x_j\ge j+2$ with the left side less than
-$x_j^{-j}$. After rescaling by factorials this gives a nonzero
-element of $H$. There is no separation condition between indices
-when $m=1$.
-
-It also follows from Boshernitzan's estimates
-\cite[(3.13)--(3.18) and p.~278]{Bos}. Indeed in the Laurent
-variables of the next subsection in decreasing order of growth,
-the lexicographically leading monomial dominates and its
-reciprocal grows at most polynomially in $x$. With several
-blocks the Abel values themselves can satisfy exact relations,
-as in the example following \eqref{eq:upper}.
-
-\newpage
-\subsection{A finite proof by counting growth rates}\label{sub:finite}
+\subsection{The upper height bound}\label{sub:finite}
 
 This proof starts from \eqref{eq:upper} as the desired
 inequality. Each jet gives variables with distinct rates
@@ -1245,8 +952,8 @@ unit of height per rate. The dimension of the ambient ring
 then bounds how high the chain can start.
 
 \begin{proposition}[Finite depth]\label{prop:finite}
-At a fixed stage $(I,k)$ the bound $\htp H_{I,k}<p+|I|$
-of Proposition~\ref{prop:upper} still holds if we require
+At a fixed stage $(I,k)$ we have $\htp H_{I,k}<p+|I|$.
+It suffices to require
 eventual order and power gaps only at the depths
 \[
    D_i=\begin{cases}
@@ -1402,13 +1109,20 @@ strict since the latter avoids $B_j$. Counting these increases gives
 as required.
 \end{proof}
 
-To finish the shorter proof, take all $m$ indices at depth
+To finish the proof, take all $m$ indices at depth
 zero. Now $H$ contains the exact relations, contradicting
 Proposition~\ref{prop:lower}. This proves $P(m,0)$.
 Lemma~\ref{lem:adj} gives all $P(m,q)$ and
 Section~\ref{sec:criterion} gives Theorem~\ref{thm:preservation}.
 Here Lemma~\ref{lem:sep} need only order finitely many pairs,
 using separation two logarithms deeper for their power gaps.
+
+In particular the coordinate in Kneser's Satz~9 gives
+$T_K(t)=\Psi^{-1}(t+2)$, which meets the real hypotheses
+of Theorem~\ref{thm:preservation}. This proves
+Theorem~\ref{thm:main} using Kneser's result. The complex
+construction and stronger uniqueness tests that follow can
+be read independently of the height estimates.
 
 \paragraph{The cutoff at depth zero is sharp.}
 Take $p=0$, two indices, $k_1=k_2=0$, $d_1=d_2=d$
@@ -2121,6 +1835,9 @@ Thus $\Gamma$ and $K\cup\Gamma$ are holomorphically convex
 and $\Gamma$ has bounded exhaustion hulls. Indeed the hull
 of $E_d\cup\Gamma$ adds no points.
 
+Here the totally real set in Theorem~3.1 is $\Gamma$ and its
+finite interpolation set in $K$ is $\{1,p,Jp\}$. No holomorphy
+of the prescribed values along the whole chord is required.
 The curve is totally real, since its tangent is a real line
 in a complex line. Extend the data smoothly to $X$,
 locally constant near $K$ and with complex-linear differential
@@ -2366,6 +2083,45 @@ meet exactly along their common edge. Each $S_k$ has an open
 neighborhood disjoint from all the cells except itself and
 its two neighbors.
 \end{lemma}
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(348,127)
+  \put(23,18){\line(1,0){66}}
+  {\color{link}\thicklines
+  \put(23,18){\line(0,1){83}}
+  \qbezier(89,18)(89,47)(71,71)
+  \qbezier(71,71)(53,94)(23,101)
+  \put(165,42){\line(1,0){158}}
+  \put(165,70){\line(1,0){158}}}
+  \put(108,56){\vector(1,0){38}}
+  \put(165,14){\line(1,0){158}}
+  \put(165,98){\line(1,0){158}}
+  \put(222,42){\vector(1,4){7}}
+  \put(47,117){\makebox(0,0){$C_*$ in the $z$-plane}}
+  \put(23,101){\makebox(0,0){\color{white}$\bullet$}}
+  \put(23,101){\makebox(0,0){$\circ$}}
+  \put(66,18){\makebox(0,0){\color{white}$\bullet$}}
+  \put(66,18){\makebox(0,0){$\circ$}}
+  \put(11,100){\makebox(0,0){$\zeta$}}
+  \put(23,7){\makebox(0,0){$a$}}
+  \put(66,7){\makebox(0,0){$1$}}
+  \put(89,7){\makebox(0,0){$R$}}
+  \put(49,58){\makebox(0,0){$\Omega^+$}}
+  \put(127,66){\makebox(0,0){$\psi$}}
+  \put(251,117){\makebox(0,0){Translated cells as $\Re w\to-\infty$}}
+  \put(242,55){\makebox(0,0){$+\zeta$}}
+  \put(282,28){\makebox(0,0){$S_{-1}$}}
+  \put(282,56){\makebox(0,0){$S_0$}}
+  \put(282,84){\makebox(0,0){$S_1$}}
+\end{picture}
+\caption{The open circles mark omitted points. At right the
+horizontal lines are asymptotes to the common edges. Near
+$\zeta$, $\psi(z)=\log(z-\zeta)+o(1)$, so the chord approaches
+height $-\pi/2$. By \eqref{eq:histedge} its exponential image
+approaches height $-\pi/2+b$. The shift by $\zeta$ is exact
+on the paired edges.}
+\end{figure}
 \begin{proof}
 We give details of Kneser's separation argument
 \cite[Satz~8, Fig.~5 and pp.~64--65]{Kneser}. If
@@ -2792,6 +2548,14 @@ we use the library of Chernikov, Kaplan and Padgett~\cite{Chernikov},
 including projection arguments of Charbonnel~\cite{Charbonnel}
 and Maxwell~\cite{Maxwell}.
 
+The proof pointer in the archived
+\projectref{lean/AbelFormalization/Statement.lean}{\code{Statement.lean}}
+belongs to the upstream project. In the adaptation the base
+map $E$ is ordinary exponentiation. Even textually identical
+modules can therefore have a different interpretation. The
+entry point for the theorem here is
+\projectref{lean/CrossCheck/ChallengeProof.lean}{\code{KneserChallenge.verified}}.
+
 The formal induction uses derivations and prime chains for the
 Jacobian bound, generic squared distance on a closed lifted
 curve for exponential adjunction, and an ultrapower to compare
@@ -2803,7 +2567,7 @@ matrix in the formal version of \eqref{eq:jet}. The transformed interpolation er
 negligible at the new scale. After stabilization, the formal
 Lie calculation extracts a first-derivative monomial with nonzero
 coefficient in the ideal generated by the invariant polynomial.
-This suffices for the cancellation in Section~\ref{sec:descent}.
+This suffices for the cancellation in Appendix~\ref{app:long}.
 See \projectref{lean/Short/RankStep.lean}{\code{Short/RankStep.lean}}
 for Lemma~\ref{lem:one} and
 \projectref{lean/Short/Descent.lean}{\code{Short/Descent.lean}}
@@ -2900,7 +2664,331 @@ reviewing successive drafts. The reviews were performed in
 separate AI sessions. The source package retains the attribution
 and license for the work adapted from \cite{Chernikov}.
 
+\clearpage
+\appendix
+\section{Descent through logarithmic scales}\label{app:long}
+
+This proof uses the rings and evaluations of
+Section~\ref{sec:descent} and the ordering and power gaps of
+Lemma~\ref{lem:sep} at all fixed depths. It proves~\eqref{eq:upper}
+without the change to reciprocal growth variables.
+No estimate is needed on the number of steps to stabilization.
+
+\subsection{One change of scale}\label{sub:onestep}
+
+\begin{lemma}[One logarithm]\label{lem:one}
+Choose $i$ with eventually largest $x_i=M$ and increase $k_i$ by
+one. Let $M'$ and $H'$ denote the new scale and ideal. Then
+$(M')^N=o(M)$ for every fixed $N>0$, and $\htp H'\ge\htp H$.
+\end{lemma}
+\begin{proof}
+The scale bound follows from Lemma~\ref{lem:sep} for the other
+indices and from $(\log M)^N=o(M)$ for $i$ itself.
+For height we use the
+\abelref{SaturatedSpecializationHeight}{specialization of a
+saturated ideal} from~\cite{Chernikov}. Set $\tau=1/x_i$
+in the change of variables. We will set $\tau=0$ in the resulting
+relations only after removing common powers of $\tau$. This
+retains height and creates an error negligible at scale $M'$.
+
+Adjoin $X_i$, evaluated at $x_i$, to the old ring if it is
+missing. Call the resulting ring $\widetilde{\mathcal R}$.
+Extension preserves the height of $H$ and every element of the
+extended ideal still evaluates negligibly at scale $M$.
+Write $\mathcal R'$ for the new ring, using $Z_r$ in place of
+$Y_{ir}$. There is an isomorphism
+$\widetilde{\mathcal R}[X_i^{-1}]\to\mathcal R'[\tau,\tau^{-1}]$
+given by
+\begin{equation}\label{eq:change}
+           X_i\mapsto\tau^{-1},\qquad Y_{ir}\mapsto\tau^r S_r(Z)
+\end{equation}
+and fixing the other symbols. Indeed $S$ is invertible.
+
+Extend $H$ to $\widetilde{\mathcal R}[X_i^{-1}]$ and take its
+image under \eqref{eq:change}. Contract this ideal to
+$\mathcal R'[\tau]$, obtaining $K$. Every minimal prime of $K$
+avoids $\tau$ by saturation. Localizing at an element outside
+a prime preserves its height since every smaller prime also
+avoids that element. Thus $\htp K\ge\htp H$. Write $K_0$ for
+the image of $K$ under specialization at $\tau=0$. For
+each prime $P\supset K_0$ of $\mathcal R'$, $(P,\tau)$ strictly
+contains a minimal prime above $K$ and has height $\htp P+1$
+by Section~\ref{sub:height}. Hence $\htp K_0\ge\htp K$.
+
+It remains to prove $K_0\subseteq H'$. Put $\tau=1/x_i$ and
+temporarily evaluate $Z$ at $S^{-1}((\tau^{-r}Y_{ir})_r)$
+using the old evaluations on the right. This makes
+\eqref{eq:change} exact. Every element of $K$ is negligible
+at scale $M$ because Laurent multipliers are polynomially
+bounded there. By \eqref{eq:jet} and \eqref{eq:inter}, the
+temporary $Z$ differs from the new jet $(a_r(Lx_i))_r$ by
+$O(M^{-1})$. Indeed multiplication by $\tau^{-r}$ costs at
+most $M^{d_i}$ and $S^{-1}$ is linear. After the first step
+in this block the change of jets is exact.
+
+All retained symbols are polynomially bounded at scale $M'$.
+In particular the unchanged $t_i$ equals $A(Lx_i)+k_i+1$
+with $k_i$ the old depth. In any fixed polynomial of
+$\mathcal R'[\tau]$, using the true jet and setting $\tau=0$
+therefore changes the value by $O(M^{-1}(M')^d)$ for some $d$.
+By the scale bound this error is negligible at scale $M'$,
+as is the old value. This proves the inclusion.
+\end{proof}
+
+\begin{remark}
+For instance the relation $Y_{i2}=0$ would become
+$\tau^2(Z_2-Z_1/2)=0$. Substituting $\tau=0$ immediately loses the whole
+relation. Contraction after inverting $\tau$ retains $Z_2-Z_1/2=0$.
+It matters that we contract the whole ideal. Consider the two
+generators $Y_{i2}$ and $Y_{i2}+Y_{i3}$. Even after dividing each
+transformed generator by $\tau^2$, the rows $S_2$ and
+$S_2+\tau S_3$ specialize to the same row $S_2$. Subtracting
+and dividing by $\tau$ before specialization recovers $S_3$.
+Thus contraction retains both independent equations.
+\end{remark}
+
+\subsection{A single polynomial after stabilization}\label{sub:stable}
+
+Keep $I$ fixed and apply Lemma~\ref{lem:one} repeatedly, always
+choosing the eventually largest argument. Some indices may
+never be chosen. In the example $s_i(\nu)=T(i\nu)$ the largest
+index is chosen at every finite depth because $\nu\to\infty$ first.
+Let $U\subseteq I$ consist of the indices chosen infinitely
+often. It is nonempty. Past some finite stage each $i\in U$ has been
+chosen at least once and all indices outside $U$ have stopped changing.
+
+The ring now has the fixed form $D[Y]$, with $Y$ the positive-order
+jets for $U$. The coefficient ring $D$ consists of $\Oa$, all symbols
+for $I\setminus U$, and the original $t_i$ for $i\in U$. Each of its
+elements has fixed evaluations along the sequence, independent of the
+stage. The evaluations of $Y$ continue to change. Let $H_j$ be the ideal of negligible evaluations at stage $j$.
+
+We require monotonicity only for the contractions to $D$.
+The coefficient ideals $P_j=H_j\cap D$ increase, since each new
+scale is eventually smaller than the preceding one and the
+coefficient evaluations are unchanged. No inclusion
+$H_j\subseteq H_{j+1}$ in $D[Y]$ has been proved. The $P_j$
+stabilize at some $P$ by Noetherianity of $D$. In the rest of
+this subsection and the next, take $j$ beyond stabilization.
+We show that
+\begin{equation}\label{eq:ext}
+                               H_j=P\,D[Y].
+\end{equation}
+
+Thus no cancellation between the different monomials in $Y$
+can make a polynomial negligible unless all its coefficients
+are already negligible. If this fails, we follow one offending
+polynomial until it stops changing.
+
+In block $i\in U$ give $Y_{ir}$ weight $r$ and all variables
+of other blocks weight zero. Let $\inm_i f$ be the sum of terms
+of least $i$-weight of $f$. Write $\sigma_i$ for substitution of the
+triangular forms in \eqref{eq:jet} in block $i$ alone.
+
+\begin{lemma}[Stabilization of a polynomial]\label{lem:fixed}
+If \eqref{eq:ext} fails at a stage $j_0$ after the coefficient
+ideals stabilize, then for some $j\ge j_0$ the image of $H_j$ in $(D/P)[Y]$
+contains a nonzero polynomial homogeneous for each block weight
+and invariant under every $\sigma_i$, $i\in U$.
+\end{lemma}
+\begin{proof}
+Start at $j=j_0$ with a nonzero $f$ in the image. At stage $j$,
+from a lift in $H_j$ delete all terms with coefficients in $P$.
+This is allowed since $P\,D[Y]\subseteq H_j$, and the resulting
+lift and $f$ have identical support. When the chosen index is $i$,
+carry forward
+\begin{equation}\label{eq:move}
+                               \sigma_i(\inm_i f).
+\end{equation}
+Indeed apply \eqref{eq:change} to the lift, divide by $\tau$ to
+the power of its least $i$-weight, and specialize at zero. Before
+specialization the polynomial belongs to $K$ in the proof of
+Lemma~\ref{lem:one}. After specialization it belongs to $H_{j+1}$
+and reduces to \eqref{eq:move}, which is nonzero by invertibility
+of $\sigma_i$. Delete terms with coefficients in $P$ again at every
+step, so that least weights are computed on identical supports.
+This works even if $D/P$ has zero divisors.
+
+Sum the \emph{maximum} weights of $f$ in the blocks of $U$ to
+get $W^+$, and the \emph{minimum} weights to get $W^-$. Each
+change of polynomial in \eqref{eq:move} decreases the pair
+$(W^+,W^-)$ lexicographically. Indeed, if $f$ is inhomogeneous
+in block $i$, its maximum there drops to its old minimum.
+No other maximum increases.
+
+If $f$ is homogeneous in that block, the step is just $\sigma_i$.
+In every other block it preserves weights and, being invertible,
+cannot annihilate a nonzero weight component. In block $i$ the
+top component stays exactly $f$. Any change adds a lower
+component, decreasing $W^-$ at fixed $W^+$.
+
+Since $0\le W^-\le W^+$, even the integer
+$W^+(W^++1)/2+W^-$ drops at every change. Its initial value
+bounds the number of changes. Eventually the polynomial
+stays fixed. Each block recurs after that stage, so the
+polynomial is homogeneous in each and fixed by every $\sigma_i$.
+\end{proof}
+
+\paragraph{A cancellation followed through three logarithms.}
+With one argument $x$ and exact jets, suppose $(xA'(x))'$
+were negligible along a sequence $x\to\infty$. Its polynomial
+$2XY_2+Y_1$ becomes $2\tau Z_2$ under \eqref{eq:change}.
+Indeed the two first-derivative terms cancel. Divide by
+$\tau$ and specialize at zero as in Lemma~\ref{lem:one}.
+Renaming the jets at each new depth gives successive
+negligible polynomials
+\[
+  \begin{array}{c|cccc}
+   \text{argument}&x&Lx&L^{\circ 2}x&L^{\circ 3}x\\ \hline
+   \text{polynomial}&2XY_2+Y_1&2Y_2&2Y_2-Y_1&-Y_1 .
+  \end{array}
+\]
+The last step keeps only weight one. At $v=L^{\circ 3}x$
+it asserts $A'(v)=o(v^{-2})$, contradicting
+Lemma~\ref{lem:est}. This example needs no stabilization.
+
+The quotient $D/P$ can have zero divisors. Take one argument $s\to\infty$
+with exact jets and let a bounded coordinate $w$ alternate
+between $0$ and $1/t$, where $t=A(s)\to\infty$.
+Then $w\to0$ and $(wt)(wt-1)\in P$ although neither factor
+belongs to $P$. At every fixed depth each has absolute value
+$1$ infinitely often.
+
+\subsection{Removing higher derivatives}
+
+We adapt the \abelref{TerminalInvariantDerivations}{Lie algebra
+calculation} of~\cite{Chernikov} to a single polynomial.
+The idea is to turn invariance under substitution into
+differential equations for the polynomial, then eliminate the
+variables in descending order.
+
+\begin{lemma}[Invariants]\label{lem:inv}
+Over any commutative $\mathbb Q$-algebra, a polynomial
+homogeneous for each block weight and invariant under each
+$\sigma_i$ is a coefficient times a monomial in the $Y_{i1}$.
+\end{lemma}
+\begin{proof}
+In a single block omit the index $i$, put $d=d_i$ and write
+$g(v)=\sum_{r=1}^d Y_r v^r$ modulo $v^{d+1}$. The substitution $S$
+acts by $g(v)\mapsto g(\log(1+v))$. A homogeneous $f$ fixed by $S$
+is fixed by the substitutions
+\[
+    S_\lambda\colon g(v)\mapsto
+          g\big(\lambda^{-1}\log(1+\lambda v)\big).
+\]
+The inner expression at $\lambda=0$ is defined by the truncated
+polynomial expansion, which gives $v$ there.
+Indeed each term lowering the weight by $j$ acquires the factor
+$\lambda^j$, and all components of positive weight drop already
+vanish. This is a polynomial identity in $\lambda$.
+
+Define derivations $W_j$ for $j\ge1$ by
+\[
+ W_j g(v)=v^{j+1}g'(v),\qquad
+ W_jY_r=\begin{cases}(r-j)Y_{r-j}&r>j,\\0&r\le j.\end{cases}
+\]
+The coefficient of $\lambda$ in $S_\lambda$ as an operator on
+polynomials is $-W_1/2$. The coefficient of $\lambda^2$ is
+$W_1^2/8+W_2/12$. To check the latter on $g$, expand the inner
+argument as $v-\lambda v^2/2+\lambda^2 v^3/3+\cdots$ and use
+$W_1^2g=2v^3g'+v^4g''$. The product rule gives the same formulas
+on every polynomial. Invariance implies $W_1 f=W_2 f=0$.
+On the generators, the commutator $[W_j,W_k]=W_jW_k-W_kW_j$
+satisfies
+\[
+                 [W_j,W_k]=(j-k)W_{j+k}.
+\]
+Taking $j=1$ and $k\ge2$ yields $W_j f=0$ for all $j\ge1$.
+
+For $d\ge2$, $W_{d-1}f=Y_1\partial_{Y_d} f=0$. Multiplication by
+an indeterminate is injective, and positive integers are invertible
+in the coefficient ring. Thus $f$ does not involve $Y_d$.
+Descending in $d$ removes all $Y_r$ with $r\ge2$.
+Apply this in each block and use homogeneity.
+\end{proof}
+
+The coefficient $1/12$ matters. For instance, substitution of
+$v+c_2v^2+c_3v^3+\cdots$ in $g$ adds
+$(c_3-c_2^2)Y_1^2$ to $Y_1Y_3-Y_2^2$. This homogeneous
+polynomial survives if $c_3=c_2^2$. For $\log(1+v)$ the
+difference is $1/3-1/4=1/12$.
+
+We can now prove \eqref{eq:ext}. If it fails, Lemmas~\ref{lem:fixed}
+and~\ref{lem:inv} give a nonzero $u\prod_{i\in U}Y_{i1}^{e_i}$,
+$u\in D/P$, in the image of some later $H_j$. Lift it to
+$H_j$ with the same support. Here $Y_{i1}=A'(x_i)$ and
+$1/Y_{i1}=O(M^2)$ by Lemma~\ref{lem:est}. The negligible
+value of the product forces its lifted coefficient to evaluate
+negligibly too. That coefficient belongs to $H_j\cap D=P$,
+contradicting $u\ne0$.
+
+\subsection{The upper bound and the contradiction}
+
+\begin{proposition}[Strict height bound]\label{prop:upper}
+For any sequence with the convergence, ordering, power gaps
+and initial estimates specified at the start of this section,
+$\htp H_{I,k}<p+|I|$ for every nonempty $I$ and every vector
+of finite depths.
+\end{proposition}
+\begin{proof}
+Use strong induction on $|I|$. Suppose $\htp H_{I,k}\ge p+|I|$
+at the given stage. Lemma~\ref{lem:one} preserves this lower
+bound until \eqref{eq:ext} holds. Then $\htp P=\htp H_j\ge p+|I|$.
+
+If $U=I$, $P\subset\Oa[t_i\mid i\in I]$ has full height.
+By Section~\ref{sub:height} it contains a nonzero real
+polynomial in one $t_i$. Its value must tend to zero, but
+$t_i=A(s_i)\to+\infty$, which is impossible.
+
+Otherwise let $J=I\setminus U$ and let $k'$ be the vector of
+current depths restricted to $J$. Then
+$D=\mathcal R_{J,k'}[t_i\mid i\in U]$. Contract $P$ to
+$\mathcal R_{J,k'}$ by eliminating these $|U|$ symbols.
+The resulting ideal has height at least $p+|I\setminus U|$.
+Its elements are still negligible at the smaller or equal scale
+of the remaining indices. They belong to the ideal of negligible
+evaluations for $I\setminus U$ at the current depths, contrary
+to the induction hypothesis. This argument includes the base
+case since $U$ is nonempty.
+\end{proof}
+
+Return to the sequence of regular zeros and its interpolation
+coefficients. At depth zero with all $m$ indices, identify $X_i$ with $s_i$.
+Then $H$ contains the ideal
+of exact relations from Proposition~\ref{prop:lower}. Its
+height is therefore both at least $p+m$ and strictly less
+than $p+m$. This rules out the sequence of regular zeros
+and proves $P(m,0)$. Lemma~\ref{lem:adj} completes the proof
+of Proposition~\ref{prop:count}. The reduction in
+Section~\ref{sec:criterion} now proves
+Theorem~\ref{thm:preservation}.
+
+\paragraph{Comparison in one variable.}
+Fix $d\ge0$ and take $p=0$, $m=1$, $d_1=\max\{1,d\}$
+and exact Taylor coefficients.
+At depth zero the polynomial ring is a domain, so the height
+bound forces $H=0$. Consequently, for every nonzero real
+polynomial $Q$ in $d+2$ variables there is an integer $N\ge0$
+such that for all sufficiently large $x$,
+\[
+        |Q(x,A(x),A'(x),\ldots,A^{(d)}(x))|\ge x^{-N}.
+\]
+Otherwise choose $x_j\ge j+2$ with the left side less than
+$x_j^{-j}$. After rescaling by factorials this gives a nonzero
+element of $H$. There is no separation condition between indices
+when $m=1$.
+
+It also follows from Boshernitzan's estimates
+\cite[(3.13)--(3.18) and p.~278]{Bos}. Indeed in the Laurent
+variables of Section~\ref{sub:finite} in decreasing order of growth,
+the lexicographically leading monomial dominates and its
+reciprocal grows at most polynomially in $x$. With several
+blocks the Abel values themselves can satisfy exact relations,
+as in the example following \eqref{eq:upper}.
+
 \begin{thebibliography}{99}
+\raggedright
+\small
 \interlinepenalty=10000
 \setlength{\itemsep}{1pt plus 1pt}
 \bibitem{Ambrozy}

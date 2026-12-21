@@ -1,6 +1,6 @@
 # Effective sharp o-minimality of algebraic period functions
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/README.md) · [Guides by topic](formal/README.md#guides-by-topic) · [Review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/README.md) · [Guides by topic](formal/README.md#guides-by-topic) · [Review response](../../docs/ReviewResponse.md#algebraic-periods) · [Internal review](REVIEW.md)
 
 How often can a polynomial relation hold along a branch of a period integral? **Theorem 1.1** gives a bound on the number of connected components of the zero set on the real line. An interval of zeros counts once.
 
@@ -24,6 +24,7 @@ For quantitative bounds, supply a smooth fiber with a closed form, a smooth pair
 
 - **§§1–2** define the input costs, compare prior work, and illustrate the bounds with a Legendre oval.
 - **§§3–4 and Appendix A** explain why arbitrary branches are definable and how explicit presentations give quantitative bounds. The proof reduces integrals to volumes, then approximates those volumes by periods on special covers with computable differential equations.
+- **[§4.8](paper.pdf#page=50)** works through the relative period $\log t-(t-1)$ on $1\lt t\lt 2$. Compare the two charts, weighted volume and pole cutoffs with the [Lean proof for the real integral](examples/MarkedLogExample.lean). The [example guide](../../docs/SharpPeriods.md#worked-example-on-the-marked-punctured-line) gives the commands and explains which steps are formalized.
 - **§§5–10** derive bounds for quantified formulas from analytic zero estimates. A [short deduction after Proposition 2.1](paper.pdf#page=8) gives the analytic bound from the [log-Noetherian paper](../sharp-ln/README.md). The cost estimates from geometric data in §4 are specific to periods.
 - **Appendices B–C** give the size calculations. **Appendix D** gives a direct zero bound for the oval.
 

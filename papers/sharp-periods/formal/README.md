@@ -98,6 +98,12 @@ python scripts/check_extensions.py review-sharp-periods --replay
 
 These commands check the [root library](../../../docs/period-targets.txt), the [supplement](targets.txt) and the [main theorem with the Legendre checks](../checks/targets.txt), respectively. [`PeriodResults`](PeriodResults.lean) imports the supplement. The [audit](../../../scripts/AuditAdditions.lean) checks imports, targets and transitive axiom dependencies. See the [verification record](../../../docs/SharpPeriods.md#verification) for the scope of each replay and the requirements for independent kernels.
 
+For §4.8, use `python scripts/check_extensions.py example-periods --replay`.
+The [two targets](../examples/targets.txt) check the
+[marked logarithm](../examples/MarkedLogExample.lean) by the real-integral
+route. See [all checks by claim](../../../docs/Claims.md#algebraic-periods)
+for expected digests and omitted assertions.
+
 ## Maintaining the guides
 
 Add a module note to the relevant topic and link to it from the [index](guides/modules.md). Use the lowercase import name for its anchor. For a module without a note, link directly to the Lean file. Stage new paths and run `python scripts/check_docs.py` at the repository root to [check the index and local links](../../../scripts/check_docs.py). This check needs Python and Git only.

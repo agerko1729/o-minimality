@@ -21,7 +21,7 @@
 \newcommand{\Ran}{\mathbb R_{\mathrm{an}}}
 \numberwithin{equation}{section}
 
-\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b}
+\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b}
 \newcommand{\companion}[2]{\href{\project/#1}{#2}}
 \newcommand{\abelproject}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
 \newcommand{\R}{\mathbb R}
@@ -44,7 +44,10 @@
 
 \title{A common o-minimal structure\\for Dulac maps and first returns}
 \author{}
-\date{}
+\date{\small 21 December 2026 \quad Review edition 1\\
+Prepared with OpenAI Codex \quad
+\companion{DulacOmin/Theorems.lean}{Lean statements} \quad
+\href{https://github.com/agerko1729/o-minimality/tree/main/papers/dulac}{Project and current edition}}
 \makeatletter
 \renewcommand{\@maketitle}{%
   \begin{center}
@@ -1427,8 +1430,12 @@ is a positive-time closed segment on which either $P_a$ or
 $Q_a$ is nowhere zero.
 
 \begin{proposition}\label{prop:disconnected}
-Fix a definable family of polynomial fields of bounded degree
-and definable targets $W$. The following are equivalent.
+Let $S$ be a definable parameter set. Let $a\mapsto(P_a,Q_a)$
+be a definable family of polynomial fields of bounded degree on
+the plane. Let the targets $W_a$ be \emph{jointly} definable,
+i.e.\ $W=\{(a,z):a\in S,\ z\in W_a\}$ is definable in $\M$.
+In the conditions below, intersections and complements are
+taken in each fibre. The following are equivalent.
 \begin{enumerate}
 \item The unrestricted return relation with one mark is jointly
 definable.
@@ -1436,7 +1443,7 @@ definable.
 definable family of allowed interiors $H$ disjoint from $W$,
 including families with additional parameters.
 \item There is one integer $k$ for the whole family such that,
-in each fibre, for each pair of distinct components of $W$
+in each fibre, for each pair of distinct components of $W_a$
 joined by any unrestricted return, \emph{one} such return
 in either direction splits into at most $k$ legs.
 \end{enumerate}
@@ -1444,6 +1451,13 @@ In particular, if the field and $W$ are both fixed,
 the marked return relation is definable jointly in the ends,
 the mark and the parameters of $H$, even for disconnected $W$.
 \end{proposition}
+
+Joint definability of the targets is essential. Take the fixed
+field $(-y,x)$ and let $W_a=\{(1,0)\}$ at $a=1/n$ for positive
+integers $n$, and $W_a=\varnothing$ elsewhere on the positive
+ray. Each target is semialgebraic. Condition~3 is vacuous,
+yet the projection of the return relation onto the parameter
+axis is exactly $\{1/n:n\ge1\}$.
 
 \begin{proof}
 There is at most one unrestricted return starting at any
@@ -2010,7 +2024,7 @@ constructions. Here is how to match the five equations of
   traversal and the upper end on a decreasing one.
   \idecl{LargeRoot}{Additive.rescale} multiplies each upper-base
   amplitude by $(V/p_+)^r$, giving the power $(v/p_+)^r$,
-  where $V$ is the uncorrected upper endpoint of Section~3.
+  where $V$ is the uncorrected upper endpoint of Section~\ref{sec:input}.
   \item For the additive annulus the speed is $V-q$. The signed rate in
   \idecl{Fast}{Additive.exponent} is $-4r$ at the lower end
   and $4r$ at the upper end. The power exponent is $\beta$
@@ -2029,6 +2043,23 @@ generator of $\M_{\rm end}$ for these choices
 is definable with real parameters in $\M_{\rm code}$.
 This argument leaves open the comparison for preassigned larger
 domains.
+
+\paragraph{Which theorem transfers?}
+With these choices, replace each endpoint symbol in a formula
+by its $\M_{\rm code}$-definable graph. This preserves the set
+defined by the formula, including all free parameters. Thus
+the individual graphs of Theorem~\ref{thm:individual} and the
+joint local passages of Theorem~\ref{thm:families} transfer in
+that direction. The converse inference from a Lean definability
+theorem to definability in $\M_{\rm end}$ would require more.
+For example, in Theorem~\ref{thm:returns} both the hypothesis
+on $W,H$ and the conclusion about the return graph refer to
+the chosen expansion. Lean allows arbitrary $\M_{\rm code}$-definable
+inputs and proves the conclusion there. Sections~\ref{sec:mono}--\ref{sec:returns}
+give the argument throughout in $\M_{\rm end}$. The
+\href{https://github.com/agerko1729/o-minimality/blob/main/docs/Proofs.md}{statement guide}
+pairs the individual assertions. The generator comparison above
+is a written argument.
 
 \paragraph{Why change the class of atoms?}
 The class $\T$ supplies the finiteness theorem. For the geometric
@@ -2359,6 +2390,7 @@ The Lean checks cover formal statements. They do not constitute
 independent peer review of the paper.
 
 \begin{thebibliography}{99}
+\raggedright
 
 \bibitem{BM}
 E.~Bierstone and P.~D.~Milman,

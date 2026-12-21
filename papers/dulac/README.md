@@ -1,6 +1,6 @@
 # A common o-minimal structure for Dulac maps and first returns
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](../../docs/Proofs.md) · [Review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](../../docs/Proofs.md) · [Review response](../../docs/ReviewResponse.md#dulac-maps-and-first-returns) · [Internal review](REVIEW.md)
 
 A Dulac map sends a point entering a saddle sector to the first point
 where its trajectory meets the outlet. The paper gives **one**
@@ -30,8 +30,9 @@ marked returns are definable even between different components. The
 set through which the open segment may travel can still vary.
 
 [Proposition 7.4](checks/DisconnectedReturn/References.lean) gives an
-exact criterion for a definable family of targets and polynomial fields
-of bounded degree. In each fiber, consider every pair of distinct
+exact criterion for jointly definable targets and polynomial fields
+of bounded degree. Definability of each target separately is insufficient.
+In each fiber, consider every pair of distinct
 target components joined by a first return. It suffices to find
 **one return in either direction** per pair, with a uniform bound
 on the number of pieces. On each closed piece one velocity coordinate

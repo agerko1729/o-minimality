@@ -43,11 +43,45 @@ class ReplayTests(unittest.TestCase):
         elif tool in ("leanchecker", "lean4lean"):
             self.assertEqual(args[-1], self.export)
 
-    def check(self, run_tool, *, replay=False, three=False):
+    def check(self, run_tool, *, replay=False, three=False, expected=None):
         output = io.StringIO()
         with patch.object(subprocess, "run", side_effect=run_tool), redirect_stdout(output):
-            checks.audit("pfaffian", [], self.root, self.targets, replay, three)
+            checks.audit("pfaffian", [], self.root, self.targets, replay, three, expected)
         return output.getvalue()
+
+    def test_release_after_kernel(self):
+        self.check(self.run_tool, replay=True)
+        digest = checks.export_digest(self.export)
+        report = self.check(self.run_tool, replay=True, expected=digest)
+        self.assertIn("Release bytes matched", report)
+        with self.assertRaisesRegex(SystemExit, "Release byte mismatch"):
+            self.check(self.run_tool, replay=True, expected="0" * 64)
+        self.assertEqual(self.calls[-1], "leanchecker")
+        with self.assertRaisesRegex(ValueError, "requires replay"):
+            self.check(self.run_tool, expected=digest)
+
+    def test_revisions_and_dry_run(self):
+        groups = checks.groups_for("original-supplements")
+        self.assertEqual(checks.groups_for("all"), groups)
+        old = checks.expected_exports("dd852f7", ["sharp-periods"])
+        current = checks.expected_exports(checks.CURRENT, groups)
+        self.assertNotEqual(old["sharp-periods"], current["sharp-periods"])
+        with self.assertRaisesRegex(SystemExit, "No export"):
+            checks.expected_exports("dd852f7", ["review-dulac"])
+        with redirect_stdout(io.StringIO()) as log, chdir(checks.ROOT):
+            checks.show_plan(groups, checks.CURRENT, current)
+        self.assertIn("review-dulac", log.getvalue())
+        self.assertIn("Kneser standalone", log.getvalue())
+
+    def test_example_setup(self):
+        with chdir(checks.ROOT):
+            group = checks.EXAMPLE
+            lake, src, targets = checks.setup(group)
+            self.assertTrue((src / (checks.module(group) + ".lean")).is_file())
+            self.assertTrue(all(checks.read_targets(targets).values()))
+            libraries = tomllib.loads(Path(lake[-1]).read_text("utf-8"))["lean_lib"]
+            self.assertEqual(libraries[-1]["roots"], [checks.module(group)])
+            self.assertIn("PeriodTheorem11", libraries[-2]["roots"])
 
     def test_audit_only(self):
         self.check(self.run_tool)
@@ -156,7 +190,8 @@ class ReplayTests(unittest.TestCase):
         tex = (root / "main.tex").read_text(encoding="utf-8")
         abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
         meta = (root / "metadata.txt").read_text(encoding="utf-8")
-        self.assertEqual(" ".join(abstract.split()), meta.split("Abstract\n")[1].split("\n\n")[0])
+        self.assertEqual(" ".join(abstract.replace("~", " ").split()),
+                         meta.split("Abstract\n")[1].split("\n\n")[0])
 
 
 class PeriodSubsetTests(unittest.TestCase):

@@ -1,0 +1,18 @@
+name: Manuscripts and verification records
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  finite-checks:
+    name: Packages, claims, links and finite tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_edition.py
+      - run: node papers/sharp-periods/checks/check_surface.js

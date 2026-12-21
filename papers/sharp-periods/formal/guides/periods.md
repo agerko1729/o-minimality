@@ -556,7 +556,7 @@ bounds substitution by rational functions of the parameters.
 For $L$ polynomials of degree at most $d$ in $h$ variables, the
 dense array has $L\binom{h+d}{h}$ real slots. Complex coefficients
 use twice as many. [Recovery](../PeriodSlots/Complex.lean) is exact, including
-zero coefficients. [Expansion](../PeriodSlots/Template.lean) bounds the written
+zero coefficients. [Template](../PeriodSlots/Template.lean) bounds the written
 size by $16(s+b+h+a+d+k+2)^4$, with the index costs included.
 
 [Substitution](../PeriodSlots/Substitution.lean) tracks the original domain tests,

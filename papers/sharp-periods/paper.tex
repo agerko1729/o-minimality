@@ -58,7 +58,16 @@
 \date{}
 \begin{document}
 \maketitle
-\vspace{-3.8em}
+\vspace{-4.6em}
+\begin{center}\small
+21 December 2026 \quad$\cdot$\quad Review edition 1
+\quad$\cdot$\quad
+\href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-periods}{Current edition}
+\quad$\cdot$\quad
+\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-periods/formal/PeriodTheorem11.lean}{Lean theorem at e59218c}\\
+OpenAI Codex assisted with the arguments, writing, Lean proofs and review.
+\end{center}
+\vspace{-0.8em}
 \begin{abstract}
 How often can a polynomial relation hold along a branch of an
 algebraic period? Fix a description of the fibers and forms. On the line
@@ -152,8 +161,8 @@ of degree at most $d$,
 Intersect the graph with $\{P=0\}$ and project to $t$.
 Here $b_0$ counts connected components, so a whole interval of
 zeros counts once. No separation from singular fibers is assumed.
-For one elliptic oval, \eqref{eq:ellcount} gives a quadratic
-bound without using $e$.
+For the Legendre oval, \eqref{eq:ellcount} gives \emph{107}
+for a quadratic test with parameter and weight of degree five.
 
 \paragraph{Why replace a period by other periods?}
 Regular singularities and quasi-unipotent monodromy give
@@ -176,6 +185,7 @@ all the differential equations we need by bounded linear algebra.
 \guide{sec:hard}{Expressing given periods as integrals on simplices}
 \guide{sec:ledger}{How large can the intermediate descriptions become?}
 \guide{sec:format}{Proof of Theorem~\ref*{thm:main} and the cost of rescaling degree}
+\guide{sec:marked-log}{A relative logarithm worked out in the paper and Lean}
 \guide{sec:fibers}{From oriented boundaries to ordinary zero bounds}
 \guide{sec:log}{Counting zeros near coordinate hyperplanes}
 \guide{sec:geometric}{From regular zeros to quantified sets}
@@ -212,7 +222,11 @@ inequalities, with Boolean operations, in the slots and the fiber
 coordinates. Record a finite list of chart domains, coordinate maps,
 and the coefficients and index lists of the differential forms
 in those coordinates. Rational expressions and polynomial graph
-descriptions suffice. Projective coordinates may first be represented
+descriptions measure size. The chart maps and coefficients
+must also have local $C^2$ extensions in the ambient real coordinates
+for the direct Lean presentation. On overlaps the forms must agree
+along the fiber. See \S\ref{sec:marked-log} for these checks.
+Projective coordinates may first be represented
 by the entries of the rank-one Hermitian projector $zz^*/(z^*z)$,
 using the usual affine charts for forms. The encoded template uses
 only integers and slots as constants. All arbitrary numerical
@@ -384,10 +398,11 @@ degree see \.Zo\l\k{a}dek \cite[Theorem~6.26, p.~177]{Zol}.
 Binyamini and Dor \cite[Theorems~3--5]{BD} explain which
 constants in the earlier bounds were unknown and make the
 uniform bound explicit.
-A recent preprint of Dong, Liu and Sun
-\cite[Theorem~1.1]{DLS} claims a polynomial bound in both
-degrees for polynomial one-forms, counting vanishing orders of
-nonzero period germs over all regular real ovals.
+For a Hamiltonian of degree $\le n+1$ ($n\ge2$) and a polynomial
+one-form with coefficients of degree $\le h$, Dong, Liu and Sun
+\cite[Theorem~1.1]{DLS} claim a bound $13n^{12}+18n^9\max(h-n,0)$
+on the sum of vanishing orders of nonzero period germs over all
+regular real ovals.
 In \eqref{eq:consequence} the fiber and form data enter $N$,
 where the bound can grow much faster. The polynomial dependence
 here concerns the tests, the coefficient map and the branch
@@ -456,7 +471,7 @@ period data.
 
 \paragraph{The Lean theorem and the proof in this paper.}
 The
-\href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/sharp-periods/formal/PeriodTheorem11.lean}{Lean supplement}
+\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-periods/formal/PeriodTheorem11.lean}{Lean supplement}
 proves the scalar conclusion as \texttt{SharpPeriods.theorem11}.
 It constructs a regular algebraic realization of the relative
 Betti system on the given smooth stratum. It does not construct
@@ -466,7 +481,8 @@ and absolutely convergent real semialgebraic integrals generate
 the same definable sets. For an arbitrary period it proves the
 existence of a finite diagram without bounding its size.
 
-For explicit presentations the formal proof computes
+For the smooth relative example in \S\ref{sec:marked-log} we
+give the inputs to both proofs. The formal proof computes
 equations for moments of weighted volumes. It uses a
 nilpotence argument modulo primes to establish regularity,
 then applies the log-Noetherian results. It gives \eqref{eq:budget} with
@@ -474,9 +490,9 @@ $L_0^{\circ630}(2^{20}+N)$ in place of $K(N)$, in one filtration
 for all sizes. The paper's cohomology calculation
 \eqref{eq:volumequot} and size calculation in Lemma~\ref{lem:major}
 use a different proof and remain outside this verification.
-The \href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/docs/SharpPeriods.md}{proof guide}
+The \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/SharpPeriods.md}{proof guide}
 details the assumptions and verification record.
-A \href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/sharp-periods/checks/ScopeCheck.lean}{separate Lean proof}
+A \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-periods/checks/ScopeCheck.lean}{separate Lean proof}
 covers Proposition~\ref{prop:elliptic}, including the existence
 of a uniform exponent. The numerical bound \eqref{eq:ellcount}
 is proved only in Appendix~\ref{sec:oval}. Neither route bounds
@@ -763,9 +779,15 @@ at most
 \begin{equation}\label{eq:ellcount}
               6r^2+(9d-8)r+2d-1 .
 \end{equation}
-Appendix~\ref{sec:oval} proves this and tests optimality.
+When $r=0$, the sharp worst-case bound is $d$.
+Appendix~\ref{sec:oval} proves both statements and shows that
+for $r\ge1$ the orders $r^2$ and $dr$ are necessary.
 Here is a shorter Pfaffian proof of the weaker bound
-$2d+1+8d(d+1)r(2d+r+5)^3$. Both are outside Lean.
+$2d+1+8d(d+1)r(2d+r+5)^3$. For $d=5,r=2$ these estimates
+give $107$ and $2{,}358{,}251$ respectively. Neither count is
+formalized. The Lean graph estimate gives $(11,28)$. These
+counts apply on the whole stated domain. New cuts could
+split even an interval of zeros into arbitrarily many components.
 
 Use the logarithmic derivative as in the Riccati substitution
 for a second-order equation (compare
@@ -2262,6 +2284,15 @@ is already allowed. The question is whether a single
 definable graph gives the values for \emph{varying}
 parameters, and at what cost.
 
+Kaiser \cite[Definition~6.3 and Theorem~6.5]{Kaiser} treats
+parametrized integrals over the real algebraic numbers. His
+representation uses functions definable over the field of
+integrated algebraic numbers and logarithms of positive such
+functions. The definition allows real values, while the printed
+theorem specifies algebraic values. Here the coefficients and
+parameters can be arbitrary real numbers. Our bounds concern
+graph complexity and give no arithmetic classification of the values.
+
 For globally subanalytic families, Lion and Rolin \cite{LR}
 and Comte, Lion and Rolin \cite{CLR} showed that the volume
 on its finiteness locus is constructible. This means it belongs
@@ -2447,8 +2478,12 @@ primitives that witness these relations. For example, off
 $xy=0$ the exact form $x^{-s-2}y^{-s-2}\,dx\wedge dy$
 has no primitive with pole order $\le s+1$ on each axis
 ($s\ge1$). Differentiation in one variable raises the pole
-order on at most one axis. We work on a cover with a
-smooth divisor at infinity.
+order on at most one axis. The primitive
+$-x^{-s-1}y^{-s-2}\,dy/(s+1)$ needs one more pole on the second
+axis. This contradicts the local crossing case of
+\cite[Lemma~4.1, arXiv v4]{SchProj}. We make no claim about
+the journal text. We work on a cover with a smooth divisor
+at infinity and use a common logarithmic pole allowance.
 
 \begin{lemma}\label{lem:volume}
 There is an explicit primitive recursive procedure on the integer
@@ -2645,6 +2680,24 @@ $V$. Computing by global sections proves both assertions in
 this cutoff, and every exact representative there has a
 primitive with the same pole allowance.
 
+\paragraph{Passing from one cutoff to the other.}
+Write $R_t$ for the denominator space in
+\eqref{eq:volumequot}. For $t=k_0+\delta-m$, $t'=t+B$
+the precise assertions needed for row reduction are
+\[
+     \mathcal P_t\cap R_{t'}=R_t,\qquad
+     \mathcal P_{t'}=\mathcal P_t+R_{t'} .
+\]
+For the first, a boundary at $t'$ of degree at most $t$
+restricts to zero in open cohomology. Injectivity at $t$
+gives a primitive at $t$. The reverse inclusion follows by
+extending coefficient lists by zeros. For the second, take
+the open class of any polynomial at $t'$. Surjectivity at $t$
+gives a polynomial of degree at most $t$ with that class.
+Injectivity at $t'$ puts their difference in $R_{t'}$.
+Both comparisons use the \emph{same} map $f\mapsto[f\theta]$.
+Equal dimensions of the two quotients alone would not suffice.
+
 \paragraph{Differentiation and cost.}
 At $k=k_0$ compute the denominator space in
 \eqref{eq:volumequot} by solving its homogeneous linear
@@ -2661,8 +2714,12 @@ forms, gives
 \]
 For each $f_\nu$ reduce this at $k=k_0+B$ in the same basis
 of cohomology, obtaining matrices $A_j$. Indeed the displayed
-coefficient has degree at most $t+B$ in $x$, and inclusion
-identifies the two quotients.
+coefficient has degree at most $t+B$ in $x$. At the second
+cutoff recompute a basis of $R_{t'}$, then append the
+zero-extended columns $f_\nu$. By the two identities this is
+a square invertible matrix. Its last solution coordinates give
+the unique derivative row. Include the determinant in the
+nonvanishing tests for $S$.
 
 \paragraph{Size of the matrices.}
 Write $p=l+2$ and $N_j=\binom{m+j}{m}$. The first spanning
@@ -2739,6 +2796,41 @@ primitive recursive by \S\ref{sec:prtools} and
 templates may be specified by integer polynomials and rational
 isolating intervals.
 \end{proof}
+
+\paragraph{Comparison with ordinary pole bounds at a crossing.}
+For clarity, there is a different two-cutoff assertion for
+the complex in \cite[\S4.1, arXiv v4]{SchProj}.
+Suppose $D$ is a reduced ample simple normal crossings divisor
+on a smooth complex projective $X$. Write
+\[
+ K_s^p=\Gamma(X,\Omega_X^p((s+p)D)),\qquad
+ L_s^p=\Gamma(X,\Omega_X^p(\log D)(sD)).
+\]
+Both use meromorphic exterior differentiation. For all sufficiently
+large $s$ the natural map
+\[
+ \operatorname{im}\big(H^p(K_s^\bullet)\to H^p(K_{s+1}^\bullet)\big)
+       \longrightarrow H^p_{\rm dR}(X\setminus D)
+\]
+is an isomorphism. Indeed $L_r^\bullet$ computes open cohomology
+for all $r\ge s$ by Serre vanishing and logarithmic comparison.
+For the latter, increase pole allowances one component at a time
+and contract the successive quotients as above. Since
+$L_s^\bullet\subset K_s^\bullet$, the map is onto.
+
+For injectivity let $p\ge1$ and let a closed form in $K_s^p$
+be exact on the complement. Locally write it $g^{-s-p}\alpha$,
+where $g$ is a product of distinct divisor coordinates and
+$\alpha$ is regular. Then $g\,d\alpha=(s+p)dg\wedge\alpha$.
+Reducing modulo each divisor coordinate shows that coefficients
+of terms missing its differential are divisible by that coordinate.
+Thus $\alpha/g$ is logarithmic and our form belongs to
+$L_{s+p-1}^p$. It has a primitive in
+$L_{s+p-1}^{p-1}\subset K_{s+1}^{p-1}$. Degree zero is immediate
+by restriction to the dense open. Only the \emph{image} between
+these ordinary complexes is asserted to compute open cohomology.
+For \eqref{eq:volumequot} the stronger assertion at each cutoff
+separately was essential.
 
 \paragraph{Example of the quotient.}
 In one variable take $l=0$, $P_0=1-x^2$ and $Q=x^6+s$
@@ -3660,6 +3752,190 @@ cost $(F,D_0)$. This counts the additional quantifier dimension
 without first eliminating the domain quantifiers. In
 \eqref{eq:consequence} use $D_0$ and $e(\max(K(N),k+r))$
 in place of $D$ and $e(K(N))$.
+
+\subsection{A worked relative period on the punctured line}\label{sec:marked-log}
+
+We calculate the same graph from a smooth pair and from a real
+integral. This is the classical Kummer pair
+\cite[\S2.1]{DF} with reciprocal base parameter. The base is
+$\mathbb C\setminus\{0,1\}$ and
+\[
+ X_c=\mathbb C^\times,\qquad Z_c=\{1,c\},\qquad
+ \omega=dz/z,\qquad \eta=z|_{Z_c}.
+\]
+The marking is closed in the total space by $(z-1)(z-c)=0$.
+The one-form is closed and $i^*\omega=d\eta$ in the fiber
+since the marking consists of points. A small motion of $c$
+is realized by translating near $c$ with a smooth bump supported
+away from $0,1$. For sufficiently small translations the derivative
+of the perturbation of the identity has norm less than one, giving
+homeomorphisms with continuous inverses. Thus we have local products
+of the entire pair.
+
+\paragraph{Cycle, correction and cuts.}
+Use one real parameter $t$ and one real slot $c$.
+Take $t-1>0$, $2-t>0$, $t-c=0$, so $a=b=1$ and $D=7$.
+Take the path $z(s)=1+s(c-1)$, $0\le s\le1$. To see transport
+on the whole interval, keep the argument and send each radius $r\ge1$
+to $1+(c-1)(r-1)$, fixing smaller radii. This homeomorphism
+of the punctured plane sends the reference segment $[1,2]$ to
+$[1,c]$ and identifies the marked pairs. There is no new choice
+of class within the interval. The class has nonzero boundary
+$[c]-[1]$, and adding one positive loop about zero changes
+the pairing by $2\pi i$. On our chosen branch,
+\[
+ I(t)=\int_1^c dx/x - \big(\eta(c)-\eta(1)\big)
+     =\log t-(t-1).
+\]
+
+\paragraph{Data for the chart estimate.}
+Embed by $z=u+iv\mapsto(u,v)$, write $R=u^2+v^2$ and
+use $R>0$ for the locus. For the marking add $v=0$
+and $(u=1\ \text{or}\ u=c)$. Here are two charts covering
+the same open set, and the lower chart on the marking.
+Each coefficient pair gives the real and imaginary parts of
+the coefficient of $d(U+iV)$, or of the zero-form in the last row.
+\[
+\begin{array}{c|c|c}
+ & (U,V) & \text{coefficient pair}\\\hline
+ z & (u,v)&(u/R,-v/R)\\
+ w=1/z &(u/R,-v/R)&(-u,-v)\\
+ Z_c &(u,v)&(u,v)
+\end{array}
+\]
+The first two rows agree since $-dw/w=dz/z$. All three maps,
+including the coefficients, extend smoothly to $R>0$.
+Every continuous germ in the marking at fixed $c$ is locally
+constant. These facts verify the overlap, local $C^2$ extension
+and relative differential tests of the Lean chart presentation.
+A graph formula on its own could describe $|u|$ at $u=0$
+and would give no such extension.
+
+For a conservative written size take $N=8192$. Expand squares by
+multiplication. For the locus, marking and three chart domains
+use at most four scalar tests each. Add twelve scalar entries
+from the table and at most twenty constant entries for the
+real and imaginary tensors. Allow 64 expressions of 17 arithmetic
+nodes each. For $-v/R$ this covers $0-v$ and two copies
+of $R$, including the one in $R\ne0$. Allow 256 more nodes for
+comparisons, zeros in guards, Boolean operations, declarations,
+lists and differential indices. Keep separate lists per chart
+and tensor. Each index is below 16, so six units per node
+including sign and digits suffice. Then $6(64\cdot17+256)=8064<N$.
+Lean bounds each polynomial tree separately. Using a power node
+for each square gives at most five nodes per numerator or denominator.
+Each chart has two coordinates and two real coefficients.
+
+\paragraph{A shorter route to the same value.}
+Fold the endpoint correction into the density $1/x-1$ on
+$1\le x\le c$. Its graph uses three tests
+\[
+        1-x\le0,\qquad x-c\le0,\qquad (y+1)x-1=0 .
+\]
+Their polynomial trees have $3,3,7$ nodes, with no powers.
+The first inequality excludes the pole. Integration is absolute.
+The value is negative and its negative is the area between
+$0$ and $1-1/x$ for $1<x<c$. Set $(x,y)=(3u,3v)$.
+For the area the five positive labels are
+\[
+  1-u^2-v^2,\quad 3u-1,\quad c-3u,\quad v,\quad 3u-1-9uv .
+\]
+The ball adds no restriction since $x^2+y^2<5$. Thus $I$
+is $-9$ times the volume of this one strict region.
+
+\paragraph{The equations in the written proof.}
+In \S\ref{sec:search} take $m=2$, $l=4$, $d_0=\cdots=d_4=1$
+and $e=8$. The universal system varies $4\binom42+\binom{18}2=177$
+coefficients. The $32$ sheets with positive last root contribute
+with the same sign. All target labels are nonzero polynomials.
+The limiting roof is their product, so the branch equations there
+are \emph{not} transverse. Compute on the transverse open, close
+the graph in the universal coefficient space, then substitute
+the five labels and their product. Substituting first could leave
+an empty system, even though $I$ is nonzero.
+
+\newpage
+Here $\delta=13$, $L=78$, $B=130$, $k_0=112$.
+Write $M_j=\binom{j+2}{2}$. The spanning matrix has $3160$
+rows and at most $28\cdot3160$ columns. At the two polynomial
+cutoffs $j$ the dimensions for \eqref{eq:volumequot} are bounded by
+\[
+\begin{array}{r|r|r|r}
+ j & M_j & 5M_{j+2}+M_{j+16}\ \text{equations} &
+                   2M_{j+1}+6M_j\ \text{unknowns}\\\hline
+123 & 7750 & 49875 & 62250\\
+253 & 32385 & 201065 & 259590
+\end{array}
+\]
+The second cutoff is $123+B$. Its boundary matrix depends only
+on the labels, so both boundary spaces can be computed in parallel.
+Only then append the basis chosen at $123$ to the second boundary
+basis and solve for the $177$ derivative matrices. All reductions
+use this same completed matrix, independently of previous derivatives.
+
+\paragraph{Cost along the two written routes.}
+Here are the dependencies from the tables of
+Lemma~\ref{lem:major}. One unit is $4096$ applications of $L_0$.
+In a bracketed call the extra unit bounds the list of results.
+The entries in each sum follow the call order of the corresponding row.
+\[
+\begin{array}{l|l|r}
+ \text{operation}&\text{contributions}&\text{units}\\\hline
+ \textsf{Pair}&6+1+21+19+8&55\\
+ \textsf{Connection}&5+1+(7+1)+1+2+1+(2+1)+1&22\\
+ \textsf{Solution}&1+2+1+23+3+30+15+1+2&78\\
+ \textsf{Region}&22+6+78+1+2&109\\
+ \textsf{Integral}&1+6+1+(109+1)+1+2&121\\
+ \textsf{Assemble}&1+(8+1)+1+(121+1)+1+(2+1)+1&138
+\end{array}
+\]
+The pair calculation uses triangulation and homology models.
+For the real integral omit \textsf{Pair}. The displayed area
+allows a direct \textsf{Region} call, but we retain the full
+allowance for integral reduction. Including two input calls and
+the final sum gives $2+55+138+1=196$ units for the pair and
+$2+138+1=141$ for the integral. Thus in \eqref{eq:budget} we may
+use $A=L_0^{\circ j}(2^{20}+8192)$ with $j=802816$ for the
+complex graph and $j=577536$ for the real graph. In either case
+the $\Psi$ degree is at most $(A+3)(A+9)^{1000^4}$,
+the $\Omega$ degree at most $7$, and the component bound
+for a degree-$r$ test is $(r+9)^{e(A)}$.
+
+\paragraph{The Lean estimates.}
+Write $U_j(n)=L_0^{\circ j}(2^{20}+n)$. For the same area one
+can vary all six labels through degree $16$, including the ball
+label, in $6\binom{18}2=918$ coordinates. Lean imposes the
+roof inequality on the radius-two ball and negativity of the first
+label on its sphere. For the limit, lower each of the five labels
+by $\epsilon$, then take their new product plus $\epsilon$ for
+the roof. This meets both conditions, leaves excess degree room
+and approaches the target from below in the lower labels.
+The strict inequalities persist under sufficiently small generic
+perturbations. The moments satisfy vertical relations obtained
+by integration by parts. The proof constructs a flat system,
+bounds integer heights and proves nilpotence modulo primes.
+
+For this weighted system the size argument is $m+d+l=22$.
+The logarithmic charts take $119+32$ iterations, the generic
+weighted estimate adds $72$ and extension adds $2$, giving
+$U_{225}(22)$. For general integral templates the reduction
+instead adds $29$ to $223$ and uses the template's own size
+argument. In the direct chart estimate the initial tree conversion
+takes $5$ iterations, triangulation and simplex densities add
+$201+44$, and integration and assembly add $252+40$.
+The sum is $542$. Theorem~\ref{thm:main} in Lean uses the larger
+common allowance of $630$ to include finite diagrams.
+
+The worked
+\href{https://github.com/agerko1729/o-minimality/blob/6d56234be7b832a73257dae7592fc7a6cebff4ee/papers/sharp-periods/examples/MarkedLogExample.lean}{example in Lean}
+uses the three-test real integral directly. It proves convergence,
+identifies the value and gives the graph cost $(U_{630}(7),7)$
+in the geometric filtration. It also proves a component bound
+$(r+9)^e$ with one exponent for all polynomial tests.
+The chart and path identification,
+the particular area substitution and the two matrix sizes above
+are written calculations. The formal estimate does not verify
+\eqref{eq:volumequot} or Lemma~\ref{lem:major}.
 
 The remaining sections prove the two analytic results used
 in Proposition~\ref{prop:box}. Their estimates are uniform
@@ -6954,6 +7230,10 @@ Publ. Math. IH\'ES \textbf{44} (1974), 5--77.
 G.~Dong, C.~Liu and Y.~Sun.
 \href{https://arxiv.org/abs/2612.22725v1}{\emph{A polynomial bound for the zeros of Abelian integrals}}.
 arXiv:2612.22725v1.
+\bibitem{DF}
+C.~Dupont and J.~Fres\'an.
+\href{https://epiga.episciences.org/15277}{\emph{A construction of the polylogarithm motive}}.
+\'Epijournal G\'eom. Alg\'ebrique \textbf{9} (2025), Article~3.
 \bibitem{EK}
 H.~Esnault and M.~Kerz.
 \href{https://arxiv.org/abs/2506.07498v2}{\emph{Algebraic flat connections and o-minimality}}.
@@ -7028,6 +7308,10 @@ Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 65, Springer, 2017.
 M.~Kashiwara.
 \href{https://ems.press/journals/prims/articles/3317}{\emph{A study of variation of mixed Hodge structure}}.
 Publ. Res. Inst. Math. Sci. \textbf{22} (1986), 991--1024.
+\bibitem{Kaiser}
+T.~Kaiser.
+\href{https://doi.org/10.1007/s00208-024-02802-2}{\emph{Periods, power series, and integrated algebraic numbers}}.
+Math. Ann. \textbf{390} (2024), 2043--2074.
 \bibitem{Katz}
 N.~M.~Katz.
 \href{https://web.math.princeton.edu/~nmk/old/nilpconn.pdf}{\emph{Nilpotent connections and the monodromy theorem}}.
@@ -7110,7 +7394,9 @@ M.~Saito.
 arXiv:1307.2140.
 \bibitem{SchProj}
 P.~Scheiblechner.
-\href{https://arxiv.org/abs/0905.2212}{\emph{Castelnuovo--Mumford regularity and computing the de Rham cohomology of smooth projective varieties}}.
+\href{https://arxiv.org/abs/0905.2212v4}{\emph{Castelnuovo--Mumford regularity and computing the de Rham cohomology of smooth projective varieties}}.
+arXiv:0905.2212v4 (version cited).
+\href{https://doi.org/10.1007/s10208-012-9123-y}{Journal version},
 Found. Comput. Math. \textbf{12} (2012), 541--571.
 \bibitem{SchAff}
 P.~Scheiblechner.
@@ -7156,6 +7442,7 @@ H.~\.Zo\l\k{a}dek.
 Monografie Matematyczne 67, Birkh\"auser, 2006.
 \bibitem{Comp}
 \href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/sharp-ln/paper.pdf}{\emph{Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures}}.
-Companion research draft, 21 December 2026, revision \texttt{fb3934c}.
+Companion preprint at \texttt{fb3934c} (numbering cited).
+\href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-ln}{Current edition}.
 \end{thebibliography}
 \end{document}

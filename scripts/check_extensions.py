@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -30,9 +31,58 @@ REVIEW_ENTRIES = {
     "review-sharp-periods": "ScopeCheck",
 }
 
+CURRENT = "2026-12-21-r1"
+RECEIPTS = ROOT / "docs" / "receipts"
+EXAMPLE = "example-periods"
+GROUPS = {**ENTRIES, **REVIEW_ENTRIES, EXAMPLE: "MarkedLogExample"}
+
+
+def groups_for(name):
+    if name in ("original-supplements", "all"):
+        return list(ENTRIES)
+    if name == "reviews":
+        return list(REVIEW_ENTRIES)
+    return [name]
+
+
+def target_file(group):
+    if group == EXAMPLE:
+        return Path("papers/sharp-periods/examples/targets.txt")
+    if group in ("periods", "pfaffian"):
+        return Path("docs") / ("period-targets.txt" if group == "periods" else "pfaffian-targets.txt")
+    folder = "checks" if group in REVIEW_ENTRIES else "formal"
+    return Path("papers") / group.removeprefix("review-") / folder / "targets.txt"
+
+
+def expected_exports(revision, groups):
+    result = {}
+    for line in (RECEIPTS / revision / "exports.sha256").read_text(encoding="ascii").splitlines():
+        match = re.fullmatch(r"([a-f0-9]{64})  \.lake/([\w-]+)\.ndjson", line)
+        if not match or match[2] in result:
+            raise SystemExit(f"Invalid release receipt in {revision}")
+        result[match[2]] = match[1]
+    for group in groups:
+        if group not in result:
+            raise SystemExit(f"No export recorded for {group} in {revision}")
+    return result
+
+
+def show_plan(groups, baseline, hashes):
+    for group in groups:
+        path = target_file(group)
+        targets = read_targets(path)
+        pinned = sum(typ is not None for typ in targets.values())
+        print(f"{group} -> {module(group)} ({len(targets)} targets, {pinned} named types)  {path.as_posix()}")
+        if baseline:
+            print(f"  Expected SHA-256 at {baseline}  {hashes[group]}")
+    omitted = sorted(GROUPS.keys() - set(groups))
+    print("Omitted groups:", ", ".join(omitted) or "none")
+    print("Separate checks omitted: root Audit.lean, SharpLNAudit.lean, Kneser standalone, "
+          "correspondence standalone and period subset. See docs/Claims.md.")
+
 
 def module(group):
-    return REVIEW_ENTRIES[group] if group in REVIEW_ENTRIES else ENTRIES[group]
+    return GROUPS[group]
 
 
 def check_sources(directory, files):
@@ -69,18 +119,18 @@ def flat(name, src):
 
 
 def setup(group):
+    targets = target_file(group)
     if group == "pfaffian":
-        return ["lake"], Path("SharpPfaffian"), Path("docs/pfaffian-targets.txt")
+        return ["lake"], Path("SharpPfaffian"), targets
     if group == "periods":
-        return ["lake"], Path("SharpPeriods"), Path("docs/period-targets.txt")
-    paper = Path("papers") / group.removeprefix("review-")
+        return ["lake"], Path("SharpPeriods"), targets
+    paper = targets.parents[1]
     src = paper / "formal"
     config = Path("lakefile.toml").read_text(encoding="utf-8")
-    if group in REVIEW_ENTRIES:
-        # Only the elliptic example imports a paper-specific library.
-        if group == "review-sharp-periods":
+    if group not in ENTRIES:
+        if group in ("review-sharp-periods", EXAMPLE):
             config += flat("Supplement", src)
-        src = paper / "checks"
+        src = targets.parent
         config += library("Review", src, [module(group)])
     elif group == "speissegger":
         anc = paper / "anc"
@@ -89,11 +139,11 @@ def setup(group):
     elif group == "kneser":
         for name in ("Short", "AbelFormalization"):
             config += library(name, paper / "lean", [name], strict=False)
-    if group not in REVIEW_ENTRIES:
+    if group in ENTRIES:
         config += flat("Supplement", src)
     cfg = CACHE / f"{group}.toml"
     cfg.write_text(config, encoding="utf-8")
-    return ["lake", "-f", str(cfg)], src, src / "targets.txt"
+    return ["lake", "-f", str(cfg)], src, targets
 
 
 def read_targets(path):
@@ -199,7 +249,9 @@ def external_replay(env, export):
         subprocess.run([*env, "nanoda_bin", config], check=True)
 
 
-def audit(group, lake, src, targets, replay, three_kernels=False):
+def audit(group, lake, src, targets, replay, three_kernels=False, expected=None):
+    if expected and not (replay or three_kernels):
+        raise ValueError("An export comparison requires replay")
     entry = module(group)
     # A direct build can supply an already configured Lean environment.
     env = [*lake, "env"] if lake else []
@@ -217,24 +269,44 @@ def audit(group, lake, src, targets, replay, three_kernels=False):
         if export_digest(export) != digest:
             raise SystemExit(f"Export changed during replay: {export}")
         print(f"{digest}  {export.as_posix()}", flush=True)
+        print("Kernel replay passed.", flush=True)
+        if expected is None:
+            print("Release byte identity was not checked.")
+        elif digest != expected:
+            raise SystemExit(f"Release byte mismatch for {group}, expected {expected}")
+        else:
+            print("Release bytes matched.")
 
 
-def check(group, replay, three_kernels=False):
+def check(group, replay, three_kernels=False, expected=None):
     lake, src, targets = setup(group)
     subprocess.run([*lake, "build", "+" + module(group)], check=True)
-    audit(group, lake, src, targets, replay, three_kernels)
+    audit(group, lake, src, targets, replay, three_kernels, expected)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=[*ENTRIES, "all", *REVIEW_ENTRIES, "reviews"],
-                        help="'all' checks the original groups. 'reviews' checks five new supplements.")
+    parser.add_argument("group", choices=[*GROUPS, "original-supplements", "all", "reviews"],
+                        help="'all' is an alias for 'original-supplements'. Neither runs the standalone proofs.")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="List targets, coverage and omissions without a build, download or replay")
+    parser.add_argument("--expect-release", nargs="?", const=CURRENT,
+                        choices=sorted(p.parent.name for p in RECEIPTS.glob("*/exports.sha256")),
+                        help=f"Require a matching export from the specified baseline (default {CURRENT})")
     parser.add_argument("--replay", action="store_true", help="Export targets and run leanchecker")
     parser.add_argument("--three-kernels", action="store_true",
                         help="Export targets and run leanchecker, lean4lean and Nanoda")
     args = parser.parse_args()
     os.chdir(ROOT)
+    if args.expect_release and not (args.replay or args.three_kernels or args.dry_run):
+        parser.error("--expect-release requires --replay, --three-kernels or --dry-run")
+    groups = groups_for(args.group)
+    hashes = expected_exports(args.expect_release, groups) if args.expect_release else {}
+    if args.group == "all":
+        print("'all' selects only the six original supplements. See docs/Claims.md.")
+    show_plan(groups, args.expect_release, hashes)
+    if args.dry_run:
+        sys.exit(0)
     CACHE.mkdir(exist_ok=True)
-    groups = {"all": ENTRIES, "reviews": REVIEW_ENTRIES}.get(args.group, [args.group])
     for group in groups:
-        check(group, args.replay, args.three_kernels)
+        check(group, args.replay, args.three_kernels, hashes.get(group))

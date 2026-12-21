@@ -1,5 +1,7 @@
 # Three rounds of manuscript review
 
+Internal historical review · [Recorded text at e59218c](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/Review.md) · [Review edition 1 and response](ReviewResponse.md)
+
 This record concerns the [December 16 edition](https://github.com/agerko1729/o-minimality/tree/add2524669959257b82388c5a0e7d5694039099f/paper).
 See the [December 21 review](../papers/dulac/REVIEW.md) for the revised
 text, supplementary proofs and counterexamples.

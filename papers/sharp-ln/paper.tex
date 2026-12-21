@@ -21,8 +21,11 @@ exponential and Pfaffian structures}
   \begin{center}
     {\LARGE\bfseries\color{ink}\@title\par}
     \vskip 0.5em
-    {\small\color{mute}Research draft\, \textbullet\,
-     Revised 21 December 2026\, \textbullet\, AI-assisted\par}
+    {\small\color{mute}21 December 2026\, \textbullet\,
+     Review edition 1\, \textbullet\, AI-assisted preprint\, \textbullet\,
+     \href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-ln}{Project}\,
+     \textbullet\,
+     \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/SharpLN.md}{Lean proofs}\par}
     \ifx\@author\@empty\else
       \vskip 1em{\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
     \fi
@@ -68,17 +71,14 @@ exponential and Pfaffian structures}
 \begin{document}
 \maketitle
 \begin{abstract}
-For square polynomial systems on log-Noetherian chains of bounded format,
-we bound the total multiplicity of isolated zeros by a polynomial in
-the test degree, uniformly in the annular moduli. At fixed format,
-polynomial bounds on real component counts hold even with quantifiers
-and unrestricted exponentiation. We obtain sharp cell decomposition and
-Binyamini's conjectured sharpness for Pfaffian chains whose
-triangular rules and output maps are definable over the log-Noetherian
-base. The cost of a rule on a smaller domain need not bound
-the cost of the chain.
-We also prove sharpness of the full Pfaffian closure of any
-effectively sharp base, with bounds for individual Rolle leaves.
+On log-Noetherian chains of fixed format we bound the total multiplicity
+of isolated zeros of square systems by a polynomial in the test degree,
+uniformly in the annular moduli. We obtain sharp component counts and
+cell decomposition with quantifiers, unrestricted exponentiation and
+Pfaffian chains. The derivative rule for state $i$ must be definable
+on all attained prefixes through $i$. Prescribing costs for a family
+of output graphs takes a further uniform bound. A separate proof
+gives costs for individual Rolle leaves in the full Pfaffian closure.
 \end{abstract}
 
 \section{Statement and scope}\label{sec:main}
@@ -91,14 +91,16 @@ Our bounds apply in every dimension.
 
 Our base $\RLN$ is the real field with Binyamini's real log-Noetherian
 (LN) graphs \cite[\S6]{BinLN}. We allow real parameters.
-On an open $\RLN$-definable cell with analytic bounding functions
-take an analytic tuple $f=(f_1,\ldots,f_\ell)$ with
-$\partial_j f_i=b_{ij}(f_1,\ldots,f_i)$.
-Adjoin the graphs of all analytic outputs $P(f)$ to obtain $\RLPF$.
-Each rule $b_{ij}$ on the first $i$ entries and each output map $P$
-must be single-valued and $\RLN$-definable on a domain containing
-all arguments used. This specifies our reading of
-\cite[\S7.1]{BinLN}. Numbers (7) and (146)--(148) refer to that source.
+Adjoin the graphs of analytic outputs $P(f)$ to obtain $\RLPF$.
+Here is our reading of \cite[\S7.1, (146)--(148)]{BinLN}.
+
+\smallskip
+\noindent\begin{tabular}{@{}l@{\quad}l@{}}
+\textbf{Chain $f$} & Analytic on an open $\RLN$-definable cell $G$ with analytic walls.\\
+\textbf{Row $i$} & $\partial_j f_i=b_{ij}(f_1,\ldots,f_i)$ throughout $G$.\\
+\textbf{Maps} & Each $b_{ij}$ and $P$ is single-valued and $\RLN$-definable\\
+& on a domain containing all its arguments attained on $G$.
+\end{tabular}
 
 \begin{theorem}\label{thm:main}
 $\RLPF$ admits an effective sharp filtration $\Omega_{F,D}$
@@ -122,14 +124,13 @@ tower as in Section~\ref{sec:iteration}. Then $\Omega,e,u$
 can be chosen to give these graphs the same assignment.
 \end{theorem}
 
-The sharpness assertion answers \cite[Conjecture~4]{BinLN} on this
-reading, also for any subfamily. To assign degree one to Pfaffian
-graphs, it suffices that $k$ count the length and finite base
-derivations for the domain and maps on all attained arguments
-(\S\ref{sec:originalpf}). Each stage of the tower adjoins scalar
-solutions whose rules are definable at the preceding stage.
-Counting a restriction on a smaller
-domain can fail even for a scalar equation (\S\ref{sec:fixed}).
+This gives \cite[Conjecture~4]{BinLN} under the row convention above.
+At each stage scalar solutions use rules definable at the preceding
+stage. For degree one it suffices to count chain length and finite
+base descriptions of the domain and maps used. Charging a smaller
+restriction can fail even for one state. See \S\ref{sec:conjectures}
+for alternative conventions and \S\ref{sec:finish} for (7) and
+(146)--(148), numbered as in \cite{BinLN}.
 
 \newpage
 \subsection{What sharpness requires and how we prove it}
@@ -182,6 +183,7 @@ one at a time and bounds the costs as a function of chain length.
 \guide{thm:exp}{Theorem~\ref*{thm:exp}. The unrestricted exponential over $\RLN$}
 \guide{cor:expformula}{Corollary~\ref*{cor:expformula}. Costs of quantified exponential formulas}
 \guide{sec:art}{Section~\ref*{sec:art}. Prior results and the scope of the bounds}
+\guide{sec:conjectures}{Section~\ref*{sec:conjectures}. Which conjectures follow?}
 \guide{lem:fibers}{Lemma~\ref*{lem:fibers}. Fibers of maps with factored differentials}
 \guide{thm:log}{Theorem~\ref*{thm:log}. Zero counts on annular products}
 \guide{lem:productcharts}{Theorem~\ref*{lem:productcharts}. Charts for variable radii}
@@ -453,9 +455,7 @@ issue enters the analytic zero counts.
 \paragraph{The closest earlier result.}
 Binyamini and Novikov introduced sharp o-minimality and
 conjectured sharpness for restricted Noetherian functions
-\cite[Conjecture~29]{BNICM}. For chains analytic across a compact
-box, complexify on finitely many smaller polydiscs and restrict
-our LN filtration to the reduct. Binyamini \cite[Theorems~2--3]{BinLN}
+\cite[Conjecture~29]{BNICM}. Binyamini \cite[Theorems~2--3]{BinLN}
 proved effective o-minimality for $\RLN$ and its Pfaffian
 expansion with one complexity index. His Theorem~14,
 Corollary~39 and \S7.3 successively treat zero sets,
@@ -515,15 +515,86 @@ structure and for uniformity in Lemma~\ref{lem:uniformstage}.
 \paragraph{Unrestricted exponentiation.}
 Inclusion in $\mathbb R_{\mathrm{an},\exp}$ already gives
 o-minimality of $\RLexp$ \cite[\S1.1]{BinLN}, \cite{vdDM,DMM}.
-Binyamini, Carmon and Novikov \cite{BCN} prove sharpness with
-full exponential and sine restricted to $[0,1]$.
-Given sharp cells for $\RLN$, their Theorem~1.4 and
-Carmon's work \cite{Carmon} also give sharpness of $\RLexp$
-(p.~\pageref{sec:ag}). Our proof via $f'=f$ retains the
-original graph costs.
+Binyamini, Carmon and Novikov \cite[Theorem~1.4, \S2.3]{BCN}
+adjoin full exponential to any analytically generated sharp base
+with sharp cells and $\exp|_{[0,1]}$. They obtain sharpness
+and sharp cells. Given sharp cells for $\RLN$, Carmon's
+construction \cite{Carmon} makes their theorem applicable
+(p.~\pageref{sec:ag}).
 
 \newpage
 
+\subsection{Which conjectures follow?}\label{sec:conjectures}
+
+\paragraph{Pfaffian chains.}
+Binyamini \cite[Conjecture~4]{BinLN} asks for the
+\emph{existence} of a sharp filtration. Theorem~\ref{thm:main}
+gives one for the prefix rules on p.~\pageref{thm:main}, including
+any selection of outputs over $\RLN$. This includes chains with
+analytic extensions through the boundary. For full-state maps,
+one can project to a single value over each attained prefix
+under the hypotheses of \S\ref{sec:originalpf}, or use locally
+triangular analytic branches as in Proposition~\ref{prop:analyticbranch}.
+With arbitrary dependence on later states the conclusion is
+false. The chain $(x,\sin x,\cos x)$ on $\mathbb R$ has polynomial
+rules $(1,y_3,-y_2)$ and its second entry has infinitely many zeros.
+The cost of an admissible graph is a separate question
+(\S\S\ref{sec:originalpf}, \ref{sec:fixed}).
+
+\paragraph{Restricted Noetherian functions.}
+Binyamini \cite[\S1.9]{BinLN} points out that sharpness of $\RLexp$
+implies \cite[Conjectures~29 and~33]{BNICM} by passage to reducts.
+For Conjecture~29, complexify a chain analytic through the boundary of a
+compact box. Use finitely many smaller polydiscs with bounded
+extensions, adding the coordinates to the chain. Analyticity
+only on the open box would allow $\sin(1/x)$ on $(0,1)$ using
+$1/x$ and $\cos(1/x)$ as additional states.
+
+\paragraph{Q-functions.}
+For Conjecture~33 use the inclusion in $\RLexp$ from
+\cite[\S\S1.9, 10]{BinLN}. The generators in \cite[\S4.5]{BNICM}
+are components of horizontal sections on cut polydiscs, with
+algebraic coefficients over $\overline{\mathbb Q}$, regular singularities and quasi-unipotent
+monodromy. We use the flat-connection convention of \cite{BinLN}.
+For either reduct intersect each level of Theorem~\ref{thm:exp}
+with its definable sets. Exhaustion and the sharp axioms persist.
+This gives no cost in the equations of a general Q-function
+and needs no Pfaffian row convention.
+
+\paragraph{Adjoining exponential to a given filtration.}
+In \cite[Conjecture~25]{BNICM} give the graph of $\exp$ format
+two and degree one. The suggested format one conflicts with the
+arity axiom. Definition~3 there is weak sharpness in
+\cite[Definition~1.7]{BNZ}. By \cite[Theorem~1.16]{BNZ}
+and the rescaling in \S\ref{sec:direct}, pass to a sharp
+filtration retaining each positive base cost. Apply the proof
+of Theorem~\ref{thm:exp} from $f'=f$ onward. No analytic
+generation is needed. For ineffective base bounds use arbitrary
+increasing majorants in the rescaling. Each format uses finitely
+many given component polynomials (\S\ref{sec:iteration}).
+
+The conjecture asks about the \emph{generated} filtration.
+With positive base charges its levels lie in the enlargement
+at the same pair. Even if arbitrary base sets have degree zero,
+flatten consecutive unions in an expression of cost $(F,D)$.
+Collapse base-only subexpressions and combine base-only siblings
+at each union or intersection using the base axioms. Every other
+node lies on a path to one of at most $D$ exponential leaves.
+On such a path every operation except union costs one format
+in their Definition~3, so there are at most $2F+1$ operations.
+At most one combined base predicate needs promotion to degree
+one per operation, or one for the entire expression if no
+exponential occurs. The combined predicate at an intersection
+may use the parent's format. In the enlargement intersection
+adds no format, so the new cost is at most
+\[
+                         (F,\,D+1+(2F+1)D).
+\]
+The enlarged unary bound is still polynomial in $D$. This
+proves sharpness in the generated filtration with that
+arity correction.
+
+\newpage
 \section{Counting fibers by oriented boundaries}\label{sec:fibers}
 
 In \S\ref{sec:regular} a flow maps points of a solution graph
@@ -534,7 +605,7 @@ may approach zero. We orient the pieces so that all preimages
 on a piece have the same sign, then compute the signed count
 from its boundary.
 This paper and the companion
-\href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/sharp-periods/paper.pdf}{\emph{Effective sharp o-minimality of algebraic period functions}}
+\href{https://github.com/agerko1729/o-minimality/blob/main/papers/sharp-periods/paper.pdf}{\emph{Effective sharp o-minimality of algebraic period functions}}
 grew out of the same drafts. Its \S\S5--10 share the boundary
 and zero counts and adapt the compact-limit arguments to
 analytic chains on polydiscs. Here we must also control inner
@@ -1156,23 +1227,24 @@ for a primitive-recursive function $E$. The estimate is
 independent of the $a_j$ and of all test coefficients.
 \end{theorem}
 
-Isolation refers to the ambient holomorphic germ, even on the
-boundary of $K_1$. For a tuple $F$, use as multiplicity at an
-isolated zero $p$ the number of preimages of a sufficiently small
-regular value in an isolating ball. In dimension zero take one.
-For $n>0$ choose the ball with compact closure in the domain and
-no other zero in its closure. The minimum of $|F|$ on its sphere
-is positive. For values of smaller norm the Brouwer degree in the
-ball is constant, and at regular values it equals the count,
-since the real Jacobian is $|\det_{\mathbb C} dF|^2$. Shrinking
-the ball gives the same count by excision. To see positivity,
-perturb $F(z)$ by $t(z-p)$ for arbitrarily small real $t$ making
-$dF(p)+tI$ invertible. The degree at zero is unchanged during
-this perturbation by the sphere bound. Small regular values
-of the perturbed tuple have a preimage near $p$, by local
-invertibility, and each preimage contributes $+1$.
-For the equality with $\dim_{\mathbb C}\mathcal O_p/(F)$
-see \cite[\S5.2, Theorems~1--2]{Multiplicity}.
+Even on the boundary of $K_1$, require an isolated zero $p$ of
+the holomorphic germ $F:(\mathbb C^n,p)\to(\mathbb C^n,0)$.
+Take multiplicity one if $n=0$. Otherwise choose a closed
+ball in the domain centered at $p$ with no other zero. For values
+of norm below the minimum of $|F|$ on the sphere, the Brouwer
+degree in the ball is constant. At regular values it counts
+preimages since the real Jacobian is $|\det_{\mathbb C}dF|^2$.
+This nearby count is our multiplicity, independent of the
+ball by excision. It is positive. Adding $t(z-p)$ for small
+generic $t$ preserves the degree by the sphere bound and
+makes the germ invertible, contributing at least one preimage.
+
+Let $A_p=\mathcal O_{\mathbb C^n,p}/(F_1,\ldots,F_n)$ in the ring
+of holomorphic germs. Khovanskii \cite[\S5.2, Theorems~1--2]{Multiplicity}
+identifies isolation with finite dimension of $A_p$ and
+$\dim_{\mathbb C} A_p$ with this local degree. It is the module
+length since the residue field is $\mathbb C$. On cells omit
+point coordinates before applying this comparison.
 
 \paragraph{Punctures.}
 The same
@@ -3841,22 +3913,32 @@ not supply the same cells.
 \newpage
 \subsection{The Pfaffian closure and individual Rolle leaves}\label{sec:rolle}
 
-Jones and Speissegger \cite[Theorem~1]{JS} show that the
-Pfaffian closure defines exactly the sets obtained by repeatedly
-adjoining total $C^1$ scalar solutions with total $C^1$ rules
-definable at the preceding stage. This gives effective sharpness
-by Lemma~\ref{lem:uniformstage} and the diagonal construction below.
-To bound the cost of a leaf in terms of its distribution we
-adjoin the leaves themselves.
+For the \emph{definable sets} of the full Pfaffian closure,
+Jones and Speissegger \cite[Theorem~1]{JS} give a short route.
+Iterate adjoining total $C^1$ scalar solutions with total $C^1$
+rules definable at the preceding stage. Their theorem identifies
+the union with the closure. Lemma~\ref{lem:uniformstage}
+and the diagonal construction at the end of the proof below
+then give effective sharpness with sharp cells.
+
+How much does it cost to name \emph{one} leaf from the equations
+of a distribution? The generation theorem gives no such bound.
+We use a second tower, adjoining all the leaves at each step.
 
 Let $d$ be a $C^1$ hyperplane distribution on an open
-$U\subset\mathbb R^n$, $n\ge1$. Put
-$I_d=\{(x,v):x\in U,\ v\in d(x)\}$. A Rolle leaf $L$ is a
-maximal connected integral manifold, embedded and closed
-in $U$, such that for every $C^1$ path $\gamma:[0,1]\to U$
-with both ends in $L$ there is $t\in[0,1]$ with
-$\gamma'(t)\in d(\gamma(t))$ \cite[Definition~1.1]{Spe},
-\cite[Introduction]{Nest}.
+$U\subset\mathbb R^n$, $n\ge1$. Write $I_d=\{(x,v):x\in U,\
+v\in d(x)\}$. A Rolle leaf $L$ is a maximal connected integral
+manifold, embedded and relatively closed in $U$, such that every
+$C^1$ path in $U$ with both ends in $L$ has a velocity in the
+distribution somewhere along the path
+\cite[Definition~1.1]{Spe}, \cite[Introduction]{Nest}.
+
+Relative closedness alone would allow the spiral
+$e^t(\cos t,\sin t)$ in the punctured plane, tangent to
+the line spanned by $(x-y,x+y)$. Its infinite discrete
+intersection with the positive horizontal ray prevents
+o-minimality. The radial segment between two hits is
+everywhere transverse to the line field.
 
 \begin{corollary}\label{cor:rolle}
 For every effectively sharply o-minimal $\mathcal S$,
@@ -3869,54 +3951,172 @@ base costs. In this \emph{same} filtration,
  L\in\Omega_{F+1,D}\quad\text{for every Rolle leaf of }d .
 \]
 \end{corollary}
+This bounds the cost of each individual leaf. It does not give joint
+definability for an arbitrary family of choices. For instance,
+labeling the horizontal lines by $L_t=\{y=\sin t\}$ on
+$t\in\mathbb R$ would define the unrestricted sine.
+
 \begin{proof}
-At each stage adjoin these leaves for definable $U,I_d$.
-They belong to the closure by \cite[Proposition~3.6]{Nest}
-applied to $(\mathrm T U,d)$ on each component. The stages
-include the global distributions of \cite{JS}, giving the
-reverse inclusion.
+Use $\mathcal S_0=\mathcal S$. Form $\mathcal S_{s+1}$ by
+naming each such $L$ with $U,I_d$ definable in $\mathcal S_s$.
+Inductively all these predicates belong to the Pfaffian closure
+by \cite[Proposition~3.6]{Nest} applied to the nested distribution
+$(\mathrm T U,d)$ on components of $U$. Conversely these stages
+include the total scalar graphs of \cite{JS}. Indeed each graph
+is relatively closed and tangent to the kernel of
+$dy-\sum_k P_k\,dx_k$. Local uniqueness keeps any connected
+integral manifold meeting it in the graph. On a path everywhere
+transverse, all zeros of $y-f(x)$ have the same nonzero crossing
+sign, precluding two endpoints on the graph as in
+Theorem~\ref{thm:tri}.
 
-Admit each leaf at every positive pair covering both inputs
-at the preceding stage. In \S\ref{sec:geometry} replace
-each graph factor by a leaf in its open domain. For the
-first $j$ factors let $H_j$ impose leaf membership, and let
-$E_j(T)$ consist of tangent vectors to $T$ whose projections
-belong to the corresponding hyperplanes. The orthogonal projector
-onto the normal line is $C^1$. Its graph is given by symmetry,
-idempotence and the condition that its kernel is $d_i$,
-a first-order test using $I_{d_i}$. Its rows give global rank
-tests. Locally at a leaf point choose one transverse coordinate.
-The leaf is a $C^1$ graph whose partial derivatives are given by
-$C^1$ slope rules from the field, hence is $C^2$.
-The graph estimate in Lemma~\ref{lem:clean} applies there.
-No count of these local charts enters the partition.
+At one step write $\Phi$ for the preceding filtration.
+Assign each leaf \emph{every} pair $(F,D)$ with $D\ge1$
+covering its two inputs in $\Phi$. In a product with $r$
+leaf factors, repetitions allowed, put
+\[
+ W=\prod_{i=1}^r U_i\times\mathbb R^h,\qquad
+ H_j=\{z\in W:\pi_i z\in L_i\text{ for }1\le i\le j\},
+\]
+where $\pi_i$ projects onto factor $i$. Thus $H_0=W$.
+Given a compact base set $A\subset W$, bound all formats,
+$r$ and $\dim W$ by $K$. Let $d_*$ be the sum of the positive
+degree of $A$ and one assigned degree per factor. Including
+both inputs of each factor costs at most $2d_*$.
 
-Each factor cuts the tangent space by at most one dimension.
-At the extrema in the induction of Theorem~\ref{thm:tri},
-$E_j=0$. On a one-dimensional component of $T\cap H_{j-1}$
-two hits of $H_j$ could be joined by a regular $C^1$ arc.
-Its projection to factor $j$ is everywhere transverse, contrary
-to Rolle even if the projected endpoints coincide. This proves
-the same compact component recursion. Relative closedness
-gives the compact exhaustions and recovery of the predicates
-in \S\S\ref{sec:compact}--\ref{sec:cost}. Those proofs use
-only this count and the smooth intersections with their rank
-and sign tests. Both inputs per factor have degree at most $D$.
-The extra projector tests have template sizes bounded in
-format alone. Thus the proof of Lemma~\ref{lem:uniformstage}
-applies with enlarged universal functions and the same independence
-of the queried formats from the preceding exponent.
+\newpage
+\paragraph{Testing ranks without naming a leaf.}
+For the factor of dimension $n_i$ the normal projector $Q_i(x)$
+has graph
+\[
+ x\in U_i,\quad Q=Q^\top,\quad Q^2=Q,\quad
+ \forall v\in\mathbb R^{n_i}\quad(Qv=0\ \Longleftrightarrow\
+                                  (x,v)\in I_{d_i}).
+\]
+The orthogonal decomposition into kernel and image gives uniqueness.
+This rank-one projector varies $C^1$ locally by the formula
+$\nu\nu^\top/|\nu|^2$ in any local $C^1$ normal frame
+$\nu$. For input pair $(F,D)$, \eqref{eq:formula} bounds
+the cost of this graph by
+\[
+ \big(F+n_i^2+2n_i+1,\ 3(D+2)+8n_i^2+8n_i\big).
+\]
+Indeed expanding the equivalence uses $U_i$ once and
+$I_{d_i}$ twice. The remaining $2n_i^2+2n_i$ polynomial
+literals have degree at most two. For a base piece $T$ define
+\[
+ E_j(z)=\{v\in\mathrm T_z T:Q_i(\pi_i z)\pi_i v=0,\ i\le j\}.
+\]
+Test dimension at least $a$ by finding $a$ such vectors
+with a nonzero $a\times a$ minor. For rank of a projection
+use the minor of their projected vectors instead. There are
+at most $K$ vectors of length at most $K$ and
+$\sum n_i^2\le K^2$ projector entries. All these tests have
+base cost controlled by \eqref{eq:formula}.
+Partition $A$ as in \S\ref{sec:clean}, recomputing tangent
+spaces and ranks on each lower-dimensional remainder.
 
-Use the resulting stage filtrations $\Phi^j$, retaining positive
-costs and reserving degree zero for empty and full sets. Set
-$\Omega_{F,D}=\Phi^{\max(1,F)}_{F,D}$. Retention gives
-monotonicity and the sharp operations by moving inputs to the
-stage of the output. Raising format to the stage index proves
-exhaustiveness. The joint bounds of \S\ref{sec:iteration} give
-the component and cell estimates. Raise cell format to at least
-$F$ and use positive degree to retain the cells. Since
-$F\ge 2n$ for $I_d$, the next stage admits $L$ at $(F,D)$.
-The extra unit of format in $\Omega$ moves us to this next stage.
+On a constant-rank piece, $T\cap H_j$ is locally a $C^2$
+manifold tangent to $E_j$. Indeed, at a hit choose for each
+$i\le j$ a coordinate $t$ with $Q_{i,tt}>0$.
+The leaf is locally a graph in that coordinate, with slopes
+$-Q_{i,tk}/Q_{i,tt}$ for $k\ne t$. These rules are $C^1$ in
+the ambient variables, so the graph is $C^2$. The kernels
+in Lemma~\ref{lem:clean} now give precisely $E_j$.
+No chart or frame has to be counted globally.
+
+\paragraph{One fewer leaf.}
+Include the ranks needed for $E_j,E_{j-1}$ and for
+Lemma~\ref{lem:lex}. Since $H_j$ is closed in $W$, that
+lemma for projection to a point finds a representative of
+every component of $A\cap H_j$ on a piece with $E_j=0$.
+For $j=0$ count points by unary projections as in
+Theorem~\ref{thm:tri}. For $j>0$ the rank-one condition
+gives $\dim E_{j-1}\le1$ there. Each component of
+$T\cap H_{j-1}$ therefore contains at most one hit of
+$H_j$. In dimension one, join two distinct hits by a
+regular $C^1$ arc in that component. Its $j$th projection
+has velocity outside $d_j$ everywhere, since the velocity
+upstairs is nonzero in $E_{j-1}$ and $E_j=0$. Even coinciding
+projected endpoints would contradict Rolle.
+
+For a locally closed $T$, exhaust by the compact sets
+$T_m$ in \eqref{eq:localex}. The norm and distance tests
+use $m$ only as a real constant. Any finite sample of distinct
+components of $T\cap H_{j-1}$ is still separated inside
+$T_m\cap H_{j-1}$ for all large $m$. Thus the compact estimate
+for prefix $j-1$ bounds the hits on $T$. No bound on the
+required $m$ or on the diameter of the leaf is used.
+
+\newpage
+\paragraph{From the compact count to formulas.}
+The partition and exhaustion use only base formulas and at
+most $K+1$ successive drops of dimension. As in
+\eqref{eq:prefixrec}, take monotone universal
+primitive-recursive $m,q$ bounding the next format by $m(K)$
+and the piece count and next degree plus two by
+$(d_*+2)^{q(K)}$. Then a compact component exponent satisfies
+\[
+ R_j(K)=q(K)\big(1+R_{j-1}(m(K))\big).
+\]
+Only $R_0$ needs the preceding unary exponent. The number
+of descents is at most the \emph{initial} $r\le K$.
+
+Use individually selected components with $H_r$ in
+\S\ref{sec:compact}. Products concatenate leaf lists,
+and imposing closed base conditions changes $A$ alone.
+Relative closedness gives the frontier identity of
+Lemma~\ref{lem:missing}. For the walls in \S\ref{sec:part},
+when $d\rho|_{E_r}$ is bijective, use $E_r(z)$ above and
+$d\rho(B_a)=e_a$ to specify the unique lift $B_a$.
+It is $C^1$ by constant rank. The sign of \eqref{eq:curv}
+is again a base test, now using the projector graphs.
+This gives the pure second derivatives on the local sheets.
+These rank, frontier and sign arguments and the component
+count supply the inputs to the compact-limit partitions.
+
+To recover a single leaf use $W=U$, $H_1=L$. The compact
+sets $U_m\cap L$ have uniformly bounded component counts.
+Under the coordinate compactification $h$ of
+\S\ref{sec:geometric5}, their images increase to $h(L)$,
+hence converge to its closure in the cube. Intersect the
+limit with $h(U)$ to recover $h(L)$ exactly. This gives
+a controlled presentation including the cost of the domain.
+The expression construction in \S\ref{sec:cost} can thus
+assign the leaf its stipulated pair and retain all positive
+base costs. Reserve degree zero for empty and full sets.
+
+\paragraph{Uniformity across stages.}
+In Lemma~\ref{lem:uniformstage} the projector, lift and
+exhaustion templates enlarge the universal bounds in
+\eqref{eq:stagecompose}. Their sizes depend on format alone.
+In the prefix recursion the only unary queries are on finite
+pieces at depth zero, each in a format bounded before the
+answer is used. Component counts then bound list lengths,
+never the number of variables in a test. The cube and cell
+inductions retain the same depths and individual cell costs
+independent of the input count. Write $\Phi^s$ for the
+filtration at stage $s$ and take a monotone majorant $e_0$
+for the base unary exponent. Thus for universal monotone
+primitive-recursive $U,C$ we may take stage exponents
+\[
+ e_{s+1}(F)=C(F)\big(1+e_s(U(F))\big)^{C(F)}
+\]
+and cell format $U(F)$ from stage one on. For $s\ge1$
+compute $K_s=U^{\circ s}(F)$ first. Working backwards as
+in \S\ref{sec:iteration} gives the joint bound
+\[
+ e_s(F)\le (2+e_0(K_s))^{(2\max(1,C(K_s)))^s}.
+\]
+
+Finally set $\Omega_{F,D}=\Phi^{\max(1,F)}_{F,D}$.
+Retention lets every operation move inputs to the output stage.
+Raising format to the stage number gives exhaustion.
+Use the joint bounds just proved, raising cell format to at
+least $F$ and using positive degree to retain the cells.
+Since $F\ge2n$ for $I_d$, the inputs are present by stage $F$,
+so stage $F+1$ admits $L$ at $(F,D)$. Monotonicity there
+gives the asserted $(F+1,D)$ in $\Omega$.
 \end{proof}
 
 \newpage
@@ -5082,16 +5282,17 @@ of analytic continuation gives no bound on its cost.
 \section{What the Lean proofs certify}\label{sec:lean}
 
 The two main theorems have separate Lean proofs.
-All repository links are to revision \texttt{fb3934c}.
-The \href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/sharp-ln/REVIEW.md}{review of the proofs}
-records tests of the written arguments.
+The code, proof guides and
+\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-ln/REVIEW.md}{internal review}
+linked here are at \texttt{e59218c}. The \href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-ln}{project}
+and companion manuscript links open the current editions.
 Proposition~\ref{prop:polyleaves} on polynomials and
 Corollary~\ref{cor:rolle} on Rolle leaves are outside Lean,
-as is the comparison with analytic generation on
-p.~\pageref{sec:ag}.
+as are the deductions for the earlier conjectures in
+\S\ref{sec:conjectures} and the comparison on p.~\pageref{sec:ag}.
 
 \paragraph{Theorem~\ref{thm:exp} and Corollary~\ref{cor:expformula}.}
-In \href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/SharpLN/MainTheorem.lean}{\texttt{SharpLN}},
+In \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpLN/MainTheorem.lean}{\texttt{SharpLN}},
 \texttt{sharp\_ln\_exp\_original} has no hypotheses. It uses one
 filtration for the original graph charges, the exponential and
 the formulas. In the same file \texttt{annular\_multiplicities}
@@ -5100,7 +5301,7 @@ in Section~\ref{sec:log}, with punctures omitted. Identification
 with the length of a local algebra is outside these statements.
 The exponent is chosen before the radii and test coefficients.
 
-The \href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/docs/SharpLN.md}{proof guide}
+The \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/SharpLN.md}{proof guide}
 explains several changes of method. Lean uses signed counts
 on regular cuts for Lemma~\ref{lem:fibers}, tangency and
 Lie series for Theorem~\ref{thm:regular}, and counts exits
@@ -5109,7 +5310,7 @@ does not check the current identity \eqref{eq:mainidentity},
 the winding argument, or each numerical majorant displayed here.
 
 \paragraph{Theorem~\ref{thm:main}.}
-The \href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/SharpPfaffian/Pfaffian/Original.lean}{Pfaffian theorem}
+The \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpPfaffian/Pfaffian/Original.lean}{Pfaffian theorem}
 \texttt{sharp\_ln\_pfaffian\_original} uses
 \eqref{eq:witness}. Analyticity is required of the chain and
 the composite output. No ambient analyticity of a partial
@@ -5130,23 +5331,25 @@ conventions on paper.
 
 \paragraph{Relative and branch results.}
 In \texttt{relative\_extension} the base needs an effective
-sharp \emph{cell} estimate, available for $\RLN$.
-Theorem~\ref{thm:relative} starts with the unary component
-estimate. One can pass to the enlarged base filtration of
-Section~\ref{sec:direct} once, before applying the Lean result,
-and normalize degree zero as in Section~\ref{sec:iteration}.
-The enlarged base has cell bounds and retains every old
-positive pair. One plus the sum of the original degrees
-bounds each input degree even after moving some from zero
-to one. This passage for arbitrary bases is a written
-argument. The Lean conclusion names
+sharp \emph{cell} estimate and trivial degree zero
+(\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpPfaffian/Extension/Sharp.lean}{\texttt{Sharp}}).
+For the unary hypothesis of Theorem~\ref{thm:relative},
+first enlarge the base once as in \S\ref{sec:direct}.
+This retains each positive pair and gives cell bounds.
+Keep only empty and full sets at degree zero. Every input
+of old degree $d_i$ is now available at $\max(1,d_i)$
+at the same format. Since
+\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpPfaffian/Chain/Data.lean}{\texttt{Charged}}
+asks for a bound on \emph{each} input, $1+\sum_i d_i$
+suffices even for many zero degrees. This reduction
+for arbitrary bases is on paper. The Lean conclusion names
 all joint graphs and tests in \texttt{Chain.Graphs}.
 A reduct gives any subfamily. See the
-\href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/docs/SharpPfaffian.md}{Pfaffian proof guide}.
+\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/SharpPfaffian.md}{Pfaffian proof guide}.
 For Proposition~\ref{prop:analyticbranch},
 \texttt{families\_verified} permits a mixture of whole chains.
 The supplement
-\href{https://github.com/agerko1729/o-minimality/blob/fb3934c4b43d27b8d650f6bd800fc442e1f91a5b/papers/sharp-ln/checks/MixedRows.lean}{\texttt{MixedRows.lean}}
+\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-ln/checks/MixedRows.lean}{\texttt{MixedRows.lean}}
 permits the choice of rule type for each row separately.
 For example, prepend $v=\max(1+a,0)^3$ to the square-root
 chain in $(s,a,b)$ of Section~\ref{sec:germs}.

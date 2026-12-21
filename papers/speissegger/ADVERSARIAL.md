@@ -1,6 +1,6 @@
 # Adversarial review of correspondence maps and almost regular germs
 
-**21 December 2026 · Internal AI assessment of [revision 222ed5b](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/speissegger).** The [December 18 review](REVIEW.md) and [its receipts](verification.txt) concern the earlier edition. See the [revised paper](speissegger-arxiv.pdf) and the [new verification record](../../docs/AdversarialReview.md).
+**21 December 2026 · Internal AI assessment of [revision `222ed5b`](https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/speissegger) and the [manuscript archived at `e59218c`](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/speissegger/speissegger-arxiv.pdf).** [December 18 review](REVIEW.md) · [Standalone receipts](verification.txt) · [December 21 replay record](../../docs/AdversarialReview.md) · [Current paper and proof guide](README.md)
 
 **Recommendation on the submitted text — revise the claims before advertising a solution to the conjectures.** The unqualified opening is unsafe. There are three different objects in the first conjecture, and one interpretation gives a false theorem. The formal appendix also predates important extensions. I found no counterexample to the revised statements. Independent mathematical review remains necessary.
 
@@ -19,7 +19,7 @@ The revised text also distinguishes [Dolich and Speissegger's progression maps](
 
 ### Would one jointly smooth family suffice in Proposition 10.2?
 
-No. Here are details of the [example on p. 37](speissegger-arxiv.pdf#page=37). Write $m=n^2$ and $Q=T_m/n$ for $n\ge2$. In the new coordinates $(x,Y)$ put $y=Y-Q(x)$. Then
+No. Here are details of the [example on p. 37 of the reviewed manuscript](https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/speissegger/speissegger-arxiv.pdf#page=37). Write $m=n^2$ and $Q=T_m/n$ for $n\ge2$. In the new coordinates $(x,Y)$ put $y=Y-Q(x)$. Then
 
 $$
 \dot Y=(1-x^2-y^2)(y+xQ'(x))+x-yQ'(x).

@@ -95,7 +95,7 @@ The [standalone Lean project](papers/kneser/README.md) adapts the
 It has its own copy of the supporting library
 and its own pinned dependencies. See the [list of modified sources](papers/kneser/lean/UPSTREAM.md)
 and the [discussion of prior work and the review](papers/kneser/REVIEW.md).
-The finite proof in §6.5 uses
+The finite proof in §6.2 uses
 [Michael Boshernitzan's estimates for iterated logarithmic derivatives](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0030/LOG_0031.pdf#page=11).
 Its [algebraic height count](papers/kneser/checks/Simultaneous/Height.lean)
 adapts the saturation argument of the Abel project. The counterexample
@@ -113,7 +113,7 @@ mathematical and formal contributions and the use of OpenAI Codex.
 ## Log-Noetherian and Pfaffian structures
 
 The [paper](papers/sharp-ln/README.md) addresses [Binyamini's Conjecture 4](https://arxiv.org/pdf/2405.16963#page=8).
-It discusses the earlier [Conjecture 29 of Binyamini and Novikov](https://doi.org/10.4171/ICM2022/117).
+Section 1.5 explains which versions of [Conjectures 25, 29 and 33 of Binyamini and Novikov](https://doi.org/10.4171/ICM2022/117) follow.
 It uses Binyamini's log-Noetherian presentation formats and the
 [sharp filtrations and decomposition results of Binyamini, Novikov and Zak](https://arxiv.org/abs/2209.10972).
 [Grimm and van Vliet, (2.26)–(2.28)](https://research-portal.uu.nl/ws/portalfiles/portal/267272824/JHEP06_2025_215.pdf#page=14)
@@ -186,3 +186,19 @@ records the further contributions to all five manuscripts and the new Lean check
 - [Apache 2.0](Wilkie/LICENSE) covers `Wilkie/` and `Wilkie.lean`.
 - [Apache 2.0](papers/kneser/lean/LICENSE) covers the separate proof project under `papers/kneser/lean/`.
 - External packages retain their own licenses. The software licenses do not grant a license to the manuscripts or to other cited publications.
+
+In the [Kneser submission](papers/kneser/arxiv-source.zip),
+`anc/Challenge.lean` is the standalone project's
+[`CrossCheck/Challenge.lean`](papers/kneser/lean/CrossCheck/Challenge.lean).
+`anc/LICENSE.txt` copies that project's license. The payload in
+`anc/sources.json` includes `LICENSE` and the original
+[upstream inventory](papers/kneser/lean/UPSTREAM.md).
+
+The [correspondence submission](papers/speissegger/speissegger-arxiv.zip)
+contains the visible [ancillary files](papers/speissegger/anc/).
+In `anc/lean-sources.json`, `checks/third-party.txt` reproduces
+the Apache, Wilkie and Dulac notices. The embedded `lean/lakefile.toml`
+refers to Wilkie and Dulac through a pinned external dependency.
+The [package reader](papers/speissegger/checks/check_package.py)
+can display a named file from this payload. In both ZIPs, `main.tex`
+is the manuscript.

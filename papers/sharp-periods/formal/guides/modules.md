@@ -2,7 +2,28 @@
 
 [Guides by topic](../README.md#guides-by-topic) · [Theorem 1.1 in Lean](../PeriodTheorem11.lean)
 
-Search for an import name or choose the first letter **after** `Period`. Each link goes to an expandable note in a topic guide. Entries marked **source** open the Lean file directly.
+For a **top-level module**, choose the first letter after `Period`. Each entry links to its topic note or, if marked **source**, directly to the Lean file.
+
+For a **nested import**, replace the dots with slashes and append `.lean` under [formal](../). For example, [PeriodGeometricScalar.Graphs](../PeriodGeometricScalar/Graphs.lean) defines the scalar period graphs. [PeriodAdmissibleBetti.Comparison](../PeriodAdmissibleBetti/Comparison.lean) compares the complex and rational weight filtrations.
+
+The [module lookup](../../../../scripts/period_index.py) works from the repository root without a Lean build. It prints the repository path, the parent note if available, and the explicit immediate imports. `--all` lists every module, including nested ones. `--redirects` maps former README paths and the four separately anchored subsections to the guides. Both lists are tab-separated.
+
+```sh
+python scripts/period_index.py PeriodGeometricScalar.Graphs
+python scripts/period_index.py PeriodAdmissibleBetti.Comparison
+python scripts/period_index.py --all
+python scripts/period_index.py --redirects
+python scripts/period_index.py "PeriodVolumes/README.md#numerical-bound-in-arbitrary-dimension"
+```
+
+For **theorems using a module**, the [dependency query](../../../../scripts/PeriodUses.lean) reads compiled Lean declarations. After building the supplement with `python scripts/check_extensions.py sharp-periods`, run
+
+```sh
+lake -f .lake/sharp-periods.toml env lean --run scripts/PeriodUses.lean --transitive PeriodGeometricScalar PeriodGeometricScalar.Graphs
+lake -f .lake/sharp-periods.toml env lean --run scripts/PeriodUses.lean PeriodResults PeriodAdmissibleBetti.Comparison
+```
+
+The first module selects the import graph to search. Use `PeriodResults` for the entire supplement. The second module selects the declarations to trace. A **direct** result is a theorem in another module whose type or proof mentions such a declaration. `--transitive` also finds **indirect** references through intermediate declarations, including private helpers. In the first example, `SharpPeriods.GeometricScalar.graph` is direct and `SharpPeriods.GeometricScalar.verified` is indirect. A file that only re-exports imports declares nothing of its own. Query the file that defines the constant in that case.
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [V](#v) · [W](#w)
 

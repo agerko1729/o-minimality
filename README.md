@@ -15,9 +15,10 @@ to bound the number of connected components of a definable set.
 | [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [LaTeX](papers/sharp-ln/paper.tex) | [Proof guide](papers/sharp-ln/README.md) |
 | [Algebraic period functions](papers/sharp-periods/paper.pdf) | [LaTeX](papers/sharp-periods/paper.tex) | [Proof guide](papers/sharp-periods/README.md) |
 
-Each guide links the theorem statements and build instructions. It
-explains which claims Lean verifies and which arguments are given only
-in the manuscript. The papers make no claim that a single o-minimal
+To check a result, [choose the claim and its verification command](docs/Claims.md).
+The [point-by-point review response](docs/ReviewResponse.md) explains
+the differences between the written and formal proofs. The papers make
+no claim that a single o-minimal
 expansion defines all five classes. These AI-assisted preprints await
 independent peer review.
 
@@ -37,10 +38,16 @@ coefficients and starting point. The paper gives a
 
 One o-minimal expansion defines both the geometric correspondence
 maps of analytic fields on the sphere and representatives of almost
-regular germs. This answers two conjectures of Speissegger.
+regular germs. This answers two questions of Speissegger with
+[a qualification for scalar coordinates](papers/speissegger/README.md#results).
+If the charts extend analytically only through the near ends, the
+scalar maps are defined on sufficiently short one-sided intervals.
 It also defines maximal solutions of scalar differential equations
 jointly in the initial data and parameters of a globally subanalytic
 family with continuously differentiable right sides on open phase domains.
+For a jointly analytic family on the sphere, [Corollary 1.1](papers/speissegger/speissegger-arxiv.pdf#page=2)
+gives a uniform bound on the number of limit cycles over each compact
+parameter set, without a genericity assumption.
 
 ### Kneser’s tetration
 
@@ -57,7 +64,9 @@ both be definable in the same o-minimal expansion.
 At fixed format, the number of connected components grows at most
 polynomially in the degree. The bounds allow quantifiers, unrestricted
 exponentiation and Pfaffian chains whose derivative rules and output
-maps are definable over the log-Noetherian base. The paper gives
+maps are definable over the log-Noetherian base. In the prefix
+convention, the rule for state $i$ uses only the independent variables
+and states through $i$. The paper gives
 conditions for assigning degree one to every graph in a family.
 
 ### Sharp o-minimality for algebraic periods
@@ -74,5 +83,6 @@ or [look up a module](papers/sharp-periods/formal/guides/modules.md).
 ## Builds, sources and licenses
 
 - [Build the root Lean project](docs/Verification.md) or [run the checks for individual papers](docs/Extensions.md). Kneser’s tetration and the correspondence theorems use separate Lean projects.
-- [Read the reviews and verification record](docs/AdversarialReview.md) for counterexamples, proof limits and kernel checks.
+- [Read this edition’s verification record](docs/receipts/2026-12-21-r1/checks.md) and the [internal review of the five proofs](docs/AdversarialReview.md).
 - [See credits and licenses](CREDITS.md) for mathematical sources, software dependencies and the role of OpenAI Codex. The software licenses do not cover the manuscripts.
+- [Cite the papers or software](CITATION.bib) and [report a correction](CONTRIBUTING.md).

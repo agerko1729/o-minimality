@@ -6,6 +6,7 @@ length of an actual geometric loop, or coverage of the constructions.
 """
 
 import argparse
+from math import comb
 import re
 from pathlib import Path
 
@@ -87,13 +88,18 @@ def contents(source, rows):
         require(match, "malformed writing list " + line)
         name, body = match.groups()
         require(name not in groups, "duplicate writing list " + name)
-        count = []
-        for batch in body.split(r"\ws"):
-            items = [item.strip() for item in batch.split(",")]
+        batches = [[item.strip() for item in batch.split(",")] for batch in body.split(r"\ws")]
+        for items in batches:
             require(all(re.fullmatch("[a-zA-Z -]+", x) for x in items),
                     "missing or invalid item in " + name)
-            count.append(len(items))
-        groups[name] = count
+        if name == "Region":
+            require(batches == [["weighted graph", "universal closure", "coefficient substitution"]],
+                    "close the universal graph before substituting coefficients")
+        if name == "Hull":
+            require(batches[3:5] == [["dual generators", "second relations"],
+                                     ["double dual rows", "derivatives", "cleared systems"]],
+                    "Hull must dualize twice before forming derivatives")
+        groups[name] = [len(items) for items in batches]
     require(list(groups) == [n for n, xs, _ in rows if 'W' in xs], "writing lists differ from rows")
     sizes = []
     for name, tokens, _ in rows:
@@ -142,7 +148,44 @@ def iterations(source, rows):
     return lists
 
 
+def marked_log(source, rows, levels):
+    """Check both cutoff dimensions and the numerical version of the schedule in §4.8."""
+    require(source.count(r"\label{sec:marked-log}") == 1, "missing or repeated example")
+    example = source.split(r"\label{sec:marked-log}")[1].split(r"\section{")[0]
+    m, lower = 2, 5
+    e = lower + m + 1
+    delta = lower + e
+    L = 2 * (m+1) * delta
+    B = L + 4 * delta
+    k0 = (2*m+4) * (delta+1)
+    t = k0 + delta - m
+
+    def M(j):
+        return comb(m+j, m)
+
+    dims = re.findall(r"^(\d+) & (\d+) & (\d+) & (\d+)", example, re.M)
+    expected = [(j, M(j), lower*M(j+2) + M(j+2*e), m*M(j+1) + (lower+1)*M(j))
+                for j in (t, t+B)]
+    require([tuple(map(int, row)) for row in dims] == expected, "incorrect matrix dimensions")
+
+    calls = {name: xs for name, xs, _ in rows}
+    printed = re.findall(r"^ \\textsf\{(\w+)\}&([^&]+)&(\d+)", example, re.M)
+    require([name for name, _, _ in printed] ==
+            ["Pair", "Connection", "Solution", "Region", "Integral", "Assemble"],
+            "missing example dependency")
+    for name, expr, total in printed:
+        terms = re.sub(r"\((\d+)\+1\)", lambda m: str(int(m[1])+1), expr)
+        expected = [levels[x.strip("[]")] + x.startswith("[") for x in calls[name]]
+        require(list(map(int, terms.split("+"))) == expected and int(total) == levels[name],
+                "incorrect call costs in the example for " + name)
+    integral = 3 + levels["Assemble"]
+    charges = [UNIT * (integral + levels["Pair"]), UNIT * integral]
+    require(list(map(int, re.findall(r"\$j=(\d+)\$", example))) == charges,
+            "incorrect iteration counts for the two presentations")
+
+
 def check(source):
+    source = re.sub(r"(?<!\\)%.*", "", source)
     for line in (
         r"L_0(t)=2^{(t+1)^4}", r"L_{i+1}(t)=L_i^{\circ t}(t)",
         r"A_T=N+2+s(T) \ \le\ K(N)=", r"4+5+4+5=18",
@@ -170,6 +213,9 @@ def check(source):
             [55,83,138,224], "summary changed")
     require(levels["Template"] * UNIT == FIXED_ITERATES == 917504 < FLOOR,
             "total iterations changed")
+    public_fixed = re.findall(r"L_0\^\{\\circ\s*(\d+)\}\(2\^\{20\}\+N\)", source.split(r"\subsection*{Guide to the proof}")[0])
+    require(public_fixed == [str(FIXED_ITERATES)], "incorrect fixed-height bound in the introduction")
+    marked_log(source, rows, levels)
     return levels, calls, brackets, count, lists
 
 
@@ -206,7 +252,20 @@ def test_mutations(text):
                         ("917504<2", "917503<2"), (r"E^{\circ917504}", r"E^{\circ917503}")]:
         pos = text.index(word)
         reject(pos, pos + len(word), wrong)
-    require(trials == 36 + 19 + 19 + 188 + 2 + 4, "mutation tests missed an entry")
+    examples = [
+        ("universal closure, coefficient substitution", "coefficient substitution, universal closure"),
+        ("double dual rows", "single dual rows"),
+        (r"L_0^{\circ 917504}", r"L_0^{\circ 17}"),
+        ("123 & 7750", "123 & 7751"),
+        ("253 & 32385", "253 & 32384"),
+        ("22+6+78+1+2&109", "6+22+78+1+2&109"),
+        ("$j=802816$", "$j=17$"),
+    ]
+    for original, altered in examples:
+        require(text.count(original) == 1, "ambiguous mutation site for " + original)
+        pos = text.index(original)
+        reject(pos, pos + len(original), altered)
+    require(trials == 36 + 19 + 19 + 188 + 2 + 4 + len(examples), "mutation tests missed an entry")
     print("All %d deliberate errors rejected." % trials)
 
 
@@ -248,7 +307,8 @@ def main():
     print("{} W calls, {} listed items, maximum {} items per W.".format(*count))
     print("{} units of {} iterations = {} < {}. Hierarchy index {}."
           .format(levels["Template"], UNIT, FIXED_ITERATES, FLOOR, INDEX))
-    print("Checked arithmetic, list counts and references. Coverage requires proof.")
+    print("Checked arithmetic, list counts, selected operation labels and the marked-log example.")
+    print("Coverage of the geometric construction requires proof.")
 
 
 if __name__ == "__main__":
