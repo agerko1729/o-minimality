@@ -3591,6 +3591,15 @@ constant term, then compares monomials. It permits the
 logarithmic tilt whenever the limiting velocity is rational.
 This includes every resonance in \eqref{eq:resonance}.
 
+The nonzero limit of the rescaled state in \lean{Steps}
+is essential to the conclusion $d=2$. In
+Lemma~\ref{lem:orders} the scale comes from the coefficients.
+For example, take $y'=(y/x)^k+y/x$ with $k\ge3$,
+$x\to0^+$ and $0<y<x^2$. In time $\log x$ the gain is
+$x^{1-k}$ and the kernel is $y^k+x^{k-1}y$. The lemma
+allows $R_1=x$, so $z=y/x\to0$ and $dz/d\log x=z^k$.
+The order remains $k$. Only the gain indicator drops.
+
 \lean{Puiseux.fixed\_covered} realizes the resulting rules
 in a compact chart for a singleton parameter.
 \lean{Puiseux.fixed\_partition} gives a finite partition
