@@ -216,13 +216,18 @@ it would omit all integer translates of that value, impossible by
 Picard. Now apply $H$ to the tiling for $F$ and use $G=H\circ F$.
 The failed requirement of Criterion 1 is injectivity.
 
-These counterexamples are mathematical arguments outside Lean.
-They leave intact the uniqueness claim **under** Criterion 1
-and the identification of Kneser's function in the cited Theorem 5.
-For the present paper, §8.1 controls all approaches to the vertices
-of the constructed map. For a competitor, §8.4 uses positivity
-throughout the upper half of the region, which follows from reality,
-the increment and injectivity.
+These examples do not contradict uniqueness under Criterion 1. We have checked the identification in Theorem 5 only for base $e$. For the present region §8.1 controls all approaches to both vertices of the constructed map. Section 8.4 uses positivity throughout the upper half of the region for a competitor, as follows from reality, the increment and injectivity.
+
+#### A repair for this particular region
+
+Section 8.6 shows **injectivity on the region alone suffices** for a normalized holomorphic Abel map, even without reality. There is also a repair of the boundary test. If the number of interior preimages of each value has a common finite bound, the two imaginary limits on the chord suffice. In particular all the chord counterexamples above for the ordinary exponential have **unbounded valence**. None of these assertions is part of the Lean comparison.
+
+Here are the two delicate steps.
+
+1. In the coordinate of the constructed map at most $O(r+1)$ tiles meet a disk of radius $r$. This follows from the two-sided vertex asymptotic for $F$, with no growth assumption on the competitor. The entire transition map has bounded spherical area on **each tile**, by the interior preimage count. The edges have planar area zero. The classical Ahlfors–Shimizu area formula, written out there, gives at most exponential growth on disks. Hence in $W(w)=w+h(e^{2\pi i w})$ the correction $h$ is a Laurent polynomial.
+2. With injectivity on each tile including its edges, $W'$ cannot vanish on a common edge. A nearby point on the edge would share its value with another point of at least one of those two tiles. The zero-free Laurent polynomial for $W'$ has constant coefficient $1$ and hence equals $1$. In the second test a pole of $h$ would force the wrong sign infinitely often at one end of the chord, since $\Re F$ tends to $-\infty$ at both ends. The straight strip in the elementary example lacks this last property.
+
+The argument needs the proved tiling by $F$. A functional equation on pairs in the source gives no automatic information about an arbitrary pair of points in the image that differ by $1$. Sections 8.2–8.3 justify this change of coordinates for the exponential.
 
 ### Attribution and formal scope
 

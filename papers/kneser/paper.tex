@@ -219,10 +219,15 @@ transition map across integer translates. Their Criterion 1 requires
 the translates of the image to cover the plane. Their proposed
 tests on the chord alone do not imply injectivity, even for
 the exponential (Proposition~\ref{prop:chord}). We prove
-tiling for the map we construct. For a competing injection real
-on $[a,R]$ we require neither coverage nor growth at the
-vertices. Paulsen and Cowgill~\cite{PC} give
-uniqueness conditions on tetration itself.
+tiling for the map we construct. For a competing injection
+we require no coverage, reality or growth condition. Even
+a uniform finite bound on interior preimages suffices if
+the imaginary part has the two prescribed infinite limits
+on the chord (Proposition~\ref{prop:valence}).
+Paulsen and Cowgill~\cite{PC} give
+uniqueness conditions on tetration itself. For a different
+construction by finite Julia systems, see the convergence
+result announced by Unal~\cite{Unal}.
 
 Kouznetsov~\cite[(4.5)]{Kouz} computed tetration numerically using
 a Cauchy integral equation on the imaginary axis. He also
@@ -1916,7 +1921,7 @@ For $z$ on the arc use $(\log z,1)$. These assignments are
 injective and have disjoint ranges, proving univalence on $\Omega$.
 \end{proof}
 
-\subsection{Uniqueness of the coordinate}
+\subsection{Uniqueness of the coordinate}\label{sub:unique}
 
 \begin{proof}[Proof of uniqueness in Theorem~\ref{thm:complex}]
 Let $G$ satisfy the same conditions on $\Omega$ as $F$.
@@ -2083,6 +2088,93 @@ Thus $H\circ A_K$ has range $(-2,\infty)$ and gives the
 real continuation of $G$. Varying $\lambda$ gives distinct
 continuations by the identity theorem. Their inverses qualify
 for Theorem~\ref{thm:preservation} individually.
+
+\subsection{A sufficient bound on the number of preimages}\label{sub:valence}
+
+For each $G$ in Proposition~\ref{prop:chord} and each integer
+$N$, some value has more than $N$ distinct interior preimages.
+This follows from the second uniqueness test below. The first
+removes the reality requirement for a competing injection.
+
+\begin{proposition}\label{prop:valence}
+Let $G$ be holomorphic on $\Omega$ with $G(1)=0$ and
+$G(e^{u_t})=G(u_t)+1$ for $-b<t<b$. Each of the following
+conditions suffices for $G=F$.
+\begin{enumerate}
+ \item $G$ is injective on $\Omega$.
+ \item Each value has at most $N$ distinct preimages in
+ $\Omega^\circ$ for some fixed $N<\infty$, and
+ $\Im G(u_t)\to\pm\infty$ as $t\to\pm b$, respectively.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In both cases we have the interior bound, with $N=1$ in the
+first case. As in Section~\ref{sub:unique}, the edge identity
+alone makes $W(F(z)+k)=G(z)+k$ well defined and entire.
+Since $W(w+1)=W(w)+1$, the difference descends to a
+holomorphic function $h$ on $\C\setminus\{0\}$,
+\[
+             W(w)=w+h(e^{2\pi\ii w}).
+\]
+Mejdi~\cite[Theorem~3.5]{Mejdi} uses this change of variable
+to remove a singularity under a growth bound of type less
+than $2\pi$. Here we derive a bound of unspecified finite
+exponential type and show that $h$ is a Laurent polynomial.
+
+Proposition~\ref{prop:vertex} and compactness away from the
+vertices give $|\Re F|\le C(1+|\Im F|)$ on $\Omega$.
+So the disk $|w|\le r$ meets only $O(1+r)$ of the
+tiles $F(\Omega)+k$. On each tile interior $W$ takes each
+value at most $N$ times. Use the spherical area estimate
+underlying the Ahlfors--Shimizu characteristic~\cite{Shimizu}.
+For the
+nonnegative subharmonic function $u=\log(1+|W|^2)$,
+\[
+   \int_{F(\Omega^\circ)+k}\Delta u\,dA
+     =\int_{F(\Omega^\circ)+k}\frac{4|W'|^2}{(1+|W|^2)^2}\,dA
+     \le N\int_{\C}\frac{4\,dA(v)}{(1+|v|^2)^2}=4\pi N .
+\]
+Here $dA$ is planar area. Change variables away from the
+critical points. The tile edges have area zero. Thus the
+circular mean $m(r)$ of $u$ satisfies
+$2\pi r m'(r)=\int_{|w|<r}\Delta u\,dA=O(1+r)$ by Green's
+formula. In particular $m(r)=O(1+r)$. The Poisson kernel
+on the circle of radius $2r$ gives $u(w)\le3m(2r)$ for
+$|w|\le r$. Now take $0\le\Re w\le1$ and set
+$\xi=e^{2\pi\ii w}$. Since $|\Im w|=|\log|\xi||/(2\pi)$,
+the growth bound for $W$ gives at most polynomial growth
+of $h(\xi)$ in $1/|\xi|$ at zero and in $|\xi|$ at infinity.
+This proves the assertion about $h$.
+
+In case 1, $W'$ never vanishes. This holds inside each tile
+by injectivity. At an edge point a disk is covered by two
+adjacent tiles, both containing the edge. A critical point
+there would give at least two distinct local preimages of
+the value at any sufficiently close, different edge point,
+by the local power normal form. That edge point belongs to
+both tiles, so one tile would contain two preimages.
+Thus $W'=1+2\pi\ii\,\xi h'(\xi)$ is a Laurent polynomial
+without zeros on the punctured plane. It must be a monomial.
+Its constant coefficient is $1$, so $W'=1$.
+
+In case 2, let $w=F(u_t)$ as $t\uparrow b$.
+Proposition~\ref{prop:vertex} gives $\Im w\to+\infty$ and,
+since $a>0$, $\Re w\to-\infty$. If $h$ has a pole of order
+$j>0$ at zero, the leading term $c e^{-2\pi\ii jw}$ dominates
+both $w$ and the other terms. Its continuous argument
+$\arg c-2\pi j\Re w$ crosses arbitrarily large numbers of
+the form $2\pi n-\pi/2$. Along such a sequence $\Im G(u_t)$
+tends to $-\infty$, a contradiction. At $t\downarrow-b$,
+$\Im w\to-\infty$ and $\Re w\to-\infty$ by reflection of
+$F$. A pole at infinity would similarly make $\Im G(u_t)$
+tend to $+\infty$ along a sequence. Hence $h$ is constant.
+
+In either case $W(0)=0$ fixes the additive constant.
+\end{proof}
+
+In the second test a lower bound for $\Im G(u_t)$ near $b$
+and an upper bound near $-b$ already suffice. The two
+sequences in the proof violate even these one-sided bounds.
 
 \section{Identification with Kneser's construction}\label{sec:history}
 
@@ -2443,7 +2535,8 @@ equation and injectivity on $\HH$ proved in the comparison.
 They check the precise strip and the failure of the forward
 equation off it. The endpoint and derivative counterexamples,
 the one-variable consequence of Proposition~\ref{prop:upper}
-and the chord counterexample (Proposition~\ref{prop:chord})
+and the two results about the chord and finite valence
+(Propositions~\ref{prop:chord} and~\ref{prop:valence})
 are arguments on paper.
 
 In \code{checks/Simultaneous/Height.lean} the theorem
@@ -2545,9 +2638,9 @@ The SHA-256 digest of \code{sources.json} is
 \end{center}
 
 That digest and the 49-target check exclude the GitHub additions.
-To check the comparison, the two-graph obstruction and
-the strip restriction, use Python 3.11 or later and run
-from the repository root
+To check the comparison, the two-graph obstruction, the
+strip restriction and the height count, use Python 3.11
+or later and run from the repository root
 \begingroup\small
 \begin{verbatim}
   python scripts/check_extensions.py kneser --replay
@@ -2555,7 +2648,7 @@ from the repository root
 \end{verbatim}
 \endgroup
 The commands audit the dependencies and replay the comparison
-and the four shorter proofs in separate exports.
+and the seven review targets in separate exports.
 
 \paragraph{Acknowledgment of AI assistance.}
 OpenAI Codex was used in developing the arguments, adapting
@@ -2564,7 +2657,6 @@ reviewing successive drafts. The reviews were performed in
 separate AI sessions. The source package retains the attribution
 and license for the work adapted from \cite{Chernikov}.
 
-\clearpage
 \begin{thebibliography}{99}
 \interlinepenalty=10000
 \bibitem{Ambrozy}
@@ -2665,6 +2757,11 @@ S.\ Maxwell,
 completeness result for expansions of the real ordered field}.
 \emph{Ann.\ Pure Appl.\ Logic} \textbf{95} (1998), 185--227.
 
+\bibitem{Mejdi}
+D.\ Mejdi,
+\href{https://zenodo.org/records/21994940}{Uniqueness of the
+canonical half-iterate}. Preprint, August 2026.
+
 \bibitem{Padgett}
 A.\ Padgett, Sublogarithmic-transexponential series.
 \href{https://arxiv.org/abs/2211.06736}{arXiv:2211.06736} (2022).
@@ -2689,6 +2786,12 @@ W.\ Paulsen and S.\ Cowgill,
 $F(z+1)=b^{F(z)}$ in the complex plane}.
 \emph{Adv.\ Comput.\ Math.} \textbf{43} (2017), 1261--1282.
 
+\bibitem{Shimizu}
+T.\ Shimizu,
+\href{https://doi.org/10.3792/pia/1195581551}{On the theory
+of meromorphic functions}.
+\emph{Proc.\ Imp.\ Acad.} \textbf{5} (1929), 105--107.
+
 \bibitem{Stacks}
 The Stacks Project Authors, \emph{The Stacks Project},
 \href{https://stacks.math.columbia.edu/tag/00ON}{Tag 00ON} and
@@ -2705,6 +2808,11 @@ H.\ Trappmann and D.\ Kouznetsov,
 \href{https://arxiv.org/abs/1006.3981}{Uniqueness of
 holomorphic Abel functions at a complex fixed point pair}.
 \emph{Aequationes Math.} \textbf{81} (2011), 65--76.
+
+\bibitem{Unal}
+E.\ Unal,
+\href{https://zenodo.org/records/25332789}{Kneser's tetration
+from finite Julia systems}. Preprint, December 2026.
 
 \bibitem{Wilkie}
 A.\ J.\ Wilkie, A theorem of the complement and some new o-minimal
