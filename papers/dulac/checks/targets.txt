@@ -1,0 +1,13 @@
+DulacOmin.Focus.twoPoint_definable
+DulacOmin.Focus.twoPoint_iff
+DulacOmin.Focus.twoPoint_not_definable
+DulacOmin.Focus.sections_definable
+DulacOmin.Focus.sections_transverse
+DulacOmin.Focus.sections_iff
+DulacOmin.Focus.sections_not_definable
+DulacOmin.Focus.openSections_semialgebraic
+DulacOmin.Focus.openSections_definable
+DulacOmin.Focus.openSections_transverse
+DulacOmin.Focus.openSections_iff
+DulacOmin.Focus.openSections_countably_infinite
+DulacOmin.Focus.openSections_not_definable

@@ -2,16 +2,22 @@
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Lean theorems](../../DulacOmin/Theorems.lean) · [Proof guide](../../docs/Proofs.md)
 
-Dmitry Novikov asked whether the Dulac maps of individual analytic fields
-can be named together in one o-minimal expansion, and whether the coefficients
-of a polynomial field can vary along with the inlet coordinate.
+The paper is motivated by two questions of Dmitry Novikov. Can the
+Dulac maps of individual analytic fields be named together? Can the
+polynomial coefficients vary along with the inlet coordinate?
+[Kaiser, Rolin and Speissegger](https://arxiv.org/pdf/math/0612745#page=2)
+had already proposed a common expansion for transition maps.
+[Speissegger](https://gtm.imj-prg.fr/Speissegger-10.pdf#page=8) also
+asked about joint definability near hyperbolic polycycles.
 
 Theorems 1.1 and 1.2 answer both questions affirmatively at hyperbolic
 saddles and isolated saddle-nodes. The family result is local in the
 parameters and in the plane. The reference equilibrium need not persist.
 For polynomial fields of any fixed degree the same expansion defines regular
 first returns to connected definable sets, membership in a common periodic
-orbit and isolation of that orbit as a limit cycle.
+orbit and isolation of that orbit as a limit cycle. The
+[new review](REVIEW.md) tests what happens with a disconnected target,
+smooth coordinates or a hole in the phase domain.
 
 ## What Lean proves
 
@@ -44,13 +50,15 @@ Use the [pinned Lean toolchain](../../lean-toolchain) and
 lake exe cache get
 lake build
 lake env lean Audit.lean
+python scripts/check_extensions.py review-dulac --replay
 ```
 
 The first build includes several thousand modules from Hilbert16.
 The [verification record](../../docs/Verification.md) gives the audit
 results and instructions for replaying exported proofs. The
-[review record](../../docs/Review.md) describes the three internal reviews
-and lists the hashes of the reviewed manuscript files.
+[December 16 review record](../../docs/Review.md) gives the hashes of
+that edition. The [December 21 record](../../docs/AdversarialReview.md)
+includes the new [tests of connectedness](checks/DisconnectedReturn.lean).
 
 ## Sources
 

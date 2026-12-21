@@ -62,6 +62,9 @@ or o-minimality assumption in the result.
   section map and its one-sided limit without taking a transition
   function as input. [`Realizes`](../DulacOmin/EndpointsTransition.lean)
   identifies the graph with the actual first hit for every shorter inlet.
+  Use this existence result together with the predicate equality in
+  [`NamesSectors`](../DulacOmin/EndpointsNamed.lean). Equality alone
+  would allow an empty first-hit relation.
   [`Representative`](../DulacOmin/EndpointsGerms.lean) also allows
   longer regular analytic representatives and optional endpoints.
 
@@ -103,7 +106,12 @@ or o-minimality assumption in the result.
 | §7 | [`first_returns`, `periodic_orbits` and `limit_cycle_bound`](../DulacOmin/Theorems.lean). See [the Jordan connector](../DulacOmin/ReturnSeparation.lean), [isolation of a whole orbit](../DulacOmin/ReturnCycles.lean) and [counting representatives](../DulacOmin/CycleBound.lean). |
 | §8.1 | [`index_domains`](../DulacOmin/Theorems.lean), [index additivity](../DulacOmin/IndexAdditivity.lean), [the chord estimate](../DulacOmin/IndexSign.lean) and [odd winding](../DulacOmin/IndexParity.lean). |
 | §8.2 | [Original polynomial and conditional analytic proofs](../DulacOmin/Theorems.lean) · [Analytic proof without resolution](../papers/speissegger/formal/AnalyticSaddle.lean) |
+| §7 counterexamples | [Fixed focus and fixed transverse segments](../papers/dulac/checks/DisconnectedReturn.lean). Joint definability fails even for interior points of the two open segments. |
 | §1 examples | [`LinearSaddle.realizes`](../DulacOmin/LinearSaddle.lean), [`SaddleNode.realizes`](../DulacOmin/SaddleNode.lean), [`Unfolding.first_domain` and `Unfolding.exponential`](../DulacOmin/Unfolding.lean), [`Focus.first` and `Focus.unrestricted_not_definable`](../DulacOmin/Focus.lean). |
+
+For additional parameters on either set in a return problem, use
+[`Common.firstReturns`](../DulacOmin/Common.lean). The shorter
+`first_returns` is indexed by the coefficient space of one fixed degree.
 
 The linear saddle example constructs a sector and sections and obtains
 the power law for every positive eigenvalue ratio. The saddle-node

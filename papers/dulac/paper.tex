@@ -21,7 +21,7 @@
 \newcommand{\Ran}{\mathbb R_{\mathrm{an}}}
 \numberwithin{equation}{section}
 
-\newcommand{\project}{https://github.com/agerko1729/dulac-o-minimality/blob/v1.0.0}
+\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8}
 \newcommand{\companion}[2]{\href{\project/#1}{#2}}
 \newcommand{\chernikov}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
 \newcommand{\R}{\mathbb R}
@@ -57,23 +57,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We answer questions of Dmitry Novikov about o-minimality of
-Dulac maps for individual analytic fields and for polynomial
-families. One o-minimal expansion of the real field defines
-the Dulac maps of all hyperbolic saddles and isolated
-saddle-nodes of real analytic planar fields. Near either type
-of equilibrium in a reference polynomial field, it defines
-first hits on analytic sections jointly in the parameters and
-section coordinate
-even if the equilibrium disappears. In every fixed degree
-it also defines regular first returns to connected definable
-sets, periodic orbits and limit cycles. The common input is
-a uniform component bound from work on polynomial limit cycles.
-Wilkie's complement theorem yields o-minimality. For individual
-fields we change analytic coordinates. For families we recover
-trajectories from passage equations by a tangency test with
-fixed auxiliary parameters. Resolution extends the individual
-result to analytic topological saddles.
+One o-minimal expansion of the restricted analytic real field with
+exponentiation defines short representatives of all Dulac maps
+at hyperbolic saddles and isolated saddle-nodes of analytic
+planar fields. For polynomial families it defines first hits
+jointly in the coefficients and section coordinates near either
+type of reference equilibrium, even if the equilibrium disappears.
+It also defines global first returns to connected definable sets
+in every fixed degree. Connectedness is essential even for a
+linear field. The proof combines a component bound for scalar
+endpoint equations with Wilkie's theorem of the complement.
+For families, a tangency test rules out spurious passages.
+The individual result extends to analytic topological saddles.
 \end{abstract}
 
 \section{Two questions about Dulac maps}\label{sec:intro}
@@ -108,9 +103,14 @@ Even the left endpoint of the passage interval moves. The object
 of interest is the entire graph in $(\mu,s,D_\mu(s))$.
 
 Can we name the joint graphs for polynomial families in one o-minimal expansion?
-These are the two questions of Dmitry Novikov addressed here.
-The first fixes the field for each named map. The second makes
-the coefficients variables in the graph itself.
+These formulations are motivated by questions of Dmitry Novikov.
+Kaiser, Rolin and Speissegger~\cite[Introduction]{KRS} already
+asked for definability near a given singularity and proposed a
+common expansion for all transition maps. Speissegger later
+asked for joint definability near hyperbolic polycycles
+\cite[slides~7--8]{Paris}. In the first
+question the field is fixed for each named map. In the second
+the coefficients are variables in the graph itself.
 
 \subsection{Main results}
 Write $\Ran$ for the ordered real field with restricted analytic
@@ -153,7 +153,9 @@ collection of these maps, then
 \]
 \end{theorem}
 
-There is no arithmetic condition on the saddle ratio. At a
+The interval chosen for each germ may depend on the field and
+the sections. Fix these intervals once, before taking formulas
+in the expanded language. There is no arithmetic condition on the saddle ratio. At a
 saddle-node the formal weak separatrix may diverge. In either
 case the conclusion concerns sectors admitting a passage.
 A single formula can combine transitions of unrelated fields.
@@ -217,15 +219,26 @@ first return uses just one turn.
 \subsection{Earlier results and the common input}
 
 For a reduced analytic $1$-form $\omega$ with a saddle
-sector, Mourtada and Moussu~\cite{MM} proved that its Dulac
-map is $1$-Pfaffian in their terminology exactly when there
+sector, Mourtada and Moussu~\cite[p.~2]{MM} proved that its Dulac
+map is $1$-Pfaffian exactly when there
 is a nonzero analytic germ $I$
-such that $\omega/I$ is closed.
+such that $\omega/I$ is closed. Their condition asks that the
+transition graph itself be an integral curve germ of an analytic
+planar equation with algebraically isolated singularity.
+Speissegger's Pfaffian closure theorem~\cite{Pf} makes individual
+Rolle leaves definable. Naming leaves separately supplies no
+quantifier over the leaves. To recover a transition graph one
+needs a single relation matching points across leaves.
+
 Kaiser, Rolin and Speissegger~\cite{KRS} obtained a common
 polynomially bounded o-minimal structure for hyperbolic
 transitions with irrational eigenvalue ratio. Their result on
 unfoldings~\cite[Proposition 8.1]{KRS} allows the nonlinear
 terms to vary with the singularities and their linear parts fixed.
+They also asked whether resonant transitions are definable in the
+Pfaffian closure of their particular structure $\mathbb R_{\mathcal Q}$
+\cite[Introduction, question~(2)]{KRS}. Our existence theorem
+does not settle that question.
 Mar\'in and Villadelprat~\cite{Marin} give asymptotic expansions
 for varying hyperbolic saddles, including near resonance.
 
@@ -281,8 +294,10 @@ Lean proof and its scope.
 \section{One structure for all the endpoint functions}\label{sec:analytic}
 
 We cite the edition of~\cite{H} at revision \textsf{b415e7b}
-of~\cite{Lean}. Appendix~\ref{sec:lean} derives the needed
-consequences directly from the Lean statements.
+of~\cite{Lean}. The argument below uses that preprint's component
+and passage theorems. Appendix~\ref{sec:lean} gives a second
+construction from the Lean statements. The constructions have the
+same conclusions here. We do not know that they define the same sets.
 
 \subsection{The component bound}
 An endpoint function in \cite[Definitions 4.1--4.5]{H} gives the
@@ -362,7 +377,8 @@ respectively. These cover the ordinary arguments. For ordinary boxes
 and damped simple roots the clocks range independently over intervals.
 In a two-clock annulus use $L>0$ and $\rho=W/L$.
 Dividing the defining inequalities by $L$ leaves strict linear
-inequalities in $\rho$, which give an interval. Empty domains
+inequalities in $\rho$, which give an interval in $(0,\infty)$.
+Parametrize this interval as above and recover $W=L\rho$. Empty domains
 can be discarded. For the additive simple root and the additive
 annulus, $q$ and $p_+$ are the lower and corrected upper
 endpoints. Take $q=q_0+e^u$ and $p_+=q+e^v$ and use the
@@ -444,6 +460,14 @@ is to remove the ordinate from the horizontal velocity and
 linearize the vertical equation up to a multiple of that
 velocity. Dividing the field by a positive analytic unit
 preserves the oriented trajectories.
+
+For the zero eigenvalue Dulac~\cite[\S17, (60)]{Dulac34}
+already uses a pure power and allows an additive term in
+the other equation. For convergent
+saddle-nodes, compare the form recalled by Sch\"afke and
+Teyssier~\cite[\S1.2.2]{ST}. We give the construction because
+the term $H(\xi,0)$ below may be nonzero. No analytic weak
+separatrix is needed.
 
 \begin{lemma}\label{lem:prep}
 At an isolated singularity with this linear part there are real
@@ -794,7 +818,10 @@ Transversality gives at most one hit in that box. Since the
 label tends to zero at both section base points, every
 sufficiently small inlet value has a unique matching outlet
 value, tending to zero. The order of the two points in the
-quadrant is the forward order.
+quadrant is the forward order. Their model abscissas tend,
+respectively, to zero and to a strictly positive number. Every
+intermediate hit would have the same label, so the match is
+the first hit on the shortened outlet.
 
 For more distant sections, choose a small corner square in the
 model whose image lies in $N$. Advance the inlet by a fixed time
@@ -837,6 +864,11 @@ at zero with derivative one, since the added term is flat there.
 The changed transition has isolated fixed points at
 $u=1/(n\pi)$ for all sufficiently large integers $n$.
 \end{remark}
+
+For the classical question of accumulation at a polycycle
+see Ilyashenko~\cite{Ilyashenko} and {\'E}calle~\cite{Ecalle}.
+Here a first-order argument applies as soon as the following
+factorization is available.
 
 \begin{corollary}\label{cor:polycycle}
 Suppose that a one-sided return germ along a fixed planar analytic
@@ -894,7 +926,8 @@ fibre. There is also a finite list of scalar analytic equations
 \begin{equation}\label{eq:local}
                        E_j(p,A,B)=0
 \end{equation}
-on open domains, given by the allowed expressions. For each $a$ a
+on open domains, given by the allowed expressions. The list is
+fixed for the entire degree class. For each $a$ a
 common tuple $p_*$ of auxiliary parameters works for every nontrivial compact trajectory
 segment lying in any one of the regions. At the two ends in either
 prescribed order, some equation is defined, its differential in
@@ -949,8 +982,11 @@ including at the partition points by continuity. Uniqueness of
 solutions puts the entire path in one trajectory.
 \end{proof}
 
-\subsection{Cutting a monotone segment into a bounded number of pieces}
+\subsection{A uniform bound on the number of pieces}
 We adapt the subdivision argument of~\cite[Lemma~4.35]{H}.
+Cell decomposition applies to the regions and their boundaries.
+At this point we cannot apply it to the trajectory, whose
+definability is still to be proved.
 Take a cylindrical $C^1$ cell decomposition compatible with $D$,
 the regions and $\{P_a\ne0\}$, ordering the parameters first and
 then $x,y$. In a fibre each open two-dimensional cell in $D$ lies
@@ -1102,8 +1138,11 @@ transversality.
 The desired graphs, their restrictions to definable sides of the
 sections and their continuous extensions to prescribed definable
 domains in the fibrewise closure are consequently definable.
-For the last assertion take the closure of each graph with the
-parameter fixed and restrict to the domain of extension. Every family has a finite phase
+For the last assertion assume the extension exists and agrees
+with the original function on its domain. Take the closure
+of each graph with the parameter fixed and restrict to the
+domain of the extension. Taking closure in all variables
+could mix limiting values from different fields. Every family has a finite phase
 degree and the same $\M$ works for every degree. The expansion by all
 the graphs is a reduct of a definitional expansion of $\M$.
 \end{proof}
@@ -1170,6 +1209,44 @@ sets, and the endpoints $A,B$. It remains definable with a
 variable marked point required to lie anywhere on the closed
 segment.
 \end{theorem}
+
+\paragraph{Why connectedness matters.}
+Use the linear focus of Section~\ref{sec:intro}. For $r>1$ take
+$W_r=\{(1,0),(r,0)\}$ and $H_r=\R^2\setminus W_r$. From $(1,0)$
+the trajectory is $e^t(\cos t,\sin t)$. Its radius increases
+strictly, so it meets neither target in the open interval
+before a hit at $(r,0)$. Thus~\eqref{eq:return} holds for these
+endpoints precisely when $r=e^{2\pi n}$ for some integer $n\ge1$.
+This set of parameters is infinite and discrete. A bound of two
+on the number of target components cannot replace connectedness.
+Applying the theorem to each singleton separately would discard
+every passage between the two components.
+
+The obstruction persists for two \emph{fixed} transverse segments.
+Take $W=([1/2,1]\cup[2,3])\times\{0\}$, $H=\R^2\setminus W$
+and $V_\lambda(x,y)=(\lambda x-y,x+\lambda y)$ for $\lambda>0$.
+The radius from $(1,0)$ is $e^{\lambda t}$ and the angle is $t$.
+The segment to $(2,0)$ exists precisely for
+$\lambda=\log 2/(2\pi n)$, $n\ge1$. Its interior has radius
+strictly between $1$ and $2$. Even in every neighbourhood
+of the linear centre $\lambda=0$ the coefficient test fails
+o-minimality.
+
+The ends of the segments play no essential role. Delete all
+four ends and take $A=(1-\lambda,0)$, $B=(2+\lambda,0)$ for
+$0<\lambda<1/2$. A hit on turn $n\ge1$ requires
+\[
+ f_n(\lambda)=(1-\lambda)e^{2\pi n\lambda}-(2+\lambda)=0.
+\]
+It is then a first hit. Indeed the radius grows by a factor
+$c=e^{2\pi\lambda}>1+6\lambda$ per turn. At every intermediate
+positive-axis crossing it lies between $(1-\lambda)c>1$ and
+$(2+\lambda)/c<2$. On $[0,1/2]$ the derivative
+$(2\pi n(1-\lambda)-1)e^{2\pi n\lambda}-1$ is positive.
+Since $e^\pi>5$, $f_n(0)<0<f_n(1/2)$. Distinct turns give distinct
+roots. This affine choice of interior points thus gives a
+countably infinite set of parameters, again impossible in
+an o-minimal expansion.
 
 We first record how intersections with transversals control the number
 of monotone pieces. If $P_a\not\equiv0$, the definable set
@@ -1363,6 +1440,10 @@ family~\eqref{eq:example} has a nearby
 equilibrium of index $+1$ for $\mu\ne0$. Proposition~\ref{prop:cone}
 applies on a common box even in that case. The two criteria
 control different features of the family.
+Simple connectedness matters even with no equilibria. On the
+punctured plane the same linear focus has no zeros and the
+positive-time hits from $(1,0)$ on the positive axis still form
+an infinite discrete set.
 
 \subsection{Individual analytic topological saddles}\label{sec:resolution}
 
@@ -1813,23 +1894,47 @@ in the structure $\M_{\rm code}$. It proves o-minimality with
 arbitrary real parameters using Mathlib's first-order semantics.
 The
 \companion{DulacOmin/EndpointsTransition.lean}{sector theorem}
-constructs the physical first hit and the
+constructs the physical first hit on a positive interval
+given a sector and admissible gates. Predicate equality
+alone would allow an empty graph. The
 \companion{DulacOmin/EndpointsNamed.lean}{language theorem}
 allows all these germs together. The project proves the existence of uniform bounds on
 subdivision lengths. The numerical counts in the text
-belong to the written proofs. The project also proves the global first-return,
+belong to the written proofs. For additional parameters on
+the target and the allowed interior see
+\companion{DulacOmin/Common.lean}{\textsf{Common.firstReturns}}.
+The file \texttt{checks/DisconnectedReturn.lean} with this
+revision tests the actual return predicate on two points and
+on compact and open transverse segments (Section~\ref{sec:returns}).
+The project also proves the global first-return,
 periodic-orbit and index results and
 \companion{DulacOmin/CycleBound.lean}{recovers the bound of
 Section~\ref{sec:returns}}. The individual analytic extension in
-Theorem~\ref{thm:degen} relies on planar resolution. The formal
-proof of this extension assumes the existence of
+Theorem~\ref{thm:degen} uses planar resolution in the main text.
+The original formal proof assumes the existence of
 \companion{DulacOmin/ResolutionNormal.lean}{a proper local
 resolution} with normal crossings and analytic generators
 that are regular or have isolated elementary singularities.
 It derives divisor invariance and the allowed singularity
 types, then constructs and proves definable the
 \companion{DulacOmin/ResolutionSector.lean}{first hit in a saddle sector}.
-For polynomial topological saddles it needs no resolution. The
+For polynomial topological saddles it needs no resolution.
+
+The later \companion{papers/speissegger/formal/SaddleCheck.lean}
+{\textsf{analytic\_charts}} gives a second proof in $\M_{\rm code}$
+for analytic fields, at any centre. Here is the shortcut. On a
+small box with closure in the chart, the field is globally
+subanalytic. The \companion{papers/speissegger/formal/AnalyticSaddle.lean}
+{supplement} uses definability of monotone passages for such
+fields. The square argument at the start of
+Section~\ref{sec:resolution} gives at most one meeting per
+transverse arc. The subdivision argument of
+Section~\ref{sec:returns} then gives a bounded chain describing
+local reachability and hence the first hit. This proof still
+uses the orbital chart, but needs no resolution. It does not
+identify $\M_{\rm code}$ with $\M_{\rm end}$.
+
+The
 \companion{docs/Proofs.md}{theorem guide} gives precise statements
 and identifies differences between the written and formal proofs.
 See also the \companion{docs/Verification.md}{verification record},
@@ -1851,13 +1956,23 @@ writing and revising the manuscript, and producing the formalization.
 The Lean checks cover formal statements. They do not constitute
 independent peer review of the paper.
 
-\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{vdD}
 L.~van den Dries, \emph{Tame Topology and O-Minimal Structures},
 London Math. Soc. Lecture Note Ser. \textbf{248},
 Cambridge University Press, Cambridge, 1998.
+
+\bibitem{Dulac34}
+H.~Dulac, \href{https://www.numdam.org/item/MSM_1934__61__1_0/}
+{\emph{Points singuliers des \'equations diff\'erentielles}},
+M\'emorial des sciences math\'ematiques, fasc.~61,
+Gauthier-Villars, Paris, 1934.
+
+\bibitem{Ecalle}
+J.~{\'E}calle, \href{https://www.imo.universite-paris-saclay.fr/~jean.ecalle/ecadulac.html}
+{\emph{Introduction aux fonctions analysables et preuve
+constructive de la conjecture de Dulac}}, Hermann, Paris, 1992.
 
 \bibitem{GKS}
 Z.~Galal, T.~Kaiser and P.~Speissegger,
@@ -1934,6 +2049,24 @@ J.-P.~Rolin, P.~Speissegger and A.~J.~Wilkie,
 \href{https://eprints.maths.manchester.ac.uk/934/}
 {\emph{Quasianalytic Denjoy--Carleman classes and o-minimality}},
 J. Amer. Math. Soc. \textbf{16} (2003), 751--777.
+
+\bibitem{ST}
+R.~Sch\"afke and L.~Teyssier,
+\href{https://doi.org/10.5802/aif.2948}
+{\emph{Analytic normal forms for convergent saddle-node vector fields}},
+Ann. Inst. Fourier \textbf{65} (2015), 933--974.
+
+\bibitem{Pf}
+P.~Speissegger,
+\href{https://doi.org/10.1515/crll.1999.508.189}
+{\emph{The Pfaffian closure of an o-minimal structure}},
+J. Reine Angew. Math. \textbf{508} (1999), 189--211.
+
+\bibitem{Paris}
+P.~Speissegger,
+\href{https://gtm.imj-prg.fr/Speissegger-10.pdf}
+{\emph{O-minimality and Hilbert's 16th problem}},
+seminar slides, 9 April 2010.
 
 \bibitem{QIA}
 P.~Speissegger,
