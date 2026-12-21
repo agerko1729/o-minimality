@@ -98,7 +98,11 @@ cannot both be definable in the same o-minimal expansion. Section
 8.5 gives a [counterexample](papers/kneser/REVIEW.md#can-the-two-edge-images-certify-univalence)
 to testing injectivity on the chord alone. [Section 8.6](papers/kneser/REVIEW.md#a-repair-for-this-particular-region)
 proves uniqueness from a uniform bound on interior preimages and the
-two endpoint limits. Both arguments are outside Lean.
+two endpoint limits. [Section 9.3](papers/kneser/REVIEW.md#is-the-index-range-on-knesers-last-page-possible)
+corrects the summation range of Kneser's vertex series. It uses that
+series to prove uniqueness from interior injectivity alone, retaining
+holomorphy at the edges and the edge equation. These arguments
+are outside Lean.
 
 ## Sharp o-minimality for log-Noetherian and Pfaffian structures
 
@@ -124,6 +128,14 @@ For expressions built solely from polynomial equations, [§9.4](papers/sharp-ln/
 gives the optimal degree $2^{F-1}$ of the component bound on the line.
 The lower bound applies to every sharp filtration.
 
+[Corollary 10.3](papers/sharp-ln/REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
+extends effective sharpness to the full Pfaffian closure of an
+effectively sharply o-minimal structure. In one filtration, if the
+open domain and the incidence set of a $C^1$ hyperplane distribution
+each cost $(F,D)$ with $D\ge1$, every individual Rolle leaf costs
+$(F+1,D)$. The exponent calculation and the corollary are written
+arguments outside Lean.
+
 ## Sharp o-minimality for algebraic periods
 
 [PDF](papers/sharp-periods/paper.pdf) · [LaTeX](papers/sharp-periods/paper.tex) · [Review and examples](papers/sharp-periods/README.md) · [Bounds calculator](papers/sharp-periods/checks/period_bounds.py)
@@ -144,10 +156,11 @@ semialgebraic functions. Finding a suitable diagram or stratification
 from raw singular equations has no stated cost. The [elliptic example](papers/sharp-periods/checks/ScopeCheck.lean)
 has format at most 11 and degree at most $4d+8$ when the
 substitution and weight polynomials have degree at most $d\ge1$.
-The [written Pfaffian estimate](papers/sharp-periods/REVIEW.md#what-is-the-price-of-the-smaller-degree)
+The [estimate in Appendix D](papers/sharp-periods/REVIEW.md#what-is-the-price-of-the-smaller-degree)
 bypasses the large exponent of the general filtration. For a test of
-degree $r$, the zero set on the fixed oval has at most
-$2d+1+8d(d+1)r(2d+r+5)^3$ components.
+degree $r$, the zero set on the fixed oval graph has at most
+$6r^2+(9d-8)r+2d-1$ components. For $r\ge1$ the worst-case
+order $dr+r^2$ is optimal. This argument is outside Lean.
 
 The [geometric comparison](docs/SharpPeriods.md#geometric-periods)
 constructs the regular algebraic Gauss–Manin bundle on each smooth

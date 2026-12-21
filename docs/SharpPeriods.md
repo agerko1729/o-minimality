@@ -1199,9 +1199,18 @@ lake -f .lake/sharp-periods.toml env lean -DautoImplicit=false -DwarningAsError=
 ~~~
 
 The last command checks the separate Legendre example and prints
-its axioms. The example is outside the exported manifest. The
-dated export checks below refer to the supplement as it stood
-on the date shown.
+its axioms. The original manifest omits this example. To replay
+the new example with the original closed main theorem, run
+
+~~~sh
+python scripts/check_extensions.py review-sharp-periods --replay
+~~~
+
+The [December 21 review](AdversarialReview.md#earlier-proofs-checked-again)
+also identifies a larger selection of 828 original targets. It
+distinguishes the two geometric groups included in that selection
+from the later results on curves and mixed Hodge structures. The
+December 20 checks below refer to the full supplement.
 
 With compatible `lean4lean` and `nanoda_bin` installed, use
 `--three-kernels` in place of `--replay` to run all three checks.

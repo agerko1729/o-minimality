@@ -81,6 +81,10 @@ adapts the saturation argument of the Abel project. The counterexample
 in §8.5 uses [Carleman approximation with interpolation by Manne, Wold and Øvrelid](https://doi.org/10.1007/s00208-010-0605-4).
 The uniqueness argument in §8.6 uses [Shimizu's spherical-area method](https://doi.org/10.3792/pia/1195581551)
 and compares the growth test for periodic functions in [Mejdi, Theorem 3.5](https://zenodo.org/records/21994940).
+Section 9.3 checks the series on [Kneser's final page](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=13).
+For the one-sided Fourier series relating the two coordinates, see
+[Sheldon Levenstein](https://tetrationforum.org/showthread.php?tid=487)
+and [William Paulsen](https://doi.org/10.1007/s10444-018-9615-7).
 Section 1 also points to [Unal's preprint on finite Julia systems](https://zenodo.org/records/25332789).
 Sections 1 and 10 of the [paper](papers/kneser/paper.pdf) describe the
 mathematical and formal contributions and the use of OpenAI Codex.
@@ -94,6 +98,10 @@ It uses Binyamini's log-Noetherian presentation formats and the
 Section 9.4 uses [McCallum, Parusiński and Păunescu's proof of Lazard's method](https://arxiv.org/pdf/1607.00264#page=11)
 and the [iteration method of Davenport and Heintz](https://doi.org/10.1016/S0747-7171%2888%2980004-X)
 to bound the number of components sharply in the polynomial case.
+Corollary 10.3 uses [Jones and Speissegger's generation theorem](https://math.hawaii.edu/home/jla/140-431-1-PB.pdf#page=2).
+For the earlier component and recursive topological bounds on Rolle leaves,
+see [Fratarcangeli](https://doi.org/10.4064/fm198-3-3) and
+[Fornasiero and Servi](https://doi.org/10.1215/ijm/1369841803).
 The [review](papers/sharp-ln/REVIEW.md) compares the original costs and
 the estimates shared with the period paper. The [LN](docs/SharpLN.md#sources)
 and [Pfaffian](docs/SharpPfaffian.md) proof guides give the formal sources.
@@ -112,9 +120,17 @@ Earlier qualitative results include the definability of
 The [review](papers/sharp-periods/REVIEW.md#earlier-work) also compares
 quantitative bounds for planar Abelian integrals, parameter integration,
 local monodromy and the role of Saito's mixed Hodge modules.
-The explicit estimate for the Legendre oval uses the Riccati substitution
+The Pfaffian estimate for the Legendre oval uses the Riccati substitution
 discussed by [Bianconi](https://arxiv.org/pdf/1611.06090#page=10) and
 [Khovanskii's Pfaffian bound](https://www.math.purdue.edu/~gabriea/GV02.pdf#page=6).
+The smaller component bound for the oval in Appendix D uses
+[Gavrilov and Iliev's comparison with a nonvanishing solution](https://www.math.univ-toulouse.fr/~gavrilov/publications/45.pdf#page=6).
+[Gasull, Li, Llibre and Zhang](https://msp.org/pjm/2002/202-2/pjm-v202-n2-p06-s.pdf#page=3)
+already gave upper and interpolation bounds for tests linear in two
+complete elliptic integrals.
+For the finite complex of differential forms with bounded poles, see the
+[comparison with Scheiblechner, Atiyah–Bott–Gårding, and Dimca–Sticlaru](papers/sharp-periods/REVIEW.md#why-separate-bounds-on-crossing-poles-can-give-the-wrong-cohomology).
+It distinguishes a smooth divisor from the intersections of its components.
 The real example on the cost of rational coefficients is a variant of
 [the Euler example of Binyamini, Novikov and Yakovenko](https://arxiv.org/pdf/1108.1847#page=6).
 The [Lean proof guide](docs/SharpPeriods.md) identifies the shared
