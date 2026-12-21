@@ -1,5 +1,9 @@
 # Three rounds of manuscript review
 
+This record concerns the [December 16 edition](https://github.com/agerko1729/o-minimality/tree/add2524669959257b82388c5a0e7d5694039099f/paper).
+See the [December 21 review](../papers/dulac/REVIEW.md) for the revised
+text, supplementary proofs and counterexamples.
+
 The two original manuscripts were read separately before the merger.
 They used the same counting and o-minimality input. The merged paper
 proves this part once, then separates the individual analytic argument
@@ -112,5 +116,5 @@ the two published files. Only the final merged article is distributed.
 | Round 1 input | `66c1b0a27721f5fb46d9320d756290264b1e1122dfe16bf3f8bb9fe5f63ab87d` |
 | Round 2 input | `fcd1b71ab493fef398da6c6491dc724ac2a3176673d6388edf3e6f77ff24c5dd` |
 | Round 3 input | `65d47e022867ef4d9ba56819dfaaae281365daa8f07b08467c7522b1424d48c1` |
-| [Final LaTeX](../papers/dulac/paper.tex) | `c0fd9ad628a421bd6eeb543935d09be23dd02686a903f722c35bc30101ffa51e` |
-| [Final PDF](../papers/dulac/paper.pdf) | `c0a35e837444ff04a09748036f73efa0a90da51ec3d6d06d81c738540fa51460` |
+| [December 16 LaTeX](https://github.com/agerko1729/o-minimality/blob/add2524669959257b82388c5a0e7d5694039099f/paper/paper.tex) | `c0fd9ad628a421bd6eeb543935d09be23dd02686a903f722c35bc30101ffa51e` |
+| [December 16 PDF](https://github.com/agerko1729/o-minimality/blob/add2524669959257b82388c5a0e7d5694039099f/paper/paper.pdf) | `c0a35e837444ff04a09748036f73efa0a90da51ec3d6d06d81c738540fa51460` |

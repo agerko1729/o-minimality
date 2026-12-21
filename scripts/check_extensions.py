@@ -21,6 +21,19 @@ ENTRIES = {
     "pfaffian": "SharpPfaffian",
 }
 
+# Separate entry points and streams preserve the historical release digests.
+REVIEW_ENTRIES = {
+    "review-dulac": "DisconnectedReturn",
+    "review-speissegger": "AnalyticWindow",
+    "review-kneser": "Simultaneous",
+    "review-sharp-ln": "MixedRows",
+    "review-sharp-periods": "ScopeCheck",
+}
+
+
+def module(group):
+    return REVIEW_ENTRIES[group] if group in REVIEW_ENTRIES else ENTRIES[group]
+
 
 def check_sources(directory, files):
     """Never silently reuse an edited archive extraction."""
@@ -60,17 +73,24 @@ def setup(group):
         return ["lake"], Path("SharpPfaffian"), Path("docs/pfaffian-targets.txt")
     if group == "periods":
         return ["lake"], Path("SharpPeriods"), Path("docs/period-targets.txt")
-    paper = Path("papers") / group
+    paper = Path("papers") / group.removeprefix("review-")
     src = paper / "formal"
     config = Path("lakefile.toml").read_text(encoding="utf-8")
-    if group == "speissegger":
+    if group in REVIEW_ENTRIES:
+        # Only the elliptic example imports a paper-specific library.
+        if group == "review-sharp-periods":
+            config += flat("Supplement", src)
+        src = paper / "checks"
+        config += library("Review", src, [module(group)])
+    elif group == "speissegger":
         anc = paper / "anc"
         config += library("Speissegger", speissegger(anc), ["Speissegger"])
         config += flat("Ancillary", anc)
     elif group == "kneser":
         for name in ("Short", "AbelFormalization"):
             config += library(name, paper / "lean", [name], strict=False)
-    config += flat("Supplement", src)
+    if group not in REVIEW_ENTRIES:
+        config += flat("Supplement", src)
     cfg = CACHE / f"{group}.toml"
     cfg.write_text(config, encoding="utf-8")
     return ["lake", "-f", str(cfg)], src, src / "targets.txt"
@@ -180,7 +200,7 @@ def external_replay(env, export):
 
 
 def audit(group, lake, src, targets, replay, three_kernels=False):
-    entry = ENTRIES[group]
+    entry = module(group)
     # A direct build can supply an already configured Lean environment.
     env = [*lake, "env"] if lake else []
     names = read_targets(targets)
@@ -201,18 +221,20 @@ def audit(group, lake, src, targets, replay, three_kernels=False):
 
 def check(group, replay, three_kernels=False):
     lake, src, targets = setup(group)
-    subprocess.run([*lake, "build", "+" + ENTRIES[group]], check=True)
+    subprocess.run([*lake, "build", "+" + module(group)], check=True)
     audit(group, lake, src, targets, replay, three_kernels)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=[*ENTRIES, "all"])
+    parser.add_argument("group", choices=[*ENTRIES, "all", *REVIEW_ENTRIES, "reviews"],
+                        help="'all' checks the original groups. 'reviews' checks five new supplements.")
     parser.add_argument("--replay", action="store_true", help="Export targets and run leanchecker")
     parser.add_argument("--three-kernels", action="store_true",
                         help="Export targets and run leanchecker, lean4lean and Nanoda")
     args = parser.parse_args()
     os.chdir(ROOT)
     CACHE.mkdir(exist_ok=True)
-    for group in (ENTRIES if args.group == "all" else [args.group]):
+    groups = {"all": ENTRIES, "reviews": REVIEW_ENTRIES}.get(args.group, [args.group])
+    for group in groups:
         check(group, args.replay, args.three_kernels)

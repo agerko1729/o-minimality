@@ -1,6 +1,6 @@
 # Analytic variation of the de Rham comparison
 
-`SharpPeriods.AlgebraicBundleTransport.verified` proves the closed proposition `Claims`. It includes dense existence and arithmeticity of the diagram Gauss–Manin connection. The new assertion is that transporting an ordinary homology class on any open set gives a horizontal integration functional.
+`SharpPeriods.AlgebraicBundleTransport.verified` proves `Claims`. The diagram Gauss–Manin connection exists on a dense open set and is arithmetic. On any open set where the hypotheses of `solves` hold, integration against a parallel family of ordinary homology classes gives a horizontal functional.
 
 The hypotheses of `solves` are a smooth affine complex base, a finite diagram `S` of smooth relative affine algebras, a `Ready` basis in degree `k`, and a family `b` of ordinary total singular homology classes parallel over an open set. Here `Parallel` uses equality of the endpoint classes in the total homology of the pullback over each path. It imposes no differentiability on the family or the paths. `FreeConnection.Solves` asserts analyticity and the dual differential equation after every holomorphic probe of the affine scheme. All period rows are obtained from the actual integration pairing on the fibers.
 

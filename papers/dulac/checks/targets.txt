@@ -1,0 +1,21 @@
+DulacOmin.Focus.twoPoint_definable
+DulacOmin.Focus.twoPoint_iff
+DulacOmin.Focus.twoPoint_not_definable
+DulacOmin.Focus.sections_definable
+DulacOmin.Focus.sections_transverse
+DulacOmin.Focus.sections_iff
+DulacOmin.Focus.sections_not_definable
+DulacOmin.Focus.openSections_semialgebraic
+DulacOmin.Focus.openSections_definable
+DulacOmin.Focus.openSections_transverse
+DulacOmin.Focus.openSections_iff
+DulacOmin.Focus.openSections_countably_infinite
+DulacOmin.Focus.openSections_not_definable
+DulacOmin.Opposed.field_definable
+DulacOmin.Opposed.target_definable
+DulacOmin.Opposed.returns_iff
+DulacOmin.Opposed.returns_definable
+DulacOmin.Opposed.marked_iff
+DulacOmin.Opposed.marked_not_definable
+DulacOmin.Returns.disconnected_criterion DulacOmin.Returns.DisconnectedCriterion
+DulacOmin.Returns.fixed_polynomial_returns DulacOmin.Returns.FixedPolynomialReturns

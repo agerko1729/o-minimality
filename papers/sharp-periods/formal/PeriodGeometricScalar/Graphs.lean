@@ -26,8 +26,9 @@ variable [Smooth S.hom] {P : Pair S} (D : Image P) (W : Window S j)
 
 abbrev scalar (w : ℂ) := Grid.split (fun _ : Fin 1 => w)
 
-/-- A single algebraic section. Its scalar germ is independent of
-the path, even if the transported homology vector is not. -/
+/-- One algebraic section evaluated on transported classes. Only the
+scalar values at endpoints in the window must agree. On a window
+of lower dimension the ambient germs can differ. -/
 def Single : Prop :=
   Branch P W.locus (D.sections (fun _ : Fin 1 => a)) (fun x _ => f x)
 

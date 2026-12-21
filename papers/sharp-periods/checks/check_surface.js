@@ -1,60 +1,153 @@
-// Rank lower bounds for the surface example accompanying Lemma 4.2.
-// P0 = 1 - x*x - y*y. Q = 2 + x**8 + y**8.
-// Order the blocks (2 div b - c0 - c1, Q condition, P0 condition).
-// Use the largest nonzero index as pivot. Results and the matching
-// characteristic-zero upper bounds are explained in the review record.
+// Ranks for the two surface tests of (4.3). See REVIEW.md for the
+// characteristic-zero upper bounds and the independent geometric counts.
+// The prime gives lower bounds on ranks of integer matrices.
 "use strict";
 const assert = require("node:assert/strict");
-function check(t) {
-  const f=n=>(n+1)*(n+2)/2
-  const p=10007, inv=a=>{let b=p-2,y=1; while(b){if (b%2) y=y*a%p; b=b>>1; a=a*a%p}return y}
-  const g=(d,i)=>f(d-1)+i
-  const nD=f(t), nQ=f(t+8), nR=f(t+2), nTot=nD+nQ+nR
-  const row=new Int32Array(nTot),cache={}, counts={R:0,Q:0,D:0,add:0}
-  function insert(entries,flag){
-    let hi=0
-    for (const [j,c] of entries.filter(([j,c])=>c)){
-      row[j]=(c+p)%p
-      hi=Math.max(hi,j)
+
+const prime = 10007;
+const dimension = d => (d + 1) * (d + 2) / 2;
+// Within total degree d the index i selects x^i y^(d-i).
+const index = (d, i) => dimension(d - 1) + i;
+
+function inverse(a) {
+  let x = 1;
+  for (let b = prime - 2; b > 0; b >>= 1) {
+    if (b & 1) x = x * a % prime;
+    a = a * a % prime;
+  }
+  return x;
+}
+
+// A characteristic-zero test of the signs and the highest permitted degrees.
+// Put G = product(P_i), r = x^k. Expand b_x dy - b_y dx = 2G dr + r dG
+// and c_i = (b · grad(P_i))/P_i independently of the coefficient matrix.
+function exactVector(labels, t) {
+  const k = t + 2 - labels.reduce((s, [d]) => s + d, 0);
+  assert(k > 0);
+  const fields = Array.from({length: 2 + labels.length}, () => new Map());
+  function add(v, x, y, c) {
+    if (c === 0n) return;
+    assert(x >= 0 && y >= 0 && x + y <= t + (v < 2 ? 1 : 0));
+    const key = index(x + y, x);
+    fields[v].set(key, (fields[v].get(key) || 0n) + c);
+  }
+  // Pick one monomial from each label. C x^A y^B is their product.
+  function expand(picks, A, B, C) {
+    if (picks.length < labels.length) {
+      const [d, c, ay, ax] = labels[picks.length];
+      for (const [a, b, h] of [[0,0,c], [0,d,ay], [d,0,ax]])
+        expand([...picks, [a,b]], A + a, B + b, C * BigInt(h));
+      return;
     }
-    while(hi>=0){
-      let a=row[hi]; row[hi]=0
-      if (a){
-        if (cache[hi]){
-          let list=cache[hi]
-          for(let k=0;k<list.length;k+=2){
-            let j=list[k]
-            row[j]=(row[j]+(p-a)*list[k+1])%p
-          }
-        }else{
-          let b=inv(a),list=[]
-          for(let j=0;j<hi;j++)if(row[j]){
-            list.push(j,b*row[j]%p);row[j]=0
-          }
-          cache[hi]=list
-          counts[flag?'add':hi<nD?'D':hi<nD+nQ?'Q':'R']++
-          return
+    add(0, k + A - 1, B, -C * BigInt(2*k + A));
+    add(1, k + A, B - 1, C * BigInt(B));
+    picks.forEach(([a, b], i) =>
+      add(2 + i, k + A - 1, B - 1, C * BigInt(B*a - (2*k + A)*b)));
+  }
+  expand([], 0, 0, 1n);
+  return fields;
+}
+
+function check(labels, cutoff, firstCutoff, expected) {
+  // Each label [r, c, ay, ax] gives the polynomial c + ay*y^r + ax*x^r.
+  // The blocks are D = 2 div(b) - sum(c_i), followed by the conditions
+  // E_i = b·grad(P_i) - c_i P_i. High blocks pivot first.
+  const nD = dimension(cutoff);
+  let nRows = nD;
+  const blocks = labels.map(([r, c, ay, ax]) => {
+    const start = nRows;
+    nRows += dimension(cutoff + r);
+    return {start, r, c, a: [ay, ax]};
+  });
+  const column = new Int32Array(nRows);
+  const pivots = new Array(nRows);
+  let rankE = 0, rankD = 0, added = 0;
+  const witness = exactVector(labels, cutoff);
+  const residual = Array(nRows).fill(0n);
+
+  function testColumn(v, d, i, entries) {
+    const weight = witness[v].get(index(d, i));
+    if (weight) {
+      for (const [j, c] of entries)
+        if (c) residual[j] += weight * BigInt(c);
+    }
+    insert(entries);
+  }
+
+  function insert(entries, extra = false) {
+    let hi = -1;
+    for (const [j, c] of entries) {
+      if (c === 0) continue;
+      assert(j >= 0 && j < nRows);
+      column[j] = (c + prime) % prime;
+      hi = Math.max(hi, j);
+    }
+    for (; hi >= 0; --hi) {
+      const a = column[hi];
+      if (a === 0) continue;
+      column[hi] = 0;
+      const prior = pivots[hi];
+      if (prior) {
+        for (let k = 0; k < prior.length; k += 2) {
+          const j = prior[k];
+          column[j] = (column[j] + (prime - a) * prior[k + 1]) % prime;
+        }
+        continue;
+      }
+      const b = inverse(a), tail = [];
+      for (let j = 0; j < hi; ++j) {
+        if (column[j]) {
+          tail.push(j, b * column[j] % prime);
+          column[j] = 0;
         }
       }
-      hi--
+      pivots[hi] = Int32Array.from(tail);
+      if (extra) ++added;
+      else if (hi < nD) ++rankD;
+      else ++rankE;
+      return;
     }
   }
-  for (let x=0;x<2;x++)for(let d=0;d<=t+1;d++)for(let i=0;i<=d;i++)
-    insert([[nD+nQ+g(d+1,i+x),-2],[nD+g(d+7,i+7*x),8],[g(d-1,i-x),2*(x?i:d-i)]])
-  for(let d=0;d<=t;d++)for(let i=0;i<=d;i++){
-    insert([[nD+nQ+g(d,i),-1],[nD+nQ+g(d+2,i+2),1],[nD+nQ+g(d+2,i),1],[g(d,i),-1]])
-    insert([[nD+g(d,i),-2],[nD+g(d+8,i+8),-1],[nD+g(d+8,i),-1],[g(d,i),-1]])
+
+  // Columns for b_y and b_x.
+  for (let v = 0; v < 2; ++v) {
+    for (let d = 0; d <= cutoff + 1; ++d) {
+      for (let i = 0; i <= d; ++i) {
+        const entries = [[index(d - 1, i - v), 2 * (v ? i : d - i)]];
+        for (const {start, r, a} of blocks)
+          entries.push([start + index(d + r - 1, i + (r - 1) * v), r * a[v]]);
+        testColumn(v, d, i, entries);
+      }
+    }
   }
-  for(let j=0;j<f(Math.min(51,t));j++)insert([[j,1]],true)
-  const rankE=counts.R+counts.Q, rankStack=rankE+counts.D
-  const quotient=nD-counts.D
-  assert.equal(rankE,nQ+nR)
-  assert.equal(rankStack,2*f(t+1)+2*f(t)-f(t-8))
-  assert.equal(quotient,65)
-  assert.equal(counts.add,65)
-  console.log("Degree cutoff %d, constraint rank %d, combined rank %d, quotient %d, added %d.",
-              t,rankE,rankStack,quotient,counts.add)
+  // Nonzero divergence ensures the test would fail for the opposite sign on sum(c_i).
+  assert(residual.slice(0, nD).some(x => x !== 0n));
+  // Columns for the c_i. None of the monomials within a column coincide.
+  for (let d = 0; d <= cutoff; ++d) {
+    for (let i = 0; i <= d; ++i) {
+      for (let u = 0; u < blocks.length; ++u) {
+        const {start, r, c, a} = blocks[u];
+        testColumn(2 + u, d, i, [[index(d, i), -1], [start + index(d, i), -c],
+                                [start + index(d + r, i), -a[0]],
+                                [start + index(d + r, i + r), -a[1]]]);
+      }
+    }
+  }
+  assert(residual.every(x => x === 0n));
+
+  for (let j = 0; j < dimension(firstCutoff); ++j) insert([[j, 1]], true);
+  const rankStack = rankE + rankD;
+  const nCols = 2 * dimension(cutoff + 1) + labels.length * nD;
+  const totalDegree = blocks.reduce((d, {r}) => d + r, 0);
+  assert.equal(rankE, nRows - nD);
+  assert.equal(rankStack, nCols - dimension(cutoff + 2 - totalDegree));
+  assert.equal(nD - rankD, expected);
+  assert.equal(added, expected);
+  console.log("%d labels, cutoff %d, constraint rank %d, combined rank %d, quotient %d, added %d.",
+              labels.length, cutoff, rankE, rankStack, expected, added);
 }
-check(51)
-check(101)
+
+const ball = [2, 1, -1, -1];
+for (const t of [51, 101]) check([[8, 2, 1, 1], ball], t, 51, 65);
+for (const t of [69, 139]) check([[10, 10, 2, 1], [2, 1, -3, -2], ball], t, 69, 125);
 

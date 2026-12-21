@@ -1,0 +1,4 @@
+SharpPeriods.theorem11 SharpPeriods.Theorem11
+SharpPeriods.Review.legendre_positive
+SharpPeriods.Review.geometric_legendre
+SharpPeriods.Review.legendre_zero_bound

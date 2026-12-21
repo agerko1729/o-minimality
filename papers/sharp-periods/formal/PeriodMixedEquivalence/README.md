@@ -2,8 +2,12 @@
 
 [`MixedEquivalence.verified`](Theorem.lean) proves an equivalence
 of categories in Lean. Fix the base, the cohomological shift and
-the indexing of the weights. Both sides range over **all** relative
-Betti systems of algebraic pairs on that base.
+the weight indices. On both sides the stable pair may vary. Each
+object includes graded-polarized data at the specified indices.
+Even with valid indices, a given pair may admit no such object.
+For example, the degree-zero cohomology of a point with empty
+marking has rank one. A single weight of one would require a
+nondegenerate alternating form on that line.
 
 * A [bundle object](Objects.lean) has a regular left differential
   module with the rational perverse comparison, algebraic filtrations
@@ -13,8 +17,8 @@ Betti systems of algebraic pairs on that base.
 * A [Betti object](Objects.lean) has indexed rational graded Hodge
   data satisfying the [subspace criteria](../PeriodMixedFlags/README.md).
   Its morphisms are rational sheaf morphisms preserving the two
-  subspace flags. Morphisms need not be isometries for the chosen
-  polarizations.
+  subspace flags. They need not preserve integral lattices or be
+  isometries for the chosen polarizations.
 
 One [functor](Functors.lean) takes Betti fibers. Its inverse uses
 the canonical regular realization of each relative direct image

@@ -61,9 +61,10 @@ The period cost from a weighted rate `W` is explicitly
 `chainCost (integralPrice W) ∘ faceSize ∘ geometry`.
 It is monotone and primitive recursive when `W` is.
 The theorem keeps the original degree of the cut in the
-sharp filtration. This calculation does not establish the
-paper's literal bound `periodFormat N` for the complete
-period construction.
+sharp filtration. For the bound `periodFormat N` on the
+period graph of `Embedded` data, [`Stokes.sharp_verified`](../PeriodIntegration.lean)
+combines the [elementary triangulation estimate](../PeriodElementary/README.md)
+with the [numerical integration bound](../PeriodWitness/Theorem.lean).
 
 ## How the construction works
 

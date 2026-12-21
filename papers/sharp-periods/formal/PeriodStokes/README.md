@@ -71,8 +71,9 @@ from `PeriodCycles`. The class may have monodromy. The format is
 weighted integral profile $W$. The degree of the branch domain remains
 unscaled in the sharp filtration.
 
-The Stokes, comparison and pairing theorems are unconditional. The period
-theorem still takes the weighted integral estimate and the finite embedded
-coefficient and differential data. It does not derive these presentations
-from arbitrary algebraic schemes or prove a general algebraic de Rham
-comparison theorem.
+The [volume theorem](../PeriodWitness/Theorem.lean) supplies the
+weighted estimate. [`Stokes.sharp_verified`](../PeriodIntegration.lean)
+gives the period bounds for `Triangulating.Embedded` and `Given`
+at both `periodFormat` and `Counts.upper 498`. These bounds require
+the specified presentation. The [geometric comparison](../PeriodGeometricLanguage/README.md)
+for arbitrary pairs gives no size bound for constructing one.

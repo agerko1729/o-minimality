@@ -179,15 +179,17 @@ relative completed algebraic de Rham complex with
 compatible local representatives. The format measures
 these presentations. It does not estimate their size
 from a different description of an abstract flat bundle.
-The theorem does not identify all sections of the
-manuscript's smooth mixed Hodge modules with local
-classes of these complexes or give the general
-regular-singular and quasi-unipotent comparison for
-singular families. Definability equivalence of languages
-does not supply those identifications. The sheaf of
-locally represented classes is constructed directly from
-affine intersection diagrams. Its identification with a
-derived direct-image complex or a vector bundle is not
-assumed or proved. Across the finite pieces, transport
-and scalar continuation on the requested branch are
-still inputs.
+The branch must specify transport and scalar continuation
+across the finite pieces.
+
+The [geometric construction](../PeriodRelativeBettiRealization/README.md)
+realizes relative Betti cohomology by a regular algebraic
+connection on a stable smooth stratum, even for singular
+fibers. It gives [quasi-unipotent local monodromy](../PeriodRelativeBettiMonodromy/README.md).
+For a separated projection, the [comparison of sections](../PeriodAlgebraicBundleActualSections/README.md)
+maps the sheaf built from affine intersection diagrams to
+the regular realizations on strata. Its [kernel](../PeriodAlgebraicBundleActualKernel/README.md)
+consists of sections whose periods vanish in every fiber.
+Bijectivity for the completed complex of every singular pair
+and Saito's general mixed direct-image construction are
+outside these results.

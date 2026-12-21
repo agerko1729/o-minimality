@@ -3,7 +3,8 @@
 Finite tests, not a proof checker. No nonstandard dependencies.
 """
 from fractions import Fraction as F
-from period_bounds import affine, example, formula, hierarchy_capped
+from math import comb
+from period_bounds import affine, example, formula, hierarchy_capped, oval_components, oval_pfaffian
 
 def pol(a):
     t=list(map(F,a))
@@ -87,6 +88,135 @@ def test_lattice():
                 v=[-i*p*x+(v[i-1] if i else 0) for i,x in enumerate(v)]
     print("56 triangular examples attain the r-1 logarithmic word bound.")
 
+def test_legendre():
+    """Check all five Euler equations of Proposition 2.3 through z^32."""
+    size = 33
+    x = [0, F(2, 3)]  # x = 2z/3
+    w = [F(2, 3)**j for j in range(size)]
+    # Divide f, B, L and M by K(0). Start from the binomial coefficients
+    # of K(x)/K(0), independently of the differential equations.
+    f = [F(comb(2*j, j), 4**j)**2 * w[j] for j in range(size)]
+
+    def product(p, q):
+        return pol(mul(p, q)[:size])
+
+    def euler(p):
+        return pol(j*c for j, c in enumerate(p))
+
+    # a*f^2 = w, with constant coefficient one in f^2.
+    square = product(f, f)
+    a = []
+    for j in range(size):
+        a.append(w[j] - sum(square[j-i]*a[i] for i in range(j)))
+    B = euler(f)
+    xw = product(x, w)
+    assert euler(w) == product(xw, w)
+    assert euler(B) == product(xw, add(scale(f, F(1, 4)), B))
+    # The equations hold for any additive constant in H.
+    for constant in (F(0), F(-5, 2)):
+        H = [constant] + [a[j]/j for j in range(1, size)]
+        L = product(f, H)
+        M = add(product(B, H), product(f, a))
+        assert euler(L) == add(M, scale(f, -1))
+        last = product(xw, add(scale(L, F(1, 4)), M))
+        assert euler(M) == add(last, scale(B, -1))
+        assert euler(M) != add(last, B)
+    print("Legendre Euler equations agree through degree 32 for two constants of integration.")
+
+    # In the logistic coordinate d/du = (1-x) z d/dz. Solve s*f = df/du
+    # coefficient by coefficient, independently of the Riccati equation.
+    rest = add([1], scale(x, -1))
+    df = product(rest, B)
+    s = []
+    for j in range(size):
+        s.append(df[j] - sum(s[i]*f[j-i] for i in range(j)))
+    ds = product(rest, euler(s))
+    linear = scale(product(x, rest), F(1, 4))
+    assert ds == add(linear, scale(product(s, s), -1))
+    assert ds != add(linear, product(s, s))
+    assert oval_pfaffian(5, 0) == 11
+    assert oval_pfaffian(5, 2) == 2358251
+    for d in range(1, 6):
+        for r in range(1, 6):
+            n, length, alpha = 3, 3, 2
+            b1, b2, b3 = d, d+1, r
+            base = min(n, length)*alpha + b1 + b2 + b3 - n + 1
+            regular = 2**(length*(length-1)//2) * b1*b2*b3 * base**length
+            assert oval_pfaffian(d, r) == regular + 2*d+1
+    print("Legendre Riccati equation, sign control and explicit component bounds passed.")
+
+
+def test_oval_curve():
+    # Check the count independently by adding the omitted abscissas, critical
+    # points, two per retained arc, and the intersections with the numerator.
+    assert oval_components(5, 2) == 107
+    for d in range(1, 31):
+        assert oval_components(d, 0) == d
+        for r in range(1, 31):
+            arcs = r*r + (2*d-1)*r
+            total = 2*d-1 + r*(r-1) + 2*arcs + r*(5*d+3*r-5)
+            assert total == oval_components(d, r)
+            assert max(d*r, comb(r+2, 2)-1) <= total < oval_pfaffian(d, r)
+
+    # Q=(y-t²)²-(1+t²) has rational samples on both real branches.
+    # Evaluate L(y/q) via explicit derivatives and compare the implicit
+    # polynomial numerator in Appendix D, including its mixed partial.
+    for i in range(1, 9):
+        w = 1 + F(i, 8)
+        t = (w - 1/w)/2
+        for v in ((w + 1/w)/2, -(w + 1/w)/2):
+            y, dy, ddy = t*t+v, 2*t+t/v, 2+1/v**3
+            Qt, Qy = -4*t*v-2*t, 2*v
+            Qtt, Qty, Qyy = 8*t*t-4*v-2, -4*t, 2
+            for d in range(1, 6):
+                p, dp, ddp = t**d, d*t**(d-1), d*(d-1)*t**(d-2)
+                q, dq, ddq = 2-p, -dp, -ddp
+                u = p*(1-p)/dp
+                du = 1-2*p - u*ddp/dp
+                g = y/q
+                dg = (dy-dq*g)/q
+                ddg = (ddy-2*dq*dg-ddq*g)/q
+                direct = (du*dg + u*ddg - dp*g/4) * q**3*dp**2*Qy**3
+                H = p*(1-p)*dp
+                J = (1-2*p)*dp**2 - p*(1-p)*ddp
+                A, B = q*q*H, q*q*J-2*q*dq*H
+                C = (2*dq*dq-q*ddq)*H-q*dq*J-q*q*dp**3/4
+                implicit = (-A*(Qtt*Qy**2-2*Qty*Qt*Qy+Qyy*Qt**2)
+                            - B*Qt*Qy**2 + C*y*Qy**3)
+                assert implicit == direct
+                assert implicit - 4*A*Qty*Qt*Qy != direct
+    print("Oval degree counts and 80 exact comparisons on a quartic passed.")
+
+
+def test_oval_interpolation():
+    """Full rank of t^a K(t)^b for a+b <= r in the first binom(r+2,2) columns."""
+    # Normalize K by its nonzero constant term. Its rational coefficients
+    # have power-of-two denominators. Invertible elimination modulo this
+    # odd prime witnesses independence over Q, hence over R.
+    prime, limit = 1000003, 15
+    n = comb(limit+2, 2)
+    K = [comb(2*j, j)**2 * pow(16, -j, prime) % prime for j in range(n)]
+    powers = [[1]+[0]*(n-1)]
+    basis = {}
+    for r in range(limit+1):
+        if r:
+            last = powers[-1]
+            powers.append([sum(last[h]*K[j-h] for h in range(j+1)) % prime
+                           for j in range(n)])
+        for b in range(r+1):
+            a = r-b
+            row = [0]*a + powers[b][:n-a]
+            for i, v in sorted(basis.items()):
+                mult = row[i]
+                if mult:
+                    row = [(x-mult*y) % prime for x, y in zip(row, v)]
+            pivot = next(i for i, x in enumerate(row) if x)
+            inverse = pow(row[pivot], -1, prime)
+            basis[pivot] = [x*inverse % prime for x in row]
+        assert set(basis) == set(range(comb(r+2, 2)))
+    print("Elliptic graph monomials have full Taylor rank for degrees 0 to 15.")
+
+
 def test_arithmetic():
     for i in range(65):
         assert hierarchy_capped(i,1,1<<90)==(1<<16)
@@ -96,7 +226,14 @@ def test_arithmetic():
     assert affine(1,2,3,1,1,20,2,7)==(26873856,72,8,1)
     assert formula(6,2,2,1)==('L[1](1048582)','(L[1](1048582)+3)*(L[1](1048582)+4)**(1000**5)',2)
     assert formula(*affine(1,2,3,1,1,20,2,7))[0]=='L[1](27922432)'
-    assert example(5)==(259,50)
+    assert example(1)==(11,12)
+    assert example(5)==(11,28)
+    try:
+        example(0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Proposition 2.3 requires a positive degree bound")
     from period_bounds import quantified
     for a,b,r in [(0,0,0),(1,1,0),(1,1,9),(2,3,100000)]:
         N=a+b+2
@@ -125,6 +262,37 @@ def test_arithmetic():
     assert add(mul(add(A,[3]),H),scale(add(add(H,A),[2]),-1))==mul(add(A,[2]),add(H,[-1]))
     print("Recursion, affine budgets, Legendre example and rescaling arithmetic passed.")
 
+def test_crossing_poles():
+    """Test two transverse lines in P^2 with pole limits s, s+1, s+2."""
+    def monomials(degree):
+        return {(i, j) for i in range(degree + 1) for j in range(degree + 1 - i)}
+
+    previous = set()
+    for s in range(1, 26):
+        # A target (i,j) means x^i y^j dx ^ dy / (xy)^(s+2).
+        target = monomials(2*s + 1)
+        image = set()
+        # Euler sequence and Koszul relations of (X,Y,Z). On Z=1 all
+        # one-forms are spanned by x^a y^b times dx, dy, x dy - y dx.
+        # Every differential is zero or a scalar times one monomial.
+        for i, j in monomials(2*s):
+            a, b = i-s-1, j-s-1
+            for coefficient, slot in (
+                (-b, (i+1, j)),
+                (a, (i, j+1)),
+                (a+b+2, (i+1, j+1)),
+            ):
+                if coefficient:
+                    image.add(slot)
+        assert image == target - {(0, 0)}, s
+        # Inclusion multiplies the numerator by xy. Even the previously
+        # missing class is now a boundary.
+        assert {(i+1, j+1) for i, j in previous} <= image, s
+        previous = target
+    print("Crossing poles give one extra class at each cutoff 1 to 25. "
+          "All 24 maps in degree two vanish.")
+
+
 def test_slot_cells():
     # The change x = (1-cos(pi*u))/2 conjugates 4x(1-x) to
     # min(2u, 2-2u) on [0,1]. At 1/2 the two coordinates agree.
@@ -143,6 +311,10 @@ def test_slot_cells():
 
 if __name__=="__main__":
     test_cover()
+    test_crossing_poles()
     test_lattice()
+    test_legendre()
+    test_oval_curve()
+    test_oval_interpolation()
     test_slot_cells()
     test_arithmetic()

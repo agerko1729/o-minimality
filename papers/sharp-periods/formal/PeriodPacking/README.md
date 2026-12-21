@@ -21,7 +21,7 @@ Import `PeriodPacking` for the closed specification
   profile and the bound for the family are monotone and primitive
   recursive in the supplied integer scale.
 
-The compactness theorem does not give a numerical bound for the
-common scale. The estimates in `family` take such a bound as input.
-Construction of the logarithmic models and a quantitative bound for
-the common scale are separate steps.
+Compactness gives existence of a common scale. For the weighted
+volume systems, the [logarithmic models](../PeriodGauges/README.md)
+and [`Witness.scale_verified`](../PeriodWitness/Theorem.lean)
+supply the numerical bound needed by `family`.

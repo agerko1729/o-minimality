@@ -12,12 +12,13 @@ compact lifting sets whose good points cover the entire principal open.
 
 ## Why the height is fixed
 
-The first construction in `PeriodAlteration` projects tests on all
-subclusters. Its degree estimate after a projection is exponential
-in the previous degree. Here one polynomial of degree `d^2` in an
-auxiliary variable annihilates all differences of two roots of a
-degree-`d` monic polynomial. All coefficient comparisons on the base
-together have degree polynomial in `d` and the input degree.
+Projecting tests on all subclusters, as in
+[PeriodAlteration](../PeriodAlteration/README.md), gives a bound
+exponential in the input degree at each projection. In `PeriodGaps`,
+one polynomial of degree `d^2` in an auxiliary variable vanishes at
+every difference of two roots of a degree-`d` monic polynomial.
+The total degree of the coefficient comparisons on the base is then
+bounded by a polynomial in `d` and the input degree.
 
 - `Projection` constructs this equation, records its nonzero
   coefficients and compares weighted coefficient ratios.

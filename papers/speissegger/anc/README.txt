@@ -8,15 +8,15 @@ short scalar germs. The other chooses short representatives of almost
 regular germs. The parametric result concerns a local interpretation of
 the 2018 proposal. See Appendix B for the scope of each claim.
 
-Names below are relative to Speissegger. MethodsClaims.lean contains the
-joint assertion. Methods.verified in MethodsProof.lean proves Methods.Claims.
-Methods.Common adds polynomial section families to the simultaneous theorem
-using the same language and germ radii. Methods.original identifies OldAt
-with the body of Appendix.Common. Methods.to_appendix and Methods.to_paper
-recover the preceding closed assertions. These comparisons and implications
-use only the statement modules and Mathlib.
+Names below are relative to the Speissegger namespace. In
+MethodsProof.lean, Methods.verified proves Methods.Claims from
+MethodsClaims.lean. Methods.Common uses the same language and germ
+radii for polynomial section families and the two conjectures.
+Methods.original expresses Appendix.Common in terms of Methods.OldAt.
+Methods.to_appendix and Methods.to_paper deduce Appendix.Claims and
+Paper.Claims from Methods.Claims using only statement modules and Mathlib.
 
-Guide to the additional statement modules
+Joint theorem and scalar equations
 
   PuiseuxQuestion             Convergent germs and the two reduction cases
   PuiseuxDescentQuestion      Arithmetic and strict decrease in both descents
@@ -29,8 +29,8 @@ Guide to the additional statement modules
 Puiseux.fixed_partition gives written endpoint entries. Puiseux.fixed uses
 this reduction for the exact analytic rectangle equation. Puiseux.standalone
 is checked separately from Methods.Claims. It shares endpoint rules and
-the upper bound on isolated zeros with the other proofs. The earlier
-sphere and parameter-family proofs still occur in Methods.common.
+the upper bound on isolated zeros with the other proofs. Methods.common
+uses the proofs for fields on the sphere and for parameter families.
 
 AlgebraicSections.Polynomial puts the pure-field requirement on the section
 sets with the coefficients free. Tarski-Seidenberg identifies these sets
@@ -38,7 +38,7 @@ as semialgebraic outside Lean. Return graphs use the common expansion.
 The entire sphere is used for both returns and isolation. Strata.Claims
 chooses the stratification for one analytic tangent field at a time.
 
-The earlier modules are unchanged
+Geometric statements, germ estimates and counterexamples
 
   PaperClaims         Cartesian and intrinsic fields, germs and passages
   AppendixClaims      Simultaneous extensions, isolation and counterexamples
@@ -99,10 +99,11 @@ are lean4lean, nanoda_bin, leanchecker-paranoid and con-leche.
 
 Reference run
 
-The build reused the 502 compiled original project modules and the pinned
-libraries. It rebuilt 25 original statement modules without the research
-libraries, then 23 ancillary modules in that environment. The proof build
-compiled 157 ancillary modules. Warnings were treated as errors.
+The build reused the 502 compiled modules from the extracted Lean
+project and its pinned libraries. For the independent statements it
+rebuilt 25 project modules and 23 ancillary modules without the
+research libraries. The proof build compiled 157 ancillary modules.
+Warnings were treated as errors.
 
 The entire statement export was byte-identical to the beginning of the
 proof export. Lake compared 39 closed theorem types and checked the axioms
@@ -162,12 +163,13 @@ inlet quantifier and allowed earlier visits to the cubic target. The script
 uses temporary copies. This tests statement identity, without deciding
 the truth of the modified statements.
 
-For the earlier, smaller checks use check_appendix.py and check_controls.py.
-For the original project use replay.py or replay.py --two-conjectures,
-adding --all-checkers for all six modes. See ../checks/*-replay.txt and
-../checks/third-party.txt for the original records and upstream notices.
+For the appendix statements and controls, run ../../check_appendix.py
+and ../../check_controls.py with Python from the extracted lean directory.
+For the project statements run python replay.py or
+python replay.py --two-conjectures. Add --all-checkers for all six modes.
+The ../checks/ directory holds the replay records and third-party notices.
 
-Principal revisions
+Pinned dependencies
 
 Lean        eb6cafb7290e8bd5f2937522d8d804f58f02bafc
 Mathlib     56a005855ea17e0b0958f73ec801ae140b0a1679

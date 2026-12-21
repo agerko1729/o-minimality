@@ -1,6 +1,12 @@
 Verification of O-minimality of correspondence maps and almost regular germs
 2026-12-18 16:11 UTC
 
+Historical record. The manuscript, metadata and ZIP hashes below identify
+the December 18 edition, available at
+https://github.com/agerko1729/o-minimality/tree/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/papers/speissegger
+The December 21 manuscript uses the same archived Lean sources.
+See ADVERSARIAL.md and ../../docs/AdversarialReview.md for the new checks.
+
 Subject
 Speissegger.Methods.verified proves Speissegger.Methods.Claims.
 Speissegger.Puiseux.standalone also proves the separate fixed-rectangle

@@ -1,8 +1,8 @@
 """Exact inequality checks for Theorem 7.1. Python 3.8+, standard library only.
 
 No sampling. For b in (0, 1/10), substitute b=X/(10(1+X)) and
-clear denominators. For q>=1, substitute sqrt(q)=1+X. Nonnegative
-numerator coefficients certify signs with X>0 and X>=0 respectively.
+clear denominators. Nonnegative numerator coefficients certify signs
+with X>0. For the excluded radii use a rational majorant for every q>=1.
 The only transcendental inputs are pi<4 and exp(u)<=1/(1-u) on
 [0,1), by comparison of the Taylor series. We bound e separately.
 This program does not verify the geometric or analytic assertions.
@@ -55,15 +55,9 @@ def transform(p, num, den):
     return r
 
 
-def certify(label, p, *, closed=False):
-    if closed:  # p is a polynomial in sqrt(q)
-        num, den = [1, 1], [1]
-    else:       # p is a polynomial in b
-        num, den = [0, 1], [10, 10]
-    c = transform(p, num, den)
+def certify(label, p):
+    c = transform(p, [0, 1], [10, 10])
     check(all(x >= 0 for x in c) and any(c), label)
-    if closed:
-        check(c[0] > 0, label + " at q=1")
     print(f"{label}    " + ", ".join(str(x) for x in c))
 
 
@@ -87,13 +81,10 @@ def main():
     certify("(1+4b)(1-Lambda*beta) - (1+3b)Lambda", phase)
     certify("b - 2 Lambda*beta", minus([0, 1], scale(v, 2)))
 
-    # delta+L < b(2+6 sqrt(q))/(128(1+q)^2). At most 2q loops
-    # exclude a total length at most 4q(delta+L) in the b-wide interval.
-    s = [0, 1]
-    q = power(s, 2)
-    reserved = minus(scale(power(add([1], q), 2), 8),
-                     mul(q, add([2], scale(s, 6))))
-    certify("8(1+q)^2 - q(2+6 sqrt(q))", reserved, closed=True)
+    # epsilon=b^2/(256q), L=2 sqrt(2 pi q epsilon). For q>=1, pi<4
+    # bound (2L/b)^2, then the fraction of lateral radii excluded.
+    check(F(4**2 * 2*4, 256) < F(3, 4)**2, "cut images")
+    check(F(3, 4) + F(2, 256) < 1, "lateral coarea margin")
 
     # Divide each height drop by 2^(s-1), s>=1. Treat n as indeterminate.
     n = [0, 1]
@@ -105,7 +96,9 @@ def main():
     M = [0, 1]
     cuts = scale(add(scale(M, 2), [1]), 2)
     check(cuts == [2, 4] and add(M, cuts) == [2, 5], "total count")
-    print("All seven inequalities, the height drops and the total count passed.")
+    # Substitute M<=K q^2, W,V<=K q^2, K>=1.
+    check(sum(add(M, scale(cuts, 2))) == 13 <= 2**4, "exponent recurrence")
+    print("Chart bounds, lateral margin, height drops and total count passed.")
 
 
 if __name__ == "__main__":

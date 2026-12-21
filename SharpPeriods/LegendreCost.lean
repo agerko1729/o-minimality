@@ -168,8 +168,8 @@ private theorem chart_cost {d : ℕ} (hd : 1 ≤ d) {g : Fin 5 → ℂ → ℂ} 
 def graph (p q : Polynomial ℝ) : Set (Fin 2 → ℝ) :=
   {x | p.eval (x 0) ∈ Ioo 0 1 ∧ x 1 = oval (p.eval (x 0)) (q.eval (x 0))}
 
-/-- Our reduction of order gives a smaller format and degree than the
-fundamental-matrix construction in §2.3. -/
+/-- Proposition 2.3. Reduction of order gives this expression cost.
+`Boxes.legendre_cost` embeds the certificate in Ψ. -/
 theorem graph_cost {d : ℕ} (hd : 1 ≤ d) (p q : Polynomial ℝ)
     (hp : p.natDegree ≤ d) (hq : q.natDegree ≤ d) : Cost 11 (4 * d + 8) (graph p q) := by
   obtain ⟨g, hg, A, B, C, h⟩ := charts
@@ -211,8 +211,8 @@ theorem graph_cost {d : ℕ} (hd : 1 ≤ d) (p q : Polynomial ℝ)
   have hcost := chart_cost hd hg.levelEight hp hq
   exact ((hcost 0 1 (4 * A) 0).union (hcost 1 (-1) (4 * B) (4 * C))).mono le_rfl (by omega)
 
-/-- Proposition 2.3, the expression bound in Ψ. Existence of a sharp
-filtration retaining Ψ is a separate claim of the paper. -/
+/-- The weaker bound from the earlier fundamental-matrix proof of
+Proposition 2.3. The current bound is `graph_cost`. -/
 theorem proposition_2_3 {d : ℕ} (hd : 1 ≤ d) (p q : Polynomial ℝ)
     (hp : p.natDegree ≤ d) (hq : q.natDegree ≤ d) : Cost 259 (4 * d + 30) (graph p q) :=
   (graph_cost hd p q hp hq).mono (by decide) (by omega)

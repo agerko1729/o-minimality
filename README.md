@@ -1,142 +1,76 @@
 # O-minimality
 
-An expansion of the real field is **o-minimal** if every subset of the line
-definable in it is a finite union of points and intervals. Which functions
-and relations can we add while preserving this property? How does the
-complexity of a defining formula bound the number of connected components?
+An expansion of the real field is **o-minimal** if every definable subset
+of the line is a finite union of points and intervals. These five papers
+ask which functions can be added while preserving o-minimality and how
+to bound the number of connected components of a definable set.
 
 ## Papers and proof status
 
-All five papers have Lean proofs of their main conclusions under
-the interpretations specified in the linked statements. The
-[scope of the geometric period theorem](docs/SharpPeriods.md#mixed-hodge-data)
-explains which part of the mixed Hodge comparison is formalized.
-
-| Paper (PDF) | Manuscript on GitHub | Lean verification |
+| Paper (PDF) | Source | Lean |
 | --- | --- | --- |
-| [Dulac maps and first returns](papers/dulac/paper.pdf) | [Guide](papers/dulac/README.md) | [Theorems 1.1 and 1.2](docs/Verification.md) · [Theorem 8.2 without resolution](papers/speissegger/formal/SaddleCheck.lean) |
-| [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [Guide](papers/speissegger/README.md) | [Original checks](papers/speissegger/verification.txt) · [Joint stratification, progression and semialgebraic sections](papers/speissegger/formal/ExtensionsQuestion.lean) |
-| [Kneser’s tetration](papers/kneser/paper.pdf) | [Guide](papers/kneser/README.md) | [Main theorem](papers/kneser/lean/PROOF.md) · [Comparison with the original construction](papers/kneser/formal/README.md) |
-| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [Guide](papers/sharp-ln/README.md) | [Pfaffian Theorem 1.1](docs/SharpPfaffian.md) · [LN-exponential Theorem 1.2](docs/SharpLN.md) |
-| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [Guide](papers/sharp-periods/README.md) | [Period Theorem 1.1](docs/SharpPeriods.md) · [Proof guide](papers/sharp-periods/formal/README.md) |
+| [Dulac maps and first returns](papers/dulac/paper.pdf) | [LaTeX](papers/dulac/paper.tex) | [Proof guide](papers/dulac/README.md) |
+| [Correspondence maps and almost regular germs](papers/speissegger/speissegger-arxiv.pdf) | [LaTeX](papers/speissegger/main.tex) | [Proof guide](papers/speissegger/README.md) |
+| [Kneser’s tetration](papers/kneser/paper.pdf) | [LaTeX](papers/kneser/paper.tex) | [Proof guide](papers/kneser/README.md) |
+| [Log-Noetherian and Pfaffian structures](papers/sharp-ln/paper.pdf) | [LaTeX](papers/sharp-ln/paper.tex) | [Proof guide](papers/sharp-ln/README.md) |
+| [Algebraic period functions](papers/sharp-periods/paper.pdf) | [LaTeX](papers/sharp-periods/paper.tex) | [Proof guide](papers/sharp-periods/README.md) |
 
-## Dulac maps and first returns
+Each guide links the theorem statements and build instructions. It
+explains which claims Lean verifies and which arguments are given only
+in the manuscript. The papers make no claim that a single o-minimal
+expansion defines all five classes. These AI-assisted preprints await
+independent peer review.
 
-[PDF](papers/dulac/paper.pdf) · [LaTeX](papers/dulac/paper.tex) · [Lean theorems](DulacOmin/Theorems.lean) · [Proofs and build instructions](papers/dulac/README.md)
+## Main results
 
-One o-minimal expansion defines the local passages of analytic planar vector
-fields at hyperbolic saddles and isolated saddle-nodes. For polynomial
-families, the coefficients and the starting point can vary jointly. In each
-fixed degree the same expansion defines regular first returns to connected
-definable sets and detects which periodic orbits are limit cycles.
+### Dulac maps and first returns
 
-**Lean verifies Theorems 1.1 and 1.2**, answering two questions of Dmitry
-Novikov. A [supplementary proof](papers/speissegger/formal/AnalyticSaddle.lean)
-of Theorem 8.2 handles analytic topological saddles directly from an orbital
-chart, in the same expansion. It needs no planar resolution.
+A Dulac map follows a trajectory from an inlet to its first hit on
+an outlet. One o-minimal expansion defines these germs for analytic
+planar fields at hyperbolic saddles, isolated saddle-nodes and
+topological saddles. For polynomial fields of bounded degree, first
+returns to connected definable sets are jointly definable in the
+coefficients and starting point. The paper gives a
+[criterion for disconnected targets](papers/dulac/README.md#disconnected-return-targets).
 
-## Correspondence maps and almost regular germs
+### Correspondence maps and almost regular germs
 
-**Research preprint · Independent human review pending**
+One o-minimal expansion defines both the geometric correspondence
+maps of analytic fields on the sphere and representatives of almost
+regular germs. This answers two conjectures of Speissegger.
+It also defines maximal solutions of scalar differential equations
+jointly in the initial data and parameters of a globally subanalytic
+family with continuously differentiable right sides on open phase domains.
 
-[PDF](papers/speissegger/speissegger-arxiv.pdf) · [LaTeX](papers/speissegger/main.tex) · [Lean statement](papers/speissegger/anc/MethodsClaims.lean) · [Proofs and build instructions](papers/speissegger/README.md)
+### Kneser’s tetration
 
-Theorem A answers two conjectures from Speissegger’s 2022 lectures.
-One o-minimal expansion defines the full geometric correspondence graphs
-of analytic fields on the sphere, their scalar endpoint germs and short
-representatives of all almost regular germs. Theorem B gives joint
-definability of maximal solutions in the parameters and initial data
-for globally subanalytic scalar equations with continuously differentiable
-right sides on open phase fibres. Theorem C gives a **local** version
-of the 2018 proposal. Extra turns between distinct sections can destroy
-joint definability.
+Kneser’s tetration satisfies $T(0)=1$ and $T(x+1)=e^{T(x)}$ for $x>-2$.
+Adjoining it to the real field with restricted analytic functions and
+exponentiation preserves o-minimality.
+The proof adapts the shifted-exponential argument of
+[Chernikov, Kaplan and Padgett](https://github.com/archernikov/abel-formalization/blob/8edcec87696bda6a7253221a3007da97d1db4b65/README.md).
+Two distinct normalized solutions of the tetration equation cannot
+both be definable in the same o-minimal expansion.
 
-[Appendix B (pp. 38–41)](papers/speissegger/speissegger-arxiv.pdf#page=38)
-and the [review](papers/speissegger/REVIEW.md) explain the scope of the
-archived Lean proofs. The [supplement](docs/Extensions.md) proves
-uniform stratification, joint progression on the sphere and real
-Tarski–Seidenberg. For scalar ODEs, one jointly definable equation
-describes local passages and is analytic in the endpoints. The polynomial
-sections are semialgebraic jointly in the coefficients and section coordinates.
+### Sharp o-minimality for log-Noetherian and Pfaffian structures
 
-## Kneser’s tetration
+At fixed format, the number of connected components grows at most
+polynomially in the degree. The bounds allow quantifiers, unrestricted
+exponentiation and Pfaffian chains whose derivative rules and output
+maps are definable over the log-Noetherian base. The paper gives
+conditions for assigning degree one to every graph in a family.
 
-[PDF](papers/kneser/paper.pdf) · [LaTeX](papers/kneser/paper.tex) · [Lean statement](papers/kneser/lean/CrossCheck/Challenge.lean) · [Proofs and build instructions](papers/kneser/README.md)
+### Sharp o-minimality for algebraic periods
 
-Adding Kneser’s real base-$e$ tetration on $(-2,\infty)$ to the real field
-with restricted analytic functions and unrestricted exponentiation preserves
-o-minimality. The proof adapts an argument of Artem Chernikov.
-
-**Lean verifies existence, uniqueness and o-minimality** for the function
-specified by the geometry of Kneser’s region. The
-[supplementary identification](papers/kneser/formal/KneserHistoryQuestion.lean)
-connects the normalized logarithmic construction in §9 to this function.
-
-## Sharp o-minimality for log-Noetherian and Pfaffian structures
-
-[PDF](papers/sharp-ln/paper.pdf) · [LaTeX](papers/sharp-ln/paper.tex) · [Review and examples](papers/sharp-ln/README.md) · [LN proof and audit](docs/SharpLN.md)
-
-The [SharpPfaffian proof](docs/SharpPfaffian.md) establishes **Theorem 1.1**
-for the analytic Pfaffian extension of the LN structure. The derivative
-rules use only the indicated prefixes and need be defined only at the
-attained arguments. A single filtration has sharp cylindrical cell
-decomposition and a component bound $(D+2)^{e(F)}$. The exponent is
-primitive recursive in the format. Original LN graphs receive their
-degree-one charges. A family of Pfaffian presentations receives the same
-charges under the paper's common cost bound.
-
-The [SharpLN proof](SharpLN/MainTheorem.lean) establishes **Theorem 1.2**
-for LN graphs with unrestricted exponentiation. The
-[scalar example](papers/sharp-ln/README.md#scalar-equations-in-lean)
-shows why a charge on just a small restriction of each derivative rule
-cannot give a uniform bound for an entire family.
-
-## Sharp o-minimality for algebraic periods
-
-[PDF](papers/sharp-periods/paper.pdf) · [LaTeX](papers/sharp-periods/paper.tex) · [Review and examples](papers/sharp-periods/README.md) · [Bounds calculator](papers/sharp-periods/checks/period_bounds.py)
-
-[Theorem 1.1](papers/sharp-periods/formal/PeriodTheorem11.lean)
-proves effective sharp o-minimality and cell decomposition for
-single-valued scalar periods of algebraic pairs on semialgebraic
-domains. The same sharp filtration gives the stated
-[graph and zero bounds](docs/SharpPeriods.md#realized-periods)
-for smooth absolute periods, smooth relative periods, supplied
-diagrams and absolutely convergent parameter integrals of real-valued
-semialgebraic functions.
-
-The [geometric comparison](docs/SharpPeriods.md#geometric-periods)
-constructs the regular algebraic Gauss–Manin bundle on each smooth
-Betti stratum, including for singular pairs. All regular realizations
-of the same rational perverse system yield the same scalar graphs.
-For prescribed Betti data, Lean proves an [equivalence of categories](papers/sharp-periods/formal/PeriodMixedEquivalence/README.md)
-and a [criterion on meromorphic arcs](papers/sharp-periods/formal/PeriodHodgeArcs/README.md)
-for constructing the filtered bundle.
-
-The [mixed Hodge results](docs/SharpPeriods.md#intrinsic-filtrations)
-include all cohomological degrees on algebraic curve pairs and
-a rank criterion for relative degree one in arbitrary dimension.
-Lean proves [boundary admissibility](docs/SharpPeriods.md#boundary-admissibility)
-for several geometric families and characterizes the disc conditions
-for graded-polarized variations satisfying the smooth-stratum
-comparison conditions. Existence of Saito’s canonical mixed direct
-images for arbitrary pairs remains open in Lean.
-
-[Adjoining triangular differential systems](docs/SharpPeriods.md#triangular-systems-over-periods)
-preserves effective sharpness and the period bounds. The construction
-of strata and diagrams for general singular pairs is qualitative.
-Optimal graph bounds remain open.
+The real field with single-valued scalar branches of algebraic periods
+on semialgebraic domains admits effective sharp cell decomposition.
+The paper derives graph bounds from descriptions of the fibers and
+forms. For singular pairs these descriptions include a supplied diagram.
+The [bounds calculator](papers/sharp-periods/README.md#calculate-a-bound)
+gives a numerical example for an elliptic integral.
 
 ## Builds, sources and licenses
 
-The [root Lake project](docs/Verification.md) builds the Dulac,
-LN-exponential, Pfaffian, Legendre and partition proofs. The
-[supplementary checks](docs/Extensions.md) build and audit the additional
-results for each paper.
-[Kneser’s proof](papers/kneser/README.md#rebuild-and-verify) and
-[the proofs of Speissegger’s conjectures](papers/speissegger/anc/README.txt)
-have separate builds.
-The two sharp o-minimality drafts have not had independent peer review.
-
-OpenAI Codex assisted with the manuscripts, proofs and internal reviews.
-See the [credits and licenses](CREDITS.md) for sources, pinned revisions and
-software terms. The software licenses do not cover the manuscripts.
+- [Build the root Lean project](docs/Verification.md) or [run the checks for individual papers](docs/Extensions.md). Kneser’s tetration and the correspondence theorems use separate Lean projects.
+- [Read the reviews and verification record](docs/AdversarialReview.md) for counterexamples, proof limits and kernel checks.
+- [See credits and licenses](CREDITS.md) for mathematical sources, software dependencies and the role of OpenAI Codex. The software licenses do not cover the manuscripts.

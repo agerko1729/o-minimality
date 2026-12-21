@@ -1,9 +1,10 @@
 # Quantified domains and geometric period bounds
 
-[Theorem 1.1](../../paper.tex#L100) has Lean proofs for transported
-zero-form pairings and for the exact relative one-forms described
-below. The general domain and degree argument is also available
-for other periods once the costs of their basis evaluations are known.
+This module proves the graph bounds directly for transported
+zero-forms and exact relative one-forms. It also assembles the
+cost of a branch from a quantified domain and bounds on the
+values of a basis of periods. See [Theorem 1.1](../PeriodTheorem11.lean)
+for the full geometric result.
 
 ## Geometric statements
 
@@ -88,13 +89,13 @@ a quantifier-free formula, counting every test occurrence in it.
 [`quantified_decomposition`](Decomposition.lean) constructs a common
 cylindrical partition before the formulas are selected. The cell count
 and the sum of the description costs, including repetitions across all
-levels, satisfy the bound in [§5.1](../../paper.tex#L3087).
+levels, satisfy the bound in [§5.1](../../paper.tex).
 The [continuous root walls](Roots.lean) produce [recursive cells](Shapes.lean)
 with local regular polynomial equations. [Vertical projection](Contraction.lean)
 is a homotopy equivalence, so each cell is contractible.
 
 [`quantified_assembly`](Assembly.lean) and [`branch_cost`](Branches.lean)
-give the [§4.7](../../paper.tex#L2957) expression bound. Only cells at
+give the [§4.7](../../paper.tex) expression bound. Only cells at
 level $b+a$ enter the expression, so the analytic format is independent
 of $r$. [`transported_cost`](Transport.lean) uses composition of transport,
 scalar independence from an initial class, and bounded tables of basis
@@ -102,7 +103,9 @@ evaluations with coordinates constant in each slot trivialization.
 [The union and zero estimates](Consequences.lean) give the bounds for
 several templates and intersections with polynomial hypersurfaces.
 
-For arbitrary higher-degree periods, constructing these bounded tables
-from the algebraic family and its de Rham data remains an additional
-geometric problem. The zero-form and exact relative results above
-require no hypotheses on expression costs.
+The [integration theorem](../PeriodIntegration.lean) and
+[diagram estimates](../PeriodRealized/Estimates.lean) give bounds
+in higher degrees for the indicated presentations. There is no
+size estimate for producing such a diagram from equations of a
+singular pair. The zero-form and exact relative results above
+require no separate cost estimates for basis evaluations.
