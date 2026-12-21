@@ -7,6 +7,12 @@ on the paper's reading of (146)–(148).
 [Theorem 1.2](SharpLN.md) supplies the LN base. It has a separate
 proof and verification record.
 
+[Corollary 10.3 of the paper](../papers/sharp-ln/REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
+adds a written argument for the full Pfaffian closure with costs
+for individual Rolle leaves. The formal scalar tower is relevant to
+the structural conclusion. The identification with the full closure
+and the distribution and leaf estimates are outside the Lean statement.
+
 ## What the theorem says
 
 The language expands the ordered real field with real parameters,

@@ -135,6 +135,29 @@ The reduction for a fixed base does not specify the uniform format queries neede
 
 The decisive point is that the old numerical component bound is queried only on the unary projections above. Its exponent enters sums and products of exponent bounds. The stage format bound $U$ and the coefficient bound $C$ can be chosen before making those queries. Put $F_i=U^{\circ i}(F)$ and $H=\max(1,C(F_j))$. The new explicit estimate $(2+e_0(F_j))^{(2H)^j}$ in §10.2 bounds the component, cell count and individual degree exponents at stage $j\ge1$. It follows by applying $2+V(F_i,b)\le(2+b)^{2H}$ on return from each step. This is primitive recursive jointly in $F,j$. The argument gives no procedure for choosing components of arbitrary definable sets or subsequences. As noted above, the written argument from the unary bound goes beyond the arbitrary-base Lean theorem's hypotheses.
 
+## Does the full Pfaffian closure have sharp costs?
+
+The initial manuscript left out a consequence of its uniform iteration argument. [Jones and Speissegger, Theorem 1](https://math.hawaii.edu/home/jla/140-431-1-PB.pdf#page=2) identify the definable sets of the Pfaffian closure with the union of the **iterated** expansions by total scalar solutions with total $C^1$ rules. Take just those solutions in Lemma 10.2. At format $F$ use stage $\max(1,F)$. Every finite formula occurs eventually, and every positive cost remains available at later stages. The stage bounds are primitive recursive jointly in stage and format. This proves effective sharpness with sharp cell decomposition. It neither identifies a single analytic extension with the full closure nor charges a leaf from its defining distribution.
+
+The **additional assertion** of Corollary 10.3 uses a different iteration. The earlier quantitative results include [Fratarcangeli, Theorem 1.8](https://www.impan.pl/shop/publication/transaction/download/product/88683#page=4) on uniform component counts and [Fornasiero and Servi, §6](https://doi.org/10.1215/ijm/1369841803) on recursive topological bounds. The costs here use two indices and a sharp base. In one filtration on the closure, if the open domain and hyperplane incidence each cost $(F,D)$ with $D\ge1$, every individual Rolle leaf costs $(F+1,D)$. Here are the points most likely to break this argument.
+
+* **A transverse coordinate can change repeatedly.** No partition by the leaf or cover of it by global graphs is used. The orthogonal projector onto the normal line is definable from incidence by one formula with $O(n^2)$ variables. The rank tests are made on base pieces. At a leaf point one nonzero row gives the graph slope locally and uniqueness along the flows. The dimension drops by at most one per *factor*, regardless of the number of rows of the projector.
+* **A witness to two crossings can leave the base language.** The earlier factors already impose other leaves. The projected arc could even be a loop. [Speissegger, Definition 1.1](https://arxiv.org/pdf/math/9710220#page=3) quantifies over every $C^1$ path, with no restriction on definability or requirement of distinct endpoints. This is essential for the last crossing count. [Lion and Speissegger, Proposition 3.6](https://arxiv.org/pdf/math/0602196#page=18) give membership of the open-domain leaves in the closure.
+* **Can relative closedness replace Rolle?** On the punctured plane take the line spanned by $(x-y,x+y)$. The spiral $e^t(\cos t,\sin t)$ is a relatively closed embedded integral leaf. It meets the positive horizontal ray infinitely often. A radial segment between successive hits is everywhere transverse, so it fails the Rolle test.
+* **Does one format imply joint definability?** Even for the horizontal distribution, choosing the line $y=\sin t$ for each real parameter $t$ defeats joint definability. The estimate applies to each leaf and any finite list. It gives no arbitrary choice function.
+
+Lean treats the [scalar tower](../../SharpPfaffian/Tower/System.lean) and [costs in its union](../../SharpPfaffian/Tower/Union.lean). The identification with the closure, the geometric argument with leaves and the resulting cost rule are outside the formal claims.
+
+### Would a uniformly cheap analytic germ at every state suffice?
+
+No. [Binyamini, §§1.1–1.2](https://arxiv.org/pdf/2405.16963v1#page=2) explicitly calls the extension unrestricted and already uses rescaled sine to test coefficient size. In §11.5 of this manuscript take $t=n\pi$ and $p_n(y)=1/(1+\cos(ty)/2)$. At **any** real center $c\in[-1,1]$ use $y=c+v$. On the complex disc $|v|<1/t$ both trigonometric entries have absolute value at most $\cosh(1)$, independently of the phase $tc$. Their equations for $t^{-1}\partial_v$ are unchanged. On the real box in $y,z,v$ of radii $2,3,1/(2t)$ the zero test
+
+$$
+(y-c-v)^2+(z-p_n(c+v))^2=0
+$$
+
+followed by last-coordinate projection gives the local graph at uniformly bounded original cost. Finitely many such intervals cover all attained values. Yet the diagonal still meets the inverse solution in $2n-1$ points. Charging the maximum local cost while leaving the number of charts free cannot suffice. Similarly a full-state holomorphic extension agreeing on a trajectory can depend on later coordinates. It need not extend the analytic **prefix germ** required by the genuinely triangular interpretation of [§7.4.1](https://arxiv.org/pdf/2405.16963v1#page=36).
+
 ## Credit and overlap
 
 [Binyamini and Novikov](https://doi.org/10.4171/ICM2022/117) introduced sharp o-minimality and proposed a sharp filtration for restricted Noetherian functions in Conjecture 29.

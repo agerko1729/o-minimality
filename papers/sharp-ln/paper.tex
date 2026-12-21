@@ -72,11 +72,11 @@ On log-Noetherian cells we bound isolated zeros with multiplicity,
 polynomially in the test degree at fixed format and uniformly
 in annular modulus. This yields effective sharp o-minimality and
 sharp cell decomposition with unrestricted exponentiation.
-A separate extension theorem gives Binyamini's Conjecture~4
-for analytic chains with base-definable prefix rules and output maps.
-Assigning degree one at a prescribed Pfaffian format needs a
-uniform comparison. Even a fixed open interval of a scalar rule
-can be too small to give such a comparison.
+A relative theorem gives Binyamini's Conjecture~4 for analytic
+chains with base-definable prefix rules and outputs. Degree one
+at a prescribed format requires a uniform cost comparison.
+We also obtain an effectively sharp Pfaffian closure with a
+cost bound for individual Rolle leaves.
 \end{abstract}
 
 \section{Statement and scope}\label{sec:main}
@@ -121,7 +121,8 @@ also for any subfamily of these outputs. For the cost comparison
 it suffices to count the chain length, domain, prefix rules and
 output map as in Section~\ref{sec:originalpf}.
 Proposition~\ref{prop:analyticbranch} handles another choice of rules.
-Theorem~\ref{thm:exp} treats $\RLexp$ separately.
+Theorem~\ref{thm:exp} treats $\RLexp$.
+Corollary~\ref{cor:rolle} treats the full Pfaffian closure.
 
 Here $b_0$ counts connected components. A \emph{charge}
 is an integer bound on a presentation format. We prove the existence
@@ -476,8 +477,12 @@ gives two constructions of the semialgebraic support.
 Khovanskii's method \cite{Khov} and Speissegger's proof of
 o-minimality of the Pfaffian closure \cite{Spe} underlie
 the component argument in Section~\ref{sec:geometry}.
-We treat specified graphs. We make no uniform cost
-claim for arbitrary Rolle leaves.
+For the full closure Fratarcangeli \cite[Theorem~1.8]{Frat}
+bounds components by formula format. Fornasiero and
+Servi \cite[Theorem~6.5 and Corollary~6.6]{FS} give recursive
+topological bounds for a recursively axiomatized o-minimal base
+theory, or relative to an oracle. Section~\ref{sec:rolle}
+uses sharp unary estimates and gives costs for individual leaves.
 The passage to formulas follows the strategy of Wilkie's
 theorem of the complement \cite{Wilkie} and its effective
 version \cite[Theorems~2.2, 6.12, 9.1, 9.4]{BS}. Related constructions use limits of
@@ -3251,7 +3256,7 @@ for the stronger invariant in the induction.
 
 For the lower bound use iteration as in \cite{DH}.
 Start in $F$ variables with all equations $x_j=T_m(x_i)$
-for $i\ne j$ and $T_m(x_i)=0$, where the Chebyshev polynomial
+for $i\ne j$ and $T_m(x_i)=0$, each at $(F,m)$. The Chebyshev polynomial
 satisfies $T_m(\cos t)=\cos(mt)$ and $m\ge2$. To drop a variable
 $z$, intersect $z=T_\ell(x_i)$ with $T_\ell(z)=x_j$ or
 $T_\ell(z)=0$ and project. This replaces $\ell$ by $\ell^2$ and doubles the degree
@@ -3681,6 +3686,84 @@ reduct. Merely restricting a sharp filtration need
 not supply the same cells.
 
 \newpage
+\subsection{The Pfaffian closure and individual Rolle leaves}\label{sec:rolle}
+
+Jones and Speissegger \cite[Theorem~1]{JS} generate the
+Pfaffian closure by repeatedly adjoining all total $C^1$
+scalar solutions with total $C^1$ rules definable at the
+preceding stage. Thus Lemma~\ref{lem:uniformstage} and the
+diagonal construction below already give effective sharpness.
+We give a direct proof to obtain a cost for each leaf.
+
+Let $d$ be a $C^1$ hyperplane distribution on an open
+$U\subset\mathbb R^n$, $n\ge1$. Put
+$I_d=\{(x,v):x\in U,\ v\in d(x)\}$. A Rolle leaf $L$ is a
+maximal connected integral manifold, embedded and closed
+in $U$, such that every $C^1$ path in $U$ with both ends in
+$L$ is tangent to $d$ somewhere \cite[Definition~1.1]{Spe}.
+
+\begin{corollary}\label{cor:rolle}
+For every effectively sharply o-minimal $\mathcal S$,
+its Pfaffian closure admits an effective sharp filtration
+$\Omega$ with sharp cell decomposition retaining positive
+base costs. In this \emph{same} filtration,
+\[
+ U,\ I_d\in\Omega_{F,D},\quad D\ge1
+ \quad\Longrightarrow\quad
+ L\in\Omega_{F+1,D}\quad\text{for every Rolle leaf of }d .
+\]
+\end{corollary}
+\begin{proof}
+At each stage adjoin these leaves for definable $U,I_d$.
+They belong to the closure by \cite[Proposition~3.6]{Nest}
+applied to $(\mathrm T U,d)$ on each component. The stages
+include the global distributions of \cite{JS}, giving the
+reverse inclusion.
+
+Admit each leaf at every positive pair covering both inputs
+at the preceding stage. In \S\ref{sec:geometry} replace
+each graph factor by a leaf in its open domain. For the
+first $j$ factors let $H_j$ impose leaf membership, and let
+$E_j(T)$ consist of tangent vectors to $T$ whose projections
+belong to the corresponding hyperplanes. The orthogonal projector
+onto the normal line is $C^1$. Its graph is given by symmetry,
+idempotence and the condition that its kernel is $d_i$,
+a first-order test using $I_{d_i}$. Its rows give global rank
+tests. Locally at a leaf point choose one transverse coordinate.
+The leaf is a $C^1$ graph whose partial derivatives are given by
+$C^1$ slope rules from the field, hence is $C^2$.
+The graph estimate in Lemma~\ref{lem:clean} applies there.
+No count of these local charts enters the partition.
+
+Each factor cuts the tangent space by at most one dimension.
+At the extrema in the induction of Theorem~\ref{thm:tri},
+$E_j=0$. On a one-dimensional component of $T\cap H_{j-1}$
+two hits of $H_j$ could be joined by a regular $C^1$ arc.
+Its projection to factor $j$ is everywhere transverse, contrary
+to Rolle even if the projected endpoints coincide. This proves
+the same compact component recursion. Relative closedness
+gives the compact exhaustions and recovery of the predicates
+in \S\S\ref{sec:compact}--\ref{sec:cost}. Those proofs use
+only this count and the smooth intersections with their rank
+and sign tests. Both inputs per factor have degree at most $D$.
+The extra projector tests have template sizes bounded in
+format alone. Thus the proof of Lemma~\ref{lem:uniformstage}
+applies with enlarged universal functions and the same independence
+of the queried formats from the preceding exponent.
+
+Use the resulting stage filtrations $\Phi^j$, retaining positive
+costs and reserving degree zero for empty and full sets. Set
+$\Omega_{F,D}=\Phi^{\max(1,F)}_{F,D}$. Retention gives
+monotonicity and the sharp operations by moving inputs to the
+stage of the output. Raising format to the stage index proves
+exhaustiveness. The joint bounds of \S\ref{sec:iteration} give
+the component and cell estimates. Raise cell format to at least
+$F$ and use positive degree to retain the cells. Since
+$F\ge 2n$ for $I_d$, the next stage admits $L$ at $(F,D)$,
+proving the displayed rule.
+\end{proof}
+
+\newpage
 \section{Binyamini's original formats}\label{sec:finish}
 
 \subsection{The log-Noetherian base}\label{sec:lnbase}
@@ -3891,9 +3974,8 @@ by putting the coordinate functions first in a chain.
 In \cite[\S7.1]{BinLN}, the word \emph{restricted}
 appears twice, the coefficients are described on the full
 image $X=f(G)$, and $U$ in (147) is undefined. The
-account of triangularity in \S1.2, the description of
-the base coefficients in \S1.6 and the treatment in
-\S7.3 support the unrestricted triangular extension.
+introduction in \S1.1 explicitly says \emph{unrestricted},
+consistent with \S\S1.2, 1.6 and 7.3.
 Section~7.4.1 separately requires precompactness,
 analyticity of the walls and chains through the
 boundary, and holomorphic extensions of the rules
@@ -4663,6 +4745,9 @@ test at fixed format. This is why
 Section~\ref{sec:split} counts evaluations.
 
 \paragraph{Coupled systems and arbitrary outputs.}
+Binyamini \cite[\S1.2]{BinLN} uses sine and its rescalings
+to test finiteness and the cost of coefficients. Apply the
+same test to the arity of a rule.
 Take the analytic tuple $(x,\sin x,\cos x)$ on
 $\mathbb R$. Its full-state rules are
 $1,y_3,-y_2$. Each nonempty attained prefix
@@ -4755,8 +4840,7 @@ The scalar function $\exp(1/(1-x))$ on $(0,1)$
 has rule $y/(1-x)^2$. It has no continuous
 finite extension at $1$. No step requires an
 extension of this solution to a larger domain.
-The proofs do not treat general unrestricted
-coupled systems or arbitrary Rolle leaves.
+The proofs do not cover general unrestricted coupled systems.
 
 \newpage
 \subsection{A counterexample with a fixed restriction domain}\label{sec:fixed}
@@ -4845,6 +4929,8 @@ The \href{https://github.com/agerko1729/o-minimality}{repository}
 contains separate Lean proofs of the two main conclusions.
 The interpretations and differences below matter when using
 them to assess the arguments in the text.
+Proposition~\ref{prop:polyleaves} on polynomials and
+Corollary~\ref{cor:rolle} on Rolle leaves are outside Lean.
 
 \paragraph{Theorem~\ref{thm:exp} and Corollary~\ref{cor:expformula}.}
 In \href{https://github.com/agerko1729/o-minimality/blob/222ed5bd4a13b45f0dd0a6e81e2a80a47bfc39b8/SharpLN/MainTheorem.lean}{\texttt{SharpLN}},
@@ -4921,7 +5007,7 @@ await independent peer review.
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 \markright{References}
-\setlength{\itemsep}{0.5em}
+\setlength{\itemsep}{0.25em}
 \raggedright
 \bibitem{BPR}
 S.~Basu, R.~Pollack and M.-F.~Roy.
@@ -4997,6 +5083,15 @@ L.~van den Dries and C.~Miller.
 field with restricted analytic functions}}.
 Israel J. Math. \textbf{85} (1994), 19--56.
 \newpage
+\bibitem{FS}
+A.~Fornasiero and T.~Servi.
+\href{https://doi.org/10.1215/ijm/1369841803}{\emph{Relative Pfaffian
+closure for definably complete Baire structures}}.
+Illinois J. Math. \textbf{55} (2011), 1203--1219.
+\bibitem{Frat}
+S.~Fratarcangeli.
+\href{https://doi.org/10.4064/fm198-3-3}{\emph{A first-order version
+of Pfaffian closure}}. Fund. Math. \textbf{198} (2008), 229--254.
 \bibitem{FY}
 O.~Friedland and Y.~Yomdin.
 \href{https://arxiv.org/abs/1302.5373}{\emph{Vitushkin-type theorems}}.
@@ -5031,6 +5126,11 @@ A.~G.~Khovanskii.
 In V.~I.~Arnold, S.~M.~Gusein-Zade and A.~N.~Varchenko,
 \emph{Singularities of Differentiable Maps}, vol.~I, \S5,
 Birkh\"auser, 1985, 84--114.
+\bibitem{JS}
+G.~Jones and P.~Speissegger.
+\href{https://math.hawaii.edu/home/jla/140-431-1-PB.pdf}{\emph{Generating
+the Pfaffian closure with total Pfaffian functions}}.
+J. Logic Anal. \textbf{4} (2012), paper~5, 1--6.
 \bibitem{Khov}
 A.~G.~Khovanskii. \emph{Fewnomials}.
 Translations of Mathematical Monographs, vol.~88.
@@ -5041,6 +5141,11 @@ J.-M.~Lion and J.-P.~Rolin.
 feuilles de Rolle de feuilletages analytiques et th\'eor\`eme
 de Wilkie}}. Ann. Fac. Sci. Toulouse Math. (6)
 \textbf{7} (1998), 93--112.
+\bibitem{Nest}
+J.-M.~Lion and P.~Speissegger.
+\href{https://arxiv.org/abs/math/0602196}{\emph{The theorem of the
+complement for nested sub-Pfaffian sets}}.
+Duke Math. J. \textbf{155} (2010), 35--90.
 \bibitem{LionSpe}
 J.-M.~Lion and P.~Speissegger.
 \href{https://arxiv.org/abs/1107.0648}{\emph{Hausdorff limits of Rolle leaves}}.

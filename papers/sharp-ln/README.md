@@ -16,6 +16,14 @@ methods from the text. For other bases, the formal relative theorem
 requires an effective cell bound and trivial degree zero. The LN
 base meets these requirements.
 
+Two new results are written proofs outside Lean. Proposition 9.1 gives
+the optimal exponent $2^{F-1}$ in the unary component bound for the
+polynomial expression filtration. Corollary 10.3 gives effective
+sharpness of the full Pfaffian closure and bounds each Rolle leaf
+from its domain and hyperplane distribution. The [review](REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
+distinguishes the two arguments for the closure from the proof of
+the cost of a leaf.
+
 The [standalone proof for Proposition 11.1](checks/MixedRows.lean)
 allows arbitrary partial prefix rules and locally triangular analytic
 rules **in different rows of the same chain**. The earlier family
