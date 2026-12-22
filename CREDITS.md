@@ -9,7 +9,7 @@ along with the inlet coordinate. Theorems 1.1 and 1.2 specify the singularities,
 domains and section coordinates covered here. Earlier public proposals
 include [Kaiser, Rolin and Speissegger](https://arxiv.org/pdf/math/0612745#page=2)
 and [Speissegger's 2010 lectures](https://gtm.imj-prg.fr/Speissegger-10.pdf#page=7).
-See the [review of priority and scope](papers/dulac/REVIEW.md#priority-and-remaining-risk).
+See the [review of priority and scope](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/dulac/REVIEW.md#priority-and-remaining-risk).
 
 ### Mathematical and formal sources
 
@@ -20,7 +20,7 @@ See the [review of priority and scope](papers/dulac/REVIEW.md#priority-and-remai
 | O-minimality of the common expansion | [A. J. Wilkie's complement theorem](https://doi.org/10.1007/s000290050052). A substantial part of the Lean proof adapts the [Abel project](https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3) of Artem Chernikov, Elliot Kaplan and Adele Padgett, including arguments of Jean-Yves Charbonnel and Steve Maxwell. See the [mathematical sources and history of the credit](Wilkie/NOTICE.md) and the [map of 234 adapted files](Wilkie/FILES.md). |
 | Analytic preparation, flows and plane dynamics | Alex Gerko's [Dulac library](https://github.com/agerko1729/dulac-finiteness/tree/ee7e4436647001309c77e6c2b99fa5a13893dc97) supplies 15 [locally adapted modules](DulacOmin/Vendor/NOTICE.md). Hilbert16 in turn includes 31 modules from [an earlier Dulac revision](https://github.com/agerko1729/dulac-finiteness/tree/a907dbd98ab35dcbb78eade4029bd3110484548b). The analytic flow and passage code draws on Gerko's [FourCycles library](https://github.com/agerko1729/hilbert-16-quadratic). |
 | Separation and winding | [A. G. Khovanskii's planar Rolle argument](https://www.math.utoronto.ca/askold/1984-Sib_mat-zj-3English.pdf), [Heinz Hopf's turning and chord argument](https://www.numdam.org/item/CM_1935__2__50_0/) and the [Dulac turning proof](https://github.com/agerko1729/hilbert-16-uniform/blob/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2/Dulac/Dynamics/Turning.lean). [Rado Kirov's Jordan curve formalization](https://github.com/rkirov/jordan_pick/tree/7905cd4c75038b823a8204e5474996905dd50800) follows [Ryuji Maehara's proof](https://doi.org/10.1080/00029890.1984.11971517). |
-| Analytic resolution in Theorem 8.2 | [Ilyashenko, introduction, item 7](https://doi.org/10.1070/RM1985v040n06ABEH003701) states the resolution theorem and credits [Ivar Bendixson](https://doi.org/10.1007/BF02403068), [Freddy Dumortier](https://doi.org/10.1016/0022-0396%2877%2990136-X) and [Jean-François Mattei and Robert Moussu](https://doi.org/10.24033/asens.1393). The original Lean proof takes geometric resolution as input. The [later proof](papers/speissegger/formal/AnalyticSaddle.lean) uses monotone passages and the orbital chart. |
+| Analytic resolution in Theorem 8.2 | [Ilyashenko, introduction, item 7](https://doi.org/10.1070/RM1985v040n06ABEH003701) states the resolution theorem and credits [Ivar Bendixson](https://doi.org/10.1007/BF02403068), [Freddy Dumortier](https://doi.org/10.1016/0022-0396%2877%2990136-X) and [Jean-François Mattei and Robert Moussu](https://doi.org/10.24033/asens.1393). The original Lean proof takes geometric resolution as input. The [later proof](papers/dulac/formal/AnalyticSaddle.lean) uses monotone passages and the orbital chart. |
 | Proof infrastructure | The [Lean](https://lean-lang.org/) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) developers and contributors. All transitive Lake revisions are in the [manifest](lake-manifest.json). |
 
 For the earlier component estimates see
@@ -60,19 +60,26 @@ proofs. See the source references in `DulacOmin/`. The
 [audit script](Audit.lean) adapts Gerko's traversal of proof dependencies.
 [OpenAI Codex](https://openai.com/codex/) was used extensively to develop
 the arguments, write Lean proofs, merge and revise the manuscripts and
-perform the three [internal reviews](docs/Review.md). Attribution of a
+perform the three [internal reviews](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/docs/Review.md). Attribution of a
 question or a source does not imply review or endorsement of this work.
 
 ## Correspondence maps and almost regular germs
 
-The [paper on Speissegger’s conjectures](papers/speissegger/speissegger-arxiv.pdf) builds on
+The [sphere paper](papers/speissegger/speissegger-arxiv.pdf) builds on
 OpenAI’s isolated-zero results, the Hilbert16 exposition and the Dulac
-project. Section 1 and the [review](papers/speissegger/ADVERSARIAL.md) trace the
+project. Section 1 and the [archived internal AI assessment](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/speissegger/ADVERSARIAL.md) trace the
 original conjectures, identify earlier results on transitions and germs,
 and distinguish the new claims. The [Lean guide](papers/speissegger/anc/README.txt)
 gives pinned revisions and the location of the upstream notices in the
 source archive. Appendix B describes the use of OpenAI Codex.
 
+The [Global Finiteness Conjecture](https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf#page=6)
+in Ilyashenko and Yakovenko concerns line fields with singularities.
+[Kaloshin](https://arxiv.org/pdf/math/0111053#page=5) attributes it to
+Roussarie. Corollary 1.1 treats vector fields as in
+[Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90).
+Section 10 gives the additional argument for line fields and the
+connection to [finite cyclicity](https://arxiv.org/pdf/1106.0857#page=2).
 For the underlying geometric construction see
 [Dolich and Speissegger, §5](https://arxiv.org/pdf/math/0603052#page=20).
 For globally subanalytic scalar equations whose slope is independent of
@@ -94,15 +101,15 @@ The [standalone Lean project](papers/kneser/README.md) adapts the
 [public formalization at an earlier revision](https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6).
 It has its own copy of the supporting library
 and its own pinned dependencies. See the [list of modified sources](papers/kneser/lean/UPSTREAM.md)
-and the [discussion of prior work and the review](papers/kneser/REVIEW.md).
+and the [discussion of prior work and the review](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/kneser/REVIEW.md).
 The finite proof in §6.2 uses
 [Michael Boshernitzan's estimates for iterated logarithmic derivatives](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0030/LOG_0031.pdf#page=11).
 Its [algebraic height count](papers/kneser/checks/Simultaneous/Height.lean)
 adapts the saturation argument of the Abel project. The counterexample
-in §8.5 uses [Carleman approximation with interpolation by Manne, Wold and Øvrelid](https://doi.org/10.1007/s00208-010-0605-4).
-The uniqueness argument in §8.6 uses [Shimizu's spherical-area method](https://doi.org/10.3792/pia/1195581551)
+in §A.1 uses [Carleman approximation with interpolation by Manne, Wold and Øvrelid](https://doi.org/10.1007/s00208-010-0605-4).
+The uniqueness argument in §A.2 uses [Shimizu's spherical-area method](https://doi.org/10.3792/pia/1195581551)
 and compares the growth test for periodic functions in [Mejdi, Theorem 3.5](https://zenodo.org/records/21994940).
-Section 9.3 checks the series on [Kneser's final page](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=13).
+Section A.3 checks the series on [Kneser's final page](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf#page=13).
 For the one-sided Fourier series relating the two coordinates, see
 [Sheldon Levenstein](https://tetrationforum.org/showthread.php?tid=487)
 and [William Paulsen](https://doi.org/10.1007/s10444-018-9615-7).
@@ -120,17 +127,18 @@ It uses Binyamini's log-Noetherian presentation formats and the
 proposed costs for one triangular extension. Once the log-Noetherian
 base admits sharp cell decomposition, [Carmon, Corollaries 2.8 and 3.5](https://arxiv.org/abs/2604.06144)
 and [Binyamini, Carmon and Novikov, Theorem 1.4](https://arxiv.org/html/2609.20668v1#S1.SS2)
-give sharpness after adjoining full exponential. Section 11.1 gives the
+give sharpness after adjoining full exponential. Appendix A.1 gives the
 deduction and explains why it leaves the original graph costs to be proved.
 
 Section 9.4 uses [McCallum, Parusiński and Păunescu's proof of Lazard's method](https://arxiv.org/pdf/1607.00264#page=11)
 and the [iteration method of Davenport and Heintz](https://doi.org/10.1016/S0747-7171%2888%2980004-X)
 to bound the number of components sharply in the polynomial case.
+[Grimm, Appendix A.2](https://arxiv.org/html/2612.15655v1#A1.SS2) discusses the conjecture and its consequences.
 Corollary 10.3 uses [Jones and Speissegger's generation theorem](https://math.hawaii.edu/home/jla/140-431-1-PB.pdf#page=2).
 For the earlier component and recursive topological bounds on Rolle leaves,
 see [Fratarcangeli](https://doi.org/10.4064/fm198-3-3) and
 [Fornasiero and Servi](https://doi.org/10.1215/ijm/1369841803).
-The [review](papers/sharp-ln/REVIEW.md) compares the original costs and
+The [archived internal AI assessment](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-ln/REVIEW.md) compares the original costs and
 the estimates shared with the period paper. The [LN](docs/SharpLN.md#sources)
 and [Pfaffian](docs/SharpPfaffian.md) proof guides give the formal sources.
 [SharpLNAudit.lean](SharpLNAudit.lean) adapts the traversal in
@@ -149,22 +157,22 @@ arithmetic quotients. [Binyamini, Theorem 22 and Proposition 52](https://arxiv.o
 gives effective local format bounds from connection data and global
 definability of flat sections under the stated monodromy hypotheses.
 Proposition 2.1 of the periods paper follows from the [companion theorem](papers/sharp-ln/paper.pdf#page=3).
-The separate task in §4 is to bound graph costs from a description of
+[Commelin, Habegger and Huber](https://arxiv.org/abs/2007.08280v4) give a volume description of exponential periods. The separate task in §4 is to bound graph costs from a description of
 the period family.
 
-The [review](papers/sharp-periods/REVIEW.md#earlier-work) also compares
+The [archived internal AI assessment](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/REVIEW.md#earlier-work) also compares
 quantitative bounds for planar Abelian integrals, parameter integration,
 local monodromy and the role of Saito's mixed Hodge modules.
 The Pfaffian estimate for the Legendre oval uses the Riccati substitution
 discussed by [Bianconi](https://arxiv.org/pdf/1611.06090#page=10) and
 [Khovanskii's Pfaffian bound](https://www.math.purdue.edu/~gabriea/GV02.pdf#page=6).
-The smaller component bound for the oval in Appendix D uses
+The smaller component bound for the oval in Theorem 2.4 uses
 [Gavrilov and Iliev's comparison with a nonvanishing solution](https://www.math.univ-toulouse.fr/~gavrilov/publications/45.pdf#page=6).
 [Gasull, Li, Llibre and Zhang](https://msp.org/pjm/2002/202-2/pjm-v202-n2-p06-s.pdf#page=3)
 already gave upper and interpolation bounds for tests linear in two
 complete elliptic integrals.
-For the finite complex of differential forms with bounded poles, see the
-[comparison with Scheiblechner, Atiyah–Bott–Gårding, and Dimca–Sticlaru](papers/sharp-periods/REVIEW.md#why-separate-bounds-on-crossing-poles-can-give-the-wrong-cohomology).
+For the separate argument via differential forms with bounded poles, see the archived
+[comparison with Scheiblechner, Atiyah–Bott–Gårding, and Dimca–Sticlaru](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/REVIEW.md#why-separate-bounds-on-crossing-poles-can-give-the-wrong-cohomology).
 It distinguishes a smooth divisor from the intersections of its components.
 The real example on the cost of rational coefficients is a variant of
 [the Euler example of Binyamini, Novikov and Yakovenko](https://arxiv.org/pdf/1108.1847#page=6).
@@ -177,7 +185,7 @@ OpenAI Codex developed the [supplementary Lean proofs and checks](docs/Extension
 using the papers and earlier formalizations in this repository. The sharp
 filtration results build on the [SharpLN proof and its source notes](docs/SharpLN.md).
 The [Kneser comparison](papers/kneser/formal/README.md) uses the geometric
-coordinate from the separate proof project. The [December 21 review](docs/AdversarialReview.md)
+coordinate from the separate proof project. The [December 21 review](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/docs/AdversarialReview.md)
 records the further contributions to all five manuscripts and the new Lean checks.
 
 ## Licenses
@@ -196,8 +204,8 @@ In the [Kneser submission](papers/kneser/arxiv-source.zip),
 
 The [correspondence submission](papers/speissegger/speissegger-arxiv.zip)
 contains the visible [ancillary files](papers/speissegger/anc/).
-In `anc/lean-sources.json`, `checks/third-party.txt` reproduces
-the Apache, Wilkie and Dulac notices. The embedded `lean/lakefile.toml`
+In the [submission ZIP](papers/speissegger/speissegger-arxiv.zip), `checks/third-party.txt` reproduces
+the [Apache, Wilkie and Dulac notices](papers/speissegger/lean/THIRD-PARTY.txt). The embedded `lean/lakefile.toml`
 refers to Wilkie and Dulac through a pinned external dependency.
 The [package reader](papers/speissegger/checks/check_package.py)
 can display a named file from this payload. In both ZIPs, `main.tex`

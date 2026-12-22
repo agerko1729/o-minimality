@@ -1,4 +1,4 @@
-"""Exact inequality checks for Theorem 7.1. Python 3.8+, standard library only.
+"""Exact inequality checks for the separate variable-radius argument (ea4afbb, Theorem 7.1).
 
 No sampling. For b in (0, 1/10), substitute b=X/(10(1+X)) and
 clear denominators. Nonnegative numerator coefficients certify signs

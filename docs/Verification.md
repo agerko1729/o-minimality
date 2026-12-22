@@ -114,4 +114,4 @@ statement. It is absent from the two main theorems and the polynomial
 topological-saddle theorem.
 
 For the manuscript checks and the hashes identifying the LaTeX and
-PDF, see the [three-round review](Review.md).
+PDF, see the [three-round review](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/docs/Review.md).

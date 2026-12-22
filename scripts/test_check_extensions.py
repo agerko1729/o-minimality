@@ -176,14 +176,31 @@ class ReplayTests(unittest.TestCase):
                     self.assertEqual(sum(lib["name"] == "Supplement" for lib in libs),
                                      int(group == "review-sharp-periods"))
 
+    def test_sphere_configs(self):
+        with chdir(checks.ROOT):
+            for group in [checks.COMPACT, "speissegger"]:
+                lake, src, targets = checks.setup(group)
+                libs = tomllib.loads(Path(lake[-1]).read_text(encoding="utf-8"))["lean_lib"]
+                libs = {lib["name"]: lib for lib in libs}
+                self.assertEqual(libs["Speissegger"]["srcDir"], "papers/speissegger/lean")
+                self.assertTrue((src / (checks.module(group) + ".lean")).is_file())
+                self.assertTrue(checks.read_targets(targets))
+                if group == checks.COMPACT:
+                    self.assertEqual(libs["CompactFamily"]["roots"],
+                                     ["CompactGraph", "CompactProof", "CompactQuestion"])
+                else:
+                    self.assertEqual(libs["DulacCharts"]["roots"], ["AnalyticSaddle", "SaddleCheck"])
+
     def test_speissegger_submission(self):
         root = checks.ROOT / "papers" / "speissegger"
         files = [root / "main.tex", *(root / "anc").glob("*.lean"),
-                 *(root / "anc").glob("*.py"), root / "anc" / "README.txt",
-                 root / "anc" / "lean-sources.json"]
-        self.assertEqual(checks.export_digest(files[-1]), checks.SPEISSEGGER_SHA)
+                 *(root / "anc").glob("*.py"), root / "anc" / "README.txt"]
         with ZipFile(root / "speissegger-arxiv.zip") as archive:
-            self.assertCountEqual(archive.namelist(), [p.relative_to(root).as_posix() for p in files])
+            import hashlib
+            frozen = "anc/lean-sources.json"
+            self.assertEqual(hashlib.sha256(archive.read(frozen)).hexdigest(), checks.SPEISSEGGER_SHA)
+            self.assertCountEqual(archive.namelist(), [frozen] +
+                                  [p.relative_to(root).as_posix() for p in files])
             for p in files:
                 with self.subTest(file=p.name):
                     self.assertEqual(archive.read(p.relative_to(root).as_posix()), p.read_bytes())

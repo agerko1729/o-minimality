@@ -22,10 +22,12 @@ exponential and Pfaffian structures}
     {\LARGE\bfseries\color{ink}\@title\par}
     \vskip 0.5em
     {\small\color{mute}21 December 2026\, \textbullet\,
-     Review edition 1\, \textbullet\, AI-assisted preprint\, \textbullet\,
+     Review edition 2\, \textbullet\, Unsigned AI-assisted preprint\\[2pt]
      \href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-ln}{Project}\,
      \textbullet\,
-     \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/SharpLN.md}{Lean proofs}\par}
+     \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/docs/SharpLN.md}{Lean proofs}\,
+     \textbullet\,
+     \href{https://github.com/agerko1729/o-minimality/issues}{Contact}\par}
     \ifx\@author\@empty\else
       \vskip 1em{\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
     \fi
@@ -71,69 +73,66 @@ exponential and Pfaffian structures}
 \begin{document}
 \maketitle
 \begin{abstract}
-On log-Noetherian chains of fixed format we bound the total multiplicity
-of isolated zeros of square systems by a polynomial in the test degree,
-uniformly in the annular moduli. We obtain sharp component counts and
-cell decomposition with quantifiers, unrestricted exponentiation and
-Pfaffian chains. The derivative rule for state $i$ must be definable
-on all attained prefixes through $i$. Prescribing costs for a family
-of output graphs takes a further uniform bound. A separate proof
-gives costs for individual Rolle leaves in the full Pfaffian closure.
+We prove Binyamini's Conjecture~4 on sharp o-minimality for
+log-Noetherian functions with Pfaffian extensions, with each
+derivative depending only on the current and earlier functions
+in the chain. Log-Noetherian functions are polynomial expressions in
+bounded holomorphic functions whose derivatives in ordinary or
+logarithmic coordinates are polynomials in those functions.
+At fixed format, even with quantifiers and unrestricted
+exponentiation, the number of connected components grows at
+most polynomially in the degree. The same bounds on complexity
+give cylindrical cell decompositions. A separate argument
+bounds the cost of each Rolle leaf in a Pfaffian closure.
 \end{abstract}
 
 \section{Statement and scope}\label{sec:main}
 
-Sharp o-minimality separates two measures of complexity.
-At fixed \emph{format} $F$, the number $b_0$ of connected
-components on the line must grow at most polynomially in
-the \emph{degree} $D$. See \S1.1 for the operation costs.
-Our bounds apply in every dimension.
+Sharp o-minimality assigns sets two costs, \emph{format} $F$ and
+\emph{degree} $D$. Format bounds the number of variables.
+For a polynomial zero test one may use the usual degree.
+Write $b_0$ for the number of connected components.
 
-Our base $\RLN$ is the real field with Binyamini's real log-Noetherian
-(LN) graphs \cite[\S6]{BinLN}. We allow real parameters.
-Adjoin the graphs of analytic outputs $P(f)$ to obtain $\RLPF$.
-Here is our reading of \cite[\S7.1, (146)--(148)]{BinLN}.
-
-\smallskip
-\noindent\begin{tabular}{@{}l@{\quad}l@{}}
-\textbf{Chain $f$} & Analytic on an open $\RLN$-definable cell $G$ with analytic walls.\\
-\textbf{Row $i$} & $\partial_j f_i=b_{ij}(f_1,\ldots,f_i)$ throughout $G$.\\
-\textbf{Maps} & Each $b_{ij}$ and $P$ is single-valued and $\RLN$-definable\\
-& on a domain containing all its arguments attained on $G$.
-\end{tabular}
-
-\begin{theorem}\label{thm:main}
-$\RLPF$ admits an effective sharp filtration $\Omega_{F,D}$
-with sharp cell decomposition. For primitive-recursive
-integer functions $e,u$,
+\begin{theorem}[Pfaffian extension]\label{thm:main}
+Let $\RLN$ be the real field with real log-Noetherian graphs.
+Use real parameters. On open $\RLN$-definable cells $G$
+with analytic walls take analytic chains $f=(f_1,\ldots,f_\ell)$
+and analytic outputs $h$ satisfying
 \[
-        X\in\Omega_{F,D}\quad\Longrightarrow\quad
-                 b_0(X)\le(D+2)^{e(F)} .
+     \partial_j f_i=b_{ij}(f_1,\ldots,f_i),\qquad h=P(f).
 \]
-For $N\ge1$ sets in $\mathbb R^n$ at this pair there is
-a compatible cylindrical decomposition with at most
-$(N+D+2)^{e(F)}$ cells, each in
+The partial functions $b_{ij},P$ must have $\RLN$-definable
+graphs and be defined at every indicated argument on $G$.
+Expand $\RLN$ by any selection of these output graphs,
+including all of them.
+
+The expansion admits an exhaustive sharp filtration $\Omega$.
+There are primitive-recursive functions $e,u$ such that
+$b_0(X)\le(D+2)^{e(F)}$ for $X\in\Omega_{F,D}$.
+For $N\ge1$ sets in $\mathbb R^n$ at this pair
+there is a compatible cylindrical decomposition of $\mathbb R^n$
+with at most $(N+D+2)^{e(F)}$ cells, each in
 $\Omega_{u(F),(D+2)^{e(F)}}$.
 
-Original LN graphs of arity $a$ and integer format $k$
-can enter at $(\max(2,k,a),1)$. Fix a family of Pfaffian
-presentations and a common primitive-recursive bound
-in their formats $k$ from (147)--(148) on the stage
-index and both costs of the named graphs in a common
-tower as in Section~\ref{sec:iteration}. Then $\Omega,e,u$
-can be chosen to give these graphs the same assignment.
+Every original LN graph of arity $a$ and integer format $k$ can
+enter at $(\max(2,k,a),1)$. There is an effective sharp base
+filtration $\Phi$ on $\RLN$ with the following property.
+Fix any primitive-recursive $v$. One choice of $\Omega,e,u$
+also gives this pair to every selected output graph of arity $a$
+whenever $\ell\le v(k)$ and $G$ and the graphs of $b_{ij},P$
+all belong to $\Phi_{v(k),v(k)}$.
 \end{theorem}
 
-This gives \cite[Conjecture~4]{BinLN} under the row convention above.
-At each stage scalar solutions use rules definable at the preceding
-stage. For degree one it suffices to count chain length and finite
-base descriptions of the domain and maps used. Charging a smaller
-restriction can fail even for one state. See \S\ref{sec:conjectures}
-for alternative conventions and \S\ref{sec:finish} for (7) and
-(146)--(148), numbered as in \cite{BinLN}.
+Write $\RLPF$ for the full expansion. Its sharpness requires
+no bound on the costs of the maps. This answers
+\cite[Conjecture~4]{BinLN} under the displayed derivative rule.
+Lean uses signed counts and ray exits in place of parts of
+our analytic proof. Proposition~\ref{prop:polyleaves},
+Corollary~\ref{cor:rolle} and the deductions in
+\S\ref{sec:conjectures} have written proofs only (\S\ref{sec:lean}).
 
 \newpage
-\subsection{What sharpness requires and how we prove it}
+\subsection{Sharp costs, the proof strategy and Pfaffian data}
 
 A cost $(F,D)$ means membership in $\Omega_{F,D}$.
 We use the strengthened axioms of Binyamini, Novikov and Zak
@@ -176,33 +175,36 @@ For $\exp$, the second step uses just $f'=f$.
 For partial rules \S\ref{sec:relative} adjoins the entries
 one at a time and bounds the costs as a function of chain length.
 
-\medskip
-\noindent\textbf{Guide to the proof}\hfill\textit{Page}\par
-\smallskip
-{\small\setlength{\parskip}{0pt}
-\guide{thm:exp}{Theorem~\ref*{thm:exp}. The unrestricted exponential over $\RLN$}
-\guide{cor:expformula}{Corollary~\ref*{cor:expformula}. Costs of quantified exponential formulas}
-\guide{sec:art}{Section~\ref*{sec:art}. Prior results and the scope of the bounds}
-\guide{sec:conjectures}{Section~\ref*{sec:conjectures}. Which conjectures follow?}
-\guide{lem:fibers}{Lemma~\ref*{lem:fibers}. Fibers of maps with factored differentials}
-\guide{thm:log}{Theorem~\ref*{thm:log}. Zero counts on annular products}
-\guide{lem:productcharts}{Theorem~\ref*{lem:productcharts}. Charts for variable radii}
-\guide{cor:LNzeros}{Corollary~\ref*{cor:LNzeros}. Zero counts on original LN cells}
-\guide{thm:criterion}{Theorem~\ref*{thm:criterion}. From compact graph intersections to formulas}
-\guide{thm:tri}{Theorem~\ref*{thm:tri}. The triangular component bound}
-\guide{prop:limitpart}{Proposition~\ref*{prop:limitpart}. Partitions for compact limits}
-\guide{sec:direct}{Section~\ref*{sec:direct}. Definable cylindrical decompositions}
-\guide{prop:polyleaves}{Proposition~\ref*{prop:polyleaves}. Optimal exponent for polynomial tests alone}
-\guide{thm:relative}{Theorem~\ref*{thm:relative}. Extensions by partial triangular rules}
-\guide{lem:uniformstage}{Lemma~\ref*{lem:uniformstage}. Uniformity in the number of stages}
-\guide{cor:rolle}{Corollary~\ref*{cor:rolle}. The full Pfaffian closure and costs of Rolle leaves}
-\guide{sec:lnbase}{Section~\ref*{sec:lnbase}. Completing the proof for the LN base}
-\guide{sec:originalpf}{Section~\ref*{sec:originalpf}. Interpreting (146)--(148)}
-\guide{prop:analyticbranch}{Proposition~\ref*{prop:analyticbranch}. Selecting a single-valued triangular rule}
-\guide{sec:split}{Section~\ref*{sec:split}. Which degrees can vary at fixed format?}
-\guide{sec:fixed}{Section~\ref*{sec:fixed}. Failure of local charges on a fixed domain}
-\guide{sec:lean}{Section~\ref*{sec:lean}. Which statements Lean proves}
-}
+\paragraph{When can a Pfaffian graph enter at degree one?}
+In our indices, Binyamini \cite[\S7.1, p.~34]{BinLN} writes
+\begin{align*}
+   \partial_j f_i &=P_{ij}(f_1,\ldots,f_i), \tag{146}\\
+   \mathcal F(f_1,\ldots,f_\ell)
+      &=\ell+\mathcal F_{\rm LN}(G)
+        +\sum_{i,j}\mathcal F_{\rm LN}(P_{ij}|_U),\tag{147}\\
+   \mathcal F(P(f))&=\mathcal F(f_1,\ldots,f_\ell)
+                        +\mathcal F_{\rm LN}(P).\tag{148}
+\end{align*}
+Here $\mathcal F_{\rm LN}$ measures base sets or function graphs
+by a single integer. The source describes $P_{ij}$ on the full
+image $f(G)$ but gives it $i$ arguments and leaves $U$ unspecified.
+Take $U=U_{ij}\subset\mathbb R^i$ containing $(f_1,\ldots,f_i)(G)$
+and $\operatorname{dom}P\supset f(G)$. Use finite base descriptions
+of these partial graphs and $G$. Then $k$ from (148) suffices in
+Theorem~\ref{thm:main} with $b_{ij}=P_{ij}|_{U_{ij}}$.
+Charging a smaller restriction can fail even for one state.
+Appendix~\ref{sec:finish} proves both claims and treats
+full-image conventions.
+
+There is a more general sufficient condition. Start at
+$\Phi^0=\Phi$. At stage $s+1$ adjoin scalar solutions with rules
+definable at stage $s$, using the uniform bounds of
+\S\ref{sec:iteration}. Fix a family of selected graphs with
+proposed formats $k$. It suffices to have \emph{one} such tower
+and one primitive-recursive $v$ such that each $(\Gamma,k)$ in
+the family satisfies $\Gamma\in\Phi^s_{v(k),v(k)}$ at some
+$s\le v(k)$. Then one $\Omega$ gives the whole family
+degree one while retaining the original LN graph costs.
 
 \newpage
 \subsection{The unrestricted real exponential}\label{sec:exp}
@@ -243,53 +245,35 @@ bounds are uniform in annular modulus. Neither the construction nor the bounds
 use \cite[(147)--(148)]{BinLN}.
 \end{theorem}
 
-\begin{proof}
-We give the short exponential step here. Its only input about LN
-functions is the filtration constructed in \S\ref{sec:lnbase}
-through \eqref{eq:conversion}. That construction uses
-\S\S\ref{sec:fibers}--\ref{sec:cost} and does not adjoin the
-unrestricted exponential. Uniformity in the inner radii comes
-from the zero estimate \eqref{eq:anncount} and the chart
-bound \eqref{eq:sizeupdate}.
+The proof in \S\ref{sec:lnbase} first constructs the filtration for
+the LN base alone, then applies the triangular bound with
+$f'=f$ to add the exponential. This order matters because
+the estimates on LN charts require bounded functions.
 
-Adjoin $f(x)=e^x$ on $\mathbb R$ using $f'=f$.
-The rule $P(x,y)=y$ is globally Lipschitz and
-its graph $z=y$ in $(x,y,z)$ costs $(3,1)$.
-For $r$ copies, $f_i=e^{x_i}$ and
-$\partial_{x_j}f_i=\delta_{ij}f_i$. These rules
-are triangular. At every crossing $y_i=f_i$,
-$d(y_i-f_i)=dy_i-y_i\,dx_i$ regardless of
-the other states. Put $H=\{(x,y,w):y_i=e^{x_i},\
-1\le i\le r\}$ in $\mathbb R^{2r+h}$. For a compact
-base test $A$ of positive costs $(K,d)$ there,
-Theorem~\ref{thm:tri} gives
-\[
-        b_0(A\cap H)\le
-           (d+r+2)^{R(\max(3,K,2r+h))}
-\]
-with $R$ primitive recursive. No range or
-extension bound for $e^x$ is used.
-
-Theorem~\ref{thm:criterion} now gives a sharp
-filtration $\Xi^0$ of exactly $\RLexp$ with effective
-sharp cell decomposition. It retains the positive
-base costs and admits the binary graph at $(3,1)$.
-Keep all its sets at their existing pairs, add
-$\Gamma_{\exp}$ at $(2,1)$ and close under the sharp
-operations. The resulting filtration satisfies
-\[
-          \Xi^0_{F,D}\subseteq\Xi_{F,D}\subseteq\Xi^0_{F+1,D}.
-\]
-Indeed one extra unit of format for the exponential graph
-suffices even for repeated uses in a formula.
-Formats take maxima at unions and intersections,
-and a cylinder adds one in either filtration.
-Write $u_0,v_0$ for the monotone cell format and
-exponent bounds of $\Xi^0$ from Section~\ref{sec:direct}.
-Take $U(F)=u_0(F+1)$ and $E(F)=2v_0(F+1)$.
-The old cells retain their pairs. For $N=1$ their
-count bounds $b_0$, and $D+3\le(D+2)^2$.
-\end{proof}
+\medskip
+\noindent\textbf{Guide to the proof}\hfill\textit{Page}\par
+\smallskip
+{\small\setlength{\parskip}{0pt}
+\guide{cor:expformula}{Corollary~\ref*{cor:expformula}. Costs of quantified exponential formulas}
+\guide{sec:conjectures}{Section~\ref*{sec:conjectures}. Which conjectures follow?}
+\guide{lem:fibers}{Lemma~\ref*{lem:fibers}. Fibers of maps with factored differentials}
+\guide{thm:log}{Theorem~\ref*{thm:log}. Zero counts on annular products}
+\guide{lem:productcharts}{Theorem~\ref*{lem:productcharts}. Charts for variable radii}
+\guide{cor:LNzeros}{Corollary~\ref*{cor:LNzeros}. Zero counts on original LN cells}
+\guide{thm:criterion}{Theorem~\ref*{thm:criterion}. From compact graph intersections to formulas}
+\guide{thm:tri}{Theorem~\ref*{thm:tri}. The triangular component bound}
+\guide{prop:limitpart}{Proposition~\ref*{prop:limitpart}. Partitions for compact limits}
+\guide{sec:direct}{Section~\ref*{sec:direct}. Definable cylindrical decompositions}
+\guide{prop:polyleaves}{Proposition~\ref*{prop:polyleaves}. Optimal exponent for polynomial tests alone}
+\guide{sec:lnbase}{Section~\ref*{sec:lnbase}. Proof of Theorem~\ref*{thm:exp}}
+\guide{thm:relative}{Theorem~\ref*{thm:relative}. Extensions by partial triangular rules}
+\guide{sec:pfproof}{Proof of Theorem~\ref*{thm:main}}
+\guide{cor:rolle}{Corollary~\ref*{cor:rolle}. The full Pfaffian closure and costs of Rolle leaves}
+\guide{sec:lean}{Section~\ref*{sec:lean}. Which statements Lean proves}
+\guide{sec:originalpf}{Section~\ref*{sec:originalpf}. Interpreting (146)--(148)}
+\guide{prop:analyticbranch}{Proposition~\ref*{prop:analyticbranch}. Selecting a single-valued triangular rule}
+\guide{sec:fixed}{Section~\ref*{sec:fixed}. Failure of local charges on a fixed domain}
+}
 
 \newpage
 \paragraph{Bounds for formulas in original LN data.}
@@ -444,7 +428,7 @@ procedure for predicates with arbitrary real parameters.
 
 \paragraph{Two issues in the original conventions.}
 The domain $U$ in (147) is unspecified and (7) omits
-permutations. Section~\ref{sec:finish} treats individual
+permutations. Appendix~\ref{sec:finish} treats individual
 base derivations, gives an exhaustive syntax and tests
 alternative readings of the Pfaffian data. Neither
 issue enters the analytic zero counts.
@@ -462,6 +446,10 @@ Corollary~39 and \S7.3 successively treat zero sets,
 quantifier-free formulas and quantifiers. He outlines a route to
 Conjecture~4 in \S\S1.9, 7.4. Here iteration must preserve
 polynomial bounds in the second index.
+
+Grimm \cite[Appendix~A.2]{GrimmSmall} discusses Conjecture~4
+in connection with the complexity of couplings and notes its
+implications for $\RLN$ and $\RLexp$.
 
 \paragraph{Zero estimates.}
 Local multiplicity bounds \cite{GK,BNdef} alone cannot count
@@ -604,13 +592,13 @@ data about the \emph{directions} of its differential. The determinant
 may approach zero. We orient the pieces so that all preimages
 on a piece have the same sign, then compute the signed count
 from its boundary.
-This paper and the companion
-\href{https://github.com/agerko1729/o-minimality/blob/main/papers/sharp-periods/paper.pdf}{\emph{Effective sharp o-minimality of algebraic period functions}}
-grew out of the same drafts. Its \S\S5--10 share the boundary
-and zero counts and adapt the compact-limit arguments to
-analytic chains on polydiscs. Here we must also control inner
-lateral boundaries. We use no theorem of the companion.
-Its Lean proof uses our Sharp LN library.
+These estimates and those for compact limits arose jointly
+with the \href{https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/paper.pdf}{polydisc argument}
+for algebraic periods. Here we must also control inner
+lateral boundaries. The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-periods/paper.pdf}{period theorem}
+uses Theorem~\ref{thm:exp} and its Lean proof uses our
+Sharp LN library. Neither of our main theorems depends
+on the period result.
 
 Semialgebraic complexity $D\ge2$ bounds the number and degrees
 of the distinct polynomials in a quantifier-free Boolean
@@ -3420,7 +3408,7 @@ How fast must the degree exponent grow with format?
 Use the expression filtration of \S\ref{sec:geometric5}
 generated by polynomial zero sets, including empty and full sets.
 
-\begin{proposition}\label{prop:polyleaves}
+\begin{proposition}[Written proof only]\label{prop:polyleaves}
 At format $F\ge1$ put $H=2^{F-1}$. Every set on the line of
 degree at most $D$ in this filtration has at most $1+D^H$
 components. No polynomial of degree less than $H$ in $D$
@@ -3490,6 +3478,147 @@ price. Take $J=2^{F+a(F)-1}$. It admits the $m^J$ roots above
 at format $F$ and degree $\lceil(Jm)^{1/(1+p(F))}\rceil$,
 since the set has arity one. Any component polynomial there
 has degree at least $(1+p(F))J$ by letting $m$ grow.
+
+\newpage
+\subsection{Proof of Theorem~\ref{thm:exp}}\label{sec:lnbase}
+
+\paragraph{The LN base.}
+Let $f$ bound the integer format of the LN data as in
+\S\ref{sec:productcharts}. On each product chart list the chart
+coordinates, chain entries and extended radii. The products
+and extended real cells are invariant under conjugation.
+For the cells use induction. Each radius equals its
+conjugate reflection on the real prefix and hence everywhere
+by holomorphic uniqueness in the non-point coordinates.
+As in \cite[Proposition~46]{BinLN}, for complex entries adjoin
+$x\mapsto\overline{G(\bar x)}$ and take the real and imaginary
+combinations, holomorphic and real-valued at real arguments.
+Their rules follow by conjugating coefficients and substituting
+linear combinations, with primitive-recursive bounds.
+The real charts respect the convention of \cite[\S2.5]{BinLN},
+with ordinary variables two-sided and logarithmic variables
+positive. Take the open real boxes over $P_{\exp(h/2)}$, so
+even the finite endpoints of $K_1$ are covered. On them the
+ordinary derivatives are rational with the only possible
+variable denominators the logarithmic coordinates.
+
+Normalize these larger counting products to outer radius one.
+Their extension ratios are $e^{h/2}$, with inverse margins
+at most $2/h$. Assign to each list an integer level bounding
+dimension, length, rule degrees and norms, chain suprema, and
+the inverse margin. The level has a primitive-recursive upper
+bound in $f$. In a product of at most $F$ lists of levels $\le F$,
+the ratio is $\ge 1+1/F$, the chain length is $\le F^2$,
+and rule degrees and norms have bounds primitive recursive
+in $F$ since each rule ignores the other factors.
+For the free real coordinates place any finite sample in a
+unit box after affine rescaling. This changes only the tests,
+whose coefficients are unrestricted.
+
+A regular real zero of the real system is a regular complex
+zero of its extension. Theorem~\ref{thm:log}, including the
+finite-sample observation for punctures, now gives the
+regular-zero bound of Proposition~\ref{prop:real}.
+The rational rules on these boxes are smooth
+semialgebraic with controlled base cost. Enlarging
+the list level $L$ primitive recursively to include
+that cost and arity, assign the pair $(L,L)$ to
+its graph. The component hypothesis of
+Theorem~\ref{thm:criterion} follows. Denote by
+$\Psi$ the resulting sharp filtration of the real
+field expanded by all these auxiliary lists.
+
+\paragraph{The original real domain.}
+Evaluate the function on each chart over the rescaled $K_1$.
+Impose the domain conditions of $\mathbb R_+C$ in order,
+fiber by fiber. Compare target coordinates with the pulled-back
+radii or compare squared moduli. Reinsert point coordinates
+by zero equations. Coverage of the real slice gives the exact
+graph. Use the extended radii $r_+/\delta,\delta r_-$ and
+insert the compensating factors $\delta,\delta^{-1}$ only in
+polynomial tests. The potentially unbounded $1/\delta$
+never enters a differential rule.
+
+In $\Psi$ these graphs have format and degree bounded primitive
+recursively in $f$. Indeed for a single chart adjoin the desired
+target variables to the graph of the list, impose the polynomial
+tests, and project away the parameters and unneeded outputs.
+Reorder variables by cylinders, equations and projection.
+A strict inequality $P>0$ can use one more variable with
+$P t^2=1$. Taking the union over charts adds their degrees. The
+numbers of charts, coordinates and tests and the
+degrees have primitive-recursive bounds in $f$. A sign or zero
+test of degree $d$ in original coordinates and chain entries
+has the same bound on format and at most $C(f)(d+1)$ degree
+in $\Psi$, with $C$ primitive recursive. This applies also
+to tests involving free variables if their number is included
+in the format. Real or imaginary parts of complex chains on
+the real cells are legitimate real LN outputs by the same
+conjugation construction on $C^\delta$. Thus the tested
+predicates are definable in $\RLN$.
+
+It follows by Section~\ref{sec:geometric5} that one
+can use these predicates as generators of $\RLN$
+at formats $\max(2,f,a)$, where $a$ is their arity,
+and degrees one for the original graphs and $1+d$
+for the tests. Indeed their compactifications have
+controlled presentations by the argument in $\Psi$.
+Equivalently one can substitute their constructions
+in each expression. A cost $(F,D)$ then becomes at most
+\begin{equation}\label{eq:conversion}
+                 (C(F)+F,\ C(F)D)
+                           \quad\text{in }\Psi
+\end{equation}
+for a monotone primitive-recursive $C\ge1$, since
+there are at most $F$ cylinders on a path and degrees
+only add. Here the comparison is for expressions
+before adding the presentation leaves of
+Section~\ref{sec:direct}. Use the latter section
+in $\mathcal R=\RLN$ for effective sharp cell
+decomposition, retaining all assigned costs.
+This construction works entirely before any
+unrestricted exponential or Pfaffian graph is adjoined.
+
+\paragraph{Unrestricted exponential.}
+Uniformity in the inner radii follows from
+\eqref{eq:anncount} and \eqref{eq:sizeupdate}.
+Adjoin $f(x)=e^x$ on $\mathbb R$ using $f'=f$.
+The rule $P(x,y)=y$ is globally Lipschitz and
+its graph $z=y$ in $(x,y,z)$ costs $(3,1)$.
+For $r$ copies, $f_i=e^{x_i}$ and
+$\partial_{x_j}f_i=\delta_{ij}f_i$. These rules
+are triangular. At every crossing $y_i=f_i$,
+$d(y_i-f_i)=dy_i-y_i\,dx_i$ regardless of
+the other states. Put $H=\{(x,y,w):y_i=e^{x_i},\
+1\le i\le r\}$ in $\mathbb R^{2r+h}$. For a compact
+base test $A$ of positive costs $(K,d)$ there,
+Theorem~\ref{thm:tri} gives
+\[
+        b_0(A\cap H)\le
+           (d+r+2)^{R(\max(3,K,2r+h))}
+\]
+with $R$ primitive recursive. No range or
+extension bound for $e^x$ is used.
+
+Theorem~\ref{thm:criterion} now gives a sharp
+filtration $\Xi^0$ of exactly $\RLexp$ with effective
+sharp cell decomposition. It retains the positive
+base costs and admits the binary graph at $(3,1)$.
+Keep all its sets at their existing pairs, add
+$\Gamma_{\exp}$ at $(2,1)$ and close under the sharp
+operations. The resulting filtration satisfies
+\[
+          \Xi^0_{F,D}\subseteq\Xi_{F,D}\subseteq\Xi^0_{F+1,D}.
+\]
+Indeed one extra unit of format for the exponential graph
+suffices even for repeated uses in a formula.
+Formats take maxima at unions and intersections,
+and a cylinder adds one in either filtration.
+Write $u_0,v_0$ for the monotone cell format and
+exponent bounds of $\Xi^0$ from Section~\ref{sec:direct}.
+Take $U(F)=u_0(F+1)$ and $E(F)=2v_0(F+1)$.
+The old cells retain their pairs. For $N=1$ their
+count bounds $b_0$, and $D+3\le(D+2)^2$.\hfill$\square$
 
 \newpage
 \section{Triangular extensions of a sharp base}\label{sec:relative}
@@ -3865,9 +3994,7 @@ cost bound $(K_{\ell+1},M_{\ell+1})$, linear in $D+1$
 with a primitive-recursive multiplier in $F$.
 
 \paragraph{One filtration for the union.}
-An extra predicate may enter the final filtration at
-degree one even if its degree at a scalar stage is large.
-More generally, allow assignments $(F,D)$ with $F$ bounding
+We may add any assignments $(F,D)$ with $F$ bounding
 arity and $D>0$ which convert uniformly to controlled
 costs at stages of index $\le s_0(F)$ for a
 primitive-recursive $s_0$.
@@ -3898,17 +4025,23 @@ format to $\max(s,U(K))$ and using positive degree.
 This proves Theorem~\ref{thm:relative}.\hfill$\square$
 
 \paragraph{Passing to a reduct.}
-More generally one may include auxiliary chains in the
-stages and retain predicates definable in a specified
-reduct containing the real field. First form the full
-filtration as above. Apply Theorem~\ref{thm:criterion}
-with that sharp structure as base and no graph factors.
-The component hypothesis follows from the $j=0$ case
-of Theorem~\ref{thm:tri}. Thus all positive costs of
-predicates in the reduct may be retained, and
-Section~\ref{sec:direct} constructs the cells in the
-reduct. Merely restricting a sharp filtration need
-not supply the same cells.
+The stages may use auxiliary chains. To retain the positive
+costs of predicates definable in a specified reduct containing
+the real field, apply Theorem~\ref{thm:criterion} with the full
+structure as base and no graph factors. The component bound
+is Theorem~\ref{thm:tri} at $j=0$. Section~\ref{sec:direct}
+constructs cells definable in the reduct.
+
+\phantomsection\label{sec:pfproof}
+\paragraph{Proof of Theorem~\ref{thm:main}.}
+In the LN base of \S\ref{sec:lnbase} apply
+Theorem~\ref{thm:relative} to all chains with the output graph
+as base test. For the extra charges, $\dim G,\ell\le v(k)$
+give at most $v(k)^2$ rules. The substitution bound above
+then implies the stage condition of \S1.1. By the union
+construction this condition suffices for the degree-one
+assignment. Retain original LN costs from stage zero and
+pass to the chosen reduct.\hfill$\square$
 
 \newpage
 \subsection{The Pfaffian closure and individual Rolle leaves}\label{sec:rolle}
@@ -3940,7 +4073,7 @@ intersection with the positive horizontal ray prevents
 o-minimality. The radial segment between two hits is
 everywhere transverse to the line field.
 
-\begin{corollary}\label{cor:rolle}
+\begin{corollary}[Written proof only]\label{cor:rolle}
 For every effectively sharply o-minimal $\mathcal S$,
 its Pfaffian closure admits an effective sharp filtration
 $\Omega$ with sharp cell decomposition retaining positive
@@ -4120,116 +4253,104 @@ gives the asserted $(F+1,D)$ in $\Omega$.
 \end{proof}
 
 \newpage
+\section{What the Lean proofs certify}\label{sec:lean}
+
+The two main theorems have separate Lean proofs.
+The code and proof guides below belong to this
+\href{https://github.com/agerko1729/o-minimality/tree/review-2026-12-21-r2}{edition}.
+Proposition~\ref{prop:polyleaves} on polynomials and
+Corollary~\ref{cor:rolle} on Rolle leaves are outside Lean,
+as are the deductions for the earlier conjectures in
+\S\ref{sec:conjectures} and the comparison on p.~\pageref{sec:ag}.
+
+\paragraph{Theorem~\ref{thm:exp} and Corollary~\ref{cor:expformula}.}
+In \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/SharpLN/MainTheorem.lean}{\texttt{SharpLN}},
+\texttt{sharp\_ln\_exp\_original} has no hypotheses. It uses one
+filtration for the original graph charges, the exponential and
+the formulas. In the same file \texttt{annular\_multiplicities}
+and \texttt{tuple\_multiplicities} use nearby regular fibers as
+in Section~\ref{sec:log}, with punctures omitted. Identification
+with the length of a local algebra is outside these statements.
+The exponent is chosen before the radii and test coefficients.
+
+The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/docs/SharpLN.md}{proof guide}
+explains several changes of method. Lean uses signed counts
+on regular cuts for Lemma~\ref{lem:fibers}, tangency and
+Lie series for Theorem~\ref{thm:regular}, and counts exits
+along a ray for Theorem~\ref{thm:log}. In particular it
+does not check the current identity \eqref{eq:mainidentity},
+the winding argument, or each numerical majorant displayed here.
+
+\paragraph{Theorem~\ref{thm:main}.}
+The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/SharpPfaffian/Pfaffian/Original.lean}{Pfaffian theorem}
+\texttt{sharp\_ln\_pfaffian\_original} uses
+\eqref{eq:witness}. Analyticity is required of the chain and
+the composite output. No ambient analyticity of a partial
+rule or output map is required. In \texttt{all\_choices}
+each selection of Pfaffian outputs retains every LN graph.
+The general degree-one assignment of \S1.1 assumes
+\texttt{Tower.Bounded}. \texttt{input\_comparison}
+proves the input-cost version stated on p.~\pageref{thm:main}. The conversion from
+single-index derivations in \cite[(7)]{BinLN} is a separate
+argument in this paper. Nested terms are charged after expanding
+each evaluation into a graph condition. Lean does not resolve
+the meaning of $U$ in (147) or justify charging an arbitrary
+restriction. The Lean format counts point coordinates.
+Section~\ref{sec:productcharts} compares the two length
+conventions on paper.
+
+\paragraph{Relative and branch results.}
+In \texttt{relative\_extension} the base needs an effective
+sharp \emph{cell} estimate and trivial degree zero
+(\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/SharpPfaffian/Extension/Sharp.lean}{\texttt{Sharp}}).
+For the unary hypothesis of Theorem~\ref{thm:relative},
+first enlarge the base once as in \S\ref{sec:direct}.
+This retains each positive pair and gives cell bounds.
+Keep only empty and full sets at degree zero. Every input
+of old degree $d_i$ is now available at $\max(1,d_i)$
+at the same format. Since
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/SharpPfaffian/Chain/Data.lean}{\texttt{Charged}}
+asks for a bound on \emph{each} input, $1+\sum_i d_i$
+suffices even for many zero degrees. This reduction
+for arbitrary bases is on paper. The Lean conclusion names
+all joint graphs and tests in \texttt{Chain.Graphs}.
+A reduct gives any subfamily. See the
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/docs/SharpPfaffian.md}{Pfaffian proof guide}.
+For Proposition~\ref{prop:analyticbranch},
+\texttt{families\_verified} permits a mixture of whole chains.
+The supplement
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-ln/checks/MixedRows.lean}{\texttt{MixedRows.lean}}
+permits the choice of rule type for each row separately.
+In source comments, Proposition~11.1 and \S11.6 refer to
+Proposition~\ref{prop:analyticbranch} and \S\ref{sec:fixed}.
+For example, prepend $v=\max(1+a,0)^3$ to the square-root
+chain in $(s,a,b)$ of Section~\ref{sec:germs}.
+Use the singular prefix rule $\partial_a v=3\max(v,0)^{2/3}$
+and zero in the other directions. Keep the analytic branch
+rules for the later rows. At $(s,a,b)=(\pm1,-1,0)$
+the state prefixes through $\operatorname{Re}q$ still agree.
+
+\paragraph{Authorship and independent review.}
+OpenAI's Codex was used to develop, formalize and review
+the arguments and prepare the manuscript. The correspondence
+with the mathematical sources and the written proofs still
+await independent peer review.
+
+\newpage
+\appendix
 \section{Binyamini's original formats}\label{sec:finish}
 
-The proof for $\RLN$ ends just after \eqref{eq:conversion}.
-For $\RLPF$, continue at \eqref{eq:witness}. The intervening
-discussion compares two routes to $\RLexp$ and converts a
-\emph{derivation} at one level $k$ under (7) in \cite{BinLN}
-into a sharp pair $(F,D)$.
+\subsection{Two comparisons for the LN base}\label{sec:binlevel}
 
-\subsection{Sharp costs for the original LN graphs}\label{sec:lnbase}
-
-Let $f$ bound the integer format of the LN data as in
-\S\ref{sec:productcharts}. On each product chart list the chart
-coordinates, chain entries and extended radii. The products
-and extended real cells are invariant under conjugation.
-For the cells use induction. Each radius equals its
-conjugate reflection on the real prefix and hence everywhere
-by holomorphic uniqueness in the non-point coordinates.
-As in \cite[Proposition~46]{BinLN}, for complex entries adjoin
-$x\mapsto\overline{G(\bar x)}$ and take the real and imaginary
-combinations, holomorphic and real-valued at real arguments.
-Their rules follow by conjugating coefficients and substituting
-linear combinations, with primitive-recursive bounds.
-The real charts respect the convention of \cite[\S2.5]{BinLN},
-with ordinary variables two-sided and logarithmic variables
-positive. Take the open real boxes over $P_{\exp(h/2)}$, so
-even the finite endpoints of $K_1$ are covered. On them the
-ordinary derivatives are rational with the only possible
-variable denominators the logarithmic coordinates.
-
-Normalize these larger counting products to outer radius one.
-Their extension ratios are $e^{h/2}$, with inverse margins
-at most $2/h$. Assign to each list an integer level bounding
-dimension, length, rule degrees and norms, chain suprema, and
-the inverse margin. The level has a primitive-recursive upper
-bound in $f$. In a product of at most $F$ lists of levels $\le F$,
-the ratio is $\ge 1+1/F$, the chain length is $\le F^2$,
-and rule degrees and norms have bounds primitive recursive
-in $F$ since each rule ignores the other factors.
-For the free real coordinates place any finite sample in a
-unit box after affine rescaling. This changes only the tests,
-whose coefficients are unrestricted.
-
-A regular real zero of the real system is a regular complex
-zero of its extension. Theorem~\ref{thm:log}, including the
-finite-sample observation for punctures, now gives the
-regular-zero bound of Proposition~\ref{prop:real}.
-The rational rules on these boxes are smooth
-semialgebraic with controlled base cost. Enlarging
-the list level $L$ primitive recursively to include
-that cost and arity, assign the pair $(L,L)$ to
-its graph. The component hypothesis of
-Theorem~\ref{thm:criterion} follows. Denote by
-$\Psi$ the resulting sharp filtration of the real
-field expanded by all these auxiliary lists.
-
-\paragraph{The original real domain.}
-Evaluate the function on each chart over the rescaled $K_1$.
-Impose the domain conditions of $\mathbb R_+C$ in order,
-fiber by fiber. Compare target coordinates with the pulled-back
-radii or compare squared moduli. Reinsert point coordinates
-by zero equations. Coverage of the real slice gives the exact
-graph. Use the extended radii $r_+/\delta,\delta r_-$ and
-insert the compensating factors $\delta,\delta^{-1}$ only in
-polynomial tests. The potentially unbounded $1/\delta$
-never enters a differential rule.
-
-In $\Psi$ these graphs have format and degree bounded primitive
-recursively in $f$. Indeed for a single chart adjoin the desired
-target variables to the graph of the list, impose the polynomial
-tests, and project away the parameters and unneeded outputs.
-Reorder variables by cylinders, equations and projection.
-A strict inequality $P>0$ can use one more variable with
-$P t^2=1$. Taking the union over charts adds their degrees. The
-numbers of charts, coordinates and tests and the
-degrees have primitive-recursive bounds in $f$. A sign or zero
-test of degree $d$ in original coordinates and chain entries
-has the same bound on format and at most $C(f)(d+1)$ degree
-in $\Psi$, with $C$ primitive recursive. This applies also
-to tests involving free variables if their number is included
-in the format. Real or imaginary parts of complex chains on
-the real cells are legitimate real LN outputs by the same
-conjugation construction on $C^\delta$. Thus the tested
-predicates are definable in $\RLN$.
-
-It follows by Section~\ref{sec:geometric5} that one
-can use these predicates as generators of $\RLN$
-at formats $\max(2,f,a)$, where $a$ is their arity,
-and degrees one for the original graphs and $1+d$
-for the tests. Indeed their compactifications have
-controlled presentations by the argument in $\Psi$.
-Equivalently one can substitute their constructions
-in each expression. A cost $(F,D)$ then becomes at most
-\begin{equation}\label{eq:conversion}
-                 (C(F)+F,\ C(F)D)
-                           \quad\text{in }\Psi
-\end{equation}
-for a monotone primitive-recursive $C\ge1$, since
-there are at most $F$ cylinders on a path and degrees
-only add. Here the comparison is for expressions
-before adding the presentation leaves of
-Section~\ref{sec:direct}. Use the latter section
-in $\mathcal R=\RLN$ for effective sharp cell
-decomposition, retaining all assigned costs.
-This construction works entirely before any
-unrestricted exponential or Pfaffian graph is adjoined.
+Theorem~\ref{thm:exp} uses sharp costs. Here we compare
+an alternative exponential argument and the single-index
+costs of LN predicates. For (146)--(148) see
+\S\ref{sec:originalpf}.
 
 \phantomsection\label{sec:ag}
 \paragraph{Another route from $\RLN$ to $\RLexp$.}
-Let $\mathcal S$ be $\RLN$ with the sharp filtration just
-constructed. Carmon's reduct $\mathcal S^{\rm ag}$ is sharp
+Let $\mathcal S$ be $\RLN$ with the sharp filtration from
+\S\ref{sec:lnbase}. Carmon's reduct $\mathcal S^{\rm ag}$ is sharp
 \cite[Proposition~2.5]{Carmon}. It has sharp cell decomposition
 and is itself analytically generated \cite[Corollary~3.5]{Carmon}.
 We claim that it defines every original LN
@@ -4373,13 +4494,9 @@ count towards $k$. If these cover $X_i,X$ in the
 indicated arities, take them for $b_{ij},b$.
 The images need not be base-definable.
 
-Apply Theorem~\ref{thm:relative} to all chains in
-\eqref{eq:witness} at once. Their output graphs
-are definable in this expansion. Pass to the reduct
-naming just the desired graphs over the base, using
-\S\ref{sec:iteration} for sharp cell decomposition.
-This proves the first assertion of Theorem~\ref{thm:main}
-without (7) or a comparison with $k$.
+The proof on p.~\pageref{sec:pfproof} applies to
+\eqref{eq:witness} without requiring an interpretation
+of (7) or a comparison with $k$.
 
 With exhaustive base syntax, naming all outputs already
 recovers $\RLN$ \cite[\S7.3]{BinLN}. Delete point coordinates
@@ -4392,7 +4509,7 @@ It suffices to bound both sharp costs of $G$, of some
 witnesses \eqref{eq:witness} and of any extra descriptions by
 $M(k)$ for one primitive-recursive $M$. By \eqref{eq:original},
 $\ell\le k$. For instance, require finite derivations as in
-\S\ref{sec:lnbase} for the counted data. In (147) count
+\S\ref{sec:binlevel} for the counted data. In (147) count
 each rule graph on a domain $U_{ij}\subset\mathbb R^i$
 containing $X_i$, and in (148) the output graph on a
 domain containing $X$. For complex data first restrict to
@@ -4400,7 +4517,7 @@ real arguments and take real parts as needed. This specifies
 $U$ without a bound or extension requirement on the solution.
 
 Alternatively, use one tower of scalar extensions for the entire family.
-The order of quantifiers in Theorem~\ref{thm:main} matters.
+The order of quantifiers in \S1.1 matters.
 \[
  \exists\, v\ \text{primitive recursive}\quad
  \forall\,(\Gamma,k)\ \text{in the family}\quad
@@ -4516,7 +4633,7 @@ first-order formulas. To test an $a$-ary predicate $A$
 on coordinates of a $b$-tuple, take $r\ge\max(a,b,1)$
 and form $\mathbb R^r\times(A\times\mathbb R^{r-a})$.
 Impose copying equations using trailing cylinders as in
-\S\ref{sec:lnbase} and project to the first $b$ coordinates.
+\S\ref{sec:binlevel} and project to the first $b$ coordinates.
 This leaves the missing base witnesses in (147)--(148) unresolved.
 
 \paragraph{A projection with two branches.}
@@ -5279,97 +5396,11 @@ one degree-one equation and a projection. Uniqueness
 of analytic continuation gives no bound on its cost.
 
 \newpage
-\section{What the Lean proofs certify}\label{sec:lean}
-
-The two main theorems have separate Lean proofs.
-The code, proof guides and
-\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-ln/REVIEW.md}{internal review}
-linked here are at \texttt{e59218c}. The \href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-ln}{project}
-and companion manuscript links open the current editions.
-Proposition~\ref{prop:polyleaves} on polynomials and
-Corollary~\ref{cor:rolle} on Rolle leaves are outside Lean,
-as are the deductions for the earlier conjectures in
-\S\ref{sec:conjectures} and the comparison on p.~\pageref{sec:ag}.
-
-\paragraph{Theorem~\ref{thm:exp} and Corollary~\ref{cor:expformula}.}
-In \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpLN/MainTheorem.lean}{\texttt{SharpLN}},
-\texttt{sharp\_ln\_exp\_original} has no hypotheses. It uses one
-filtration for the original graph charges, the exponential and
-the formulas. In the same file \texttt{annular\_multiplicities}
-and \texttt{tuple\_multiplicities} use nearby regular fibers as
-in Section~\ref{sec:log}, with punctures omitted. Identification
-with the length of a local algebra is outside these statements.
-The exponent is chosen before the radii and test coefficients.
-
-The \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/SharpLN.md}{proof guide}
-explains several changes of method. Lean uses signed counts
-on regular cuts for Lemma~\ref{lem:fibers}, tangency and
-Lie series for Theorem~\ref{thm:regular}, and counts exits
-along a ray for Theorem~\ref{thm:log}. In particular it
-does not check the current identity \eqref{eq:mainidentity},
-the winding argument, or each numerical majorant displayed here.
-
-\paragraph{Theorem~\ref{thm:main}.}
-The \href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpPfaffian/Pfaffian/Original.lean}{Pfaffian theorem}
-\texttt{sharp\_ln\_pfaffian\_original} uses
-\eqref{eq:witness}. Analyticity is required of the chain and
-the composite output. No ambient analyticity of a partial
-rule or output map is required. In \texttt{all\_choices}
-each selection of Pfaffian outputs retains every LN graph.
-The extra degree-one charges require
-\texttt{Tower.Bounded}, with the quantifiers of
-Section~\ref{sec:originalpf}. The Lean proof of
-\texttt{input\_comparison} starts with bounds on the costs of
-the actual domain, rules and output. The conversion from
-single-index derivations in \cite[(7)]{BinLN} is a separate
-argument in this paper. Nested terms are charged after expanding
-each evaluation into a graph condition. Lean does not resolve
-the meaning of $U$ in (147) or justify charging an arbitrary
-restriction. The Lean format counts point coordinates.
-Section~\ref{sec:productcharts} compares the two length
-conventions on paper.
-
-\paragraph{Relative and branch results.}
-In \texttt{relative\_extension} the base needs an effective
-sharp \emph{cell} estimate and trivial degree zero
-(\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpPfaffian/Extension/Sharp.lean}{\texttt{Sharp}}).
-For the unary hypothesis of Theorem~\ref{thm:relative},
-first enlarge the base once as in \S\ref{sec:direct}.
-This retains each positive pair and gives cell bounds.
-Keep only empty and full sets at degree zero. Every input
-of old degree $d_i$ is now available at $\max(1,d_i)$
-at the same format. Since
-\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/SharpPfaffian/Chain/Data.lean}{\texttt{Charged}}
-asks for a bound on \emph{each} input, $1+\sum_i d_i$
-suffices even for many zero degrees. This reduction
-for arbitrary bases is on paper. The Lean conclusion names
-all joint graphs and tests in \texttt{Chain.Graphs}.
-A reduct gives any subfamily. See the
-\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/docs/SharpPfaffian.md}{Pfaffian proof guide}.
-For Proposition~\ref{prop:analyticbranch},
-\texttt{families\_verified} permits a mixture of whole chains.
-The supplement
-\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/sharp-ln/checks/MixedRows.lean}{\texttt{MixedRows.lean}}
-permits the choice of rule type for each row separately.
-For example, prepend $v=\max(1+a,0)^3$ to the square-root
-chain in $(s,a,b)$ of Section~\ref{sec:germs}.
-Use the singular prefix rule $\partial_a v=3\max(v,0)^{2/3}$
-and zero in the other directions. Keep the analytic branch
-rules for the later rows. At $(s,a,b)=(\pm1,-1,0)$
-the state prefixes through $\operatorname{Re}q$ still agree.
-
-\paragraph{Authorship and independent review.}
-OpenAI's Codex was used to develop, formalize and review
-the arguments and prepare the manuscript. The correspondence
-with the mathematical sources and the written proofs still
-await independent peer review.
-
-\newpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 \markright{References}
-\setlength{\itemsep}{0.15em}
+\setlength{\itemsep}{0pt}
 \raggedright
 \bibitem{BPR}
 S.~Basu, R.~Pollack and M.-F.~Roy.
@@ -5539,6 +5570,10 @@ Selecta Math. (N.S.) \textbf{5} (1999), 397--421.
 G.~Binyamini and Y.~Salant.
 \href{https://arxiv.org/abs/2609.24148}{\emph{Sharp zero estimates
 for trajectories of polynomial vector fields}}. arXiv:2609.24148.
+\bibitem{GrimmSmall}
+T.~W.~Grimm.
+\href{https://arxiv.org/abs/2612.15655v1}{\emph{The cost of small numbers:
+Naturalness, arithmetic, and tame geometry}}. arXiv:2612.15655v1.
 \bibitem{GvV}
 T.~W.~Grimm and M.~van Vliet.
 \href{https://doi.org/10.1007/JHEP06(2025)215}{\emph{On the complexity of

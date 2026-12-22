@@ -17,8 +17,9 @@ constructing a diagram from equations for a singular pair.
 
 ## Reading the theorem
 
-The [adversarial review](../papers/sharp-periods/REVIEW.md)
-compares the proofs and gives counterexamples to stronger readings.
+The [claims and checks](Claims.md#algebraic-periods) distinguish the
+formal estimates from the [explicit oval count](../papers/sharp-periods/paper.pdf#page=9)
+and the [classical use of Saito](../papers/sharp-periods/paper.pdf#page=16).
 Four links explain the quantifiers in the closed theorem.
 
 1. [`GeometricScalar.language`](../papers/sharp-periods/formal/PeriodGeometricScalar/Graphs.lean)
@@ -50,6 +51,10 @@ Four links explain the quantifiers in the closed theorem.
    this period. A single $e$ works for all $d\ge1$, both
    polynomials $p,q$ of degree at most $d$, and all tests and $r$.
    The [commands below](#verification) also check these examples.
+   The separate [arithmetic proof](../papers/sharp-periods/oval/Oval.lean)
+   checks the degree and factor totals in Theorem 2.4 and computes 107 and
+   2,358,251. Its `Inputs` must still be proved for the actual polynomial
+   test curve, using Rolle, Bézout and the interval count.
 
 The [comparison on a geometric stratum](#geometric-periods) constructs
 the regular algebraic differential module used by the scalar theorem.
@@ -368,10 +373,38 @@ The same labels have a different meaning in his
    can use $T^e-1$ on the original stalk. When $M$ exists, the
    unique rational filtration complexifies to $M$ step by step.
 
-[Two examples on relative cohomology](../papers/sharp-periods/REVIEW.md#prescribed-flags-and-geometric-flags)
-show that either condition may fail while the other holds. Even
-passing both need not identify prescribed flags with the intrinsic
-flags of the fibers.
+<details>
+<summary>Why both tests are necessary, and why neither determines the geometric flags</summary>
+
+These written examples modify the supplied flags on variants of
+[the Kummer family](https://epiga.episciences.org/15277/pdf#page=8).
+Set $F^0=V_{\mathbb C}$ and $F^2=0$.
+
+1. Keep $(\mathbb G_m,\{1,2\})$ fixed over a punctured disc with parameter
+   $t$. In relative $H^1$ use $e_0,e_2$ dual to the interval and a positive
+   circle. Keep $W_0=W_1=\mathbb Qe_0$ and $W_2=V$.
+   The geometric $F^1$ is spanned by $(\log 2)e_0+2\pi i e_2$.
+   The different constant line $\mathbb C e_2$ passes both tests with
+   the same polarized grades. If instead $F^1=\mathbb C(e_2+t^{-1}e_0)$,
+   C2 still holds with $M=W$ since monodromy is trivial. The extended
+   line has generator $te_2+e_0$, whose projection to the top weight
+   has a simple zero. This gives torsion in the double grade, violating C1.
+2. Move the second mark to $t\ne0,1$ and add a disjoint unmarked
+   $\mathbb G_m$. Use $e_0,e_1,e_2$ dual to the interval and the two
+   circles at $t=2$. A loop around zero adds the first circle to
+   the interval. Thus $Ne_1=-e_0$ and $N$ kills both other vectors.
+   Use a logarithmic frame $b_j$ agreeing with $e_j$ at 2, with
+   $\nabla b_1=b_0\,dt/(2\pi it)$ and $b_0,b_2$ horizontal.
+   Prescribe $W_0=\mathbb Q e_0$, $W_1=V$ and
+   $F^1=\mathbb C(b_1+i b_2)$. The constant weight-one grade is
+   polarized by the alternating form pairing the images of $e_1,e_2$
+   to 1. On every meromorphic disc the frame has nilpotent residue
+   and constant flags, giving C1. Both weight grades have zero
+   monodromy logarithm, forcing $M=W$ if C2 holds. Then
+   $NM_1\subset M_{-1}=0$ is impossible. The geometric quotient by
+   $W_0$ has weight two, for which $NW_2\subset W_0$ is allowed.
+
+</details>
 
 [Both conditions](../papers/sharp-periods/formal/guides/boundary.md#periodboundarymixed)
 on all discs can be tested on [algebraic arcs](../papers/sharp-periods/formal/guides/boundary.md#periodboundarydense)
@@ -575,19 +608,20 @@ D_\Omega\le D .
 $$
 These estimates apply to [real-valued semialgebraic integrands](../papers/sharp-periods/formal/PeriodTemplates/Tree.lean)
 on their absolute convergence loci as well as to the three period
-presentations. Take $A=K(N)$. In all four cases it also suffices to
-take $A=L_0^{\circ 630}(2^{20}+N)$, where $L_0(t)=2^{(t+1)^4}$.
-The manuscript's [elementary estimate in Lemma 4.5](../papers/sharp-periods/paper.tex)
-uses 917,504 iterations of $L_0$. The proof in Lean uses
-[moment equations](#flat-equations-for-weighted-volumes)
-and the [log-Noetherian theorem](SharpLN.md). It gives a
-separate upper bound for the formal input descriptions. It
-does not establish (4.3) for the manifold used in the
-paper or the bound on the size of the records in Lemma 4.5.
-The
-[calculator](../papers/sharp-periods/README.md#calculate-a-bound)
-prints the 630-iteration formula with `--lean-bound`.
-The optimal bound is unknown.
+presentations. For the [tree and chart descriptions](../papers/sharp-periods/paper.pdf#page=2)
+use $A=K(N)=U_{630}(N)$, where
+$U_j(N)=L_0^{\circ j}(2^{20}+N)$ and $L_0(t)=2^{(t+1)^4}$.
+`Counts.upper 630` gives this function. In the Lean declarations
+`periodFormat` denotes the larger function $N\mapsto U_{2^{20}+N}(N)$.
+The proof combines the [moment equations](#flat-equations-for-weighted-volumes),
+the [arithmetic argument](#scaling-exchange-and-arithmetic-nilpotence)
+and the [log-Noetherian theorem](SharpLN.md).
+[Section 4.9](../papers/sharp-periods/paper.pdf#page=32) explains how
+the paper and Lean retain the same graph estimates with different
+degree scales. They need not give the same filtration or exponent.
+The [calculator](../papers/sharp-periods/README.md#calculate-a-bound)
+prints the 630-iteration formula by default. The optimal bound is unknown.
+
 For a polynomial of degree at most $d$ the number of components of
 its zero set along a branch on the real line is at most $(D+d+2)^{G(A)}$,
 with the same primitive recursive $G$ across all the presentations.
@@ -708,8 +742,8 @@ theorem primitive_example {L B A : Assignment} {E U : ℕ → ℕ}
   covers closed zero-form pairings with transported point cycles.
   [`Relative.exact_periods_verified`](../papers/sharp-periods/formal/PeriodDomains/Relative.lean)
   covers exact relative one-forms on the specified arc chains, with a
-  supplied primitive and a charged boundary graph. Both use the paper's
-  $K(N)$ and retain the sign degree in a common sharp filtration. The
+  supplied primitive and a charged boundary graph. Both use
+  `periodFormat` and retain the sign degree in a common sharp filtration. The
   cost is independent of the number of terms in the cycle.
 * [`Volumes.Line.polynomial_integrals_verified`](../papers/sharp-periods/formal/PeriodVolumes/LineTheorem.lean)
   covers polynomial integrands on the line over quantified semialgebraic
@@ -813,7 +847,7 @@ equations in its full coefficient space.
   degree at most $a$ and sum of absolute coefficients at most $b$
   per entry. The reduced system and recovery matrix have coefficient
   sums at most $(16+r+a+b)^{7^r}$, with $r$ the number of states.
-  The [comparison with $K(N)$](../papers/sharp-periods/formal/PeriodHeight/Majorant.lean)
+  The [majorant](../papers/sharp-periods/formal/PeriodHeight/Majorant.lean)
   also includes the moving row and its product with the recovery matrix.
 
 ## Scaling, exchange and arithmetic nilpotence
@@ -936,9 +970,10 @@ argument can now be made effective.
 4. [`Templates.tree_verified`](../papers/sharp-periods/formal/PeriodTemplates/Tree.lean)
    takes a syntax-tree description of the integrand graph and an
    independently charged parameter-and-slot relation. For the integral
-   graph and convergence locus it gives the paper’s $K(N)$, the
-   analytic degree $(K(N)+3)(D+K(N)+2)^{1000^{b+a+2}}$ and degree $D$
-   in one effective sharp filtration of the integral language.
+   graph and convergence locus this declaration uses `periodFormat`
+   and retains degree $D$ in the integral language.
+   [`Realized.Results`](../papers/sharp-periods/formal/PeriodRealized/Estimates.lean)
+   gives the tree estimate in the scalar period language at $K(N)$.
    [`Templates.verified`](../papers/sharp-periods/formal/PeriodTemplates/Theorem.lean)
    also gives the smaller $U_{255}$ and allows quantified cuts.
    The sharp filtration supplies effective cell decomposition and
@@ -947,7 +982,7 @@ argument can now be made effective.
 ## Transported integration pairings
 
 [`Stokes.sharp_verified`](../papers/sharp-periods/formal/PeriodIntegration.lean)
-proves the numerical period bounds with either $K(N)$ or $U_{498}(N)$.
+proves the numerical period bounds with either `periodFormat` or $U_{498}(N)$.
 Here $N$ bounds the dimension, ambient arity and sign descriptions of
 the embedded pair, the validity guard and the coefficient graphs.
 Both results allow flat classes and path-independent scalar branches.
@@ -998,7 +1033,7 @@ The degree in the sharp filtration is $D$.
 
 ### Worked example on the marked punctured line
 
-[Section 4.8 of the paper](../papers/sharp-periods/paper.pdf#page=50)
+[Section 4.8 of the paper](../papers/sharp-periods/paper.pdf#page=30)
 follows the straight path from 1 to $t$ with $1\lt t\lt 2$ in
 $`(\mathbb C^\times,\{1,t\})`$. The relative pairing of $dz/z$
 with endpoint correction $z$ is $\log t-(t-1)$.
@@ -1009,7 +1044,7 @@ with endpoint correction $z$ is $\log t-(t-1)$.
    The paper uses the two coordinates $z$ and $w=1/z$ with $dz/z=-dw/w$.
    All coordinates and coefficients extend on the open set $|z|^2\gt 0$.
    [Syntax](../papers/sharp-periods/formal/PeriodIntrinsic/Syntax.lean)
-   charges their formulas separately. See [the chart estimate](../papers/sharp-periods/formal/PeriodIntrinsic/Branches.lean)
+   charges their formulas separately, so $N=5$ suffices with a power node for each square. See [the chart estimate](../papers/sharp-periods/formal/PeriodIntrinsic/Branches.lean)
    for the additional transport hypothesis.
 2. For an executable proof, take the real integral of $1/x-1$ on
    $1\le x\le t$. In [`MarkedLogExample.lean`](../papers/sharp-periods/examples/MarkedLogExample.lean),
@@ -1026,9 +1061,10 @@ with endpoint correction $z$ is $\log t-(t-1)$.
    includes the whole zero interval when the polynomial is zero.
 
 The identification of the path with a transported relative class,
-the area substitution and the comparison of the pole cutoffs are
-written arguments. The [numerical check](../papers/sharp-periods/checks/check_index.py)
-verifies the two matrix sizes and the operation counts in the example.
+the two-chart calculation and the area substitution are written arguments.
+For that area, the [arithmetic check](../papers/sharp-periods/checks/check_index.py)
+recomputes the degree cutoff 128, the 8,385 moments and the lift
+matrix dimensions $50{,}310\times 51{,}528$.
 For the formal proof see the [moment equations](#flat-equations-for-weighted-volumes),
 [scale and integral bounds](../papers/sharp-periods/formal/PeriodWitness/Theorem.lean)
 and [cost of the chart presentation](../papers/sharp-periods/formal/PeriodIntrinsic/Theorem.lean).
@@ -1248,11 +1284,9 @@ together, use the review targets.
 python scripts/check_extensions.py review-sharp-periods --replay
 ~~~
 
-The [December 21 review](AdversarialReview.md#earlier-proofs-checked-again)
-also identifies a larger selection of 828 original targets. It
-distinguishes the two geometric groups included in that selection
-from the later results on curves and mixed Hodge structures. The
-December 20 checks below refer to the full supplement.
+See the [claims and checks](Claims.md#algebraic-periods) for the
+separate scalar and example targets. The December 20 record below
+refers to the full supplement.
 
 For provenance, the repository records the [closed scalar theorem and
 geometric comparison at `a62369b`](https://github.com/agerko1729/o-minimality/blob/a62369b82d50d42cbb6e343c4a259f169886f43f/papers/sharp-periods/formal/PeriodTheorem11.lean)

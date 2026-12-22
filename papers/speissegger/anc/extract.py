@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from zipfile import ZipFile
 
 SHA256 = "25651a1e1de1d5f90e4c414c114883da68eda1642846e8b1b6352adf052b6971"
 
@@ -14,16 +15,34 @@ def safe(part):
                                  part.split(".")[0].upper()))
 
 
-def main():
-    if len(sys.argv) != 2 or not safe(sys.argv[1]):
-        sys.exit("Usage: python extract.py new-folder")
-    raw = Path(__file__).with_name("lean-sources.json").read_bytes()
+def sources():
+    anc = Path(__file__).resolve().parent
+    # arXiv expands anc/. In Git the frozen JSON lives only in the ZIP.
+    path = anc / "lean-sources.json"
+    if path.is_file():
+        raw = path.read_bytes()
+    else:
+        with ZipFile(anc.parent / "speissegger-arxiv.zip") as bundle:
+            raw = bundle.read("anc/lean-sources.json")
     if hashlib.sha256(raw).hexdigest() != SHA256:
         sys.exit("Checksum mismatch for lean-sources.json")
     files = json.loads(raw)
     for name in files:
         if not all(safe(p) for p in name.split("/")):
             sys.exit("Unsafe path in lean-sources.json")
+    # Keep the historical project name, pin and source hashes.
+    for name in ("lean/lakefile.toml", "lean/lake-manifest.json"):
+        old = "https://github.com/agerko1729/dulac-o-minimality.git"
+        if files[name].count(old) != 1:
+            sys.exit("Unexpected dependency URL")
+        files[name] = files[name].replace(old, "https://github.com/agerko1729/o-minimality.git")
+    return files
+
+
+def main():
+    if len(sys.argv) != 2 or not safe(sys.argv[1]):
+        sys.exit("Usage: python extract.py new-folder")
+    files = sources()
     root = Path(sys.argv[1])
     try:
         root.mkdir(mode=0o700)

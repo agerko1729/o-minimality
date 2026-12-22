@@ -1,0 +1,3 @@
+Speissegger.CompactFamily.global_finiteness Speissegger.CompactFamily.GlobalFiniteness
+Speissegger.CompactFamily.ambient_finiteness Speissegger.CompactFamily.AmbientFiniteness
+Speissegger.CompactFamily.planar_finiteness Speissegger.CompactFamily.PlanarFiniteness

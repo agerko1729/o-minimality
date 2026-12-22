@@ -1,5 +1,5 @@
-// Ranks for the two surface tests of (4.3). See REVIEW.md for the
-// characteristic-zero upper bounds and the independent geometric counts.
+// Surface tests for the separate cover construction, ea4afbb, (4.3).
+// That construction supplies the characteristic-zero upper bounds.
 // The prime gives lower bounds on ranks of integer matrices.
 "use strict";
 const assert = require("node:assert/strict");

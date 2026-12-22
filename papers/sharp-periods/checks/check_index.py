@@ -1,8 +1,8 @@
-"""Check the arithmetic of the operation tables in Lemma 4.5.
+"""Check the current moment estimates and the arithmetic of the cover argument.
 
-Run with Python 3.8+ and an optional path to the TeX manuscript. This
-checks the written schedules. It does not certify the bound for W, the
-length of an actual geometric loop, or coverage of the constructions.
+Pass a TeX manuscript to check its edition. With no argument the cover
+calculation uses just the arithmetic extracted from the cited edition.
+These checks do not establish coverage of the constructions.
 """
 
 import argparse
@@ -10,7 +10,7 @@ from math import comb
 import re
 from pathlib import Path
 
-from period_bounds import INDEX, FLOOR, FIXED_ITERATES, formula
+from period_bounds import INDEX, FLOOR, FIXED_ITERATES, LEAN_ITERATES, formula
 
 ROW = re.compile(r"\\scrow\{([A-Z][a-z]*)\}\{([^{}]+)\}\{([0-9]+)\}")
 TOKEN = re.compile(r"(?:([A-Z][a-z]*)|\[([A-Z][a-z]*)\])")
@@ -198,8 +198,8 @@ def check(source):
     require(source.count(r"U=E^{\circ4096}") == 2, "unit changed")
     public = re.findall(r"K\(N\)=L_(\d+)\(2\^\{20\}\+N\)", source)
     require(FLOOR == 2**20 and INDEX == 1 and public == [str(INDEX)]*2,
-            "calculator and manuscript must give L_1(2^20+N)")
-    require(formula(2, 1, 0, 0)[0] == "L[1](1048578)", "calculator formula changed")
+            "cover manuscript has inconsistent L_1(2^20+N) bounds")
+    require(formula(2, 1, 0, 0)[0] == "iterate(L[0],630,1048578)", "calculator formula changed")
     require(formula(2, 1, 0, 0, elementary=True)[0] ==
             "iterate(L[0],917504,1048578)", "elementary bound changed")
     rows = list(table_rows(source))
@@ -269,17 +269,65 @@ def test_mutations(text):
     print("All %d deliberate errors rejected." % trials)
 
 
-def default_source():
-    here = Path(__file__).resolve().parent
-    for base in (here, here.parent, Path.cwd()):
-        for filename in ("paper.tex", "versions/final/main.tex", "main.tex"):
-            file = base / filename
-            if file.is_file():
-                return file
-    local = here.parent.parent / "output/arxiv-effective-periods/main.tex"
-    if local.is_file():
-        return local
-    raise SystemExit("Specify the path to paper.tex or main.tex")
+MOMENTS = [
+    ("integer system", (17,)),
+    ("discrete chart data", (17, 53, 30)),
+    ("common scale", (100, 19)),
+    ("logarithmic charts", (119, 32)),
+    ("dense weighted graph", (151, 72)),
+    ("admissible graph", (223, 2)),
+    ("general integral", (223, 29)),
+    ("charted pair", (5, 245, 252, 40)),
+    ("charted diagram", (5, 44, 289, 252, 40)),
+]
+MOMENT_ROW = re.compile(r"^\\text\{([^}]+)\}\s*&\s*([\d+]+)\s*&\s*(\d+)", re.M)
+
+
+def moment_examples():
+    """Arithmetic printed in the marked-log example and the two principal bounds."""
+    m, d, q = 2, 16, 6
+    k = (m + q) * d
+    n, r = q * comb(m + d, m), comb(m + k, m)
+    a = m + k - d
+    return [
+        "K(N)=U_{%d}(N)" % LEAN_ITERATES,
+        r"U_j(N)=L_0^{\circ j}(2^{20}+N)",
+        r"L_0(t)=2^{(t+1)^4}",
+        r"6r^2+(9d-8)r+2d-1",
+        r"3^r(1+2qr)",
+        rf"{q}\binom{{{m+d}}}{{{m}}}={n}",
+        rf"\binom{{{m+k}}}{{{m}}}={r}",
+        rf"{q}\cdot{r}={q*r}",
+        rf"{m+q}\binom{{{a}}}{{{m}}}={(m+q)*comb(a,m)}",
+        r"A=U_{542}(5)",
+        r"A=U_{630}(7)",
+    ]
+
+
+def check_moments(source):
+    source = re.sub(r"(?<!\\)%.*", "", source)
+    rows = [(name, tuple(map(int, expr.split("+"))), int(value))
+            for name, expr, value in MOMENT_ROW.findall(source)]
+    require(rows == [(name, terms, sum(terms)) for name, terms in MOMENTS],
+            "iteration counts or their dependencies changed")
+    require(rows[-1][2] == LEAN_ITERATES == 630, "calculator and moment bound differ")
+    for expression in moment_examples():
+        expected = 2 if expression in (r"6r^2+(9d-8)r+2d-1", r"3^r(1+2qr)") else 1
+        require(source.count(expression) == expected, "check " + expression)
+    return rows
+
+
+def test_moment_mutations(source):
+    changes = [m.span(3) for m in MOMENT_ROW.finditer(source)]
+    for expression in moment_examples():
+        changes.extend(m.span() for m in re.finditer(re.escape(expression), source))
+    for a, b in changes:
+        try:
+            check_moments(source[:a] + "0" + source[b:])
+        except ValueError:
+            continue
+        raise AssertionError("accepted a change to " + source[a:b])
+    print("All %d deliberate errors in the current estimates rejected." % len(changes))
 
 
 def main():
@@ -289,8 +337,22 @@ def main():
     parser.add_argument("--test-mutations", action="store_true",
                         help="test the checker on individually altered entries")
     args = parser.parse_args()
-    file = args.source or default_source()
+    here = Path(__file__).resolve().parent
+    file = args.source or here.parent / "paper.tex"
     source = file.read_text(encoding="utf-8")
+    if args.source is None or r"\label{eq:moments}" in source:
+        rows = check_moments(source)
+        print("Checked moment estimates and the worked example in", file.name)
+        if args.all:
+            for name, terms, total in rows:
+                print(name, " + ".join(map(str, terms)), "=", total)
+        if args.test_mutations:
+            test_moment_mutations(source)
+        if args.source:
+            return
+        file = here / "cover_schedule.txt"
+        source = file.read_text(encoding="utf-8")
+    print("Checking the separate cover calculation in", file.name)
     levels, calls, brackets, count, lists = check(source)
     if args.test_mutations:
         test_mutations(source)

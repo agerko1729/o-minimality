@@ -135,7 +135,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "dulac_ominimality",
+  "name": "o_minimality",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

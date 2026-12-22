@@ -6,15 +6,16 @@ also specifies the expected closed proposition for each joint theorem. -/
 open Lean
 
 def main (args : List String) : IO Unit := do
-  let [entry, src, targets] := args
+  let entry :: src :: targets :: others := args
     | throw (IO.userError "Expected a module, source directory and target list")
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := entry.toName }] {} (level := .private)
   let roots ← IO.mkRef #[entry.toName]
-  let prefixName := if (System.FilePath.mk src).fileName == some entry then
-    entry.toName else Name.anonymous
-  forEachModuleInDir (System.FilePath.mk src) fun m => do
-    roots.modify (·.push (prefixName ++ m))
+  for dir in src :: others do
+    let prefixName := if (System.FilePath.mk dir).fileName == some entry then
+      entry.toName else Name.anonymous
+    forEachModuleInDir (System.FilePath.mk dir) fun m => do
+      roots.modify (·.push (prefixName ++ m))
   let modules ← roots.get
   for m in modules do
     unless env.header.moduleNames.contains m do

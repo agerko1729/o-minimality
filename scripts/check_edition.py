@@ -13,6 +13,14 @@ def check_files():
     required = {line.split("  ")[1] for line in base.read_text(encoding="ascii").splitlines()}
     required.update({"papers/sharp-periods/examples/MarkedLogExample.lean",
                      "papers/sharp-periods/examples/targets.txt"})
+    required.update({"papers/sharp-periods/oval/Oval.lean",
+                     "papers/sharp-periods/oval/targets.txt",
+                     "papers/speissegger/compact/CompactQuestion.lean",
+                     "papers/speissegger/compact/CompactGraph.lean",
+                     "papers/speissegger/compact/CompactProof.lean",
+                     "papers/speissegger/compact/targets.txt",
+                     "papers/dulac/formal/SaddleCheck.lean",
+                     "papers/dulac/formal/AnalyticSaddle.lean"})
     receipt = (ROOT / "docs" / "review-files.sha256").read_text(encoding="ascii")
     seen = set()
     for line in receipt.splitlines():
@@ -28,13 +36,26 @@ def check_files():
     print(f"Edition file checks passed ({len(seen)}).", flush=True)
 
 
+def check_tables():
+    tables = []
+    for file in ("papers/dulac/paper.tex", "papers/speissegger/main.tex"):
+        tex = (ROOT / file).read_text(encoding="utf-8")
+        start, end = "% BEGIN five endpoint models", "% END five endpoint models"
+        if tex.count(start) != 1 or tex.count(end) != 1:
+            raise SystemExit(f"No unique endpoint table in {file}")
+        tables.append(tex.split(start)[1].split(end)[0])
+    if not tables[0].strip() or tables[0] != tables[1]:
+        raise SystemExit("The two endpoint tables differ")
+
+
 def main():
     print(f"Finite checks on {platform.system()}, Python {platform.python_version()}.", flush=True)
     check_files()
+    check_tables()
     for command in (
         "scripts/proof_guide.py --check",
         "scripts/check_docs.py",
-        "-m unittest scripts.test_check_docs scripts.test_check_extensions scripts.test_period_index",
+        "-m unittest scripts.test_check_docs scripts.test_check_extensions scripts.test_period_index scripts.test_check_headlines",
         "-m scripts.check_period_subset",
         "papers/kneser/check_sources.py",
         "papers/speissegger/checks/check_package.py",

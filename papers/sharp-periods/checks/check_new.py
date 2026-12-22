@@ -1,4 +1,4 @@
-"""Selected exact tests for the new geometric construction, Python 3.8+.
+"""Tests for period constructions and the real oval, Python 3.8+.
 
 Finite tests, not a proof checker. No nonstandard dependencies.
 """
@@ -160,7 +160,7 @@ def test_oval_curve():
 
     # Q=(y-t²)²-(1+t²) has rational samples on both real branches.
     # Evaluate L(y/q) via explicit derivatives and compare the implicit
-    # polynomial numerator in Appendix D, including its mixed partial.
+    # polynomial numerator in Theorem 2.4, including its mixed partial.
     for i in range(1, 9):
         w = 1 + F(i, 8)
         t = (w - 1/w)/2
@@ -224,8 +224,8 @@ def test_arithmetic():
     assert hierarchy_capped(1,2,1<<90)==1<<90
     assert hierarchy_capped(1,2**20+2,2**1024)==2**1024
     assert affine(1,2,3,1,1,20,2,7)==(26873856,72,8,1)
-    assert formula(6,2,2,1)==('L[1](1048582)','(L[1](1048582)+3)*(L[1](1048582)+4)**(1000**5)',2)
-    assert formula(*affine(1,2,3,1,1,20,2,7))[0]=='L[1](27922432)'
+    assert formula(6,2,2,1)==('iterate(L[0],630,1048582)','(iterate(L[0],630,1048582)+3)*(iterate(L[0],630,1048582)+4)**(1000**5)',2)
+    assert formula(*affine(1,2,3,1,1,20,2,7))[0]=='iterate(L[0],630,27922432)'
     assert example(1)==(11,12)
     assert example(5)==(11,28)
     try:
@@ -238,7 +238,7 @@ def test_arithmetic():
     for a,b,r in [(0,0,0),(1,1,0),(1,1,9),(2,3,100000)]:
         N=a+b+2
         f,raw,h,d=quantified(N,3,a,b,r)
-        assert f=='L[1](%d)'%(2**20+N) and raw.count(f)==2
+        assert f=='iterate(L[0],630,%d)'%(2**20+N) and raw.count(f)==2
         assert raw.endswith("**(1000**%d)"%(a+b+r+2))
         assert h=="max(%s,%d)"%(f,a+b+r) and d==3
         if not r:assert formula(N,d,a,b)==(f,raw,d)

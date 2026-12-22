@@ -1,0 +1,23 @@
+{
+  "Speissegger.two_conjectures": "Speissegger.Plain.TwoConjectures",
+  "Speissegger.main": "Speissegger.Statement",
+  "Speissegger.answer": "Speissegger.Question.Conjecture",
+  "Speissegger.course_2022": "Speissegger.Question.Course",
+  "Speissegger.course_identification": "Speissegger.Question.CourseIdentification",
+  "Speissegger.leaf_identification": "Speissegger.Question.LeafEquivalence",
+  "Speissegger.signed_identification": "Speissegger.Question.SignedEquivalence",
+  "Speissegger.orientation_identification": "Speissegger.Question.OrientationEquivalence",
+  "Speissegger.composition_identification": "Speissegger.Question.CompositionEquivalence",
+  "Speissegger.adapted_identification": "Speissegger.Question.AdaptedEquivalence",
+  "Speissegger.cylindrical_identification": "Speissegger.Question.Cylinders",
+  "Speissegger.family_answer": "Speissegger.FamilyQuestion.Conjecture",
+  "Speissegger.cycle_answer": "Speissegger.CycleQuestion.Conjecture",
+  "Speissegger.transition_answer": "Speissegger.TransitionQuestion.Conjecture",
+  "Speissegger.limit_answer": "Speissegger.LimitQuestion.Conjecture",
+  "Speissegger.Boundary.obstruction": "Speissegger.Boundary.Obstruction",
+  "Speissegger.saddle_node": "Speissegger.Example.SaddleNode",
+  "Speissegger.expansion_criterion": "Speissegger.Question.ExpansionCriterion",
+  "Speissegger.resonant": "Speissegger.Resonant.Saddle",
+  "Speissegger.initial_value_answer": "Speissegger.InitialValue.Conjecture",
+  "Speissegger.local_cycle_answer": "Speissegger.LocalCycles.Conjecture"
+}

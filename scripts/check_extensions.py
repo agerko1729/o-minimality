@@ -31,10 +31,11 @@ REVIEW_ENTRIES = {
     "review-sharp-periods": "ScopeCheck",
 }
 
-CURRENT = "2026-12-21-r1"
+CURRENT = "2026-12-21-r2"
 RECEIPTS = ROOT / "docs" / "receipts"
 EXAMPLE = "example-periods"
-GROUPS = {**ENTRIES, **REVIEW_ENTRIES, EXAMPLE: "MarkedLogExample"}
+COMPACT = "compact-speissegger"
+GROUPS = {**ENTRIES, **REVIEW_ENTRIES, EXAMPLE: "MarkedLogExample", COMPACT: "CompactProof"}
 
 
 def groups_for(name):
@@ -46,6 +47,8 @@ def groups_for(name):
 
 
 def target_file(group):
+    if group == COMPACT:
+        return Path("papers/speissegger/compact/targets.txt")
     if group == EXAMPLE:
         return Path("papers/sharp-periods/examples/targets.txt")
     if group in ("periods", "pfaffian"):
@@ -94,15 +97,9 @@ def check_sources(directory, files):
 
 
 def speissegger(anc):
-    raw = (anc / "lean-sources.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SPEISSEGGER_SHA:
-        raise SystemExit("Unexpected Speissegger archive")
-    dest = CACHE / f"speissegger-{SPEISSEGGER_SHA[:12]}"
-    if not dest.exists():
-        subprocess.run([sys.executable, (anc / "extract.py").resolve(), dest.name],
-                       cwd=CACHE, check=True)
-    check_sources(dest, {n: s.encode() for n, s in json.loads(raw).items() if n.endswith(".lean")})
-    return dest / "lean"
+    paper = anc.parent
+    subprocess.run([sys.executable, paper / "checks/check_package.py"], check=True)
+    return paper / "lean"
 
 
 def library(name, src, roots, strict=True):
@@ -127,15 +124,20 @@ def setup(group):
     paper = targets.parents[1]
     src = paper / "formal"
     config = Path("lakefile.toml").read_text(encoding="utf-8")
-    if group not in ENTRIES:
+    if group in ("speissegger", COMPACT):
+        anc = paper / "anc"
+        config += library("Speissegger", speissegger(anc), ["Speissegger"])
+        config += flat("Ancillary", anc)
+        if group == COMPACT:
+            src = targets.parent
+            config += flat("CompactFamily", src)
+        else:
+            config += flat("DulacCharts", Path("papers/dulac/formal"))
+    elif group not in ENTRIES:
         if group in ("review-sharp-periods", EXAMPLE):
             config += flat("Supplement", src)
         src = targets.parent
         config += library("Review", src, [module(group)])
-    elif group == "speissegger":
-        anc = paper / "anc"
-        config += library("Speissegger", speissegger(anc), ["Speissegger"])
-        config += flat("Ancillary", anc)
     elif group == "kneser":
         for name in ("Short", "AbelFormalization"):
             config += library(name, paper / "lean", [name], strict=False)
@@ -257,7 +259,8 @@ def audit(group, lake, src, targets, replay, three_kernels=False, expected=None)
     env = [*lake, "env"] if lake else []
     names = read_targets(targets)
     subprocess.run([*env, "lean", "--run", "scripts/AuditAdditions.lean",
-                    entry, src, targets], check=True)
+                    entry, src, targets,
+                    *(["papers/dulac/formal"] if group == "speissegger" else [])], check=True)
     if replay or three_kernels:
         export = CACHE / f"{group}.ndjson"
         export_targets(env, entry, names, export)

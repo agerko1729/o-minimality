@@ -18,12 +18,19 @@
       {
         "result": "Theorem 8.2. Analytic topological saddles",
         "name": "DulacOmin.analytic_charts",
-        "link": "../papers/speissegger/formal/SaddleCheck.lean",
+        "link": "../papers/dulac/formal/SaddleCheck.lean",
         "run": "speissegger",
         "limit": "This route requires an orbital chart and, for actual sector hits, admissible gates. It bypasses the resolution hypothesis in the root proof."
       }
     ],
     "Correspondence maps and almost regular germs": [
+      {
+        "result": "Corollary 1.1. Global finiteness on the sphere",
+        "name": "Speissegger.CompactFamily.global_finiteness",
+        "link": "../papers/speissegger/compact/CompactQuestion.lean",
+        "run": "compact-speissegger",
+        "limit": "Joint analyticity in local chart coordinates. The parameter set need only be compact. The [proof](../papers/speissegger/compact/CompactProof.lean) also treats an ambient analytic extension and planar cycles contained in a compact set. The [line-field, manifold and cyclicity reductions](../papers/speissegger/speissegger-arxiv.pdf#page=38) are written."
+      },
       {
         "result": "Theorem A. Geometric correspondences and almost regular germs",
         "name": "Speissegger.two_conjectures",
@@ -36,7 +43,7 @@
         "run": "standalone-sphere",
         "name": "Speissegger.initial_value_answer",
         "type": "Speissegger.InitialValue.Conjecture",
-        "link": "../papers/speissegger/README.md#initial-value-question",
+        "link": "../papers/speissegger/lean/Speissegger/InitialValue/Question.lean",
         "result": "Theorem B. Maximal solutions with parameters",
         "limit": "The domain has open phase fibers. Joint definability is over a given globally subanalytic family, with continuous differentiability in the two phase variables only."
       },
@@ -49,11 +56,11 @@
         "limit": "Methods.to_paper and Methods.to_appendix connect the statements. For Theorem C read the [section condition](../papers/speissegger/anc/AlgebraicQuestion.lean) and the [obstruction to extra circuits](../papers/speissegger/anc/CubicQuestion.lean)."
       },
       {
-        "result": "Corollary 1.1. Uniform orbit counts and Problem V",
+        "result": "Uniform orbit count for one globally subanalytic family",
         "name": "Speissegger.Appendix.bounded",
-        "link": "../papers/speissegger/README.md#cycle-count",
+        "link": "../papers/speissegger/anc/BoundQuestion.lean",
         "run": "standalone-sphere",
-        "limit": "Lean treats one globally subanalytic family. The finite analytic cover of compact parameter sets is a [written deduction](../papers/speissegger/speissegger-arxiv.pdf#page=37).",
+        "limit": "Each field must be continuously differentiable on its open phase domain. This input to Corollary 1.1 also applies to the oriented sum of local generators in the written line-field argument.",
         "type": "Speissegger.Bounds.Claim"
       },
       {
@@ -67,9 +74,9 @@
         "run": "standalone-sphere",
         "name": "Speissegger.limit_answer",
         "type": "Speissegger.LimitQuestion.Conjecture",
-        "link": "../papers/speissegger/README.md#results",
+        "link": "../papers/speissegger/lean/Speissegger/LimitQuestion.lean",
         "result": "Proposition 10.2. Uniformly parametrized limiting curves",
-        "limit": "Read `lean/Speissegger/LimitQuestion.lean` with the [archive reader](../papers/speissegger/checks/check_package.py). For general families the passage from orbit images to parametrized circuits is written."
+        "limit": "For general families the passage from orbit images to parametrized circuits is written."
       }
     ],
     "Kneser’s tetration": [
@@ -131,7 +138,7 @@
         "name": "SharpLN.Pfaffian.relative_extension",
         "run": "pfaffian",
         "link": "../SharpPfaffian/Pfaffian/Main.lean",
-        "limit": "Lean starts from a sharp base with cells, and treats chains. [Corollary 10.3](../papers/sharp-ln/paper.pdf#page=52) gives a different written argument for individual Rolle leaves. The optimal exponent in Proposition 9.1 is also written."
+        "limit": "Lean starts from a sharp base with cells, and treats chains. [Corollary 10.3](../papers/sharp-ln/paper.pdf#page=54) gives a different written argument for individual Rolle leaves. The optimal exponent in Proposition 9.1 is also written."
       }
     ],
     "Algebraic periods": [
@@ -140,14 +147,14 @@
         "name": "SharpPeriods.theorem11",
         "link": "../papers/sharp-periods/formal/PeriodTheorem11.lean",
         "run": "review-sharp-periods",
-        "limit": "This group also checks three elliptic results. The cohomology quotient, Lemma 4.5, full mixed Hodge comparison and explicit quadratic oval estimate are outside this Lean result. The group `periods` checks preliminary results only."
+        "limit": "The effective cost applies to the supplied charted pair, diagram or integral presentation. Finding a diagram and the full comparison with Saito’s theory are outside this result. The group `periods` checks preliminaries only."
       },
       {
         "result": "Geometric and mixed comparisons",
         "name": "SharpPeriods.SaitoResults.verified",
         "link": "../papers/sharp-periods/formal/PeriodSaitoResults.lean",
         "run": "sharp-periods",
-        "limit": "Check the hypotheses of each [grouped assertion](../papers/sharp-periods/formal/README.md#mixed-hodge-structures). The [dated subset](AdversarialReview.md#large-period-supplement) omits 19 entries including this one. Theorem 1.1 is included in both selections."
+        "limit": "Check the hypotheses of each [grouped assertion](../papers/sharp-periods/formal/README.md#mixed-hodge-structures). The [dated subset](receipts/e59218c/checks.md#large-period-supplement) omits 19 entries including this one. Theorem 1.1 is included in both selections."
       },
       {
         "result": "Marked relative integral and polynomial zeros",
@@ -161,7 +168,7 @@
         "name": "SharpPeriods.Review.legendre_zero_bound",
         "run": "review-sharp-periods",
         "link": "../papers/sharp-periods/checks/ScopeCheck.lean",
-        "limit": "Lean gives one exponent for all substitutions, weights and tests on the full domain. [Appendix D](../papers/sharp-periods/paper.pdf#page=98) proves the explicit bound of 107 for degrees 5 and 2. The quadratic estimate is written."
+        "limit": "Lean gives one exponent for all substitutions, weights and tests on the full domain. [Theorem 2.4](../papers/sharp-periods/paper.pdf#page=9) proves the explicit bound of 107 for degrees 5 and 2. The [arithmetic](../papers/sharp-periods/oval/Oval.lean) replays with `python scripts/check_oval.py`. It assumes the geometric and analytic inequalities. The full estimate is written."
       }
     ]
   },
@@ -197,7 +204,7 @@
     "standalone-kneser": {
       "directory": "papers/kneser",
       "commands": [
-        "python check_sources.py",
+        "python check_sources.py --restore-helpers",
         "cd lean",
         "python CrossCheck/cache.py",
         "lake --no-cache --fail-fast build Short",

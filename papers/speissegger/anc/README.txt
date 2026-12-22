@@ -1,4 +1,10 @@
-Lean sources for O-minimality of correspondence maps and almost regular germs
+Lean sources for Global finiteness for analytic families on the sphere
+
+The compact-family proofs are in papers/speissegger/compact at
+https://github.com/agerko1729/o-minimality/tree/review-2026-12-21-r2/papers/speissegger
+This ancillary package supplies the underlying globally subanalytic result.
+The extractor updates the two Git URLs for the pinned Dulac dependency.
+The recorded checks describe the original archive with its original URLs.
 
 Where to start
 

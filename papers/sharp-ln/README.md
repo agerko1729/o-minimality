@@ -1,6 +1,6 @@
 # Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](#what-to-read) · [Review response](../../docs/ReviewResponse.md#log-noetherian-and-pfaffian-structures) · [Internal review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](#what-to-read) · [Review response](../../docs/ReviewResponse.md#log-noetherian-and-pfaffian-structures)
 
 How many connected components can a set have if its defining formula
 uses log-Noetherian (LN) functions? The paper assigns each set two
@@ -15,21 +15,21 @@ Lean also proves sharp cylindrical cell decomposition in each structure.
   cover the real field with all real LN graphs and $x\mapsto e^x$.
   The graphs have degree one. Format accounts for arity, the LN
   differential data and the margin of holomorphic extension.
-  Section 1.2 gives the costs of quantified formulas.
+  Section 1.2 gives the costs of quantified formulas. The [proof in §9.5](paper.pdf#page=47) constructs the LN filtration before adding the exponential.
 - **Pfaffian chains.** [Theorem 1.1](../../SharpPfaffian/Pfaffian/Original.lean)
   addresses [Binyamini’s Conjecture 4](https://arxiv.org/pdf/2405.16963v1#page=8).
   The solutions and their outputs are analytic on open real cells with
   LN-definable analytic walls. The derivative rules for state $i$
   use states $1,\ldots,i$. The partial rules and output map must
   have LN-definable graphs covering all attained arguments.
-  Sections 11.1–11.3 explain the domain and argument conventions.
+  [Section 1.1](paper.pdf#page=2) gives the cost formulas. [Appendix A](paper.pdf#page=58) tests the domain and argument conventions.
 - **Sources and scope.** [Section 1.5](paper.pdf#page=7) explains which
   versions of Binyamini and Novikov’s conjectures about exponential,
   restricted Noetherian functions and Q-functions follow.
-  [Section 11.1](paper.pdf#page=56) derives sharpness with exponential
+  [Appendix A.1](paper.pdf#page=58) derives sharpness with exponential
   from results of Carmon and of Binyamini, Carmon and Novikov once
   the LN base has sharp cell decomposition. Bounding the costs of
-  the specified graphs requires a separate argument. Section 12
+  the specified graphs requires a separate argument. Section 11
   compares the written and formal proofs.
 
 **When does a Pfaffian graph have degree one?** For any chosen family
@@ -44,13 +44,12 @@ suffices. For a base other than LN, the
 assumes an effective cell bound and reserves degree zero for empty
 and full sets.
 
-[Section 12](paper.pdf#page=69) identifies results with written proofs
+[Section 11](paper.pdf#page=57) identifies results with written proofs
 only. Proposition 9.1 gives
 the optimal unary exponent $2^{F-1}$ for expressions built from
-polynomial zero sets. [Corollary 10.3](paper.pdf#page=52) treats the full Pfaffian
+polynomial zero sets. [Corollary 10.3](paper.pdf#page=54) treats the full Pfaffian
 closure and bounds a Rolle leaf from its domain and distribution.
-The [review](REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
-examines these leaf costs separately from sharpness of the closure.
+These estimates apply to individual leaves. An arbitrary family of choices need not be jointly definable.
 
 ## Scalar equations in Lean
 
@@ -65,7 +64,7 @@ The [proof](formal/ScalarCrossings.lean) tests the
 where the rule is defined. It requires no base-definability of $f$.
 
 **Why charge the whole rule used by the solution?** In
-[§11.6](formal/PfaffianCharge.lean) each solution maps $(-1,1)$
+[§A.6](formal/PfaffianCharge.lean) each solution maps $(-1,1)$
 onto itself. The [rule restricted to $(-1/16,1/16)$](formal/DiscBudget.lean)
 always costs at most $(50,1)$. Yet the solution meets the diagonal
 at [exactly $2n-1$ points](formal/ScalarDiagonal.lean).
@@ -85,7 +84,7 @@ inequalities with the standard library. Keep assertions enabled.
 
 From the repository root, use the [pinned Lean toolchain](../../lean-toolchain)
 and [dependencies](../../lake-manifest.json). The
-[standalone proof of Proposition 11.1](checks/MixedRows.lean)
+[standalone proof of Proposition A.1](checks/MixedRows.lean)
 permits a choice **for each row** between a partial prefix rule and
 a locally triangular analytic rule.
 

@@ -1,6 +1,6 @@
 # Triangular graph geometry
 
-[Main Lean theorem](../Geometry.lean) · [Pfaffian proof guide](../../docs/SharpPfaffian.md) · [Paper, §§6, 10–11](../../papers/sharp-ln/paper.pdf) · [Review](../../papers/sharp-ln/REVIEW.md)
+[Main Lean theorem](../Geometry.lean) · [Pfaffian proof guide](../../docs/SharpPfaffian.md) · [Paper, §§6, 10 and Appendix A](../../papers/sharp-ln/paper.pdf) · [Review response](../../docs/ReviewResponse.md#log-noetherian-and-pfaffian-structures)
 
 How can one adjoin all solutions of a triangular differential system
 and still count connected components polynomially in degree?
@@ -24,7 +24,7 @@ domain $G$. A row specifies the partial derivatives of state $i$.
   [Supplied](Omitted.lean) permits omitted or repeated arguments here too.
 
 [FamilyClaims](Families.lean) treats both kinds of systems in one
-family. [Proposition 11.1](../../papers/sharp-ln/checks/MixedRows.lean)
+family. [Proposition A.1](../../papers/sharp-ln/checks/MixedRows.lean)
 allows the choice **inside a single system, separately for each row**.
 To verify the standalone supplement, follow the
 [check instructions](../../papers/sharp-ln/README.md#rebuild-and-run-the-examples).

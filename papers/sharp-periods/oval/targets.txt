@@ -1,0 +1,4 @@
+LegendreOval.degrees LegendreOval.DegreeBounds
+LegendreOval.cuts LegendreOval.CutBound
+LegendreOval.upper LegendreOval.UpperBound
+LegendreOval.example107 LegendreOval.Example107

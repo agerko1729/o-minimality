@@ -1,5 +1,7 @@
 # Which proof should I check?
 
+To build and replay all five, run `python scripts/check_headlines.py` at the root. See [requirements, paper selection and fresh builds](HeadlineBuild.md).
+
 Choose a claim below. Its link opens the formal statement or the guide to the exact archive entry. This page gives the [supplement commands](#supplement-commands) and the [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) distinguishes written deductions from formal results.
 
 - A build compiles the selected imports. An audit checks declarations and axioms. A replay submits proof terms to a kernel.
@@ -24,11 +26,17 @@ The field and target are jointly definable. Lean bounds binary depth and proves 
 
 **Theorem 8.2. Analytic topological saddles**
 
-[`DulacOmin.analytic_charts`](../papers/speissegger/formal/SaddleCheck.lean) · [`speissegger`](#supplement-commands) · named type `DulacOmin.AnalyticChartClaims`
+[`DulacOmin.analytic_charts`](../papers/dulac/formal/SaddleCheck.lean) · [`speissegger`](#supplement-commands) · named type `DulacOmin.AnalyticChartClaims`
 
 This route requires an orbital chart and, for actual sector hits, admissible gates. It bypasses the resolution hypothesis in the root proof.
 
 ## Correspondence maps and almost regular germs
+
+**Corollary 1.1. Global finiteness on the sphere**
+
+[`Speissegger.CompactFamily.global_finiteness`](../papers/speissegger/compact/CompactQuestion.lean) · [`compact-speissegger`](#supplement-commands) · named type `Speissegger.CompactFamily.GlobalFiniteness`
+
+Joint analyticity in local chart coordinates. The parameter set need only be compact. The [proof](../papers/speissegger/compact/CompactProof.lean) also treats an ambient analytic extension and planar cycles contained in a compact set. The [line-field, manifold and cyclicity reductions](../papers/speissegger/speissegger-arxiv.pdf#page=38) are written.
 
 **Theorem A. Geometric correspondences and almost regular germs**
 
@@ -38,7 +46,7 @@ Read the distinct-end and cell conditions. For scalar coordinates one needs cont
 
 **Theorem B. Maximal solutions with parameters**
 
-[`Speissegger.initial_value_answer`](../papers/speissegger/README.md#initial-value-question) · [`standalone-sphere`](#standalone-sphere) · isolated type `Speissegger.InitialValue.Conjecture`
+[`Speissegger.initial_value_answer`](../papers/speissegger/lean/Speissegger/InitialValue/Question.lean) · [`standalone-sphere`](#standalone-sphere) · isolated type `Speissegger.InitialValue.Conjecture`
 
 The domain has open phase fibers. Joint definability is over a given globally subanalytic family, with continuous differentiability in the two phase variables only.
 
@@ -48,11 +56,11 @@ The domain has open phase fibers. Joint definability is over a given globally su
 
 Methods.to_paper and Methods.to_appendix connect the statements. For Theorem C read the [section condition](../papers/speissegger/anc/AlgebraicQuestion.lean) and the [obstruction to extra circuits](../papers/speissegger/anc/CubicQuestion.lean).
 
-**Corollary 1.1. Uniform orbit counts and Problem V**
+**Uniform orbit count for one globally subanalytic family**
 
-[`Speissegger.Appendix.bounded`](../papers/speissegger/README.md#cycle-count) · [`standalone-sphere`](#standalone-sphere) · isolated type `Speissegger.Bounds.Claim`
+[`Speissegger.Appendix.bounded`](../papers/speissegger/anc/BoundQuestion.lean) · [`standalone-sphere`](#standalone-sphere) · isolated type `Speissegger.Bounds.Claim`
 
-Lean treats one globally subanalytic family. The finite analytic cover of compact parameter sets is a [written deduction](../papers/speissegger/speissegger-arxiv.pdf#page=37).
+Each field must be continuously differentiable on its open phase domain. This input to Corollary 1.1 also applies to the oriented sum of local generators in the written line-field argument.
 
 **Joint progression and local equations**
 
@@ -62,9 +70,9 @@ See the [analytic window counterexample](../papers/speissegger/checks/AnalyticWi
 
 **Proposition 10.2. Uniformly parametrized limiting curves**
 
-[`Speissegger.limit_answer`](../papers/speissegger/README.md#results) · [`standalone-sphere`](#standalone-sphere) · isolated type `Speissegger.LimitQuestion.Conjecture`
+[`Speissegger.limit_answer`](../papers/speissegger/lean/Speissegger/LimitQuestion.lean) · [`standalone-sphere`](#standalone-sphere) · isolated type `Speissegger.LimitQuestion.Conjecture`
 
-Read `lean/Speissegger/LimitQuestion.lean` with the [archive reader](../papers/speissegger/checks/check_package.py). For general families the passage from orbit images to parametrized circuits is written.
+For general families the passage from orbit images to parametrized circuits is written.
 
 ## Kneser’s tetration
 
@@ -116,7 +124,7 @@ Check the partial graphs and domains supplied in each row. The [charge obstructi
 
 [`SharpLN.Pfaffian.relative_extension`](../SharpPfaffian/Pfaffian/Main.lean) · [`pfaffian`](#supplement-commands) · named type `SharpLN.Pfaffian.Relative`
 
-Lean starts from a sharp base with cells, and treats chains. [Corollary 10.3](../papers/sharp-ln/paper.pdf#page=52) gives a different written argument for individual Rolle leaves. The optimal exponent in Proposition 9.1 is also written.
+Lean starts from a sharp base with cells, and treats chains. [Corollary 10.3](../papers/sharp-ln/paper.pdf#page=54) gives a different written argument for individual Rolle leaves. The optimal exponent in Proposition 9.1 is also written.
 
 ## Algebraic periods
 
@@ -124,13 +132,13 @@ Lean starts from a sharp base with cells, and treats chains. [Corollary 10.3](..
 
 [`SharpPeriods.theorem11`](../papers/sharp-periods/formal/PeriodTheorem11.lean) · [`review-sharp-periods`](#supplement-commands) · named type `SharpPeriods.Theorem11`
 
-This group also checks three elliptic results. The cohomology quotient, Lemma 4.5, full mixed Hodge comparison and explicit quadratic oval estimate are outside this Lean result. The group `periods` checks preliminary results only.
+The effective cost applies to the supplied charted pair, diagram or integral presentation. Finding a diagram and the full comparison with Saito’s theory are outside this result. The group `periods` checks preliminaries only.
 
 **Geometric and mixed comparisons**
 
 [`SharpPeriods.SaitoResults.verified`](../papers/sharp-periods/formal/PeriodSaitoResults.lean) · [`sharp-periods`](#supplement-commands) · named type `SharpPeriods.SaitoResults.Claims`
 
-Check the hypotheses of each [grouped assertion](../papers/sharp-periods/formal/README.md#mixed-hodge-structures). The [dated subset](AdversarialReview.md#large-period-supplement) omits 19 entries including this one. Theorem 1.1 is included in both selections.
+Check the hypotheses of each [grouped assertion](../papers/sharp-periods/formal/README.md#mixed-hodge-structures). The [dated subset](receipts/e59218c/checks.md#large-period-supplement) omits 19 entries including this one. Theorem 1.1 is included in both selections.
 
 **Marked relative integral and polynomial zeros**
 
@@ -142,7 +150,7 @@ The example checks the real-integral route in the geometric filtration. Identifi
 
 [`SharpPeriods.Review.legendre_zero_bound`](../papers/sharp-periods/checks/ScopeCheck.lean) · [`review-sharp-periods`](#supplement-commands) · name
 
-Lean gives one exponent for all substitutions, weights and tests on the full domain. [Appendix D](../papers/sharp-periods/paper.pdf#page=98) proves the explicit bound of 107 for degrees 5 and 2. The quadratic estimate is written.
+Lean gives one exponent for all substitutions, weights and tests on the full domain. [Theorem 2.4](../papers/sharp-periods/paper.pdf#page=9) proves the explicit bound of 107 for degrees 5 and 2. The [arithmetic](../papers/sharp-periods/oval/Oval.lean) replays with `python scripts/check_oval.py`. It assumes the geometric and analytic inequalities. The full estimate is written.
 
 ## Supplement commands
 
@@ -155,10 +163,11 @@ python scripts/check_extensions.py GROUP --replay --expect-release
 
 The dry run lists omissions and the expected digest without fetching packages. Replay uses `leanexport` and `leanchecker`. Instead of `--replay`, `--three-kernels` also requires compatible `lean4lean` and `nanoda_bin`. Without either replay flag the driver builds and audits only.
 
-The [default baseline](receipts/2026-12-21-r1/exports.sha256) identifies each expected `.lake/GROUP.ndjson`. The [edition record](receipts/2026-12-21-r1/checks.md) distinguishes fresh replays from inherited results. Omit `--expect-release` to test kernel acceptance without requiring byte identity. See [how to use the two historical period receipts](Extensions.md#choosing-a-baseline).
+The [default baseline](receipts/2026-12-21-r2/exports.sha256) identifies each expected `.lake/GROUP.ndjson`. The [edition record](receipts/2026-12-21-r2/checks.md) distinguishes fresh replays from inherited results. Omit `--expect-release` to test kernel acceptance without requiring byte identity. See [how to use the two historical period receipts](Extensions.md#choosing-a-baseline).
 
 | Group | Import | Named types / targets | Digest prefix |
 | --- | --- | ---: | --- |
+| `compact-speissegger` | `CompactProof` | [3 / 3](../papers/speissegger/compact/targets.txt) | `bda7c3c28b9f` |
 | `example-periods` | `MarkedLogExample` | [2 / 2](../papers/sharp-periods/examples/targets.txt) | `4c7766bee14e` |
 | `kneser` | `KneserComparison` | [1 / 1](../papers/kneser/formal/targets.txt) | `d420c6f00337` |
 | `periods` | `SharpPeriods` | [0 / 12](../docs/period-targets.txt) | `eae4ca290ba7` |
@@ -172,7 +181,7 @@ The [default baseline](receipts/2026-12-21-r1/exports.sha256) identifies each ex
 | `sharp-periods` | `PeriodResults` | [145 / 847](../papers/sharp-periods/formal/targets.txt) | `b2da7860bf73` |
 | `speissegger` | `Extensions` | [6 / 19](../papers/speissegger/formal/targets.txt) | `b25802d58db4` |
 
-Numbers count manifest entries. A single entry can bundle many theorems. `original-supplements` (alias `all`) selects six groups. `reviews` selects five. Run `example-periods` separately. The [period subset](../scripts/check_period_subset.py) checks its selection and import inventory by default. Use `python -m scripts.check_period_subset --replay` to submit its separate export to Lean and Lean4Lean.
+Numbers count manifest entries. A single entry can bundle many theorems. `original-supplements` (alias `all`) selects six groups. `reviews` selects five. Run `example-periods` and `compact-speissegger` separately. The [period subset](../scripts/check_period_subset.py) checks its selection and import inventory by default. Use `python -m scripts.check_period_subset --replay` to submit its separate export to Lean and Lean4Lean.
 
 ## Root and standalone commands
 
@@ -220,7 +229,7 @@ Release proof SHA-256  `d5adb195e18e3adf9b785d57fcd6c755a781f68bcb599611ae4056cb
 
 ```sh
 cd papers/kneser
-python check_sources.py
+python check_sources.py --restore-helpers
 cd lean
 python CrossCheck/cache.py
 lake --no-cache --fail-fast build Short

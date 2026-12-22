@@ -8,7 +8,7 @@ For families, distinguish three conclusions on a smooth stratum. The filtrations
 
 ## Topics
 
-Choose a topic, then expand a note for the hypotheses, results and Lean files.
+Expand a module for selected results, hypotheses and source links. **Full note** links to the unabridged discussion. The Lean source specifies the complete hypotheses.
 
 - [From weight layers to a mixed complex](#from-weight-layers-to-a-mixed-complex)
 - [Resolving a pair by pure schemes](#resolving-a-pair-by-pure-schemes)
@@ -38,16 +38,12 @@ Begin with the [mixed Hodge complex theorem](#perioddelignecomplex). It requires
 <details>
 <summary>The linear algebra of one step of Deligne's weight filtration · <code>PeriodDeligne</code></summary>
 
-[Lean source](../PeriodDeligne.lean) · [Supporting files](../PeriodDeligne/)
-
-`SharpPeriods.Deligne.verified` proves the closed proposition `Claims`.
+[Lean source](../PeriodDeligne.lean) · [Supporting files](../PeriodDeligne/) · `SharpPeriods.Deligne.verified`
 
 * `Filtration` defines decreasing filtrations of graded complexes and their images in cohomology. The criterion `Filtration.mem` uses homogeneous cocycles.
-* `Flags` keeps the two Hodge flags separate. `Mixed W b l` says the induced flags on each quotient W(i+1)/W(i) are opposed in weight b+i. The proof of `top_weight` uses strictness to show that the image of a pure source of the top weight meets no earlier weight.
-* `Splice` treats five terms of an exact sequence. The two connecting maps preserve the flags. The two middle maps are strict. Opposition on the preceding weight filtration and purity of the two new source terms imply opposition on the extended filtration. In particular the lower weights pull back with their original flags despite the possible kernel of the inclusion on cohomology.
-* `Real` treats conjugate flags, transfer by a linear isomorphism, and the comparison of mixed filtrations under a map that preserves them in one direction.
+* `Flags` keeps the two Hodge flags separate. `Mixed W b l` says the induced flags on each quotient W(i+1)/W(i) are opposed in weight b+i.
 
-The weight parameter b is an integer. The statements concern complex vector spaces and include a construction with conjugation from a full Betti lattice. A geometric application must still produce the pure pieces, the real structure, and the filtered exact sequence.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligne)
 
 </details>
 
@@ -56,17 +52,11 @@ The weight parameter b is an integer. The statements concern complex vector spac
 <details>
 <summary>The mixed Hodge complex theorem · <code>PeriodDeligneComplex</code></summary>
 
-[Lean source](../PeriodDeligneComplex.lean) · [Supporting files](../PeriodDeligneComplex/)
+[Lean source](../PeriodDeligneComplex.lean) · [Supporting files](../PeriodDeligneComplex/) · `SharpPeriods.DeligneComplex.verified`
 
-`SharpPeriods.DeligneComplex.verified` proves `Claims`. The theorem is linear algebra on complexes. It uses ordinary cohomology of the successive weight subquotients. It needs no convergence or dimension bound on the cochain spaces.
+The theorem is linear algebra on complexes. It uses ordinary cohomology of the successive weight subquotients. It needs no convergence or dimension bound on the cochain spaces.
 
-* `Band` forms homogeneous cycles and boundaries in a quotient of nested subcomplexes and constructs the long exact sequence. A negative degree is zero.
-* `Strict` proves strictness of the inclusion and projection on cohomology and gives a criterion for strictness of the differential on the extension.
-* `Levels.Hypotheses` requires strictness of the Hodge filtration on each graded differential, and opposed flags in weight k+b+i on degree k of the ith weight layer. `Levels.Reality` specifies compatible conjugations on the terms of the long exact sequences.
-* `Levels.Hypotheses.result` proves opposition at every stage by induction. In particular, `mixed` and `strict_total` apply to the original cohomology and differential when the final weight step is exhaustive. `weight_boundary` gives a primitive one weight step higher for every homogeneous boundary. `both` preserves its Hodge step as well. These are the boundary criteria for degeneration at E₂ in weight and E₁ in Hodge degree.
-* `Passage` accepts zigzags of quasi-isomorphisms on the weight layers. It transfers a real structure from the Betti side. `Passage.total_weight` and `Passage.mixed` identify the weight filtration by its cocycles after comparison.
-
-The integer b is the lowest allowed weight index on the cochains. The lowest possible cohomological weight in degree k is k+b. These statements include only the real structure and the two filtrations. Rationality of the weights, integrality and polarizability require separate arguments in geometric applications.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecomplex)
 
 </details>
 
@@ -75,18 +65,13 @@ The integer b is the lowest allowed weight index on the cochains. The lowest pos
 <details>
 <summary>Filtrations on the total complex of a geometric diagram · <code>PeriodDeligneDiagram</code></summary>
 
-[Lean source](../PeriodDeligneDiagram.lean) · [Supporting files](../PeriodDeligneDiagram/)
+[Lean source](../PeriodDeligneDiagram.lean) · [Supporting files](../PeriodDeligneDiagram/) · `SharpPeriods.DeligneDiagram.verified`
 
-`SharpPeriods.DeligneDiagram.verified` proves `Claims`. The complexes and maps are the blocks and partitions used for the comparison by integration in [`PeriodAlgebraicBundleDiagram`](comparison.md#periodalgebraicbundlediagram).
+The complexes and maps are the blocks and partitions used for the comparison by integration in [`PeriodAlgebraicBundleDiagram`](comparison.md#periodalgebraicbundlediagram).
 
 The weight filtration on each node is indexed using total degree. An arrow must take a weight step into the preceding step at the target. Hodge steps are preserved. This is the usual shift of the weight filtration by the diagram degree. The signed vertical differential has the same cycles and boundaries on the associated graded as the unscaled node differentials.
 
-* `Weights.split` identifies the cohomology of a weight grade with the product of the corresponding node groups. `Weights.member` identifies its filtration by filtered cocycles.
-* `Maps.bridge` constructs the comparison on the total complex and each node from a diagram map inducing an isomorphism on the weight grades. Bridges compose and invert.
-* `Conjugates.reality` constructs a real structure from coefficient conjugation on the nodes and real incidence weights.
-* `Bridge.mixed` proves strictness of the total Hodge differential and opposition on weight grades after comparison. It requires the purity and strictness hypotheses **on the nodes only**.
-
-These results allow internal weight filtrations on the nodes. For example a complex of logarithmic forms could have an internal filtration by the number of logarithmic factors. This group does not assert the existence of a compactification or verify the Hodge theorem for its boundary strata.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignediagram)
 
 </details>
 
@@ -99,7 +84,7 @@ These results allow internal weight filtrations on the nodes. For example a comp
 
 `SharpPeriods.DeligneShift.verified` constructs a `DeligneGeometry.Resolution` from graded complexes at the nodes of a finite diagram. The assumptions are degreewise strictness and opposedness for the individual form filtrations, a comparison through filtered maps on the diagram, and coefficient conjugation on ordinary singular cochains. The real involution on a node is determined by the comparison. No real involution on differential forms is assumed.
 
-`lift` builds comparisons from maps inducing isomorphisms in each internal degree. Such comparisons can be composed and inverted. `Pure.resolution` and `realizes` give strictness of the total form filtration and identify the shifted weights. In cohomological degree $k$, weight $n$ is computed by cochains supported at diagram levels at least $k-n$. The form filtration uses the internal form degrees without a shift. This criterion is for ordinary pure nodes. Open terms with mixed cohomology generally need their own internal weights.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneshift)
 
 </details>
 
@@ -121,17 +106,11 @@ For any such correspondence of diagram shapes, commuting maps on individual comp
 <details>
 <summary>The simplicial weight filtration and the actual integration map · <code>PeriodDeligneColumns</code></summary>
 
-[Lean source](../PeriodDeligneColumns.lean) · [Supporting files](../PeriodDeligneColumns/)
-
-`SharpPeriods.DeligneColumns.verified` proves `Claims`.
+[Lean source](../PeriodDeligneColumns.lean) · [Supporting files](../PeriodDeligneColumns/) · `SharpPeriods.DeligneColumns.verified`
 
 For a diagram of pure complexes the weight filtration on cochains is by support in the higher diagram levels. `depth` is the sum of the levels, an upper bound used for finite indexing. The column of level r enters in cochain weight −r. In degree k its associated graded cohomology has weight k−r. This construction can also be used with entire Čech complexes as nodes.
 
-For a diagram of smooth affine algebras, `integral` is a zigzag through the tame singular cochains. `integration` identifies its total comparison with the existing graded integration map. `weight_eqn` identifies the images of the column filtration by differential forms and by ordinary singular cochains. These comparisons need no purity hypotheses.
-
-`total` derives a pair of opposed filtrations on each weight grade of the dual of diagram homology from purity and strictness on the nodes. The conjugation is constructed by conjugating the coefficients of the ordinary singular cochains and passing through the perfect pairing. The weight is determined by the support of cocycles. The Hodge flag is determined by filtered cocycles evaluated by integration.
-
-A general noncompact smooth affine node need not carry a pure Hodge structure of weight equal to cohomological degree. The column filtration alone is appropriate when the hypotheses of `Purity` hold. General open nodes may have higher weights from poles on the boundary. [`PeriodDeligneDiagram`](#perioddelignediagram) allows such internal weight filtrations.
+[perioddelignediagram](#perioddelignediagram) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecolumns)
 
 </details>
 
@@ -140,18 +119,11 @@ A general noncompact smooth affine node need not carry a pure Hodge structure of
 <details>
 <summary>Rationality on actual relative Betti groups · <code>PeriodDeligneRational</code></summary>
 
-[Lean source](../PeriodDeligneRational.lean) · [Supporting files](../PeriodDeligneRational/)
-
-`SharpPeriods.DeligneRational.verified` proves `Claims`.
+[Lean source](../PeriodDeligneRational.lean) · [Supporting files](../PeriodDeligneRational/) · `SharpPeriods.DeligneRational.verified`
 
 The objects on the Betti side are Mathlib relative singular homology and its complex dual. The integral lattice consists of classes taking integral values on the image of integral homology. For scheme fibers the comparison uses the actual scheme fiber, the pointwise topological fiber, and the augmented hypercover diagram.
 
-* `Post` proves a descent criterion for rational subspaces. One tests closure under projections of values on integral cycles by arbitrary rational linear functionals on the complex numbers. It also proves that additive operators on coefficients commute with the differential of a diagram with rational incidence weights.
-* `Augment` compares these operations with Mathlib coefficient change. It evaluates relative cocycles on the images of simplices and uses perfectness on the diagram to pass from equality of values to equality modulo boundaries.
-* `real` and `fiber_real` identify coefficientwise conjugation with the conjugation determined by the original integral Betti lattice. `defined` and `fiber_rational` prove rationality for the images of all subcomplexes stable under the coefficient operations.
-* `fiber_columns` specializes this result to all simplicial weight steps of the available hypercovers, in every degree covered by the truncation. The result applies to arbitrary singular fibers of the geometric pairs in the statement.
-
-Neither rationality nor compatibility with conjugation requires a Hodge theorem. Without properness or a boundary correction, the simplicial filtration of a smooth affine hypercover alone need not be Deligne's full weight filtration.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignerational)
 
 </details>
 
@@ -162,9 +134,9 @@ Neither rationality nor compatibility with conjugation requires a Hodge theorem.
 
 [Lean source](../PeriodDeligneOrthogonal.lean)
 
-`SharpPeriods.DeligneOrthogonal.verified : Claims` expresses the weight step Wₙ in degree k as the annihilator of all total cycles supported in simplicial levels strictly less than k−n. The test evaluates the functional on the corresponding ordinary relative homology classes. This formula applies to the weight construction on resolving diagrams with pure terms.
+`SharpPeriods.DeligneOrthogonal.verified` expresses the weight step Wₙ in degree k as the annihilator of all total cycles supported in simplicial levels strictly less than k−n. The test evaluates the functional on the corresponding ordinary relative homology classes. This formula applies to the weight construction on resolving diagrams with pure terms.
 
-The underlying duality result only requires the cohomological resolution and cancellation in the diagram. It proves both implications by extending a functional on cycles through projection onto the retained nodes. `above`, `below` and `negative` bound the possible weights without requiring finite dimension of the individual chain spaces.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneorthogonal)
 
 </details>
 
@@ -173,17 +145,11 @@ The underlying duality result only requires the cohomological resolution and can
 <details>
 <summary>Geometric comparison of mixed Hodge filtrations · <code>PeriodDeligneGeometry</code></summary>
 
-[Lean source](../PeriodDeligneGeometry.lean) · [Supporting files](../PeriodDeligneGeometry/)
-
-`SharpPeriods.DeligneGeometry.verified` proves `Claims`.
+[Lean source](../PeriodDeligneGeometry.lean) · [Supporting files](../PeriodDeligneGeometry/) · `SharpPeriods.DeligneGeometry.verified`
 
 `Mixed L` consists of an increasing rational filtration W, a decreasing filtration F, and opposition on the weight grades with the canonical conjugation of a full Betti lattice L. Both filtrations are indexed by all integers. `Mixed.pure` proves the usual pure opposition statement on each quotient with the conjugation of its induced lattice. `Mixed.Maps.joint` gives strictness simultaneously for both filtrations.
 
-`Model` specifies a cochain computation in a given degree. A zigzag of comparison-compatible filtered cochain maps induces the same filtrations on the original lattice by `Model.Connected.agree`. The maps need only preserve the filtrations in one direction. The models can use different finite ranges of weight indices.
-
-`Resolution` gives a criterion on a diagram computing the relative homology of a pair. It asks for a filtered comparison on the weight layers, stability of the Betti filtration under coefficient operations, and the strictness and opposition conditions on the graded pieces of the forms. The output `geometric` is a model on the actual scheme fiber. The weight is the image of the prescribed Betti subcomplex. The Hodge filtration is the image of the specified filtered forms. For the ordinary pure-column case, `ordinary`, `computes` and `evaluates` derive the comparison from integration.
-
-The criterion applies to singular fibers. It does not assert that a logarithmic compactification satisfying the criterion exists for every such fiber, that arbitrary presentations admit filtered common refinements, or that the resulting structure is graded-polarizable. It is a fiberwise theorem.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignegeometry)
 
 </details>
 
@@ -200,9 +166,7 @@ The [criterion on scheme diagrams](#perioddeligneterms) requires a resolution of
 
 `SharpPeriods.DeligneTerms.verified` gives a mixed Hodge structure on the ordinary relative Betti cohomology of a pair whose homology is computed in the indicated degree by a finite diagram of pure schemes. `Pure X` requires smoothness, quasi-compactness, separation, strictness of the intrinsic form filtration and opposedness of its steps on the integrated absolute cohomology of $X$. These ordinary form assumptions are intended for smooth proper terms. They refer to individual schemes and can be proved on independent affine covers.
 
-Compatible finite covers exist when each scheme has the affine-neighborhood property. `grid`, `model` and `resolution` build the diagram of chart rings and all comparison maps from scheme morphisms. `weight` identifies the weight filtration using only the outer diagram and its map on Betti cohomology. `computes` characterizes the Hodge filtration by representatives of prescribed ordinary form degree.
-
-This theorem assumes formal cancellation and rational coefficients in the scheme diagram, its resolution of relative homology in the desired degree and finite generation of integral homology of the original pair. It does not assert existence of a pure resolution for every scheme pair.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneterms)
 
 </details>
 
@@ -213,9 +177,9 @@ This theorem assumes formal cancellation and rational coefficients in the scheme
 
 [Lean source](../PeriodDeligneExamples.lean)
 
-`SharpPeriods.DeligneExamples.verified : Claims` supplies the absolute criteria and common affine neighborhoods for complex projective spaces of all dimensions and the smooth projective curves in the two families of `PureHyperHodge`. They are the reciprocal models of y² = x²ᵍ⁺² + 1 and y² = x²ᵍ⁺¹ + x with g positive for the second family. The projective space and curve computations use `PureProjective` and `PureHyperHodge`.
+`SharpPeriods.DeligneExamples.verified` supplies the absolute criteria and common affine neighborhoods for complex projective spaces of all dimensions and the smooth projective curves in the two families of `PureHyperHodge`. They are the reciprocal models of y² = x²ᵍ⁺² + 1 and y² = x²ᵍ⁺¹ + x with g positive for the second family. The projective space and curve computations use `PureProjective` and `PureHyperHodge`.
 
-Every affine étale ℂ-scheme also satisfies the criterion. For the latter case, ordinary differential forms in positive degree vanish and the proof computes the filtration on a single affine chart. The relative construction applies to every supplied closed immersion between these schemes with its indicated source and target. It computes mixed cohomology in every degree and includes zero-dimensional marked schemes.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneexamples)
 
 </details>
 
@@ -228,9 +192,7 @@ Every affine étale ℂ-scheme also satisfies the criterion. For the latter case
 
 `SharpPeriods.DeligneLayouts.verified` proves the existence of compatible finite affine covers for finite diagrams of quasi-compact schemes satisfying the affine-neighborhood property. Each arrow lands in the chart with the same index as the source chart. The schemes may be singular.
 
-The proof collects the images of any finitely many points under all composites and chooses affine neighborhoods in order of diagram level. Quasi-compactness extracts finite subcovers at all nodes simultaneously. The affine-neighborhood property holds for affine schemes and for the actual Proj of a complex graded ring generated in degree one. It passes through affine morphisms, including closed immersions, and open immersions. The proof shrinks around finitely many prime ideals using avoidance by a linear combination over the infinite field.
-
-The diagram shape increases level by one on each edge. No estimate on the number of charts is claimed.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelayouts)
 
 </details>
 
@@ -243,9 +205,7 @@ The diagram shape increases level by one on each edge. No estimate on the number
 
 `SharpPeriods.DeligneGrid.verified` applies to a finite diagram whose individual terms have compatible presentations by finite smooth affine diagrams of a common shape. The inner terms resolve absolute homology. This allows compact nonaffine varieties to be the terms in the outer diagram.
 
-The proof builds the actual comparison by integration on each affine chart, restriction to tame singular simplices, and the augmentation from ordinary cochains. `Model.identifies` identifies the induced comparison on each outer node by its values on cycles, and `Model.real` identifies the induced conjugation with that from integral homology. The hypotheses in `Model.Criteria` are strictness of the ordinary form filtration inside each node and opposedness on that node's integrated cohomology. The outer diagram can represent a singular or relative object.
-
-`Model.resolution` produces the filtered comparison used by `DeligneGeometry`. In degree $k$ the weight filtration truncates in the outer diagram level starting at $k-n$. The Hodge filtration truncates in form degree alone. The inner affine charts do not have to be pure. This theorem requires the presentations, the cohomological node conditions and a homological identification of the target for an application to a particular scheme pair.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignegrid)
 
 </details>
 
@@ -256,9 +216,9 @@ The proof builds the actual comparison by integration on each affine chart, rest
 
 [Lean source](../PeriodDeligneGridMap.lean)
 
-`SharpPeriods.DeligneGridMap.verified : Claims` checks the comparison and the two filtrations. A link consists of algebraic maps between the affine terms of two grids, commuting both with the outer diagram and with the inner diagram. It can also change the diagram shapes, provided each node retains its level and incoming edges with their coefficients.
+`SharpPeriods.DeligneGridMap.verified` checks the comparison and the two filtrations. A link consists of algebraic maps between the affine terms of two grids, commuting both with the outer diagram and with the inner diagram. It can also change the diagram shapes, provided each node retains its level and incoming edges with their coefficients.
 
-`characterized` determines the comparison by equating integration with tame restriction of the augmented ordinary cohomology class. `Link.natural` proves compatibility with pullback on the whole cohomology group. It uses smoothness and the resolution at each node, and works with arbitrary coordinate presentations. `Link.morphism` induces a morphism of mixed structures when the individual terms satisfy the purity hypotheses and the comparison with the target pair intertwines a rational cohomology map.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignegridmap)
 
 </details>
 
@@ -271,7 +231,7 @@ The proof builds the actual comparison by integration on each affine chart, rest
 
 `SharpPeriods.DeligneAugmentation.verified` gives a degreewise comparison from ordinary singular cochains to the total cochains of a finite diagram resolving absolute singular homology. The two inputs are the vanishing of the weighted first face sum after projection and the homological resolution in the indicated degree. The theorem identifies the induced functional by its value on every cycle representative. The resulting Kronecker pairing is independent of the diagram.
 
-For rational diagram weights and finitely generated integral Betti homology, it identifies coefficient conjugation with conjugation defined by the ordinary integral lattice. The diagram itself need not be smooth or come from schemes.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneaugmentation)
 
 </details>
 
@@ -282,9 +242,9 @@ For rational diagram weights and finitely generated integral Betti homology, it 
 
 [Lean source](../PeriodDelignePullback.lean)
 
-`SharpPeriods.DelignePullback.verified : Claims` identifies the map on total cycles and the dual cohomology map with the ordinary singular maps of the target pairs. Two diagram shapes may differ by a level-preserving map retaining all incidences at the incoming faces. The augmentation need only commute at level zero.
+`SharpPeriods.DelignePullback.verified` identifies the map on total cycles and the dual cohomology map with the ordinary singular maps of the target pairs. Two diagram shapes may differ by a level-preserving map retaining all incidences at the incoming faces. The augmentation need only commute at level zero.
 
-The cycle calculation allows different nodes of the source to land at the same node of the target. Naturality is proved before any purity or smoothness assumptions. Both diagrams have to resolve the corresponding pairs in the degree under consideration.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignepullback)
 
 </details>
 
@@ -295,9 +255,9 @@ The cycle calculation allows different nodes of the source to land at the same n
 
 [Lean source](../PeriodDeligneCanonical.lean)
 
-`SharpPeriods.DeligneCanonical.verified : Claims` compares the filtrations on actual relative Betti cohomology computed using any two compatible systems of affine charts, intersections, and coordinate frames for a fixed resolving diagram of schemes. Concatenating the two ordered covers gives a third. Restrictions to either subsequence give maps of the complexes of forms; after integration and augmentation they induce the identity on the fixed lattice. Strictness identifies the filtered structures.
+`SharpPeriods.DeligneCanonical.verified` compares the filtrations on actual relative Betti cohomology computed using any two compatible systems of affine charts, intersections, and coordinate frames for a fixed resolving diagram of schemes. Concatenating the two ordered covers gives a third. Restrictions to either subsequence give maps of the complexes of forms; after integration and augmentation they induce the identity on the fixed lattice. Strictness identifies the filtered structures.
 
-`determines` gives existence and uniqueness when some compatible affine cover exists. `existsUnique` supplies the cover for diagrams satisfying the common affine neighborhood property. Each node must satisfy the intrinsic purity criterion in `DeligneTerms.Pure`. Independence in this statement concerns the charts and coordinates used to compute one resolving diagram. A change of the resolving diagram itself requires a comparison between diagrams.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecanonical)
 
 </details>
 
@@ -308,9 +268,9 @@ The cycle calculation allows different nodes of the source to land at the same n
 
 [Lean source](../PeriodDeligneNatural.lean)
 
-`SharpPeriods.DeligneNatural.verified : Claims` gives strictness of ordinary relative Betti pullback for both filtrations whenever a morphism of the resolving scheme diagrams lifts the map of pairs. The schemes have to satisfy the individual purity criterion, and compatible finite affine covers must exist for each diagram. The proof constructs synchronized covers for the map itself by intersecting an affine source chart with the preimage of an affine target chart and using separatedness.
+`SharpPeriods.DeligneNatural.verified` gives strictness of ordinary relative Betti pullback for both filtrations whenever a morphism of the resolving scheme diagrams lifts the map of pairs. The schemes have to satisfy the individual purity criterion, and compatible finite affine covers must exist for each diagram. The proof constructs synchronized covers for the map itself by intersecting an affine source chart with the preimage of an affine target chart and using separatedness.
 
-`Resolution` packages these geometric data. `Resolution.agrees` proves equality of the mixed structures for two resolutions related by a zigzag of augmented regular maps. These maps may retain all incoming faces while changing the shapes. The comparison does not require the same chart selections, coordinates or maximal simplicial level. Existence of a zigzag between arbitrary resolutions is an additional geometric question.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignenatural)
 
 </details>
 
@@ -325,9 +285,9 @@ If both schemes satisfy the absolute purity criterion, the [relative constructio
 
 [Lean source](../PeriodDelignePairs.lean)
 
-`SharpPeriods.DelignePairs.verified : Claims` gives the canonical mixed Hodge structure on relative singular cohomology of a closed pair over ℂ when each of its two schemes satisfies the intrinsic absolute purity criterion in `DeligneTerms.Pure`. This includes strictness of the individual complexes of forms and opposition of the induced filtrations. The scheme and topology hypotheses in that class include smoothness, separatedness and quasi-compactness.
+`SharpPeriods.DelignePairs.verified` gives the canonical mixed Hodge structure on relative singular cohomology of a closed pair over ℂ when each of its two schemes satisfies the intrinsic absolute purity criterion in `DeligneTerms.Pure`. This includes strictness of the individual complexes of forms and opposition of the induced filtrations. The scheme and topology hypotheses in that class include smoothness, separatedness and quasi-compactness.
 
-The argument constructs the two term diagram, its comparison with relative singular chains and its compatible affine covers. No additional simultaneous affine neighborhood or hypercover hypothesis is needed. The mixed structure is independent of all its coordinate choices in every degree. Pullback along every commutative square of such pairs is strict for both filtrations.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignepairs)
 
 </details>
 
@@ -338,9 +298,9 @@ The argument constructs the two term diagram, its comparison with relative singu
 
 [Lean source](../PeriodDeligneIntrinsic.lean)
 
-`SharpPeriods.DeligneIntrinsic.verified : Claims` computes both filtrations directly on the original ordinary relative Betti group. For a closed inclusion of two individually pure schemes, the usual algebraic Čech complex for the pair is strict. Its form-degree filtration, transported by integration, and the two weights from forgetting the marking determine a unique mixed Hodge structure on the integral Betti lattice. The period identity holds on every affine cover and every coordinate presentation.
+`SharpPeriods.DeligneIntrinsic.verified` computes both filtrations directly on the original ordinary relative Betti group. For a closed inclusion of two individually pure schemes, the usual algebraic Čech complex for the pair is strict. Its form-degree filtration, transported by integration, and the two weights from forgetting the marking determine a unique mixed Hodge structure on the integral Betti lattice. The period identity holds on every affine cover and every coordinate presentation.
 
-The proof first takes the inverse images of an ambient affine cover on the closed subscheme. Universal properties identify its affine intersections with the marked intersections. The two relative comparisons agree on the nose by `DeligneComparison`, and the ordinary relative filtration is already independent of the cover. The type `DeligneTerms.Pure` is a hypothesis on the two absolute schemes. The strictness and mixed structure of the pair are conclusions.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneintrinsic)
 
 </details>
 
@@ -351,9 +311,9 @@ The proof first takes the inverse images of an ambient affine cover on the close
 
 [Lean source](../PeriodDelignePairWeights.lean)
 
-`SharpPeriods.DelignePairWeights.verified : Claims` computes the entire weight filtration of the intrinsic mixed structure on a closed pair with pure terms. In degree k the step at k−1 is the kernel of the map to the cohomology of the ambient space. Steps below k−1 vanish and steps at or above k equal the entire group.
+`SharpPeriods.DelignePairWeights.verified` computes the entire weight filtration of the intrinsic mixed structure on a closed pair with pure terms. In degree k the step at k−1 is the kernel of the map to the cohomology of the ambient space. Steps below k−1 vanish and steps at or above k equal the entire group.
 
-The kernel computation applies to the ordinary singular diagram of any embedded topological pair. It identifies the cycles that have zero marked component with the absolute cycles in the ambient space and uses the orthogonality criterion.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignepairweights)
 
 </details>
 
@@ -366,7 +326,7 @@ The kernel computation applies to the ordinary singular diagram of any embedded 
 
 `SharpPeriods.DeligneCech.verified` relates the augmentation of a finite Čech diagram to the comparison furnished by the algebraic-period construction. For smooth quasi-compact separated scheme pairs over the complex point, `actual` identifies the images of the truncated affine Čech complexes with the canonical form filtration on relative singular cohomology. It applies to every finite affine cover, system of affine intersections and embedding used for computing integrals. `integral` and `polarized` identify the integral lattice and transfer any polarization for these steps.
 
-This is the ordinary filtration by Kähler form degree. On nonproper terms this filtration need not give Deligne's Hodge filtration. The result enables the use of a pure proper comparison on individual terms of a resolution.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecech)
 
 </details>
 
@@ -379,7 +339,7 @@ This is the ordinary filtration by Kähler form degree. On nonproper terms this 
 
 `SharpPeriods.DeligneCechWeights.verified` gives the exact image of the algebraic support filtration under integration in every degree of a closed pair of pure schemes. The row is zero on ambient intersections and one on marked intersections. Thus weight uses the relative cone degree, independently of the number of affine charts that occur in an intersection.
 
-The proof regroups the complex into two rows and transports supported cocycles in both directions. It works on every affine cover and uses the unmarked purity and strictness hypotheses in `DeligneTerms.Pure` for both schemes.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecechweights)
 
 </details>
 
@@ -412,9 +372,9 @@ The proof regroups the complex into two rows and transports supported cocycles i
 
 [Lean source](../PeriodDeligneComparison.lean)
 
-`SharpPeriods.DeligneComparison.verified : Claims` compares the integration map for a marked Čech diagram with the integration map for a pair of ordinary Čech diagrams. Both resolve the same topological pair, and the component maps align the augmentations at the unmarked vertices of level zero. Smoothness is required on the two ordinary diagrams.
+`SharpPeriods.DeligneComparison.verified` compares the integration map for a marked Čech diagram with the integration map for a pair of ordinary Čech diagrams. Both resolve the same topological pair, and the component maps align the augmentations at the unmarked vertices of level zero. Smoothness is required on the two ordinary diagrams.
 
-The proof first lifts a singular cocycle representing any relative Betti functional. Its inverse image in each resolving complex is supported at simplicial level zero. These explicit representatives make the Betti comparison commute. Together with integration on tame chains, the result identifies every period and, for isomorphic component presentations, every Hodge step.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecomparison)
 
 </details>
 
@@ -470,7 +430,7 @@ The [basis adapted to both flags](#perioddelignebiflag) starts on a single fiber
 
 `SharpPeriods.DeligneBiflag.verified` constructs one complex basis for an effective mixed Hodge structure with weights at most n. Assigning an integer weight and Hodge index to each basis element describes every joint step Wᵢ ∩ Fᵖ by a subset of this basis. The construction first treats pairs of nested filtrations over any field.
 
-If a second effective structure admits a basis of the same rank whose elements belong to their designated joint steps, all steps are spanned by the designated elements there as well. This propagation uses the dimension identity, without requiring a rational map between the bases. The choice of basis need not be canonical or horizontal.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignebiflag)
 
 </details>
 
@@ -498,7 +458,7 @@ A corresponding identity on each Wₙ uses the intersections with the Hodge step
 
 `SharpPeriods.DeligneLift.verified` considers any module homomorphism over an integral domain. When its target is countably generated there is a countable list of nonzero ring elements with the following property. Modulo an ideal avoiding the list, every element of the specialized kernel lifts to the original kernel after multiplication by a scalar outside the ideal. That scalar is invertible at a field-valued point.
 
-On an integral affine variety over an uncountable algebraically closed field a single point works simultaneously for countably many such homomorphisms and can avoid any prescribed countable list of additional nonzero functions. The proof clears a denominator for each finite span of generators. This gives a very general point, without asserting that all the kernel identities hold on a Zariski open.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelift)
 
 </details>
 
@@ -524,7 +484,7 @@ Finite type gives countable algebraic generation as a module, and differential f
 
 `SharpPeriods.DeligneSpecialize.verified` treats arbitrary lists of cochain slots required to vanish. The resulting subspace of total cohomology is the set of classes with a representative satisfying those conditions. Ordinary Hodge truncation, simplicial support and joint truncations are examples. The family consists of a finite affine diagram smooth over an integral affine complex base.
 
-At a single very general complex point, all these subspaces specialize onto the corresponding subspaces of the fiber in every degree, simultaneously for any countable collection of conditions. The specialization can use any presentation of the fiber with the correct ring quotient kernels. Such exactness holds for tensor base change. The argument lifts cocycles, then projects to the requested degree. Zariski openness of the conclusion requires more information about the fiber filtrations.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignespecialize)
 
 </details>
 
@@ -537,7 +497,7 @@ At a single very general complex point, all these subspaces specialize onto the 
 
 `SharpPeriods.DeligneAdapted.verified` starts with a free module over an integral complex algebra, nested submodules and a family of effective mixed Hodge structures. A fiber identification must carry the submodules into the proposed weight and Hodge steps. At points avoiding an arbitrary countable list of nonzero functions those inclusions must be equalities somewhere.
 
-Under these hypotheses one matrix with coefficients in the original ring gives bases of all the fibers where its determinant does not vanish. A single pair of integer labels on its columns computes every intersection of weight and Hodge steps on that open. Each joint step is the image of the intersection of the two original algebraic submodules. The proof combines simultaneous lifting for the difference of two inclusions with propagation of an adapted basis by Hodge symmetry.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneadapted)
 
 </details>
 
@@ -550,7 +510,7 @@ Under these hypotheses one matrix with coefficients in the original ring gives b
 
 `SharpPeriods.DeligneGeneric.verified` works on a finite affine diagram smooth over a smooth integral complex base. It uses a free Gauss–Manin model for a given degree and a mixed Hodge comparison on every fiber. The comparison must identify the Hodge step with the image of ordinary differential forms truncated in form degree and the weight step with the image of cochains truncated in outer level. The comparison uses actual integration after specializing the coordinate rings by quotient. The tensor product supplies the required algebraic fiber.
 
-One algebraic change of frame, invertible on a dense principal open, describes both filtrations there. Integration of the intersection of the two relative steps gives their full intersection in every fiber on the open. Covariant derivatives of the columns preserve their weight and lower their Hodge index by at most one. The construction needs neither a prior base change assumption for filtered cohomology nor an assumption of local constancy of Hodge numbers. The geometric interpretation and opposition of the fiber filtrations remain inputs to this theorem.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignegeneric)
 
 </details>
 
@@ -563,9 +523,7 @@ One algebraic change of frame, invertible on a dense principal open, describes b
 
 `SharpPeriods.DeligneSpread.verified` starts with an affine domain of finite type over ℂ and a finite diagram with absolutely smooth affine terms. The input specifies fiberwise mixed Hodge structures identified via integration with the form-degree and simplicial-support filtrations. No canonical geometric filtration for general open varieties is postulated by this theorem.
 
-There is a nonempty principal open such that every smaller nonempty principal open obtained by inverting a multiple has a Cartesian model with a free Gauss–Manin module and a single simultaneous frame for the two filtrations. The actual change on diagram homology identifies the integral lattice and both filtrations. `DeligneCoherence.Split` proves freeness of their intersections and double grades. `DeligneRelative` gives weight preservation and Griffiths transversality for every derivation.
-
-The argument shrinks for relative smoothness, cohomological freeness and the determinant of the adapted frame. It clears the denominators of the successive restrictions. It makes no assertion about the discarded closed locus.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignespread)
 
 </details>
 
@@ -604,7 +562,7 @@ For a smooth family of pairs satisfying the fiberwise purity hypotheses, [one st
 
 `SharpPeriods.DeligneFamilies.verified` uses any affine cover with regions for a closed scheme pair over a finite-type affine complex base. `PureAt` requires unmarked purity and form strictness on the ambient and marked scheme-theoretic fibers. The result uses their intrinsic relative mixed Hodge structures.
 
-For smooth total spaces over an integral base, the dense-open result supplies simultaneous free frames for the weight and Hodge filtrations in a given degree. For a smooth family of pairs with quasi-compact ambient scheme the partition theorem works over arbitrary finite-type bases, including reducible or singular ones. One finite smooth stratification supports both topological transport and the algebraic bifiltration in every degree up to any fixed bound. The construction applies the dense-open argument after restricting to integral subvarieties. It does not prove constancy across boundaries of these strata.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignefamilies)
 
 </details>
 
@@ -617,7 +575,7 @@ For smooth total spaces over an integral base, the dense-open result supplies si
 
 `SharpPeriods.DeligneStrata.verified` covers a separated smooth scheme family and a closed marked subscheme smooth over a finite-type affine complex base. Both schemes on each fiber must satisfy the absolute purity condition in `DeligneTerms`. The ambient scheme must be of finite type over the complex numbers. For any finite range of degrees, a single partition of the original base supplies smooth affine strata.
 
-On each stratum `comparison` identifies the actual topological fiber pair with that of the original family. `mixed` transfers the canonical two filtrations and integral Betti lattice by this isomorphism. They are independent of the chosen frames and affine covers. In every regular perverse realization they satisfy the joint subbundle and transversality conditions, with parallel weights, simultaneously in every degree in the range. `Variation` states exactly these properties. Parallel graded polarizations and admissibility require additional arguments.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignestrata)
 
 </details>
 
@@ -630,9 +588,7 @@ On each stratum `comparison` identifies the actual topological fiber pair with t
 
 `SharpPeriods.DeligneRealizations.verified` constructs a single smooth algebraic stratification through any fixed cohomological degree for a separated smooth family with smooth closed marking over a finite-type affine complex base. The ambient total space is quasi-compact. Both constituent schemes of each fiber must satisfy `DeligneTerms.Pure`.
 
-The theorem chooses the affine cover and all algebraic comparisons. Each stratum carries an arithmetic flat algebraic bundle with a derived de Rham comparison to relative Betti cohomology. One algebraic frame realizes both intrinsic filtrations of the original fibers by the actual scheme-theoretic base change. The theorem identifies the section class for **every** algebraic vector in the frame. The double grades are free, and differentiation preserves weight and satisfies Griffiths transversality. Neither a filtration on the family nor a comparison of generic and special flags is required as input.
-
-This result concerns the restricted family on each stratum. It leaves boundary admissibility and general unmarked purity open.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignerealizations)
 
 </details>
 
@@ -645,7 +601,7 @@ This result concerns the restricted family on each stratum. It leaves boundary a
 
 `SharpPeriods.DeligneClassical.verified` removes the purity hypotheses in `DeligneRealizations` for fibers isomorphic to projective spaces, the smooth reciprocal hyperelliptic schemes of `PureHyperelliptic.Data` in arbitrary genus, and finite étale schemes. The projective and curve presentations may vary with the fiber. A finite étale marking automatically supplies eligible marked fibers.
 
-For a separated smooth family of these pairs over a finite-type affine complex base, with quasi-compact ambient scheme, this gives the arithmetic direct images with their simultaneous geometric filtrations on a finite smooth stratification. For finite étale markings every weight grade on every original fiber also has an integral polarization. This last assertion is pointwise. It does not supply a single parallel choice of polarization over the stratum.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneclassical)
 
 </details>
 
@@ -669,7 +625,7 @@ For a separated smooth family of these pairs over a finite-type affine complex b
 
 `SharpPeriods.DeligneFiberModels.verified` constructs the mixed Hodge input at a complex point of an affine base for a closed pair whose two fibers satisfy `DeligneTerms.Pure`. It uses the original pair of scheme-theoretic fibers. The two filtrations are exactly the intrinsic ones of `DelignePairs`.
 
-The construction forms the inverse-image affine cover and proves that each associated base change is exact. The two augmentations to ordinary relative homology commute. Consequently the comparison is precisely the dual of the inverse of the ordinary transport-compatible homology identification, for any layout on the original family. It involves no chosen identification of abstract vector spaces.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignefibermodels)
 
 </details>
 
@@ -682,7 +638,7 @@ The construction forms the inverse-image affine cover and proves that each assoc
 
 `SharpPeriods.DeligneRelative.verified` uses any finite relative affine diagram with an outer level on each node, nondecreasing on arrows and bounded by the total diagram level. In degree k the weight candidate Wᵢ is represented by cochains supported on outer levels at least k−i. The Hodge candidate Fᵖ starts in form degree p.
 
-For a smooth relative diagram with a free Gauss–Manin frame, every derivation of the base preserves Wᵢ and carries Fᵖ into Fᵖ⁻¹. The proof lifts a cocycle to absolute forms and computes the connecting operator on representatives. It uses the transversality result for ordinary differential forms in [`PeriodPureForms`](curves.md#periodpureforms). Interpreting these candidates as a mixed Hodge structure further requires a geometric comparison on the fibers.
+[curves](curves.md#periodpureforms) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignerelative)
 
 </details>
 
@@ -695,7 +651,7 @@ For a smooth relative diagram with a free Gauss–Manin frame, every derivation 
 
 `SharpPeriods.DeligneTensor.verified` identifies the kernel of the map on each module of relative differential forms with the multiples of the kernel of the map on the base. The statement assumes smoothness of the algebra over the original base. It applies to the tensor product along every surjective change of base and to any presentation satisfying the same ring quotient property.
 
-The proof descends the alternating relations on words and tests the kernel using finite projectivity of the smooth differential modules. It does not infer exactness on de Rham cohomology.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignetensor)
 
 </details>
 
@@ -743,7 +699,7 @@ Ordinary and tame cochain pullbacks commute with integration. That assertion doe
 
 `SharpPeriods.DeligneVariation.verified` checks a frame criterion on a smooth scheme base with a given derived de Rham comparison. The images of global algebraic sections that are independent on every Betti fiber give an algebraic subbundle on the whole base. When its covariant derivatives land in a larger specified flag, every holomorphic section in a horizontal frame satisfies the same derivative bound along every holomorphic probe. For an invariant algebraic subbundle the Betti subspaces are parallel.
 
-The proof first generates local sections by restriction and scalar multiplication. It then uses independent columns to lift holomorphic germs to coefficients, applies the Leibniz rule, and uses the correspondence with preserved subbundles. This group takes the algebraic sections as input.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignevariation)
 
 </details>
 
@@ -756,7 +712,7 @@ The proof first generates local sections by restriction and scalar multiplicatio
 
 `SharpPeriods.DeligneSteps.verified` supplies algebraic subbundles for every joint step of the original filtrations and Griffiths transversality at every point of the chosen stratum. Weight is preserved and Hodge degree drops by at most one. The Betti weights are parallel. For every monotone reindexing of the weights, `conditions` gives the conditions required of the two flags in `MixedFlags`.
 
-The inputs are an adapted diagram frame, the homology and path comparison with the scheme pair, and support for the Betti local system on the stratum. The [stratification results](#perioddelignefamilies) construct these inputs for the pure-fiber pairs they cover. The proof uses the framed Gauss–Manin operator for the whole joint step, including on smaller affine opens, and the unique comparison isomorphism to transport the result to every regular perverse realization, with arbitrary shift. Existence of parallel graded polarizations and behavior at the boundary are separate questions.
+[perioddelignefamilies](#perioddelignefamilies) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignesteps)
 
 </details>
 
@@ -819,7 +775,7 @@ The structure and pairing are on the actual quotient and the lattice induced the
 
 `SharpPeriods.DeligneTransport.verified` gives the unique mixed Hodge structure transported by a linear equivalence respecting the two rational lattices. Its steps are inverse images of the given Hodge and weight steps. The construction proves opposition with the complex conjugation of the receiving lattice. It preserves the condition of being mixed Tate.
 
-`onPair` applies this to any map of topological pairs inducing an integral homology isomorphism in the given degree. The lattice is that of integral relative Betti classes. The theorem `common` compares two structures on the same cohomology if they map by the same injective morphism to a third. This criterion uses mixed Hodge strictness.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignetransport)
 
 </details>
 
@@ -843,7 +799,7 @@ The structure and pairing are on the actual quotient and the lattice induced the
 
 `SharpPeriods.DelignePolarizedSub.verified` considers a complex-linear injection defined over the rational spans of two full lattices. Assume the target has a prescribed integral polarized Hodge structure and the source filtration is opposed to its conjugate at the same weight. If the injection preserves this filtration, each source step is precisely the inverse image of the target step.
 
-The source inherits an integral polarization. Its bilinear form is a positive integer multiple of the restriction of the given one. The integer clears denominators simultaneously on the whole lattice. The resulting depth and shift are unchanged. This result needs neither an integral inverse to the injection nor a direct-sum decomposition of the lattices.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignepolarizedsub)
 
 </details>
 
@@ -917,7 +873,7 @@ When transport preserves integral polarizations up to a scalar, [primitive norma
 
 `SharpPeriods.DeligneSystems.verified` reduces the polarized realization problem for a geometric variation to invariance of its graded integral forms under actual Betti transport. The weights can be any consecutive interval containing the structure. The Hodge steps, weights, grade indices, and shifts of the resulting `MixedFlags.System` are specified. That same system is accepted for every regular shifted realization. When every weight step is zero or full, the theorem also gives both boundary conditions on every meromorphic disc.
 
-The graded forms must polarize the induced filtrations. The theorem proves the equivalence of local constancy in horizontal frames and invariance along every path in the scheme base. Pointwise polarizability gives the forms and leaves the path condition to check. The hypotheses on the two flags are those of `DeligneStrata.Variation`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignesystems)
 
 </details>
 
@@ -943,7 +899,7 @@ The closed audit statement is `SharpPeriods.DeligneIntegralSystem.verified`.
 
 `SharpPeriods.DeligneProportional.verified` constructs a filtered left-module realization of the specified geometric mixed variation whenever the pointwise integral polarizations are preserved up to nonzero complex scalar under Betti transport. Their primitive positive normalizations are integral and parallel. The proof combines lattice minimality and the geometric Hodge positivity argument. No fixed normalization or analyticity of the given polarizations is required.
 
-In particular, if the grades are polarizable and each has rank at most one, or rank two in odd weight, the transport condition follows automatically. The lemma `factors` also covers forms obtained by contracting one common operation taking values in a space of dimension at most one.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneproportional)
 
 </details>
 
@@ -967,7 +923,7 @@ In particular, if the grades are polarizable and each has rank at most one, or r
 
 `SharpPeriods.DeligneOrientation.verified` proves that graded integral polarizations on a geometric variation are parallel if they are preserved up to sign along paths. Its stronger local criterion only asks for this sign ambiguity along some short paths in each neighborhood. It then gives exact preservation along every path and the accepted filtered left-module realization with the prescribed flags.
 
-For each nonzero grade the argument chooses the highest nonzero Hodge component. The next step remains zero locally by constant ranks of the joint algebraic subbundles. An algebraic section lifts a nonzero vector in the component. Its values vary continuously in a horizontal frame. Transporting it back preserves strict positivity for the fixed initial form nearby, so the negative sign would contradict positivity in the new fiber. The argument uses no continuity assumption on the chosen polarizations.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneorientation)
 
 </details>
 
@@ -993,7 +949,7 @@ The closed audit statement is `SharpPeriods.DeligneEndpointsForm.verified`.
 
 `SharpPeriods.DeligneRelativeCup.verified` proves that absolute degree-one cup products after forgetting relative conditions have simultaneous relative degree-two lifts along any path in a stable scheme pair. The lifts on the two fibers correspond under the actual transport in degree two.
 
-The proof represents relative classes by closed singular cochains vanishing on the marked simplices. Their Alexander–Whitney product still vanishes there and defines a relative class. Along a path both factors lift to the total pair over the path, so the product restricts to corresponding relative classes on the two fibers. This formulation only requires stability of the relative Betti system. It concerns existence of compatible lifts and does not assert their uniqueness.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignerelativecup)
 
 </details>
 
@@ -1006,7 +962,7 @@ The proof represents relative classes by closed singular cochains vanishing on t
 
 `SharpPeriods.DeligneCupLine.verified` gives a contraction of the relative cup product as a polarization of the weight-one grade when forgetting marks gives a map of mixed structures with kernel the weight-zero step and an absolute cup polarization. In the scheme variation the resulting line of forms is automatically preserved by transport if relative degree two has rank at most one. Supplying also a parallel line of forms in weight zero then gives an accepted system in degree one.
 
-The proof works with actual relative singular cohomology. Compatible cup lifts along each path make the two endpoint forms factor through the same operation on the quotient. The integral normalization and positivity arguments turn proportionality into parallelism. The construction is also preserved by isomorphisms of the underlying pairs respecting the two filtrations.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecupline)
 
 </details>
 
@@ -1019,7 +975,7 @@ The proof works with actual relative singular cohomology. Compatible cup lifts a
 
 `SharpPeriods.DeligneProfiles.verified` constructs the absolute cup-polarization and rank data on projective spaces, reciprocal hyperelliptic curves, smooth plane curves, and smooth projective monic models, including schemes isomorphic to one of these. These statements impose no condition on a chosen basis of Betti cohomology. The proof transports the integral Riemann form of a proper curve to the intrinsic absolute Hodge filtration.
 
-The `Profile` records purity, integral polarizability in every degree, a contraction of the absolute cup product in degree one, and rank at most one outside degree one. For any finite set of marks the relative weight-one grade has a contracted polarization, and the same rank bounds hold outside degree one. The upper grade uses the exact kernel of forgetting marks. The remaining grade describes endpoint differences.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneprofiles)
 
 </details>
 
@@ -1049,9 +1005,7 @@ The closed audit statement is `SharpPeriods.DeligneArrows.verified`.
 
 Two finite-type scheme pairs over an affine complex base may carry pointwise mixed structures on their original relative cohomology. A continuous map on the total spaces respecting the projections and the markings induces a horizontal map on every smooth base change supported for both pairs. The exact formula compares the rebased map with the pullback between the original fibers, using the scheme fiber isomorphisms.
 
-When the original fiber pullbacks are injective or surjective morphisms of mixed structures, graded polarizability, algebraic variation and admissibility transfer on the whole restricted base. The conclusion makes no assertion about variation outside that base.
-
-The closed audit statement is `SharpPeriods.DeligneFamilyMap.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignefamilymap)
 
 </details>
 
@@ -1118,9 +1072,7 @@ The closed audit statement is `SharpPeriods.DeligneDescentFlags.verified`.
 
 For two actual scheme pairs over the same smooth base, take a horizontal map of Betti systems that is a morphism of the pointwise rational mixed structures. If the map is injective, the source inherits the transverse variation, parallel grade polarizations and both admissibility conditions from the target. If surjective, the target inherits them from the source. Both assertions also hold for graded-polarized variations with no boundary hypothesis. The receiving degree must be at least the comparison degree.
 
-The assertions construct the missing algebraic variation and graded polarizations. The receiving fiberwise mixed structures are inputs. Boundary inheritance uses `SaitoSubvariation` after identifying the original filtration in every integer weight. The chosen interval of weights is preserved and the conclusions hold for every regular realization and every shift.
-
-The closed audit statement is `SharpPeriods.DeligneSubquotient.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignesubquotient)
 
 </details>
 
@@ -1157,11 +1109,11 @@ On a punctured line with a nonempty finite set of marks away from the punctures,
 <details>
 <summary>Algebraic forms on a marked punctured line · <code>PeriodDeligneKummer</code></summary>
 
-[Lean source](../PeriodDeligneKummer.lean) · [Supporting files](../PeriodDeligneKummer/)
+[Lean source](../PeriodDeligneKummer.lean) · [Supporting files](../PeriodDeligneKummer/) · `SharpPeriods.DeligneKummer.verified`
 
-`SharpPeriods.DeligneKummer.verified` proves `Claims`. The ambient algebra is the polynomial algebra in one variable localized at the product of the finite puncture factors. Distinct punctures, distinct marks and incidence avoidance are expressed by invertibility of all relevant differences in the coefficient ring. This allows all points to move over a base. The point at infinity is also absent. There is at least one mark, and there may be no finite punctures.
+The ambient algebra is the polynomial algebra in one variable localized at the product of the finite puncture factors. Distinct punctures, distinct marks and incidence avoidance are expressed by invertibility of all relevant differences in the coefficient ring. This allows all points to move over a base. The point at infinity is also absent. There is at least one mark, and there may be no finite punctures.
 
-The proof gives an integral partial fraction basis, surjectivity of the evaluation on the ordered marks and a universal formula for relative derivations. For complex coefficient algebras, residues are exactly the obstruction to integrating a regular one-form algebraically. `Marks.frame` identifies the quotient of pairs of a scalar differential and marked values by the simultaneous derivative and evaluation map. Its generators are the negative indicator functions of the noninitial marks and the simple logarithmic poles with zero marked values. This quotient computation by itself does not identify a Hodge filtration or assert a comparison with singular homology.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignekummer)
 
 </details>
 
@@ -1170,15 +1122,11 @@ The proof gives an integral partial fraction basis, surjectivity of the evaluati
 <details>
 <summary>Relative Gauss–Manin on marked punctured lines · <code>PeriodDeligneLine</code></summary>
 
-[Lean source](../PeriodDeligneLine.lean) · [Supporting files](../PeriodDeligneLine/)
+[Lean source](../PeriodDeligneLine.lean) · [Supporting files](../PeriodDeligneLine/) · `SharpPeriods.DeligneLine.verified`
 
-`SharpPeriods.DeligneLine.verified` proves `Claims`. For the moving punctures and marks of [`PeriodDeligneKummer`](#perioddelignekummer), `D M` is the two-node diagram of algebras whose arrow is evaluation on the ordered marks. Both algebras are smooth over the given complex base ring. Relative Kähler cohomology vanishes outside degree one. In degree one `frame M` and `basis M` are defined over the base itself.
+For the moving punctures and marks of [`PeriodDeligneKummer`](#perioddelignekummer), `D M` is the two-node diagram of algebras whose arrow is evaluation on the ordered marks. Both algebras are smooth over the given complex base ring. Relative Kähler cohomology vanishes outside degree one. In degree one `frame M` and `basis M` are defined over the base itself.
 
-With any algebraic differential coordinate frame on the base, `matrix` computes the Gauss–Manin operator on that basis. The negative noninitial indicators at the marks are horizontal. Differentiating the logarithmic class of the pole at $a_i$ gives a linear combination of those indicators, with coefficient
-$\mathrm{d}\log ((b_{j+1}-a_i)/(b_0-a_i))$
-for indicator $j$. The sign follows from the signed exterior operator on the marked row. The proof uses the closed absolute logarithmic differential, its restrictions to the marks and an absolute cochain witness for the connection. The submersion hypothesis of the operator is supplied by `Rings.smooth` using `sm`.
-
-No shrinking of the base is required. The calculation gives the algebraic connection and its frame. It makes no assertion here about limits at collisions of points or about comparison of Hodge structures for higher-dimensional pairs.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneline)
 
 </details>
 
@@ -1187,11 +1135,11 @@ No shrinking of the base is required. The calculation gives the algebraic connec
 <details>
 <summary>Moving punctures and marks · <code>PeriodDeligneLineBase</code></summary>
 
-[Lean source](../PeriodDeligneLineBase.lean) · [Supporting files](../PeriodDeligneLineBase/)
+[Lean source](../PeriodDeligneLineBase.lean) · [Supporting files](../PeriodDeligneLineBase/) · `SharpPeriods.DeligneLineBase.verified`
 
-`SharpPeriods.DeligneLineBase.verified` proves `Claims`. Any homomorphism of complex base algebras gives a morphism of the two-node algebraic diagrams. Their complex points satisfy the Cartesian lifting and uniqueness property for arbitrary continuously parametrized families. Relative degree-one cohomology pulls back in the computed frame by applying the homomorphism coordinatewise.
+Any homomorphism of complex base algebras gives a morphism of the two-node algebraic diagrams. Their complex points satisfy the Cartesian lifting and uniqueness property for arbitrary continuously parametrized families. Relative degree-one cohomology pulls back in the computed frame by applying the homomorphism coordinatewise.
 
-For every complex point of a finite-type base, `betti` identifies the diagram fiber with the ordinary relative singular homology of the specialized marked line. `period` computes the integral of any relative algebraic class on every cycle by evaluating its frame coefficients and using the intrinsic endpoint and pole periods. The theorem works over the full configuration base, with the same disjointness requirements as [`PeriodDeligneKummer`](#perioddelignekummer).
+[perioddelignekummer](#perioddelignekummer) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelinebase)
 
 </details>
 
@@ -1200,11 +1148,11 @@ For every complex point of a finite-type base, `betti` identifies the diagram fi
 <details>
 <summary>Relative Betti comparison for a marked punctured line · <code>PeriodDeligneLineBetti</code></summary>
 
-[Lean source](../PeriodDeligneLineBetti.lean) · [Supporting files](../PeriodDeligneLineBetti/)
+[Lean source](../PeriodDeligneLineBetti.lean) · [Supporting files](../PeriodDeligneLineBetti/) · `SharpPeriods.DeligneLineBetti.verified`
 
-`SharpPeriods.DeligneLineBetti.verified` proves `Claims`. The elementary two-node diagram with one inclusion computes ordinary relative singular homology in all degrees when that inclusion is a topological embedding. The proof works directly on chains and includes the signs at the marks.
+The elementary two-node diagram with one inclusion computes ordinary relative singular homology in all degrees when that inclusion is a topological embedding. The proof works directly on chains and includes the signs at the marks.
 
-For the complex specialization of the moving configuration, the map evaluating the coordinate is a homeomorphism from the complex points of the affine algebra to the punctured complex plane. The marked characters map precisely to the prescribed marked points. `resolution` gives the geometric augmentation, `perfect` composes its dual with the smooth affine diagram integration isomorphism and `comparison` transports the free degree-one frame. The integral lattice is full and the other cohomology groups vanish. All punctures and marks are ordered, pairwise distinct and disjoint, with infinity removed and at least one mark. These results apply to the whole pair with no restriction to a dense open.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelinebetti)
 
 </details>
 
@@ -1213,11 +1161,11 @@ For the complex specialization of the moving configuration, the map evaluating t
 <details>
 <summary>Intrinsic logarithmic forms · <code>PeriodDeligneLineLog</code></summary>
 
-[Lean source](../PeriodDeligneLineLog.lean)
+[Lean source](../PeriodDeligneLineLog.lean) · `SharpPeriods.DeligneLineLog.verified`
 
-`SharpPeriods.DeligneLineLog.verified` proves `Claims`. For the affine coordinate $t$ and $n$ finite deleted points, the logarithmic one-forms on the marked punctured projective line are described by a proper numerator and the squarefree product of the finite puncture factors in the denominator. The numerator degree restriction gives the simple-pole condition at infinity. The proof identifies these forms with the span of the logarithmic differentials of the puncture factors. The inverse numerator calculation works over arbitrary commutative rings with pairwise invertible puncture differences.
+For the affine coordinate $t$ and $n$ finite deleted points, the logarithmic one-forms on the marked punctured projective line are described by a proper numerator and the squarefree product of the finite puncture factors in the denominator. The numerator degree restriction gives the simple-pole condition at infinity. The proof identifies these forms with the span of the logarithmic differentials of the puncture factors. The inverse numerator calculation works over arbitrary commutative rings with pairwise invertible puncture differences.
 
-Over an algebraically closed field the units of the algebra are generated by the puncture factors and invertible constants. Consequently the logarithmic step is the span of the logarithmic differentials of all units. Pullback by every regular algebraic map of punctured lines preserves it. This description is independent of which puncture is sent to infinity and of the numbering of the punctures.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelinelog)
 
 </details>
 
@@ -1226,11 +1174,11 @@ Over an algebraically closed field the units of the algebra are generated by the
 <details>
 <summary>The relative periods of a punctured line · <code>PeriodDeligneLinePeriods</code></summary>
 
-[Lean source](../PeriodDeligneLinePeriods.lean) · [Supporting files](../PeriodDeligneLinePeriods/)
+[Lean source](../PeriodDeligneLinePeriods.lean) · [Supporting files](../PeriodDeligneLinePeriods/) · `SharpPeriods.DeligneLinePeriods.verified`
 
-`SharpPeriods.DeligneLinePeriods.verified` proves `Claims`. Algebraic integration of the logarithmic differential of a regular unit on a tame arc equals its continuous logarithmic increment. This works in any given affine presentation, including singular affine spaces. It uses ordinary path lifting and the integral formula on a semialgebraic parametrization.
+Algebraic integration of the logarithmic differential of a regular unit on a tame arc equals its continuous logarithmic increment. This works in any given affine presentation, including singular affine spaces. It uses ordinary path lifting and the integral formula on a semialgebraic parametrization.
 
-For the marked punctured line, `pole` and `mark` identify the affine de Rham comparison with the two intrinsic continuous path classes. Their values are the logarithmic increment of the coordinate minus the pole and the terminal minus initial value of the noninitial mark indicator. `criterion` passes from equality on tame simplices to equality on all ordinary singular cycles. `expands` computes every comparison class, and `independent` removes dependence on the choice of affine presentation in all degrees.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelineperiods)
 
 </details>
 
@@ -1243,12 +1191,7 @@ For the marked punctured line, `pole` and `mark` identify the affine de Rham com
 
 The closed theorem `SharpPeriods.DeligneLineHodge.verified` treats distinct finite punctures and a nonempty finite set of distinct marks avoiding the punctures. The compactification also has a puncture at infinity. The underlying cohomology and integral lattice are those of the ordinary topological pair, in degree one.
 
-* `weight_eq` identifies weight zero with the classes from functions on the marks. By `loops` this is the annihilator of every absolute loop.
-* `simple` identifies the first Hodge step with integrated one-forms having at most simple poles at the punctures including infinity, with zero relative component. This description uses any finite algebraic presentation. By `units` it is also the span of the path integrals of logarithmic differentials of all regular units.
-* `mixed`, `graded` and `polarized` give the mixed structure, types (0,0) and (1,1), and integral polarizability of the grades.
-* `natural` applies to every map of pairs induced by a regular map of the open curves. Strictness follows by the general mixed Hodge morphism theorem. `identifies` gives equality of both filtrations under any such isomorphism.
-
-The simple-pole and endpoint descriptions give these steps directly on the original pair. They do not assert that the complex complement splits the extension over the rationals, or identify a general Saito direct image.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelinehodge)
 
 </details>
 
@@ -1257,11 +1200,11 @@ The simple-pole and endpoint descriptions give these steps directly on the origi
 <details>
 <summary>The mixed Tate criterion · <code>PeriodDeligneTate</code></summary>
 
-[Lean source](../PeriodDeligneTate.lean)
+[Lean source](../PeriodDeligneTate.lean) · `SharpPeriods.DeligneTate.verified`
 
-`SharpPeriods.DeligneTate.verified` proves `Claims`. A bounded rational weight filtration with zero odd graded pieces, paired with a decreasing Hodge filtration, defines a mixed Tate structure if the Hodge step at each integer $p$ complements the weight step at $2p-1$. The construction deduces opposition for conjugation in the given integral lattice and the exact Hodge types on every grade. The converse follows from the graded Hodge types. Projection identifies the intersection of the steps at $p$ and $2p$ with the whole weight grade at $2p$.
+A bounded rational weight filtration with zero odd graded pieces, paired with a decreasing Hodge filtration, defines a mixed Tate structure if the Hodge step at each integer $p$ complements the weight step at $2p-1$. The construction deduces opposition for conjugation in the given integral lattice and the exact Hodge types on every grade. The converse follows from the graded Hodge types. Projection identifies the intersection of the steps at $p$ and $2p$ with the whole weight grade at $2p$.
 
-For extensions with weights zero and two this gives `mixed` from one rational subspace and a complex complement. These intersections define a complex splitting. There is no rational splitting requirement.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignetate)
 
 </details>
 
@@ -1274,9 +1217,7 @@ For extensions with weights zero and two this gives `mixed` from one rational su
 
 `SharpPeriods.DeligneLineExtension.verified` characterizes the rational splitting of the mixed structure in [`PeriodDeligneLineHodge`](#perioddelignelinehodge). Splitting means that weight zero has a rational complementary subspace contained in the first Hodge step. Thus the condition tests the actual integral Betti lattice.
 
-For every puncture a and marked point b the ratio of b − a to b₀ − a must be a root of unity, where b₀ is the first mark. This condition is necessary and sufficient. The proof uses the integral path basis, normalizes each logarithmic class to have integral loop periods, then tests the remaining path periods by rational linear projections. It gives a nonsplit example on the multiplicative group with marks 1 and 2, and a split example with marks 1 and −1.
-
-The result treats rational splitting on individual fibers. It does not impose a choice of logarithm on any parameter space.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignelineextension)
 
 </details>
 
@@ -1289,9 +1230,7 @@ The result treats rational splitting on individual fibers. It does not impose a 
 
 Take a punctured affine line and a nonempty list of distinct marks. Assign an arbitrary label to each mark. The coordinate ring consists of the regular functions agreeing at marks with the same label. The subscheme of the images of the marks is defined by the common kernel of their evaluations.
 
-`SharpPeriods.DelignePinchedCurves.verified` proves finite type, identifies which marks coincide, and supplies the canonical mixed Tate structure on the ordinary relative degree-one cohomology. The rational normalization and comparison follow from interpolation and the conductor calculation. Each identification of two different marks obstructs formal smoothness. The obstruction lifts a tangent vector from one branch using projectivity of differentials and derives a contradiction by differentiating a cubic relation on the other branch.
-
-`glued` pinches 1 and 2 on the multiplicative group. This singular scheme has a nonsplit mixed structure on its degree-one cohomology relative to the image of the marks. The nonsplitting concerns the rational lattice of the original pair.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignepinchedcurves)
 
 </details>
 
@@ -1304,9 +1243,7 @@ Take a punctured affine line and a nonempty list of distinct marks. Assign an ar
 
 `SharpPeriods.DeligneRationalExistence.verified` applies to a finite-type complex domain R. It proves that an isomorphism of its fraction field with the one-variable rational function field is equivalent to the existence of a finite birational presentation by a punctured affine line. No normalization, coordinate, pole list or compactification is required as input.
 
-A nonconstant element either is polynomial or has a finite pole. In the latter case the proof translates the pole to zero and reverses the parameter. Reversal of the polynomial equation gives an integral parameter. The remaining punctures are the denominator roots of a finite set of generators. Bézout identities show the inverse of every denominator factor lies in the algebra obtained by adjoining this integral parameter. This proves finiteness and gives the normalization.
-
-For any finite marking, `canonical` gives a unique mixed Tate structure on the original relative degree-one cohomology compatible with all enlarged logarithmic presentations. `marked` covers every nonzero marking ideal, including the unit ideal defining the empty marking. The [rational curve theorem](#perioddelignerationalcurves) proves strict functoriality and polarizability of the grades.
+[perioddelignerationalcurves](#perioddelignerationalcurves) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignerationalexistence)
 
 </details>
 
@@ -1319,9 +1256,7 @@ For any finite marking, `canonical` gives a unique mixed Tate structure on the o
 
 `SharpPeriods.DeligneNormalizedLine.verified` applies to a complex algebra R and an ideal I. The model gives a finite injective birational map from R to the ring of a punctured affine line. The marking V(I) must contain the conductor locus and have a finite nonempty inverse image. The model lists this inverse image without repetitions. The comparison concerns the ordinary relative cohomology of the complex points of Spec R and Spec(R/I).
 
-The map to the original pair from the marked normalization induces an isomorphism on integral homology in every degree. In degree one, `mixed` and `graded` construct a mixed Tate structure. `polarized` gives polarizability of its grades. Its Hodge and weight steps are inverse images of the logarithmic and endpoint steps under the actual cohomology pullback. The splitting criterion tests the original integral lattice.
-
-All algebraic maps of these pairs are strict morphisms. For dominant maps the proof uses the universal property of normalization. For non-dominant maps it proves a lifting theorem by lying over and constancy of an algebraically dependent parameter. Thus `independent` applies even to unrelated choices of normalization map, coordinates, punctures and marks. The group does not assume any Hodge data or comparison map as input.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignenormalizedline)
 
 </details>
 
@@ -1334,9 +1269,7 @@ All algebraic maps of these pairs are strict morphisms. For dominant maps the pr
 
 `SharpPeriods.DeligneRationalCurves.verified` gives filtrations on the ordinary integral Betti cohomology of an affine curve with a rational normalization. The marking is any finite set of complex points, including the empty set. It can omit every singular point. `Chart` specifies a finite injective birational map from the coordinate ring to the ring of a punctured affine line.
 
-The proof constructs a finite auxiliary marking containing the conductor locus. Its relative cohomology maps onto that of the original pair, with kernel contained in weight zero. The quotient is mixed Tate and has polarizable grades. `formula` computes both filtrations as the images of the steps from any such enlargement. `independent` proves that the entire structure is independent of the normalization chart, the auxiliary marking and its enumeration. `natural` treats arbitrary regular maps carrying the specified marks to marks. No dominance assumption is needed.
-
-`singular` gives an absolute example with a nonsplit rational weight extension. It is the singular affine scheme obtained by identifying 1 and 2 in the multiplicative group.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignerationalcurves)
 
 </details>
 
@@ -1349,9 +1282,7 @@ The proof constructs a finite auxiliary marking containing the conductor locus. 
 
 `SharpPeriods.DeligneCurveDegrees.verified` covers every finite-type integral affine complex algebra whose fraction field is the rational function field in one variable. The closed relative part can be any ideal locus, including the empty locus and the whole curve. The ambient curve may be singular.
 
-In degree one, `first` identifies the steps with the images of the logarithmic filtrations of any normalized enlarged pair when the marking is proper. The construction in `DeligneRationalCurves` takes care of the singular fibers of normalization. In degree zero the structure has type (0,0), and all higher cohomology vanishes. `comparison` gives independence from every normalization chart, Tate weights and integral polarizability on the even grades. `natural` gives functoriality for all regular maps respecting the two closed markings on complex points. Strictness follows by `DeligneGeometry.Mixed.Maps.strict`.
-
-The cohomology and integral lattice are those of the relative singular complex of points. This construction concerns individual affine pairs and their maps. It gives no assertion on variations of a family or on higher-genus normalizations.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecurvedegrees)
 
 </details>
 
@@ -1366,9 +1297,9 @@ Add the exceptional points to the marking and pull the enlarged marking back to 
 
 [Lean source](../PeriodDeligneMarked.lean)
 
-`SharpPeriods.DeligneMarked.verified : Claims` constructs the finite reduced marking as an actual closed immersion into any complex scheme locally of finite type. It uses the finite coproduct of complex points, with its realization as the spectrum of a product. No affine neighborhood for the whole point set is required.
+`SharpPeriods.DeligneMarked.verified` constructs the finite reduced marking as an actual closed immersion into any complex scheme locally of finite type. It uses the finite coproduct of complex points, with its realization as the spectrum of a product. No affine neighborhood for the whole point set is required.
 
-When the ambient scheme satisfies the intrinsic absolute purity criterion, the original finite marked subset then has a unique mixed Hodge structure in each degree computed by every such reduced presentation. The theorem proves the weight formula and functoriality along all regular maps that carry marked points to marked points. It applies to the empty marking, arbitrary finite subsets of projective spaces and of both all-genus families in `DeligneExamples`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignemarked)
 
 </details>
 
@@ -1416,9 +1347,7 @@ The proof contracts positive-degree singular chains with discrete image by the c
 
 The closed result `SharpPeriods.DeligneExcision.verified` applies to a closed continuous map f from X to Y and a closed subset B of Y. The marking A of X must be the full inverse image of B. Every point outside B must have exactly one lift. Both markings need neighborhoods which deform into them while preserving them.
 
-Under these hypotheses the actual map of pairs induces isomorphisms on integral singular homology in every degree. On cohomology the resulting linear equivalence is the ordinary pullback and identifies the integral lattices exactly. There is no hypothesis on the fibers above B.
-
-`Chains` relates integral relative singular chains to ambient chains modulo those supported on the marking, then proves excision by subdivision of chains and their boundaries. The root contracts the errors from enlarging the marking. Closedness produces compatible neighborhoods on both sides. The argument needs no uniform bound on the neighborhood size.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneexcision)
 
 </details>
 
@@ -1431,9 +1360,7 @@ Under these hypotheses the actual map of pairs induces isomorphisms on integral 
 
 `SharpPeriods.DeligneModification.verified` applies to any universally closed morphism between separated finite-type complex schemes. The target marking is a closed subscheme. Each complex point outside it must have a unique preimage. An algebraic isomorphism after pullback over a covering of this complement suffices. The source marking is the scheme-theoretic inverse image.
 
-The comparison is an isomorphism on the actual relative integral singular homology of the two total spaces and on every scheme-theoretic fiber over any locally finite-type complex base. The result allows arbitrary singularities and exceptional fibers. Neighborhood deformations follow from semialgebraic triangulation on complex points.
-
-Given a mixed Hodge structure on the relative cohomology of a modified fiber, `canonical` produces the unique structure on the original relative cohomology for which the actual pullback is a morphism. The comparison is unconditional under the stated geometric hypotheses. Construction of the structure on the modified fiber, and its geometric functoriality under further maps, are separate questions.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignemodification)
 
 </details>
 
@@ -1446,7 +1373,7 @@ Given a mixed Hodge structure on the relative cohomology of a modified fiber, `c
 
 `SharpPeriods.DeligneExceptional.verified` constructs an effective mixed Hodge structure on each cohomology group of a separated finite-type complex scheme with an arbitrary finite marking. The input `Model` requires a finite scheme map from a smooth scheme satisfying `DeligneTerms.Pure`, bijective on complex points outside a finite exceptional set.
 
-Enlarging the marking to include the exceptional points makes projection an isomorphism on integral relative homology. Pullback transfers the smooth marked filtration to the enlarged pair. In positive degree, forgetting the extra marks is surjective on cohomology, with kernel in weight zero. The degree-zero structure is of type (0,0). The resulting groups and lattices belong to the original pair. Existence of a suitable modification in general is a separate geometric question.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneexceptional)
 
 </details>
 
@@ -1459,7 +1386,7 @@ Enlarging the marking to include the exceptional points makes projection an isom
 
 `SharpPeriods.DeligneExceptionalMaps.verified` proves strict functoriality of the filtrations on ordinary relative Betti cohomology for every commutative square of the finite modifications of [`PeriodDeligneExceptional`](#perioddeligneexceptional) whose base map respects the original markings. The larger markings may vary arbitrarily. The resulting filtrations are independent of every such enlargement and of every comparable modification. On an ambient scheme satisfying `DeligneTerms.Pure`, they equal the intrinsic structure for the finite marking.
 
-In positive degree k, restriction to the unmarked source of the modification is surjective. Weight k−1 is exactly its kernel. There are no other steps between zero and the whole space. The comparison assumes a pure smooth source, a finite map bijective off a finite subset, and a finite marking on the original separated finite-type scheme. A map between two such models is required for the comparison between them.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneexceptionalmaps)
 
 </details>
 
@@ -1472,7 +1399,7 @@ In positive degree k, restriction to the unmarked source of the modification is 
 
 `SharpPeriods.DeligneExceptionalPolarization.verified` proves integral polarizability of every weight quotient, in every cohomological degree, for the structure of [`PeriodDeligneExceptionalMaps`](#perioddeligneexceptionalmaps). It requires a finite scheme map bijective on complex points away from a finite exceptional set, a pure source with integrally polarizable absolute cohomology, and a finite marking on the original scheme.
 
-In degrees at least two, the map to absolute cohomology on the pure source is bijective. In degree one, the weight-one part inherits the polarization from the pure source. Weight zero has type (0,0). The identity modification gives unconditional results for projective spaces and both families of projective hyperelliptic curves of [`PeriodPureHyperHodge`](curves.md#periodpurehyperhodge) with arbitrary finite point markings. This is a result about the fibers. A parallel polarization in a varying family requires additional compatibility.
+[curves](curves.md#periodpurehyperhodge) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneexceptionalpolarization)
 
 </details>
 
@@ -1518,7 +1445,7 @@ In degrees at least two, the map to absolute cohomology on the pure source is bi
 
 `SharpPeriods.DeligneUniqueModification.verified` proves `Claims` on relative Betti cohomology over the complex numbers. Each modification is finite, has a pure smooth source, and induces unique lifts of complex points outside a finite exceptional set. The original schemes are separated and of finite type, with finite marked sets. The source model of a map of pairs is integral. The target model can have several components.
 
-If the image meets the target beyond the exceptional set, the base change of the finite map over the smooth integral model has a unique algebraic section. Otherwise the original map has finite image on complex points. Its relative pullback in positive degree vanishes by enlarging the target marking and using surjectivity of the forgetful map. Degree zero has trivial Hodge type. Both cases give preservation of the two filtrations. Applying this to the identity gives independence of models when one smooth source is integral. Existence of the modifications is an input.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneuniquemodification)
 
 </details>
 
@@ -1603,7 +1530,7 @@ The proof uses Noether normalization and the finiteness theorem for separable fi
 
 `SharpPeriods.DeligneNormalization.verified` uses a finite injective algebra map f from R to S and a fraction expression over R for every element of S. When S is a normal domain, `closure` proves that S is the integral closure of R in their common fraction field. The universal lifting property applies to injective maps from R to any normal domain.
 
-`nonzero` gives one denominator clearing all of S. The conductor consists of the elements of R whose multiples of S lie in R. If S is of finite type over ℂ and the marking contains the zero locus of the conductor, `integral_iso` identifies the actual integral relative homology of Spec R and Spec S, with the scheme-theoretic inverse marking on Spec S. Inclusion of the marking ideal in the radical of the conductor suffices. Artin–Tate supplies finite type on R. `point` proves unique lifting outside the conductor by an explicit evaluation formula.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignenormalization)
 
 </details>
 
@@ -1616,7 +1543,7 @@ The proof uses Noether normalization and the finiteness theorem for separable fi
 
 `DeligneBirational.verified` proves that an injective finite homomorphism between integral affine complex algebras is birational if its map on complex points is injective above a nonempty principal open. Over an integrally closed domain the finite map has a scheme section even if the source is reducible or has nilpotents.
 
-To test uniqueness in arbitrary fields, the proof specializes two images in one finitely generated subalgebra, keeping a potential difference and the chosen denominator nonzero. Separability then forces the extension of fraction fields to have degree one. Lying over the generic point suffices in the reducible case.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignebirational)
 
 </details>
 
@@ -1765,7 +1692,7 @@ The [curve theorem](#perioddelignecurves) allows nonreduced schemes and markings
 
 `SharpPeriods.DeligneCurves.verified` proves `Claims`. This theorem applies to every separated scheme of finite type over the complex numbers and of Krull dimension at most one, with any closed subscheme as marking. The ambient scheme may be reducible, singular, noncompact or nonreduced. A marking may include entire components. In each degree the output is an effective, graded-polarizable mixed Hodge structure on relative cohomology with its integral lattice modulo torsion. It is functorial for regular maps respecting the marked complex points and unique subject to [`Intrinsic`](../PeriodDeligneCurves.lean#L42).
 
-The characterization requires weight zero in degree zero and compatible pullbacks through every enlargement of the marking separating the components. It determines the filtrations through the reduced integral pieces, whose structures in turn are intrinsic to the algebraic logarithmic forms on the smooth projective completions of their normalizations and to the finite modification maps. The theorem concerns the individual pairs and their maps. It does not assert the admissibility of a varying family of arbitrary singular curves.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecurves)
 
 </details>
 
@@ -1840,9 +1767,11 @@ The characterization requires weight zero in degree zero and compatible pullback
 <details>
 <summary>Intrinsic relative mixed Hodge structures of integral complex curves · <code>PeriodDeligneIntegralCurves</code></summary>
 
-[Lean source](../PeriodDeligneIntegralCurves.lean)
+[Lean source](../PeriodDeligneIntegralCurves.lean) · `SharpPeriods.DeligneIntegralCurves.verified`
 
-`SharpPeriods.DeligneIntegralCurves.verified` proves `Claims`. The input is a separated integral complex scheme locally of finite type whose function field has transcendence degree one, and an arbitrary closed algebraic marking. In every degree the actual relative Betti cohomology has a unique effective graded-polarizable mixed structure agreeing with smooth compactification and finite modification. All maps of pairs preserve these filtrations. The construction uses the scheme normalization, logarithmic integrals on its smooth projective completion, integral excision, and descent by forgetting extra marked points. A whole-curve marking gives zero cohomology. The theorem concerns individual curves, including nonproper and singular ones. Variation in families and comparison with a filtered direct image have additional requirements.
+The input is a separated integral complex scheme locally of finite type whose function field has transcendence degree one, and an arbitrary closed algebraic marking. In every degree the actual relative Betti cohomology has a unique effective graded-polarizable mixed structure agreeing with smooth compactification and finite modification.
+
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneintegralcurves)
 
 </details>
 
@@ -1954,11 +1883,11 @@ In relative degree one, use [logarithmic integrals on the smooth sheets](#period
 <details>
 <summary>Logarithmic periods on arbitrary singular curve pairs · <code>PeriodDeligneCurvePeriods</code></summary>
 
-[Lean source](../PeriodDeligneCurvePeriods.lean)
+[Lean source](../PeriodDeligneCurvePeriods.lean) · `SharpPeriods.DeligneCurvePeriods.verified`
 
-`SharpPeriods.DeligneCurvePeriods.verified` proves `Claims`. The main theorem uses only the separated finite-type complex scheme, the bound of one on its Krull dimension and a closed subscheme. It supplies smooth sheets and gives geometric formulas for both filtrations on the original relative Betti group in degree one.
+The main theorem uses only the separated finite-type complex scheme, the bound of one on its Krull dimension and a closed subscheme. It supplies smooth sheets and gives geometric formulas for both filtrations on the original relative Betti group in degree one.
 
-Membership in the first Hodge step is equivalent to the existence of a unique lift to the enlarged marking together with a unique list of logarithmic coefficients. On each smooth sheet the pullback of the lift is represented by actual integrals of algebraic differentials with only logarithmic poles on its projective boundary. This criterion holds with any algebraic presentation of each compactification. The uniqueness concerns the cohomology lift and its coefficients.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecurveperiods)
 
 </details>
 
@@ -1997,7 +1926,7 @@ On a dense open of each integral site, a [finite étale replacement](#perioddeli
 
 `Eligible A` asks that the geometric fibers be smooth integral projective curves or projective spaces, and that each marked set of complex points be finite. `mixed A k` uses the intrinsic mixed Hodge structure on the original complex fiber relative to that finite subset. It does not use the multiplicities, smoothness or flatness of the marking. With the hypotheses of the ordinary two-term comparison, `agrees` identifies the two constructions.
 
-`DeligneMarkedModel.verified` proves exact equality on each restricted fiber between this intrinsic construction and the transfer from the original fiber. It uses the scheme isomorphism, functoriality of the reduced marking and strictness. The restriction is to a smooth affine base supporting the topological family.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignemarkedmodel)
 
 </details>
 
@@ -2010,9 +1939,7 @@ On a dense open of each integral site, a [finite étale replacement](#perioddeli
 
 For the absolute geometries covered by `DeligneProfiles.Profile`, the intrinsic relative Betti filtrations under any finite marking meet the weight and cup criteria in degree one. In every other degree, the kernel vanishes and the terminal polarization has rank at most one. Both assertions transfer across arbitrary pair isomorphisms preserving the filtrations. The bound on degree-zero cohomology supplies paths between the marked points.
 
-For a family with the stated variation on its whole base, the system in degree one needs the covering property of the marking. Each of the other degrees automatically satisfies both boundary conditions. The construction applies to arbitrary regular realizations of the actual connection.
-
-The closed audit statement is `SharpPeriods.DeligneMarkedFiber.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignemarkedfiber)
 
 </details>
 
@@ -2036,7 +1963,7 @@ The closed audit statement is `SharpPeriods.DeligneMarkedFiber.verified`.
 
 `SharpPeriods.DeligneQuasiFinite.verified` gives a nonzero denominator over which the morphism of integral affine schemes is finite étale. The hypothesis tests only the cardinality of each complex fiber. Smaller nonempty principal opens retain the conclusion.
 
-A transcendental coordinate would induce a dominant map to the relative affine line. Constructibility puts a principal open in its image. A closed point of that open gives a base fiber with lifts of all but finitely many complex numbers, contradicting finiteness. The dominant case then uses separability and clearing denominators. The other components vanish after restriction.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignequasifinite)
 
 </details>
 
@@ -2060,7 +1987,7 @@ A transcendental coordinate would induce a dominant map to the relative affine l
 
 `DeligneMarkedSum.verified` takes a separated map from a finite-type complex scheme to an integral affine finite-type base. Finiteness of the fibers is tested on complex points. On a nonempty principal restriction and every smaller nonempty principal restriction, there is a surjective closed immersion into the restricted source with finite étale composite to the restricted base.
 
-The construction uses a disjoint union of localized integral affine sites. The immersion is surjective on the whole Zariski space and gives exactly the same complex points. The claim concerns a new closed subscheme on the restricted base. Multiplicities in the original family can prevent the original map from itself becoming étale.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignemarkedsum)
 
 </details>
 
@@ -2128,9 +2055,7 @@ Two changes of base and an intervening replacement of the marking give an isomor
 
 For a covering of the base by the marked locus, homotopy lifting on the relative path cylinder produces a labeling that follows each marked point. This construction allows permutation monodromy. The endpoint coordinates transport by the induced permutation, so the positive integral polarization of the weight-zero grade is preserved by actual Betti transport.
 
-The system theorem combines this construction with the upper cup polarization for a supplied degree-one geometric variation. It requires finite marks that can be joined inside the ambient fiber, equality of the bottom weight with the kernel of forgetting the marks, and the upper cup and rank conditions of `DeligneCupLine.Upper`. It supplies a single graded system with compatible flags for every regular shifted algebraic realization. Boundary admissibility of mixed extensions is a separate condition.
-
-The closed audit statement is `SharpPeriods.DeligneMarkedMotion.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignemarkedmotion)
 
 </details>
 
@@ -2147,9 +2072,7 @@ For smooth proper integral fibers, the [stratified variation theorem](#perioddel
 
 Let a smooth separated family over a finite-type affine complex base have fibers satisfying `DeligneProfiles.Profile`. Let the marking be closed in the family and finite étale over the base. The ambient scheme has finite type over the complex numbers.
 
-Given any degree bound, `result` supplies one partition of the entire original base. On each smooth integral affine piece, the intrinsic original fiber filtrations transfer to the actual scheme fibers of the restricted family. They form a graded-polarized mixed system on the relative Betti lattice, with algebraic transverse flags in every regular shifted realization. Degree one has weights zero and one. All other prescribed degrees have a single weight and satisfy both boundary conditions. The theorem leaves boundary admissibility of the mixed extension in degree one open.
-
-The closed audit statement is `SharpPeriods.DeligneProjectiveVariation.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneprojectivevariation)
 
 </details>
 
@@ -2160,13 +2083,9 @@ The closed audit statement is `SharpPeriods.DeligneProjectiveVariation.verified`
 
 [Lean source](../PeriodDeligneProjectiveCurves.lean)
 
-Over a finite-type affine complex base, consider a smooth separated family of relative dimension one with projective integral geometric fibers and finite étale closed marking. The total space has finite type. Projectivity is the existence of a closed immersion into projective space and no presentation or genus bound is required. The input contains no Hodge hypothesis.
+Consider a smooth separated finite type family of projective geometrically integral curves over a finite type affine complex base with a finite étale closed marking. For each degree bound, one finite stratification gives the intrinsic mixed systems, with parallel graded polarizations, in all indicated degrees.
 
-For every degree bound, one finite stratification works simultaneously for the indicated degrees. The partition covers the original base. On the restricted families it gives the canonical mixed system of the original fiber cohomology, with parallel grade polarizations, transverse algebraic flags and the integral Betti comparison. It treats every regular shifted realization.
-
-Only degree one can carry a mixed extension. The theorem gives both boundary conditions there as well whenever each fiber has at most one marked point or zero absolute degree-one cohomology. Projective spaces of unrestricted dimension with finite étale markings are included. For general marked curves with a mixed extension the degree-one result gives the graded-polarized variation and leaves its boundary conditions separate.
-
-The closed audit statement is `SharpPeriods.DeligneProjectiveCurves.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneprojectivecurves)
 
 </details>
 
@@ -2179,7 +2098,7 @@ The closed audit statement is `SharpPeriods.DeligneProjectiveCurves.verified`.
 
 `DeligneReducedSystems.verified` constructs one finite stratification for all degrees up to any given bound. The base is affine of finite type and the separated ambient family is smooth with smooth integral projective curves or projective spaces as geometric fibers. The closed marking need only be finite on each complex fiber. It may be nonreduced, ramified, vertical, or change cardinality.
 
-Each piece gives graded-polarized integral systems on the restricted original pair. Their filtrations are the intrinsic ones on its original complex fibers. The associated algebraic steps are transverse for every regular realization. The assertions in `Conclusion` include both boundary conditions outside degree one. They also hold in degree one if each fiber has at most one marked point or vanishing absolute first cohomology. `OverSite` retains the finite étale model and an implication transferring degree-one admissibility from that model. The theorem by itself does not prove the latter hypothesis for arbitrary moving curves.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignereducedsystems)
 
 </details>
 
@@ -2214,7 +2133,7 @@ Each piece gives graded-polarized integral systems on the restricted original pa
 
 `DeligneMarkedAdmissibility.verified` supplies graded-polarized systems satisfying both disc boundary conditions on one stratification for all degrees up to the requested bound. The smooth separated curve family admits local product trivializations by smooth quasi-compact base maps that jointly cover all scheme points. The closed marking is arbitrary with finite complex fibers. The theorem allows collisions, changes of cardinality, and nilpotents.
 
-The singular version applies under the simultaneous finite modification of `DeligneReducedModification`, with these local product trivializations on the source. Both the filtrations and the resulting variation are on the original family restricted to the strata. The proof uses the moving-point boundary theorem on the finite étale replacement and the horizontal integral map of pairs.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignemarkedadmissibility)
 
 </details>
 
@@ -2227,9 +2146,7 @@ The singular version applies under the simultaneous finite modification of `Deli
 
 A presentation enlarges the original marked locus to a closed set that is finite in each fiber. A finite morphism from a second family has unique lifts outside this locus. Its marking is the full inverse image. The structure on the original separated pair is defined on every fiber by integral excision followed by the map forgetting the added marks. The second family must have the pure absolute comparisons of `PureAt` on its ambient and marked fibers.
 
-Positive-degree cohomology of the original pair is a strict quotient of the cohomology on the modification. The intermediate pair includes the enlarged marking. On any supported smooth stratum for all three pairs, an admissible or graded-polarized source variation yields the corresponding variation on the original pair. The theorem `Presentation.independent` identifies two such constructions whenever there is a comparison between the modifications over each fiber. A common refinement also suffices by transitivity.
-
-The closed audit statement is `SharpPeriods.DeligneFamilyModel.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignefamilymodel)
 
 </details>
 
@@ -2242,7 +2159,7 @@ The closed audit statement is `SharpPeriods.DeligneFamilyModel.verified`.
 
 `SharpPeriods.DeligneNaturalFamily.verified` proves `Claims` for separated families with simultaneous presentations by finite modifications in `DeligneFamilyModel`. The smooth models have integral projective curve or projective space fibers with finite markings. The empty projective space is allowed.
 
-Every map of the original pairs over the base preserves the mixed structures on the cohomology of every original fiber. Two presentations give exactly equal structures, including the same weight and Hodge filtrations. No maps between the presentations are inputs. This comparison holds on the original base. Algebraic variation and admissibility on strata have separate hypotheses in [`PeriodDeligneReducedModification`](#perioddelignereducedmodification) and [`PeriodDeligneMarkedAdmissibility`](#perioddelignemarkedadmissibility).
+[perioddelignereducedmodification](#perioddelignereducedmodification) · [perioddelignemarkedadmissibility](#perioddelignemarkedadmissibility) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignenaturalfamily)
 
 </details>
 
@@ -2255,11 +2172,7 @@ Every map of the original pairs over the base preserves the mixed structures on 
 
 An input presentation consists of a finite morphism from a smooth separated family, an enlarged closed marking finite on each geometric fiber of the separated original family, uniqueness of lifts away from this marking and equality of the source marking with its full inverse image. The source marking is finite étale over the base. The ambient source fibers are arbitrary smooth integral projective curves or projective spaces. No smoothness of the original family and no Hodge input on either family are required.
 
-For every prescribed degree bound a simultaneous finite partition covers the original affine base. The theorem identifies the algebraic transverse flags and parallel graded polarizations on each restricted family with the fiberwise excision and integration construction. Both boundary conditions hold outside degree one. In degree one they hold whenever the modified family satisfies them, including the automatic case of at most one source mark or zero absolute degree-one cohomology in each source fiber. The general mixed boundary extension is a separate input.
-
-Existence of the finite modification with such a marked inverse image is a geometric hypothesis. The result concerns this class of singular families. `DeligneFamilyModel.Presentation.independent` proves agreement for modifications admitting a common comparison.
-
-The closed audit statement is `SharpPeriods.DeligneSingularVariation.verified`.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignesingularvariation)
 
 </details>
 
@@ -2272,7 +2185,7 @@ The closed audit statement is `SharpPeriods.DeligneSingularVariation.verified`.
 
 `DeligneReducedModification.verified` applies to a separated family admitting a simultaneous finite modification by a smooth separated family of smooth integral projective curves or projective spaces. The enlarged marking is finite on each complex fiber. Outside this enlargement every complex point must have a unique lift. The source marking is its inverse image. No flatness, reducedness or étaleness of either marking is assumed.
 
-On one finite stratification, the conclusions concern the cohomology of the restricted original pair, with the two filtrations constructed on its original singular fibers. The graded polarizations are integral and parallel. Both boundary conditions are proved outside degree one. In degree one they pass from the source pair, which has the further criterion of `DeligneReducedSystems`. The comparison theorem `independent` assumes fiberwise scheme maps between the modifications commuting over the target.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignereducedmodification)
 
 </details>
 
@@ -2281,11 +2194,11 @@ On one finite stratification, the conclusions concern the cohomology of the rest
 <details>
 <summary>Intrinsic variation on proper curve families · <code>PeriodDeligneIntrinsicFamilies</code></summary>
 
-[Lean source](../PeriodDeligneIntrinsicFamilies.lean)
+[Lean source](../PeriodDeligneIntrinsicFamilies.lean) · `SharpPeriods.DeligneIntrinsicFamilies.verified`
 
-`SharpPeriods.DeligneIntrinsicFamilies.verified` proves `Claims`. The two conclusions use the original relative cohomology and its integral lattice on every complex fiber. The structures are uniquely characterized by agreement with every finite modification by a smooth curve with smooth projective completion. In the smooth family theorem the fibers are proper and integral, and markings need only have finite support on every fiber. The singular family theorem assumes a simultaneous finite modification with a smooth family of proper integral curves as source. There is no projective embedding in either hypothesis.
+The two conclusions use the original relative cohomology and its integral lattice on every complex fiber. The structures are uniquely characterized by agreement with every finite modification by a smooth curve with smooth projective completion. In the smooth family theorem the fibers are proper and integral, and markings need only have finite support on every fiber. The singular family theorem assumes a simultaneous finite modification with a smooth family of proper integral curves as source. There is no projective embedding in either hypothesis.
 
-Each prescribed finite range of degrees admits a common stratification giving a variation with parallel graded polarizations and Griffiths transversality. Both boundary conditions hold away from degree one. The assertion of both conditions in all degrees uses local isotriviality of the smooth ambient family. The stratifications and transport are those of the original pairs.
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddeligneintrinsicfamilies)
 
 </details>
 
@@ -2691,9 +2604,11 @@ Start with [a fixed ambient curve](#perioddelignecurvestratification) and arbitr
 <details>
 <summary>Admissible variations for fixed singular curves · <code>PeriodDeligneFixedCurves</code></summary>
 
-[Lean source](../PeriodDeligneFixedCurves.lean)
+[Lean source](../PeriodDeligneFixedCurves.lean) · `SharpPeriods.DeligneFixedCurves.verified`
 
-`SharpPeriods.DeligneFixedCurves.verified` proves `Claims`. Let the ambient family be a product with any fixed separated finite-type complex scheme of dimension at most one. Over a finite-type affine base, every closed immersion into the product gives actual relative Betti systems with the intrinsic curve filtrations on a common finite smooth stratification. Each system has parallel integral graded polarizations, algebraic Hodge subbundles, transversality and both meromorphic-disc tests in every regular realization. The marking may vary, collide, fill components or be empty. The proof normalizes the components, adds finitely many exceptional marks, detects classes on the source curves and then descends through forgetting extra marks. It covers nonproper, reducible, singular and nonreduced fixed curves. The separate presentation theorem allows varying targets with the stated maps from fixed smooth open curves.
+Let the ambient family be a product with any fixed separated finite-type complex scheme of dimension at most one. Over a finite-type affine base, every closed immersion into the product gives actual relative Betti systems with the intrinsic curve filtrations on a common finite smooth stratification.
+
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignefixedcurves)
 
 </details>
 
@@ -2702,9 +2617,11 @@ Start with [a fixed ambient curve](#perioddelignecurvestratification) and arbitr
 <details>
 <summary>Every fixed separated curve over arbitrary finite-type bases · <code>PeriodDeligneCurveStratification</code></summary>
 
-[Lean source](../PeriodDeligneCurveStratification.lean)
+[Lean source](../PeriodDeligneCurveStratification.lean) · `SharpPeriods.DeligneCurveStratification.verified`
 
-`SharpPeriods.DeligneCurveStratification.verified` proves `Claims`. For a product with any fixed separated finite-type complex scheme of dimension at most one and an arbitrary closed immersion marking the product, one finite smooth algebraic stratification supplies intrinsic admissible relative systems in every degree. The base may be singular or nonaffine. On each stratum the theorem uses the actual base change of the original pair. In degree one the weights run from zero to two. The result allows singularities and missing points on the underlying fixed curve. A second version permits products appearing on dense refinements of all integral affine sites, under separation and a fiber dimension bound.
+For a product with any fixed separated finite-type complex scheme of dimension at most one and an arbitrary closed immersion marking the product, one finite smooth algebraic stratification supplies intrinsic admissible relative systems in every degree.
+
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignecurvestratification)
 
 </details>
 
@@ -2737,7 +2654,9 @@ Start with [a fixed ambient curve](#perioddelignecurvestratification) and arbitr
 
 [Lean source](../PeriodDeligneVariableSources.lean)
 
-`SharpPeriods.DeligneVariableSources.verified` proves `Claims`. A separated algebraic family with fibers of dimension at most one may receive finitely many proper morphisms from isotrivial curve families. Suppose points outside the original closed marking and a closed exceptional locus have unique joint preimages, and the exceptional locus adds finitely many complex points per fiber. The original pair then carries admissible graded-polarized mixed systems in every degree on a single finite smooth stratification of the base. The weight and Hodge steps are exactly the transfers of the intrinsic filtrations on the original scheme fibers. Different source components can be empty on different fibers. The proof restricts the collection to its nonempty fibers during cohomological detection. The result allows the singular identifications to vary without requiring the target to be an isotrivial ambient family.
+Consider a separated family of pairs of fiber dimension at most one receiving finitely many proper maps from isotrivial curve families. Require unique joint preimages off the marking and a closed exceptional set adding finitely many points per fiber. One finite smooth stratification gives intrinsic admissible graded-polarized systems in all degrees.
+
+[Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/deligne.md#perioddelignevariablesources)
 
 </details>
 

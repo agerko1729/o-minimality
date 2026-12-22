@@ -1,6 +1,6 @@
 # Review edition 1 · 21 December 2026
 
-[Manuscripts and review files](../../review-files.sha256) · [Expected Lean export hashes](exports.sha256) · [Claim guide](../../Claims.md) · [Review response](../../ReviewResponse.md)
+[Manuscripts and review files](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/docs/review-files.sha256) · [Expected Lean export hashes](exports.sha256) · [Claim guide](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/docs/Claims.md) · [Review response](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/docs/ReviewResponse.md)
 
 The [fixed edition](https://github.com/agerko1729/o-minimality/tree/97f7536c49d733b0a0ca1de7361f037f20c716ff)
 contains the five PDFs and full sources as checked.
@@ -59,7 +59,7 @@ The remaining ten entries in the [export table](exports.sha256) carry
 forward [earlier results](../e59218c/exports.sha256) for unchanged
 sources. This edition had no fresh end-to-end build of the five main
 proofs or replays with Lean4Lean or Nanoda. See
-[earlier checks and limits](../../AdversarialReview.md).
+[earlier checks and limits](../e59218c/checks.md).
 
 ## Manuscripts and packages
 

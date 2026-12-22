@@ -5,8 +5,8 @@
 \usepackage{hyperref}
 \definecolor{linkink}{rgb}{0.05,0.26,0.40}
 \hypersetup{colorlinks=true,allcolors=linkink,bookmarksnumbered=true,
-  pdftitle={O-minimality of correspondence maps and almost regular germs},
-  pdfsubject={Scalar initial value problems and limit cycles in families},
+  pdftitle={Global finiteness for analytic families on the sphere},
+  pdfsubject={O-minimality of first returns, scalar solutions and almost regular germs},
   pdfkeywords={o-minimality, correspondence maps, Dulac series, scalar initial value problems, limit cycles}}
 \newtheorem{introthm}{Theorem}
 \renewcommand{\theintrothm}{\Alph{introthm}}
@@ -42,16 +42,16 @@
   \begin{center}
   {\LARGE\bfseries\@title\par}
   \smallskip
-  {\large Scalar initial value problems and limit cycles in families\par}
+  {\large O-minimality of first returns, scalar solutions and almost regular germs\par}
   \smallskip
-  {\small 21 December 2026 \enspace$\cdot$\enspace Review edition 1
+  {\small 21 December 2026 \enspace$\cdot$\enspace Review edition 2
   \enspace$\cdot$\enspace
-  \href{https://github.com/agerko1729/o-minimality/tree/main/papers/speissegger}{Project}
+  \href{https://github.com/agerko1729/o-minimality/issues}{Project contact}
   \enspace$\cdot$\enspace
-  \href{https://github.com/agerko1729/o-minimality/tree/e59218c1977310c9bdafeb4676821e824a471b3b/papers/speissegger}{Lean sources at \textsf{e59218c}}\par}
+  \href{https://github.com/agerko1729/o-minimality/tree/review-2026-12-21-r2/papers/speissegger}{Lean sources}\par}
   \end{center}}
 \makeatother
-\title{O-minimality of correspondence maps\\ and almost regular germs}
+\title{Global finiteness for analytic families\\ on the sphere}
 \author{}
 \date{}
 \begin{document}
@@ -59,26 +59,69 @@
 \maketitle
 
 \begin{abstract}
-One o-minimal expansion of the real field defines full geometric
-correspondence maps of analytic fields on the sphere and short
-representatives of almost regular germs. This answers Speissegger's
-two questions with scalar maps taken as germs in coordinates
-analytic through the limiting points.
+In a jointly analytic family of tangent vector fields on the sphere,
+the number of limit cycles is bounded uniformly on each compact
+parameter set. No genericity or definability of the parameter set is
+required. We deduce finite cyclicity and treat the singular line
+fields of the Global Finiteness Conjecture. The argument counts
+isolated periodic orbit images using definable first returns.
 
-In this expansion, maximal solutions of $Y'=f(a,x,Y)$ are jointly
-definable in the parameters and initial data for globally subanalytic
-$f$ of class $C^1$ on open phase fibres. Joint definability of first
-returns gives a uniform limit-cycle bound for each analytic family on
-the sphere over a compact parameter set (Ilyashenko and Yakovenko's
-Problem~V). For polynomial fields we give a local version of
-Speissegger's 2018 proposal on parametric transitions. Allowing
-extra circuits can destroy definability even in a cubic family.
+One o-minimal expansion also defines maximal scalar solutions
+jointly in their initial data and parameters, full geometric
+correspondence maps and short representatives of almost regular
+germs. The last two results answer Speissegger's questions when
+scalar maps are read as germs in coordinates analytic through
+the limiting points.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Two passages illustrate the difference between Speissegger's
-2022 questions~\cite{course2,almost}. The field $(\dot x,\dot y)=(x^2,-y)$ takes $(r,1)$
+How many isolated closed orbits can coexist as the parameters
+of an analytic field vary? Ilyashenko~\cite[p.~38]{I85} and
+Ilyashenko and Yakovenko~\cite[\S24A1, Problem~V, p.~443]{IY}
+ask for one bound for a whole family.
+
+\begin{corollary}[Global finiteness for vector fields]\label{cor:analyticbound}
+Let $K\subset\R^m$ be compact. Let $V_a$ be tangent fields
+on $S^2$ for $a\in K$, jointly real analytic on a neighbourhood
+of $K\times S^2$. There is a finite bound on the number of
+distinct limit cycles of $V_a$ for all $a\in K$.
+\end{corollary}
+
+Ilyashenko and Yakovenko~\cite[pp.~6, 18]{Around} formulate
+the \emph{Global Finiteness Conjecture} for line fields.
+Kaloshin~\cite[p.~5]{Kal} attributes it to Roussarie.
+Section~\ref{sec:poly} treats their line-field convention,
+deduces local finite cyclicity and explains the polynomial case.
+The key is to parametrize entire closed orbits by returns to
+sections and count isolated images once. The bound is existential.
+
+\paragraph{What the proof uses.}
+The endpoint finiteness and passage results come from the public
+376-page Hilbert16 exposition~\cite{H} and its Lean library.
+The \href{https://github.com/agerko1729/hilbert-16-uniform/blob/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2/formalization.yaml}{library record}
+names a private anonymous 944-page manuscript as its source and
+reports AI review only. The public exposition and the OpenAI
+preprint~\cite{OpenAI} use different numbering. We use neither
+work's final cycle bound. Lean proves the compact vector-field
+result in a different expansion. Appendix~\ref{sec:formal}
+explains the overlap and what remains on paper. Independent
+human review is pending.
+
+For Corollary~\ref{cor:analyticbound} read
+Section~\ref{sec:input} and
+Sections~\ref{sec:scalar}--\ref{sec:poly}.
+For the germ theorem read Sections~\ref{sec:input}--\ref{sec:tests}.
+The introduction below explains why the two arguments share an
+expansion.
+
+\clearpage
+\paragraph{Two questions about a common structure.}
+Speissegger~\cite{course2,almost} asks whether geometric
+correspondence maps of analytic sphere fields can be added to
+the real field while preserving o-minimality, and whether the
+same holds for almost regular germs. The questions are distinct.
+The field $(\dot x,\dot y)=(x^2,-y)$ takes $(r,1)$
 to $(1,e^{1-1/r})$ for $0<r<1$. Its outlet coordinate is
 flat at zero. For $(\dot x,\dot y)=(x,-y(1+xy))$ the
 same passage has outlet coordinate $r/(1-r\log r)$.
@@ -178,18 +221,6 @@ parts and assumes common one-sided passage domains in fixed charts.
 Mar\'in and Villadelprat~\cite{MV} give asymptotic expansions of
 local Dulac maps and times with uniform remainder estimates.
 Here we define the exact passage graph, including its domain.
-
-The marked returns of Theorem~\ref{thm:return} give an answer
-to a question of Ilyashenko~\cite[p.~38]{I85}, also posed
-in~\cite[\S24A1, Problem~V, p.~443]{IY}.
-Section~\ref{sec:poly} gives the deduction.
-
-\begin{corollary}[Problem V]\label{cor:analyticbound}
-Let $K\subset\R^m$ be compact. Let $V_a$ be tangent fields
-on $S^2$ for $a\in K$, jointly real analytic on a neighbourhood
-of $K\times S^2$. There is a finite bound on the number of
-distinct limit cycles of $V_a$ for all $a\in K$.
-\end{corollary}
 
 \paragraph{Combining germs in one formula.}
 Speissegger's earlier conjecture~\cite[\S7]{Ily} concerns
@@ -304,21 +335,64 @@ have a common o-minimal extension \cite{RSW}.
 
 The main finiteness input is the endpoint theorem in
 \cite{H}, based on \cite{OpenAI}. We use the version and
-numbering of \cite{H}. An endpoint is the state at time 1
-of one of the five scalar equations in
-\cite[Definitions 4.1--4.5]{H}. The analytic kernel, rational
-rates and choices of ends are fixed. The ordinary parameters,
-initial state, amplitudes and clock arguments are variables.
-The initial state and amplitudes are small. Some clock
-arguments range over unbounded intervals. For example one
-equation on $0\le \tau\le1$ is
+numbering of \cite[Definitions~4.1--4.6]{H}. Time runs
+from $0$ to $1$.
+% BEGIN five endpoint models
+Here are the five equations in that source's notation, with the
+unweighted and weighted variants of the first grouped together.
+Put $z(0)=\zeta$ and read off $z(1)$. Use a fixed analytic germ
+$f=f(p,v,u,z)$, with a possibly empty list $v$, and put
+$f_0=f(p,v,0,z)$ and $h=f-f_0$. Only $u$ is set to zero in
+this subtraction. Write $E_{0,s}=e^{-st}$ and $E_{1,s}=e^{-s(1-t)}$.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll@{}}
+Model & Clock domain & Right side of $z'$\\ \hline
+1. Ordinary box & $0<L<2$ & $bf$ or $bE_{e,\lambda L} f$\\
+                 & $L>1$ & $bf_0+Lc h$ or $LB E_{e,\lambda L} f$\\
+2. Damped root   & $L,W>0$ & $-Wz+Lh$\\
+3. Two-clock annulus & cone below & $Lh$\\
+4. Additive root & additive domain below & $-U(x+\delta q)z+\epsilon U h$\\
+5. Additive annulus & same domain & $(V-q)h$
+\end{tabular}
+\end{center}
+The choices of row, variant, bases $e,d_i,e_j\in\{0,1\}$ and
+rational rates are fixed. Rates $\lambda,r_j,s_i$ are positive.
+The ordinary parameters $p$ range in a small open box.
+The state $\zeta$, amplitudes $a_j,b_i$ and gains $b,B,c$ range
+independently in small open intervals about zero, fixed before
+varying the clocks.
+
+\emph{Exponential profiles.} In 1 and 2 take $u_j=a_j E_{e_j,r_j L}$
+and omit $v$. In 3 take $v_i=b_i E_{d_i,s_i W}$,
+$u_j=a_j E_{e_j,\alpha_j L+\beta_j W}$. The cone is
 \[
- \frac{dz}{d\tau}=-Wz+L h(p,Ae^{-L(1-\tau)},z),\qquad z(0)=\zeta,
- \qquad h(p,0,z)=0 .
+ L>0,\qquad k_0 L<W<k_1 L,\qquad \alpha_j L+\beta_j W>m_jL
+ \quad\text{for every }j,
 \]
-Here $L,W>0$ vary independently. A compact-time analytic
-dependence theorem alone does not give definability on this
-whole domain.
+with fixed real $0\le k_0<k_1$, $m_j>0$. The coefficients
+$\alpha_j,\beta_j$ may have either sign.
+
+\emph{Additive profiles.} Take $p_+>q>b_0>0$ and
+$|\delta|<\delta_0<1/2$, with $b_0,\delta_0$ fixed.
+Let $\chi(x)=x+\delta q\log(x/q)$ and choose the unique $V>q$
+with $\chi(V)=p_+$, possible since $\chi'>1/2$ on $[q,\infty)$.
+Put $U=\log(V/q)$, $P_{0,s}(x)=(x/q)^{-s}$ and
+$P_{1,s}(x)=(x/p_+)^s$. In 4 take $u_j=a_j P_{e_j,r_j}(x)$ and
+omit $v$. Use $(\epsilon,x)=(1,qe^{Ut})$ or $(-1,qe^{U(1-t)})$.
+In 5 use $x=q+(V-q)t$, $A_0=q$, $A_1=p_+$ and
+\[
+ v_i=b_i P_{d_i,s_i}(x),\qquad
+ u_j=a_j(x/A_{e_j})^{\beta_j}\exp(-4r_j|\chi(x)-A_{e_j}|).
+\]
+The absolute value means $\chi(x)-q$ or $p_+-\chi(x)$ according
+to the base. These signed expressions continue analytically.
+The upper power uses $p_+$ even when $p_+\ne V$.
+% END five endpoint models
+
+The independent clocks in 2 illustrate why analytic dependence
+for bounded arguments alone cannot suffice.
 
 Use the five types on the open model domains of
 \cite[Definition~4.6 and Theorem~10.3]{H}. All occurrences
@@ -3146,6 +3220,77 @@ The same proof in local coordinates works for a compact subset
 of a finite-dimensional real analytic parameter manifold.
 \end{proof}
 
+\paragraph{Singular line fields.}
+In \cite[p.~18]{Around}, local tangent generators agree
+on each overlap up to a smooth nowhere-zero factor, even at
+singular points. For jointly analytic local generators we need
+only continuous nowhere-zero factors on each separate sphere.
+We prove a uniform bound in that setting.
+
+About each parameter choose a closed box whose product with
+$S^2$ lies in the domain of the family. Cover this compact
+product by finitely many open rectangles in parameter and
+stereographic coordinates, with closures in the patches of
+the local generators. Project any extended velocities onto the
+tangent plane as above. Multiply each generator by the product,
+over the coordinate intervals $(l,h)$ of its rectangle, of
+$\max\{0,(x-l)(h-x)\}^2$. Extend the weighted generator by
+zero. It is $C^1$ since the weight and its first derivatives
+vanish on the boundary. Its graph is globally subanalytic by
+restricted analyticity on the closure and the semialgebraic
+chart map. Form every possible signed sum of these generators.
+Each sum is a globally subanalytic family of $C^1$ tangent fields.
+
+Fix a parameter of the family in the box. If the line field vanishes
+identically, there are no cycles. Otherwise its regular locus
+is dense in the sphere by the analytic identity principle
+applied across overlaps. There the signs of the transition
+factors multiply to $+1$ around each triple overlap. By
+continuity and density this holds everywhere. The signs
+therefore define a double cover of $S^2$. It is trivial
+since $S^2$ is simply connected. Each nonempty fibre of a
+rectangle is connected, so one constant sign on each such
+rectangle orients all its regular vectors consistently.
+
+For this choice the sum vanishes exactly at the singularities.
+Elsewhere it is a positive multiple of each active oriented
+generator. Regular trajectories agree as point sets. A circuit
+of a compact closed regular image still takes finite time, since
+the sum has nonzero continuous speed there. Isolation among
+these images is unchanged.
+
+Apply the globally subanalytic family bound above to each sum
+and take the maximum over sign choices and finitely many boxes.
+The sign choice need not vary continuously or definably with
+the parameter. The proof needs compatibility at singularities.
+Agreement of directions only away from the zero sets would leave
+the singularities unspecified.
+
+\paragraph{Finite cyclicity.}
+Fix a parameter and a compact limit periodic set. On the sphere
+apply the bound on a small closed parameter box. Every isolated
+cycle lying in any neighbourhood of the set is included in that
+count. In the plane, choose finitely many open rectangles covering
+the set whose closures lie in the phase domain. Shrink the
+parameter box until joint analyticity holds on a neighbourhood
+of the product with all these closures. On their open union
+the restricted family is globally subanalytic. A limit cycle
+contained there stays isolated under restriction, which can only
+discard other closed orbits. The planar family bound thus gives
+finite cyclicity in the sense of \cite[p.~2]{Gav}. This counts
+whole nearby cycles, irrespective of how often they cross a section.
+
+\paragraph{Polynomial fields.}
+Divide the nonzero coefficient vectors for degree at most $d$
+by their largest absolute entry. They lie in a compact cube.
+For $d\ge1$, write the two degree-$d$ homogenizations as $P_h,Q_h$.
+At $q=(X,Y,Z)\in S^2$ project $(P_h,Q_h,0)$ orthogonally
+onto the tangent plane. In the upper chart $(X/Z,Y/Z)$
+the velocity is $Z^{d-1}(P,Q)$, so each planar cycle persists
+and stays isolated in the sphere. Indeed it has a neighbourhood
+inside the upper hemisphere. Constant fields have no cycles.
+This recovers the existence of a bound depending only on $d$.
+
 This counts isolated nonconstant orbit images, without
 multiplicity. The bound depends on the family and the compact
 set. In the smooth category, Gulkanov~\cite{Gul}, using
@@ -3658,325 +3803,35 @@ This proves Lemma~\ref{lem:rules}.
 \clearpage
 \section{Formal statements and their scope}\label{sec:formal}
 
-\subsection{The common structure}
+\subsection{What Lean checks}
 
-The ancillary archive contains the standalone statement and
-proof modules. The
-\href{https://github.com/agerko1729/o-minimality/tree/e59218c1977310c9bdafeb4676821e824a471b3b/papers/speissegger/formal}{repository supplement}
-(proof snapshot \textsf{e59218c}) is described separately below.
-Names below are relative to the Lean namespace \lean{Speissegger}.
-The following are closed proof terms and their types.
-\[
- \begin{aligned}
-   \lean{two\_conjectures}&:\ \lean{Plain.TwoConjectures},\\
-   \lean{main}&:\ \lean{Statement},\\
-   \lean{Paper.verified}&:\ \lean{Paper.Claims},\\
-   \lean{Appendix.verified}&:\ \lean{Appendix.Claims},\\
-   \lean{Methods.verified}&:\ \lean{Methods.Claims}.
- \end{aligned}
-\]
-For the two conjectures start with \lean{TwoConjectures.lean}.
-For the joint theorem start with \lean{MethodsClaims.lean}.
-By \lean{Appendix.original} and \lean{Methods.original},
-\lean{Methods.OldAt} includes the body of \lean{Statement}
-with the germ radii $d$ and relation symbols $P$ left free.
-\lean{Methods.Common} uses the same $(d,P)$ throughout,
-including for the polynomial section theorem. Its implications
-to the earlier claims use only the statement modules and Mathlib.
-\lean{Paper.in\_coordinates} turns a named relation into
-first-order definability in Cartesian coordinates. The input
-condition \lean{Given} allows a first-order definition with
-real parameters. The output \lean{Names} supplies a relation
-symbol for every linear pullback. These statements give no
-definable quantification over degrees, germs or paths.
+The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/docs/Claims.md}{statement guide}
+links each theorem to its type, proof, limitations and replay
+command. In the namespace \lean{Speissegger}, the standalone
+theorem \lean{two\_conjectures} concerns one expansion for
+both parts of Theorem~\ref{thm:A}. The maximal scalar solutions
+are in \lean{initial\_value\_answer}. The sphere and plane
+result \lean{Appendix.bounded} takes one globally subanalytic
+family, with a $C^1$ field on each open phase domain.
 
-\paragraph{Theorem A(i).}
-The Cartesian statement takes an analytic ambient extension
-tangent to the sphere. \lean{Question.AnalyticField} uses
-intrinsic chart velocities. The extension by radial projection
-is justified in \lean{Sphere.Intrinsic.extended}.
-\lean{Question.CourseAt} gives both directions for the sign
-decomposition and the scalar germs. The ambient origin
-represents the default value.
+The separate \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/speissegger/compact/CompactQuestion.lean}{compact-family statements}
+start from analyticity and compactness. The proof uses a finite
+restricted-analytic description near the compact product. It
+need not define the original compact parameter set. The sphere
+statement counts isolated nonconstant periodic images, as does
+Corollary~\ref{cor:analyticbound}. The analytic parameter manifold
+extension, the gluing of local line fields and the applications to
+cyclicity are written deductions. The turning argument for arbitrary
+cells and the full extra-circuit obstruction also rely on the text.
+The ancillary submission carries the original common-structure
+proofs. The compact-family proofs and other supplements are in
+the linked repository.
 
-For analytic fields and sections satisfying \lean{Leaf.Cell},
-\lean{Leaf.verified} identifies progress between distinct
-regular gate ends of a maximal trajectory with \lean{Plain.Next}.
-Each cell has fixed component signs or its maximal trajectories
-are chart graphs, vertical, or embedded with finite external
-frontier. For the analytic fields in this statement, a
-regular oriented trajectory on a vertical line or a
-differentiable graph is embedded and its external frontier consists
-of its two limiting points, possibly equal. More generally each
-end cluster set of an embedded open interval is connected and
-avoids the interval by continuity of the inverse parametrization.
-If the external frontier is finite, each such set is a singleton.
-The turning argument in Section~\ref{sec:corr} for an arbitrary
-regular open cell is a separate proof on paper.
-\lean{LeafGate.verified}
-dispenses with the explicit gate test at the far end when
-the cells are disjoint and every regular point outside the gates
-is interior to a cell or lies on a local positive tangent arc
-in one. The next subsection constructs such cells.
-\lean{LeafChart.verified} gives the example of
-Section~\ref{sec:corr} in which analytic coordinates through
-the near end yield a nondefinable full scalar representative.
-
-\paragraph{Theorem A(ii).}
-\lean{Question.AlmostRegular} tests a holomorphic logarithm
-and uses real Dulac polynomials with positive constant leading
-coefficient. \lean{Paper.Rays} covers Theorem~\ref{thm:common}
-with complex polynomials, including zeros. It requires the
-bounds on the complex power region and gives both the real
-restriction on a tail and its pullback near zero.
-\lean{Question.LogImage} does not specify the branch on
-the real ray. \lean{Paper.leading\_log} proves Proposition~\ref{prop:log}
-from the leading estimate alone, including the real determination
-and the preimage test for every standard quadratic domain.
-
-\newpage
-\subsection{Two constructions for a fixed analytic field}
-
-\paragraph{Puiseux reduction.}
-In \lean{PuiseuxQuestion.lean} the independent variable
-$x$ denotes $h=|x_{\rm phys}-x_*|$. The numerator $Q$
-in \lean{Puiseux.Reduction} includes $dx_{\rm phys}/d\log h$.
-The input is an ultrafilter approaching the end, avoiding
-all Puiseux graphs, with two kernels of the form
-\eqref{eq:puiseux} and an eventually nonzero denominator.
-\lean{Puiseux.Arithmetic} gives the ramified analytic unit
-representation and closure under the field operations, Euler
-differentiation and analytic substitution in convergent tuples.
-
-To compare the descent with Section~\ref{sec:scalar}, let
-$q=dy/d\log h$. The two functions \lean{Puiseux.affine} and
-\lean{Puiseux.drift} record the state and its new velocity,
-\[
-          w=\frac{y-b(h)}{h^r},\qquad
-          \frac{dw}{d\log h}=\frac{q-hb'(h)}{h^r}-rw .
-\]
-In \lean{Puiseux.Steps} the denominator order drops.
-For a differentiated state the step combines the constant
-and linear terms of \eqref{eq:drift}. It proves the strict
-decrease of $2d+\mathbf 1_{\{\nu<0\}}$ and identifies
-$d=2$, $\nu=-\gamma$, $\nu'=0$ if the order stays
-unchanged. In the separated case the proof repeatedly
-divides out the vertical variable after subtracting the
-constant term, then compares monomials. It permits the
-logarithmic tilt whenever the limiting velocity is rational.
-This includes every resonance in \eqref{eq:resonance}.
-
-The nonzero limit of the rescaled state in \lean{Steps}
-is essential to the conclusion $d=2$. In
-Lemma~\ref{lem:orders} the scale comes from the coefficients.
-See the example after its proof. In the archive
-\lean{Descent.Controlled} tests the multiplier with respect
-to $x$ \emph{times} the clock offset $x-c$.
-The equal-order branch of \lean{Descent.Progress} requires
-that this logarithmic gain pass from uncontrolled to
-controlled. Hence \lean{Descent.resolve\_order} needs at
-most one such step per order.
-
-\lean{Puiseux.fixed\_covered} realizes the resulting rules
-in a compact chart for a singleton parameter.
-\lean{Puiseux.fixed\_partition} gives a finite partition
-with written endpoint entries. To recover arbitrary rectangles
-use affine coordinates and the analytic field $(P^2,PQ)$,
-a positive multiple of $(1,Q/P)$ on $P\ne0$.
-\lean{Puiseux.fixed} gives \lean{Fixed.Claim} in the common
-expansion. The exact endpoint relation in the open rectangle
-on $P\ne0$ is the zero set of one definable analytic function
-on an open set of pairs. Its derivative in the last ordinate
-is one.
-
-\lean{Puiseux.standalone} separately gives the rectangle
-theorem with its own o-minimality assertion. It shares
-analytic and polynomial lemmas, endpoint rules and trajectory
-recovery with the other proofs. It avoids the two later field
-reductions and the general initial value theorem. In the
-export, the Puiseux proofs precede all other proof targets.
-Their block contains neither \lean{Analytic.covered} nor
-\lean{Subanalytic.Phase.coverage} nor
-\lean{InitialValue.endpoint\_graph}. The
-simultaneous proof retains the earlier sphere and family
-arguments.
-
-\paragraph{Stratification and progression.}
-\lean{Strata.verified} constructs the sign decomposition
-of Section~\ref{sec:corr} for each intrinsic analytic field.
-The planar cells are first-order definable over the planar
-velocity graph and the ordered field. \lean{Strata.Planar}
-requires a finite cylindrical partition with frontier condition,
-component signs and a tangency flag. \lean{Strata.Claims}
-lifts it to the sphere with the omitted singleton, proves
-the frontier condition there and covers the regular locus by
-the transverse arcs and regular point cells, called gates,
-together with open bands and tangent arcs. It proves \lean{LeafGate.Coverage}
-and identifies the finite and default progression graphs.
-The uniform choice in families and the argument for a definite
-outgoing cell at each gate are given in Section~\ref{sec:corr}
-separately from this fixed-field statement.
-
-\newpage
-\subsection{Equations, returns and isolation}
-
-\paragraph{Theorem B.}
-\lean{InitialValue.Families} assumes a restricted-analytic
-formula for the graph on the domain, open phase fibres and
-$C^1$ regularity there. The named relation records the
-parameters and both endpoints. \lean{InitialValue.Maximal}
-identifies its fibre with the solution on an open interval about
-the initial abscissa. Every other interval solution through
-the initial point is a restriction.
-
-The proof of Proposition~\ref{prop:windows} in the text
-uses subanalytic representatives to obtain joint local equations.
-The Lean intermediate partitions allow free auxiliary values
-depending on the index. In particular,
-\lean{Subanalytic.Phase.written} alone does not require
-definable selection of these values. Recovery with free
-labels gives joint definability of the final relation in
-\lean{InitialValue.Families}.
-
-\paragraph{Theorem C(i).}
-\lean{Saddle.Families} gives Corollary~\ref{cor:analyticfamilies}
-in boxes in one linear frame, with endpoints in the original
-coordinates. The proof chooses an eigenbasis.
-
-\lean{OrderQuestion.Families} uses a connected
-gate, a disjoint allowed interior and weakly ordered marks.
-\lean{Extra.Families} gives the strict distance test for one
-fixed continuous definable path with regular ends. For general
-families it requires local domain and continuity conditions at
-the ends. A first hit avoids the target at intermediate times
-and ends in it. \lean{PathMatch.verified} identifies the time
-test with a uniform bound strictly below the threshold for
-some increasing homeomorphism.
-
-Here is how \lean{Extra.Local} makes the same neighbourhood
-and tolerance work for every target. For $u$ in any fixed
-finite-dimensional target parameter space, apply the local theorem at zero in
-auxiliary coordinates $(r,v)$ ignored by the field. Use the
-target defined by $\exists u\ (v=ru \ \land\ z\in Y_{a,u})$
-for a target family $Y$. When $r>0$ this is precisely
-$Y_{a,v/r}$. Only $r>0$ is used in the projection.
-On a sufficiently small product neighbourhood the tolerance
-works for all targets. For each $u$ some $(r,ru)$, $r>0$,
-belongs to its auxiliary factor. Projecting along these rays
-gives one coefficient neighbourhood and tolerance, chosen
-before the target. For arbitrary continuous paths see
-\lean{COne.Planar.neighborhoods} and
-\lean{COne.Spherical.neighborhoods} for the itinerary tests.
-
-\paragraph{Theorem C(ii).}
-\lean{AlgebraicSections.Polynomial} gives the semialgebraic
-families with analytic fibres. Both the return and the isolation
-tests in \lean{AlgebraicSections.Spherical} use the entire sphere.
-\lean{GlobalSections.Families} gives $C^1$ sections for globally
-subanalytic fields on open phase fibres with $C^1$ regularity
-there. The list is chosen before the family of allowed regions.
-It meets every periodic orbit, at most once per section.
-
-Each return is a partial function. Its closed arc lies in the
-allowed region. For a relatively open region, isolation of
-a fixed point is equivalent to isolation among entire periodic
-orbits in the phase fibre. In the general statement the field
-is extended by zero. \lean{GlobalSections.graph\_unmasked}
-identifies the regular return graph with that of the original
-field with a closed-arc domain test. \lean{Bounds.Claim}
-bounds the extended cardinality of the set of distinct
-limit cycles by one natural number for the entire family.
-This is the closed theorem \lean{Appendix.bounded}.
-Applying it via the analytic charts and finite cover in
-Corollary~\ref{cor:analyticbound} is a written deduction.
-
-\subsection{Construction of the sections}
-
-\lean{AlgebraicQuestion.lean} requires
-\lean{Orders.Defined Orders.pure} on each set of pairs
-(coefficient tuple, section point). This expresses first-order
-definability in the pure ordered real field with real parameters.
-The archive uses Tarski--Seidenberg externally. The repository
-supplement proves the equivalence. The proof follows the ranked graphs and exceptional
-lines of Section~\ref{sec:poly}. It uses a second pole to check
-single crossings. Only the section sets carry the pure-field
-requirement. The return graphs use the common expansion.
-
-The earlier \lean{GlobalSections.Polynomial} excludes the
-nonconstant periodic orbit through the pole, if one exists,
-before choosing sections in that chart. \lean{GlobalSections.Families} uses the same precaution
-and locates crossings via \lean{GlobalSections.hits\_rim}.
-Every planar periodic orbit meets $P=0$ outside the interior of
-that zero set on its vertical line. Otherwise the times with
-$P=0$ would form a nonempty closed set, open by uniqueness.
-A stationary ordinate would then contradict regularity.
-In both constructions the allowed region is tested on the
-whole closed return arc.
-
-\subsection{Counterexamples and verification}
-
-\lean{Square.verified} gives the four connecting orbits,
-the two-sided convergence of the interior levels to the
-square boundary and their isolation in the degree-seven
-family. It proves the reference first hit and the failure of
-passage for some arbitrarily small inlet in every coefficient
-neighbourhood (Section~\ref{sec:local}).
-
-\lean{Cubic.verified} treats both multipliers in
-Section~\ref{sec:counter}, including the one-vertex
-polycycle, and gives polynomial coefficient paths to each
-reference with the circle isolated along one path.
-It proves the cosine criterion on the other path even with
-the shrinking Euclidean tube of radius $3\epsilon$.
-The joint first-hit graph is nondefinable in any o-minimal
-expansion of the real field. This rules out allowing extra
-circuits solely on the basis of spatial proximity.
-
-\paragraph{Repository supplement.}
-\lean{Extensions.verified} gives \lean{Extensions.Claims}.
-The same radii and symbols
-serve \lean{Methods.OldAt}, both forms of the
-polynomial section theorem, \lean{Strata.Family.Joint}
-and \lean{Windows.Families}. On the \emph{whole} sphere
-the proof gives one family of sign decompositions, unique
-outgoing cells and both trajectory graphs with defaults.
-The leaf comparison in \lean{Strata.Family.Spherical}
-assumes analyticity. For supplied stratifications the
-argument is in Theorem~\ref{thm:corr}.
-\lean{Orders.defined\_iff\_semialgebraic} proves the
-ordered-field equivalence. \lean{Windows.Equation}
-specifies Corollary~\ref{cor:jointwindow}. See
-\lean{checks/AnalyticWindow.lean} for the obstruction.
-\lean{DulacOmin.analytic\_charts} recovers the local saddle
-results of \cite{D} given an orbital chart.
-
-\paragraph{Oriented limits.}
-In the standalone archive \lean{LimitQuestion.Limits}
-gives the common Lipschitz bound and definable subsequential
-limit in Proposition~\ref{prop:limits} for supplied circuits
-and their nondegenerate subarcs. A circuit returns to its
-start with no earlier visit there. For compactified polynomial
-orbits, \lean{LimitQuestion.circuit\_of\_orbit} also produces
-such a circuit from the image. In the general case we use
-the least positive period on paper. The Chebyshev example
-is outside the formal statements.
-
-\paragraph{Original archive verification.}
-Lean~4.35.0 compared 39 closed types with definitions
-rebuilt without the research libraries. The 105 targets
-passed six checker modes, some sharing code, allowing only \lean{propext},
-\lean{Classical.choice} and \lean{Quot.sound}.
-The checks exclude the final polynomial cycle bounds and test
-the stated independence of the Puiseux proof. Six deliberately
-altered definitions were rejected. The ancillary \lean{README.txt}
-gives revisions, exclusions and replay instructions.
-
-\newpage
 \subsection{Comparing the two expansions}\label{sec:compare}
 
 Compare $\M$ of Proposition~\ref{prop:structure} with
 $\M_{\rm code}$ from \cite[Appendix~A]{D}.
-\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/dulac/paper.pdf}{Appendix~A.1 of the companion paper at \textsf{e59218c}}
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/dulac/paper.pdf}{Appendix~A.1 of the companion paper}
 matches the five equations with the models supplied by
 \lean{Hilbert16.Interior.Bridge.Supply}. For each equation take
 a common domain allowed by \cite[Definition~4.6 and Theorem~10.3]{H}.
@@ -4044,6 +3899,19 @@ Independent human review is pending.
 \begin{thebibliography}{Sp22a}
 \setlength{\itemsep}{1.5pt plus 1pt minus .5pt}
 \markright{References}
+\bibitem[IYa]{Around}
+Yu.~Ilyashenko and S.~Yakovenko,
+\href{https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf}{\emph{Around Hilbert Sixteenth Problem}},
+author copy, pp.~6, 18.
+\bibitem[Ka]{Kal}
+V.~Kaloshin,
+\href{https://arxiv.org/abs/math/0111053}{\emph{Around Hilbert-Arnold Problem}},
+2001, p.~5 and reference R1.
+\bibitem[Ga]{Gav}
+L.~Gavrilov,
+\href{https://arxiv.org/abs/1106.0857}{\emph{On the number of limit
+cycles which appear by perturbation of two-saddle cycles of planar
+vector fields}}, 2012, p.~2.
 \bibitem[AG]{AG}
 H.~Alt and M.~Godau,
 \href{https://doi.org/10.1142/S0218195995000064}{\emph{Computing
@@ -4144,7 +4012,7 @@ common o-minimal structure for Dulac maps
 and first returns}}, Dulac o-minimality project,
 maintained by A.~Gerko. December 16, 2026 edition,
 \href{https://github.com/agerko1729/o-minimality/tree/add2524669959257b82388c5a0e7d5694039099f}{revision \textsf{add2524}}.
-\href{https://github.com/agerko1729/o-minimality/blob/main/papers/dulac/paper.pdf}{Current edition}.
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/dulac/paper.pdf}{Companion edition}.
 
 \bibitem[I85]{I85}
 Yu.~S.~Ilyashenko,

@@ -1,0 +1,115 @@
+% Arithmetic test data extracted from review edition 1 (TeX, not a manuscript).
+% https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/paper.tex
+ L_0(t)=2^{(t+1)^4},\qquad L_{i+1}(t)=L_i^{\circ t}(t),
+ \qquad \boxed{\,K(N)=L_1(2^{20}+N)\,}.
+$L_0^{\circ 917504}(2^{20}+N)$. The elementary growth claim
+\subsection*{Guide to the proof}
+ L_0(t)=2^{(t+1)^4},\qquad L_{i+1}(t)=L_i^{\circ t}(t).
+Put $E=L_0$ and $U=E^{\circ4096}$. A bound of $k$ units
+This uses at most $4+5+4+5=18$ stages per item.
+at most $9\cdot5\cdot18\cdot4=3240<4096$. Hence
+\begin{operations}
+\scrow{W}{direct}{1}
+\scrow{Linear}{W W}{2}
+\scrow{Module}{W W Linear W}{5}
+\end{operations}
+\begin{operations}
+\scrow{Sign}{direct}{1}
+\scrow{Elim}{W Sign W}{3}
+\scrow{Sample}{W [Elim] W}{6}
+\scrow{Cells}{W Sign W}{3}
+\scrow{Cost}{W W}{2}
+\end{operations}
+             A_T=N+2+s(T) \ \le\ K(N)=L_1(2^{20}+N).
+Use the unit $U=E^{\circ4096}$ and the two accounting rules of
+\begin{operations}
+\scrow{Test}{W [Elim] W}{6}
+\scrow{Refine}{Test Cells W}{10}
+\scrow{Heights}{direct}{1}
+\scrow{Mesh}{direct}{1}
+\scrow{Coordinates}{W W}{2}
+\scrow{Triangulate}{Test W Heights Refine Mesh Coordinates}{21}
+\end{operations}
+\begin{operations}
+\scrow{Collect}{W Test W}{8}
+\scrow{Basis}{W [Linear] W [Linear] W}{9}
+\scrow{Models}{W Test W [Basis] W}{19}
+\scrow{Pair}{Test W Triangulate Models Collect}{55}
+\scrow{Types}{direct}{1}
+\scrow{Tables}{direct}{1}
+\scrow{Fiber}{Sample Models Types Sample Tables}{33}
+\scrow{Diagram}{Test W Test W [Triangulate] Refine Coordinates [Fiber] W}{83}
+\end{operations}
+\begin{operations}
+\scrow{Alter}{direct}{1}
+\scrow{Hull}{W W W Module W Module W [Module] W}{22}
+\scrow{Rules}{W W}{2}
+\scrow{Cover}{W Sample W Sample W Test W [Sample] W}{30}
+\scrow{Sector}{W Refine W Cost}{14}
+\scrow{Solution}{W [Alter] W [Hull] [Rules] Cover [Sector] W Cost}{78}
+\end{operations}
+\begin{operations}
+\scrow{Span}{W W Linear W}{5}
+\scrow{Image}{W Linear W Linear W}{7}
+\scrow{Connection}{Span W [Image] W Linear W [Linear] W}{22}
+\scrow{Region}{Connection Test Solution W Cost}{109}
+\scrow{Integral}{W Test W [Region] W Cost}{121}
+\end{operations}
+\begin{operations}
+\scrow{Density}{W Test W}{8}
+\scrow{Assemble}{W [Density] W [Integral] W [Cost] W}{138}
+\scrow{Template}{W W Pair/Diagram Assemble W}{224}
+\end{operations}
+    2+\max(55,83)+138+1=224,\qquad
+    224\cdot4096=917504<2^{20}.
+       A_T\le E^{\circ917504}(t)\le E^{\circ t}(t)=L_1(t),
+\subsection{A worked relative period on the punctured line}\label{sec:marked-log}
+123 & 7750 & 49875 & 62250\\
+253 & 32385 & 201065 & 259590
+ \textsf{Pair}&6+1+21+19+8&55\\
+ \textsf{Connection}&5+1+(7+1)+1+2+1+(2+1)+1&22\\
+ \textsf{Solution}&1+2+1+23+3+30+15+1+2&78\\
+ \textsf{Region}&22+6+78+1+2&109\\
+ \textsf{Integral}&1+6+1+(109+1)+1+2&121\\
+ \textsf{Assemble}&1+(8+1)+1+(121+1)+1+(2+1)+1&138
+use $A=L_0^{\circ j}(2^{20}+8192)$ with $j=802816$ for the
+complex graph and $j=577536$ for the real graph. In either case
+\writes{Linear}{augmented columns, minor labels, determinants, numerator tests \ws ranks, consistency, pivots, ratios, solutions and bases}
+\writes{Module}{ideal columns, cleared equations, dimensions, cutoffs \ws monomials, coefficient matrix \ws projected solutions}
+\writes{Elim}{singleton tests, expanded signs, prenex formula, variable list \ws sign description}
+\writes{Sample}{compactification, choice and existence formulas, coordinate projections \ws singletons, coefficient bounds}
+\writes{Cells}{input tests, coordinate range \ws cell formulas, ordered stacks, incidences}
+\writes{Cost}{occurrences, sign replacements, coordinate identifications, projections \ws node costs, root costs}
+\writes{Test}{query labels, first-order formulas \ws truth values or sign descriptions}
+\writes{Refine}{restrictions to cells}
+\writes{Coordinates}{slot indices, endpoints \ws interval maps, product graph, inverse}
+\writes{Triangulate}{walls, levels, one-point model}
+\writes{Collect}{chain labels, faces, composites, prism terms, coefficient lists \ws equality classes, coefficient sums, retained maps}
+\writes{Basis}{oriented boundaries, relative matrices \ws joint image and kernel columns \ws basis representatives, absolute lifts}
+\writes{Models}{specializations, subdivisions \ws full subcomplexes, retractions, homotopies, inclusions, model list \ws composites, lifted boundary lists}
+\writes{Pair}{compactification, sets and slot tests}
+\writes{Diagram}{equivalence patterns, coefficient sums \ws compactified nodes and graphs \ws cell data, zero defaults}
+\writes{Hull}{implicit derivations, contractions, initial rows, length \ws words, derivative and product circuits \ws common denominator, first relations \ws dual generators, second relations \ws double dual rows, derivatives, cleared systems \ws matrices and dimensions}
+\writes{Rules}{subsets, inverse graphs, tuple entries \ws derivative rules, collected coefficients, moduli and sum}
+\writes{Cover}{box coverage formula \ws integer radius, common tests \ws integer bounds, grid ranges, cubes \ws sample conditions \ws subset labels, sector lists}
+\writes{Sector}{Cartesian conditions, preimage \ws exponents, level, predicates, log powers, Jordan sums, matrix products, selected rows, constant columns, projections}
+\writes{Solution}{projective patches, divisor polynomials \ws combined charts, Jacobian inverses, pulled-back forms \ws union, closure, restriction}
+\writes{Span}{cutoffs, degrees, coefficient ranges, homogenizations \ws matrix, minors, monomial multiples, coefficient matrix \ws affine identity, adjugate sum, derivative columns, lifts, pivot}
+\writes{Image}{coefficient equations \ws boundary columns \ws image basis}
+\writes{Connection}{two cutoff problems \ws monomial extension \ws extended second basis, form row, Lie derivatives, reduction systems \ws connection, form coordinates, exceptional factors, product}
+\writes{Region}{weighted graph, universal closure, coefficient substitution}
+\writes{Integral}{signed subgraphs, defaults, rescaling \ws zero tests, sign words, guards, signed polynomials, degrees \ws sums, scale factor, boundedness, limits, difference}
+\writes{Density}{chart guards, value tests, derivatives, minors, density sums, real parts and imaginary parts, defaults \ws integral templates}
+\writes{Assemble}{simplex list \ws integral list \ws weighted sums, defaults, basis pairings, cell restrictions, coordinate order \ws cell budgets, cost sum}
+\writes{Template}{binary conversion \ws arithmetic and graph syntax \ws final integer}
+\ranges{Sample}{\stepbound{1}{2}{Elim}{nonemptiness and coordinate queries}}
+\ranges{Test}{\stepbound{1}{2}{Elim}{queries}}
+\ranges{Basis}{\stepbound{1}{2}{Linear}{boundary matrices} \quad \stepbound{3}{4}{Linear}{basis extension matrices}}
+\ranges{Models}{\stepbound{3}{4}{Basis}{node or pair models}}
+\ranges{Diagram}{\stepbound{4}{5}{Triangulate}{node and map graphs} \quad \stepbound{6}{8}{Fiber}{common slot cells}}
+\ranges{Hull}{\stepbound{7}{8}{Module}{cleared gauge systems}}
+\ranges{Cover}{\stepbound{7}{8}{Sample}{sample problems on occupied cubes}}
+\ranges{Solution}{\stepbound{1}{2}{Alter}{patches} \quad \stepbound{3}{4}{Hull}{charts} \quad \stepbound{3}{5}{Rules}{charts} \quad \stepbound{6}{7}{Sector}{sectors of sampled discs}}
+\ranges{Connection}{\stepbound{2}{3}{Image}{two cutoff problems} \quad \stepbound{6}{7}{Linear}{form and derivative reductions}}
+\ranges{Integral}{\stepbound{3}{4}{Region}{strict sign regions with guards}}
+\ranges{Assemble}{\stepbound{1}{2}{Density}{simplex occurrences} \quad \stepbound{3}{4}{Integral}{integral templates} \quad \stepbound{5}{6}{Cost}{cost formulas}}

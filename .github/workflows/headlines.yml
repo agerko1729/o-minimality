@@ -1,0 +1,61 @@
+name: Build and replay all five papers from source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    name: ${{ matrix.paper }} ${{ matrix.only }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - paper: dulac
+          - paper: speissegger
+            only: sphere
+          - paper: speissegger
+            only: compact-speissegger
+          - paper: kneser
+          - paper: sharp-ln
+          - paper: sharp-periods
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install the pinned Linux compiler and checkers
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+            --output lean.tar.zst
+          echo '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  lean.tar.zst' | sha256sum --check --strict
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Run from a fresh checkout
+        env:
+          PAPER: ${{ matrix.paper }}
+          ONLY: ${{ matrix.only }}
+          LEAN_NUM_THREADS: 4
+          PYTHONUNBUFFERED: 1
+        shell: bash
+        run: |
+          df -h .
+          args=()
+          if [[ -n "$ONLY" ]]; then args+=(--only "$ONLY"); fi
+          python3 scripts/check_headlines.py "$PAPER" --fresh "${args[@]}"
+      - name: Record proof hashes or final build messages
+        if: always()
+        shell: bash
+        run: |
+          df -h .
+          shopt -s nullglob
+          for log in .lake/headlines-*/run.log; do
+            tail -80 "$log"
+          done
+          for receipt in .lake/headlines-*/passed.json; do
+            cat "$receipt"
+          done

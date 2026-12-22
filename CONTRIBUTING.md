@@ -45,12 +45,14 @@ in a full checkout with `pypdf` 6. It checks internal PDF links, local
 page ranges and the existence of linked objects in the Git history.
 The workflow omits this optional check and does not rebuild the PDFs.
 
+The [oval workflow](.github/workflows/oval.yml) builds and replays only the
+conditional counting argument. For the full set use the [manual workflow](.github/workflows/headlines.yml)
+or the [local driver](docs/HeadlineBuild.md).
+
 ## Editions
 
-- **21 December 2026, review edition 1.** [Changes and reasons](docs/ReviewResponse.md),
-  [checks](docs/receipts/2026-12-21-r1/checks.md) and [citation records](CITATION.bib).
-- **21 December 2026, reviewed tree.** [Manuscripts and source](https://github.com/agerko1729/o-minimality/tree/e59218c1977310c9bdafeb4676821e824a471b3b)
-  and [internal verification record](docs/AdversarialReview.md).
-- **Earlier editions.** [Commit history](https://github.com/agerko1729/o-minimality/commits/main/).
-  Historical reviews identify the edition they discuss. The five preprints
-  are unsigned and await independent peer review.
+The [citation records](CITATION.bib) identify the papers. See the
+[technical review response](docs/ReviewResponse.md) and
+[verification record](docs/receipts/2026-12-21-r2/checks.md).
+Historical editions and internal AI assessments remain accessible through
+[Git history](https://github.com/agerko1729/o-minimality/commits/main/).

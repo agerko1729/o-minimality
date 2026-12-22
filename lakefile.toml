@@ -1,6 +1,6 @@
-name = "dulac_ominimality"
-version = "1.0.0"
-defaultTargets = ["DulacOmin", "SharpLN", "SharpPeriods", "SharpPfaffian"]
+name = "o_minimality"
+version = "2.0.0"
+defaultTargets = ["DulacOmin", "SharpLN", "PeriodPreliminaries", "SharpPfaffian"]
 
 [[require]]
 name = "hilbert16"
@@ -17,7 +17,8 @@ name = "DulacOmin"
 name = "SharpLN"
 
 [[lean_lib]]
-name = "SharpPeriods"
+name = "PeriodPreliminaries"
+roots = ["SharpPeriods"]
 leanOptions = { autoImplicit = false, warningAsError = true }
 
 [[lean_lib]]
