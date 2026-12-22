@@ -31,11 +31,21 @@ REVIEW_ENTRIES = {
     "review-sharp-periods": "ScopeCheck",
 }
 
-CURRENT = "2026-12-21-r2"
+CURRENT = "2026-12-22-r3"
 RECEIPTS = ROOT / "docs" / "receipts"
 EXAMPLE = "example-periods"
 COMPACT = "compact-speissegger"
-GROUPS = {**ENTRIES, **REVIEW_ENTRIES, EXAMPLE: "MarkedLogExample", COMPACT: "CompactProof"}
+CYCLICITY = "cyclicity-speissegger"
+ORIENTATION = "orientation-speissegger"
+LINES = "lines-speissegger"
+SPHERE_SUPPLEMENTS = {
+    COMPACT: ("compact", "CompactFamily", "CompactProof"),
+    CYCLICITY: ("cyclicity", "LocalCyclicity", "CyclicityProof"),
+    ORIENTATION: ("orientation", "Orientation", "OrientationProof"),
+    LINES: ("analytic-lines", "AnalyticLines", "LineProof"),
+}
+GROUPS = {**ENTRIES, **REVIEW_ENTRIES, EXAMPLE: "MarkedLogExample",
+          **{g: entry for g, (_, _, entry) in SPHERE_SUPPLEMENTS.items()}}
 
 
 def groups_for(name):
@@ -47,8 +57,9 @@ def groups_for(name):
 
 
 def target_file(group):
-    if group == COMPACT:
-        return Path("papers/speissegger/compact/targets.txt")
+    if group in SPHERE_SUPPLEMENTS:
+        folder = SPHERE_SUPPLEMENTS[group][0]
+        return Path("papers/speissegger") / folder / "targets.txt"
     if group == EXAMPLE:
         return Path("papers/sharp-periods/examples/targets.txt")
     if group in ("periods", "pfaffian"):
@@ -124,13 +135,20 @@ def setup(group):
     paper = targets.parents[1]
     src = paper / "formal"
     config = Path("lakefile.toml").read_text(encoding="utf-8")
-    if group in ("speissegger", COMPACT):
+    if group == "speissegger" or group in SPHERE_SUPPLEMENTS:
         anc = paper / "anc"
         config += library("Speissegger", speissegger(anc), ["Speissegger"])
         config += flat("Ancillary", anc)
-        if group == COMPACT:
+        if group in SPHERE_SUPPLEMENTS:
             src = targets.parent
-            config += flat("CompactFamily", src)
+            # Make the required flat modules visible without building any
+            # other target. Local cyclicity uses CompactGraph. Orientation
+            # imports only SignedQuestion from the local group.
+            deps = {COMPACT: (), CYCLICITY: (COMPACT,), ORIENTATION: (COMPACT, CYCLICITY),
+                    LINES: (COMPACT, CYCLICITY, ORIENTATION)}
+            for g in (*deps[group], group):
+                folder, name, _ = SPHERE_SUPPLEMENTS[g]
+                config += flat(name, paper / folder)
         else:
             config += flat("DulacCharts", Path("papers/dulac/formal"))
     elif group not in ENTRIES:
@@ -310,6 +328,11 @@ if __name__ == "__main__":
     show_plan(groups, args.expect_release, hashes)
     if args.dry_run:
         sys.exit(0)
+    if args.group in SPHERE_SUPPLEMENTS:
+        # Use the selected Lake project. An inherited path can shadow a
+        # private proof with an object whose public interface is identical.
+        for var in ("LEAN_PATH", "LEAN_SRC_PATH"):
+            os.environ.pop(var, None)
     CACHE.mkdir(exist_ok=True)
     for group in groups:
         check(group, args.replay, args.three_kernels, hashes.get(group))

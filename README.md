@@ -54,8 +54,13 @@ coefficients and starting point. The paper gives a
 bounds the number of isolated periodic orbits uniformly for any jointly
 analytic family of tangent vector fields on the sphere over a compact
 parameter set. Lean checks the [vector-field statement](papers/speissegger/compact/CompactQuestion.lean).
-The [line-field version of the Global Finiteness Conjecture and local finite cyclicity](papers/speissegger/speissegger-arxiv.pdf#page=38)
-are written deductions. The paper also gives a common o-minimal
+It also proves [local finite cyclicity](papers/speissegger/cyclicity/CyclicityQuestion.lean)
+in the plane and on the sphere. A separate
+[closed theorem for singular line fields](papers/speissegger/analytic-lines/LineQuestion.lean)
+starts from jointly analytic local generators with continuous nonzero
+multipliers on overlaps, including singularities. See the
+[Global Finiteness Conjecture and its proof](papers/speissegger/speissegger-arxiv.pdf#page=38).
+The paper also gives a common o-minimal
 expansion for maximal scalar solutions, geometric correspondence maps
 and almost regular germs. For the two questions of Speissegger, see
 [the condition on the scalar coordinates](papers/speissegger/README.md#results).
@@ -88,7 +93,10 @@ on semialgebraic domains admits effective sharp cell decomposition.
 The paper derives graph bounds from descriptions of the fibers and
 forms. For singular pairs these descriptions include a supplied diagram.
 The [bounds calculator](papers/sharp-periods/README.md#calculate-a-bound)
-gives the explicit bound 107 in the elliptic-oval example. The general
+gives the explicit bound 107 in the elliptic-oval example. Lean checks
+individual steps of [the oval argument](papers/sharp-periods/paper.pdf#page=9).
+The global estimate still depends on the written curve decomposition.
+The general
 proof uses the log-Noetherian theorem and equations for weighted volumes. Browse the
 [Lean proofs by topic](papers/sharp-periods/formal/README.md#guides-by-topic)
 or [look up a module](papers/sharp-periods/formal/guides/modules.md).
@@ -96,6 +104,6 @@ or [look up a module](papers/sharp-periods/formal/guides/modules.md).
 ## Builds, sources and licenses
 
 - [Build the root Lean project](docs/Verification.md) or [run the checks for individual papers](docs/Extensions.md). Kneser’s tetration and the correspondence theorems use separate Lean projects.
-- [Tagged edition](https://github.com/agerko1729/o-minimality/tree/review-2026-12-21-r2) · [Verification record](docs/receipts/2026-12-21-r2/checks.md) and the [response to the technical assessment](docs/ReviewResponse.md).
+- [Tagged edition](https://github.com/agerko1729/o-minimality/tree/review-2026-12-22-r3) · [Verification record](docs/receipts/2026-12-22-r3/checks.md) and the [response to the technical assessment](docs/ReviewResponse.md).
 - [See credits and licenses](CREDITS.md) for mathematical sources, software dependencies and the role of OpenAI Codex. The software licenses do not cover the manuscripts.
 - [Cite the papers or software](CITATION.bib) and [report a correction](CONTRIBUTING.md).

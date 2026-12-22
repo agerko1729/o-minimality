@@ -21,7 +21,7 @@
 \newcommand{\Ran}{\mathbb R_{\mathrm{an}}}
 \numberwithin{equation}{section}
 
-\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2}
+\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3}
 \newcommand{\companion}[2]{\href{\project/#1}{#2}}
 \newcommand{\abelproject}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
 \newcommand{\R}{\mathbb R}
@@ -44,7 +44,7 @@
 
 \title{A common o-minimal structure\\for Dulac maps and first returns}
 \author{}
-\date{\small 21 December 2026 \quad Review edition 2\\
+\date{\small 22 December 2026 \quad Review edition 3\\
 Prepared with OpenAI Codex \quad
 \companion{DulacOmin/Theorems.lean}{Lean statements} \quad
 \href{https://github.com/agerko1729/o-minimality/issues}{Project contact}}
@@ -2019,7 +2019,7 @@ by \idecl{BridgeArithmetic}{arithmetic and tuples},
 
 First take $\T$ to be the class specified by
 \begin{center}
-  \textsf{\{a | a.Channels sourceRings\}}.
+  $\{\textsf{a}\mid\textsf{a.Channels sourceRings}\}$.
 \end{center}
 Name all total real analytic scalar functions admitting Code over
 $\T$ on all of their Euclidean input space. To bound the components
@@ -2124,8 +2124,15 @@ the chosen expansion. Lean allows arbitrary $\M_{\rm code}$-definable
 inputs and proves the conclusion there. Sections~\ref{sec:mono}--\ref{sec:returns}
 give the argument throughout in $\M_{\rm end}$. The
 \companion{docs/Proofs.md}{statement guide}
-pairs the individual assertions. The generator comparison above
-is a written argument.
+pairs the individual assertions. A separate
+\companion{papers/dulac/endpoints/EndpointRules.lean}{Lean supplement}
+verifies the five pointwise field identities, including the signed
+profiles and both additive bases. Given two valid initial-value
+problems with the same initial state and equal fields on the unit
+time interval, it proves equality of their endpoints. For validity
+past the ends use the signed analytic continuations of the annulus
+profiles. The simultaneous choice of domains and interpretation
+of the whole language remain written steps.
 
 \paragraph{How the geometric proof uses these functions.}
 Lean first obtains the component bound for analytic functions
@@ -2151,9 +2158,14 @@ constructs the physical first hit on a positive interval
 given a sector and admissible gates. Predicate equality
 alone would allow an empty graph. The
 \companion{DulacOmin/EndpointsNamed.lean}{language theorem}
-allows all these germs together. The project proves the existence of uniform bounds on
-subdivision lengths. The numerical counts in the text
-belong to the written proofs. For additional parameters on
+allows all these germs together.
+For Lemma~\ref{lem:cuts},
+\companion{DulacOmin/Cuts.lean}{\textsf{Cuts.cuts}}
+bounds the cut times by $2m$ for $m$ edges.
+Each gap lies in an open cell or satisfies the tangent test.
+For Lemma~\ref{lem:split}, Lean bounds
+\companion{DulacOmin/ReturnCuts.lean}{binary chain depth}.
+The count of $2m+5$ closed segments is proved on paper. For additional parameters on
 the target and the allowed interior see
 \companion{DulacOmin/Common.lean}{\textsf{Common.firstReturns}}.
 \companion{papers/dulac/checks/DisconnectedReturn.lean}{The linear examples}

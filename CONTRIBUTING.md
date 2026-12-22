@@ -33,21 +33,22 @@ With Git and Python 3.11 or later, run this from the repository root.
 python scripts/check_edition.py
 ```
 
-The [GitHub workflow](.github/workflows/manuscripts.yml) runs this command
-and `node papers/sharp-periods/checks/check_surface.js` (Node.js 18+).
-It checks file identities, both archives, the generated claim
-guide, local links, the period index and replay selection, and finite
-mathematical tests. It does not install Lean or replay any proofs.
-The link checker uses the Git index, so stage new paths before running it.
+The [GitHub workflow](.github/workflows/manuscripts.yml) checks file identities,
+both archives, the generated claim guide, local links, the period index and
+finite tests of the current mathematics. Stage new paths before running the
+link checker. The [edition 1 cover schedule](papers/sharp-periods/checks/edition1/cover_schedule.txt)
+and its tests are separate.
 
-After a rebuild, run [`python scripts/check_pdfs.py`](scripts/check_pdfs.py)
-in a full checkout with `pypdf` 6. It checks internal PDF links, local
-page ranges and the existence of linked objects in the Git history.
-The workflow omits this optional check and does not rebuild the PDFs.
+Use [`python scripts/check_pdfs.py --candidate`](scripts/check_pdfs.py)
+before publishing an edition. In a full Git checkout with `pypdf` 6 the
+script checks each first-page contact and edition link, internal destinations,
+local page ranges and historical Git objects. On a tag, the workflow passes
+`--tag TAG` and compares the five PDFs and citations with their tagged files.
+It checks the committed PDFs without typesetting them.
 
-The [oval workflow](.github/workflows/oval.yml) builds and replays only the
-conditional counting argument. For the full set use the [manual workflow](.github/workflows/headlines.yml)
-or the [local driver](docs/HeadlineBuild.md).
+When the counting argument or its tools change, the [oval workflow](.github/workflows/oval.yml)
+replays the conditional arithmetic. See the [headline build guide](docs/HeadlineBuild.md)
+for the edition jobs and the local driver.
 
 ## Editions
 

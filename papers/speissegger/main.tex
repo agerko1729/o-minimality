@@ -44,11 +44,11 @@
   \smallskip
   {\large O-minimality of first returns, scalar solutions and almost regular germs\par}
   \smallskip
-  {\small 21 December 2026 \enspace$\cdot$\enspace Review edition 2
+  {\small 22 December 2026 \enspace$\cdot$\enspace Review edition 3
   \enspace$\cdot$\enspace
   \href{https://github.com/agerko1729/o-minimality/issues}{Project contact}
   \enspace$\cdot$\enspace
-  \href{https://github.com/agerko1729/o-minimality/tree/review-2026-12-21-r2/papers/speissegger}{Lean sources}\par}
+  \href{https://github.com/agerko1729/o-minimality/tree/review-2026-12-22-r3/papers/speissegger}{Lean sources}\par}
   \end{center}}
 \makeatother
 \title{Global finiteness for analytic families\\ on the sphere}
@@ -62,9 +62,11 @@
 In a jointly analytic family of tangent vector fields on the sphere,
 the number of limit cycles is bounded uniformly on each compact
 parameter set. No genericity or definability of the parameter set is
-required. We deduce finite cyclicity and treat the singular line
-fields of the Global Finiteness Conjecture. The argument counts
-isolated periodic orbit images using definable first returns.
+required. We prove local finite cyclicity and the Global
+Finiteness Conjecture for analytic line fields with singularities.
+The latter requires nonvanishing transition factors on entire
+overlaps. We count isolated periodic orbit images using
+definable first returns.
 
 One o-minimal expansion also defines maximal scalar solutions
 jointly in their initial data and parameters, full geometric
@@ -88,32 +90,38 @@ of $K\times S^2$. There is a finite bound on the number of
 distinct limit cycles of $V_a$ for all $a\in K$.
 \end{corollary}
 
-Ilyashenko and Yakovenko~\cite[pp.~6, 18]{Around} formulate
-the \emph{Global Finiteness Conjecture} for line fields.
+Gulkanov~\cite[Theorem~B]{Gul} obtains a bound stable under
+perturbation for an open dense class of smooth families on a
+compact base. Here every jointly analytic family is covered.
+The bound is existential and stability under perturbation of
+the family is not asserted.
+
+Ilyashenko and Yakovenko~\cite[pp.~6, 18]{Around} state the
+\emph{Global Finiteness Conjecture} for singular line fields.
 Kaloshin~\cite[p.~5]{Kal} attributes it to Roussarie.
-The \hyperref[sec:compactbound]{proof in Section~\ref*{sec:poly}} treats their line-field convention,
-deduces local finite cyclicity and explains the polynomial case.
-The key is to parametrize entire closed orbits by returns to
-sections and count isolated images once. The bound is existential.
+Section~\ref{sec:compactbound}
+treats these fields, local cyclicity and the polynomial case.
 
 \paragraph{What the proof uses.}
 The endpoint finiteness and passage results come from the public
-376-page Hilbert16 exposition~\cite{H} and its Lean library.
+Hilbert16 exposition~\cite{H} and its Lean library.
 The \href{https://github.com/agerko1729/hilbert-16-uniform/blob/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2/formalization.yaml}{library record}
 names a private anonymous 944-page manuscript as its source and
-reports AI review only. The public exposition and the OpenAI
-preprint~\cite{OpenAI} use different numbering. We use neither
-work's final cycle bound. Lean proves the compact vector-field
-result in a different expansion. Appendix~\ref{sec:formal}
-explains the overlap and what remains on paper. Independent
-human review is pending.
+reports AI review only. The exposition and the OpenAI
+preprint~\cite{OpenAI} number results differently. We use neither
+work's final cycle bound. Lean proves Corollary~\ref{cor:analyticbound},
+the line-field bound and local cyclicity using a different expansion. Appendix~\ref{sec:formal} describes
+its scope. Independent human review is pending.
 
-For Corollary~\ref{cor:analyticbound} read
-Section~\ref{sec:input} and
-Sections~\ref{sec:scalar}--\ref{sec:poly}.
-For the germ theorem read Sections~\ref{sec:input}--\ref{sec:tests}.
-The introduction below explains why the two arguments share an
-expansion.
+To follow the cycle count, start with
+Section~\ref{sec:compactbound}. It reduces analyticity on a compact
+product to finitely many restricted-analytic descriptions.
+The proof of Theorem~\ref{thm:poly} detects each limit cycle
+at an isolated fixed point of one of finitely many return maps.
+For definability of these maps see Theorem~\ref{thm:return}
+and its inputs in Sections~\ref{sec:input} and
+\ref{sec:scalar}--\ref{sec:direct}.
+For germs, read Sections~\ref{sec:input}--\ref{sec:tests}.
 
 \clearpage
 \paragraph{Two questions about a common structure.}
@@ -3199,8 +3207,8 @@ also applies to the globally subanalytic families
 of Theorem~\ref{thm:return}.
 \end{proof}
 
-\pdfbookmark[2]{Global finiteness on the sphere}{compactproof}
-\phantomsection\label{sec:compactbound}
+\subsection{Compact analytic families, line fields and cyclicity}\label{sec:compactbound}
+
 \begin{proof}[Proof of Corollary~\ref{cor:analyticbound}]
 By compactness of $S^2$, each $a\in K$ has a closed box
 $B$ about it with $a$ in the interior and $B\times S^2$
@@ -3222,51 +3230,67 @@ The same proof in local coordinates works for a compact subset
 of a finite-dimensional real analytic parameter manifold.
 \end{proof}
 
-\paragraph{Singular line fields.}
-In \cite[p.~18]{Around}, local tangent generators agree
-on each overlap up to a smooth nowhere-zero factor, even at
-singular points. For jointly analytic local generators we need
-only continuous nowhere-zero factors on each separate sphere.
-We prove a uniform bound in that setting.
+\paragraph{Global finiteness for singular line fields.}
+Let $K\subset\R^m$ be compact. Cover $K\times S^2$
+by open patches with jointly analytic local tangent generators.
+On each sphere over $K$, require each pair of generators to
+agree up to a continuous nowhere-zero factor on the whole
+overlap, including singularities. This includes the smooth
+factors of~\cite[p.~18]{Around}. Common factors with zeros
+are not cancelled. Then one finite number
+bounds the isolated regular periodic images of all these fields.
 
-About each parameter choose a closed box whose product with
-$S^2$ lies in the domain of the family. Cover this compact
-product by finitely many open rectangles in parameter and
-stereographic coordinates, with closures in the patches of
-the local generators. Project any extended velocities onto the
-tangent plane as above. Multiply each generator by the product,
-over the coordinate intervals $(l,h)$ of its rectangle, of
-$\max\{0,(x-l)(h-x)\}^2$. Extend the weighted generator by
-zero. It is $C^1$ since the weight and its first derivatives
-vanish on the boundary. Its graph is globally subanalytic by
-restricted analyticity on the closure and the semialgebraic
-chart map. Form every possible signed sum of these generators.
-Each sum is a globally subanalytic family of $C^1$ tangent fields.
+Near each point $c$ of $K\times S^2$ extend a local generator
+radially and project onto the tangent plane as above. Choose
+a closed ambient box about $c$ where the extension is analytic
+and whose intersection with $\R^m\times S^2$ lies in the patch.
+Inside the box take a closed Euclidean ball of radius $0<r<1$
+centred at $c$. Finitely many ball interiors cover the compact
+product. In each selected ball multiply the extension at
+$w=(a,p)$ by
+\[
+                  \max\{0,r^2-\|w-c\|^2\}^2
+\]
+and set the product to zero outside the ball. This gives a
+$C^1$ field because both the weight and its derivative vanish
+at the boundary. Its graph is globally subanalytic by
+restricted analyticity on the box. On the open overlaps the
+new multipliers are the old ones times ratios of positive weights.
 
-Fix a parameter of the family in the box. If the line field vanishes
-identically, there are no cycles. Otherwise its regular locus
-is dense in the sphere by the analytic identity principle
-applied across overlaps. There the signs of the transition
-factors multiply to $+1$ around each triple overlap. By
-continuity and density this holds everywhere. The signs
-therefore define a double cover of $S^2$. It is trivial
-since $S^2$ is simply connected. Each nonempty fibre of a
-rectangle is connected, so one constant sign on each such
-rectangle orients all its regular vectors consistently.
+Fix $a\in K$. The nonempty slices of the open balls in
+$\{a\}\times S^2$ are connected spherical caps.
+An identically zero field has no cycles. Otherwise its regular
+locus is dense. Indeed vanishing on an open subset of a cap
+forces vanishing throughout it by analyticity, then throughout
+each cap meeting it by compatibility. The sphere is connected.
 
-For this choice the sum vanishes exactly at the singularities.
-Elsewhere it is a positive multiple of each active oriented
-generator. Regular trajectories agree as point sets. A circuit
-of a compact closed regular image still takes finite time, since
-the sum has nonzero continuous speed there. Isolation among
-these images is unchanged.
+At regular points the signs of the multipliers have product
+$+1$ on triple overlaps. By continuity and density the same
+holds at common zeros. The signs therefore define a double
+cover of $S^2$. It is trivial by simple connectedness.
+Explicitly, lift the two stereographic planes through the same
+value at one common point. The lifts agree on their overlap
+because a punctured plane is connected. Thus one constant
+sign per nonempty cap orients all active generators consistently.
 
-Apply the globally subanalytic family bound above to each sum
-and take the maximum over sign choices and finitely many boxes.
-The sign choice need not vary continuously or definably with
-the parameter. The proof needs compatibility at singularities.
-Agreement of directions only away from the zero sets would leave
-the singularities unspecified.
+Add the weighted generators with these signs. At a regular
+point there is at least one active generator, and all active
+vectors point along the same ray. The sum therefore vanishes
+exactly at the singularities. On a
+regular closed orbit its velocity is a continuous nowhere-zero
+multiple of any continuous regular velocity tracing that orbit.
+Reverse orientation if needed. The reciprocal speed ratio is
+then positive and bounded on the compact image. Integrating it
+along one period gives a finite period for the sum. Conversely
+the sum traces only orbits of the line field. The two sets of
+regular periodic images thus coincide, so isolation agrees.
+
+Each signed sum is a globally subanalytic family of $C^1$
+tangent fields. Apply the family bound to each sum and take
+the maximum over the finitely many choices. Neither the set
+$K$ nor the choice at each parameter needs to be definable.
+For a compact analytic parameter manifold take a finite
+cover by compact sets in charts and the largest of their bounds.
 
 \pdfbookmark[2]{Local finite cyclicity}{cyclicity}
 \paragraph{Finite cyclicity.}
@@ -3280,7 +3304,8 @@ of the product with all these closures. On their open union
 the restricted family is globally subanalytic. A limit cycle
 contained there stays isolated under restriction, which can only
 discard other closed orbits. The planar family bound thus gives
-finite cyclicity in the sense of \cite[p.~2]{Gav}. This counts
+Roussarie's finite cyclicity in this setting
+\cite[pp.~6--7]{Around}, \cite[p.~2]{Gav}. This counts
 whole nearby cycles, irrespective of how often they cross a section.
 
 \paragraph{Polynomial fields.}
@@ -3294,13 +3319,10 @@ and stays isolated in the sphere. Indeed it has a neighbourhood
 inside the upper hemisphere. Constant fields have no cycles.
 This recovers the existence of a bound depending only on $d$.
 
-This counts isolated nonconstant orbit images, without
-multiplicity. The bound depends on the family and the compact
-set. In the smooth category, Gulkanov~\cite{Gul}, using
-\cite{OpenAI}, obtains a common bound throughout a neighbourhood
-of each family in an open dense class. Corollary~\ref{cor:analyticbound}
-needs no genericity and makes no assertion about perturbing
-the family.
+These bounds count isolated orbit images without multiplicity.
+For the smooth families discussed after
+Corollary~\ref{cor:analyticbound}, Gulkanov~\cite{Gul}
+uses the polynomial results of~\cite{OpenAI}.
 
 \subsection{From a limit of sets to a limit of oriented circuits}
 
@@ -3808,7 +3830,7 @@ This proves Lemma~\ref{lem:rules}.
 
 \subsection{What Lean checks}
 
-The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/docs/Claims.md}{statement guide}
+The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/docs/Claims.md}{statement guide}
 links each theorem to its type, proof, limitations and replay
 command. In the namespace \lean{Speissegger}, the standalone
 theorem \lean{two\_conjectures} concerns one expansion for
@@ -3817,25 +3839,39 @@ are in \lean{initial\_value\_answer}. The sphere and plane
 result \lean{Appendix.bounded} takes one globally subanalytic
 family, with a $C^1$ field on each open phase domain.
 
-The separate \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/speissegger/compact/CompactQuestion.lean}{compact-family statements}
+The separate \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/speissegger/compact/CompactQuestion.lean}{compact-family statements}
 start from analyticity and compactness. The proof uses a finite
 restricted-analytic description near the compact product. It
 need not define the original compact parameter set. The sphere
 statement counts isolated nonconstant periodic images, as does
-Corollary~\ref{cor:analyticbound}. The analytic parameter manifold
-extension, the gluing of local line fields and the applications to
-cyclicity are written deductions. The turning argument for arbitrary
-cells and the full extra-circuit obstruction also rely on the text.
-The ancillary submission carries the original common-structure
-proofs. The compact-family proofs and other supplements are in
-the linked repository.
+Corollary~\ref{cor:analyticbound}. The
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/speissegger/cyclicity/CyclicityQuestion.lean}{local bounds}
+produce parameter and phase neighbourhoods of any compact product,
+in the plane or on the sphere. They count whole cycles isolated
+in the original phase domain. Take a single parameter and a
+compact limit periodic set for finite cyclicity.
+
+The
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/speissegger/analytic-lines/LineQuestion.lean}{singular line-field theorem}
+takes an arbitrary open cover with jointly analytic generators.
+On each parameter fibre it requires continuous nowhere-zero
+multipliers on entire overlaps. The proof constructs the ball
+weights of Section~\ref{sec:compactbound}, orients the generators
+and identifies the isolated periodic images before counting them.
+No global orientation, definable parameter set or finite cover
+is assumed. The parameter-manifold extension, the turning
+argument for arbitrary cells and the full extra-circuit
+obstruction remain written. The repository contains these
+supplements to the common-structure proofs in the submission.
 
 \subsection{Comparing the two expansions}\label{sec:compare}
 
 Compare $\M$ of Proposition~\ref{prop:structure} with
 $\M_{\rm code}$ from \cite[Appendix~A]{D}.
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/dulac/paper.pdf}{Appendix~A.1 of the companion paper}
-matches the five equations with the models supplied by
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/dulac/paper.pdf}{Appendix~A.1 of the companion paper}
+and the
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/dulac/endpoints/EndpointRules.lean}{five Lean field identities}
+match the equations to the models supplied by
 \lean{Hilbert16.Interior.Bridge.Supply}. For each equation take
 a common domain allowed by \cite[Definition~4.6 and Theorem~10.3]{H}.
 Shrink the bounded boxes and adjust the additive thresholds.
@@ -4015,7 +4051,7 @@ common o-minimal structure for Dulac maps
 and first returns}}, Dulac o-minimality project,
 maintained by A.~Gerko. December 16, 2026 edition,
 \href{https://github.com/agerko1729/o-minimality/tree/add2524669959257b82388c5a0e7d5694039099f}{revision \textsf{add2524}}.
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/dulac/paper.pdf}{Companion edition}.
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/dulac/paper.pdf}{Companion edition}.
 
 \bibitem[I85]{I85}
 Yu.~S.~Ilyashenko,

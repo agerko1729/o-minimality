@@ -78,13 +78,17 @@ in Ilyashenko and Yakovenko concerns line fields with singularities.
 [Kaloshin](https://arxiv.org/pdf/math/0111053#page=5) attributes it to
 Roussarie. Corollary 1.1 treats vector fields as in
 [Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90).
-Section 10 gives the additional argument for line fields and the
+[Gulkanov, Theorem B](https://arxiv.org/pdf/2612.11525#page=5) gives
+a perturbation-stable bound on an open dense class of smooth families.
+Corollary 1.1 covers all jointly analytic families over a compact parameter
+set and asserts no stability under perturbation of the family.
+Section 10.1 gives the additional argument for line fields and the
 connection to [finite cyclicity](https://arxiv.org/pdf/1106.0857#page=2).
 For the underlying geometric construction see
 [Dolich and Speissegger, §5](https://arxiv.org/pdf/math/0603052#page=20).
 For globally subanalytic scalar equations whose slope is independent of
 the unknown solution, [Cluckers and Miller's parametric integration theorem](https://arxiv.org/pdf/0911.4373#page=3)
-already gives joint definability. Section 10.1 distinguishes the
+already gives joint definability. Section 10.2 distinguishes the
 [classification of limit periodic sets up to homeomorphism](https://arxiv.org/pdf/1702.04965#page=2)
 from the order of visits in the limiting path. Definability of a Hausdorff
 limit of graphs uses [van den Dries, Theorem 3.1](https://cuvillier.de/get/ebook/3812/9783865375575.pdf#page=181).
@@ -148,7 +152,7 @@ and [Pfaffian](docs/SharpPfaffian.md) proof guides give the formal sources.
 ## Algebraic periods
 
 The [paper](papers/sharp-periods/README.md) addresses the scalar branch
-interpretation of [Novikov's question about periods and Abelian integrals](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44).
+interpretation of [Novikov's conjecture on sharp o-minimality for periods and Abelian integrals](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44).
 [Bakker and Mullane, Corollary 1.3](https://arxiv.org/pdf/2201.02144#page=2)
 already prove definability of scalar periods over absolute cycles for smooth
 projective families. The theorems on [pure](https://arxiv.org/abs/1810.04801)

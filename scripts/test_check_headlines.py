@@ -30,8 +30,8 @@ class Headlines(unittest.TestCase):
             for name in names:
                 self.assertIn(name, plan)
         for cmd in ["../anc/check_methods.py", "CrossCheck/crosscheck.py",
-                    "../check_sources.py --restore-helpers", "compact-speissegger --replay",
-                    "review-sharp-periods --replay", "pfaffian --replay"]:
+                    "../check_sources.py --restore-helpers", "compact-speissegger --replay --expect-release",
+                    "lines-speissegger --replay --expect-release", "review-sharp-periods --replay", "pfaffian --replay"]:
             self.assertIn(cmd, plan)
         self.assertNotIn("check_extensions.py periods ", plan)
 

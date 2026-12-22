@@ -14,7 +14,7 @@
 \hypersetup{pdftitle={Effective sharp o-minimality of algebraic period functions},
   pdfsubject={Primitive recursive bounds on the format and degree of period graphs},colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
 \newcommand{\formal}[2]{%
-  \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-periods/formal/#1.lean}{#2}}
+  \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/formal/#1.lean}{#2}}
 \makeatletter
 \renewcommand{\section}{\@startsection{section}{1}{0pt}
   {-3.1ex plus -0.6ex minus -0.2ex}{1.45ex plus 0.2ex}
@@ -55,7 +55,7 @@
 \maketitle
 \vspace{-4.6em}
 \begin{center}\small
-21 December 2026 \quad$\cdot$\quad Review edition 2
+22 December 2026 \quad$\cdot$\quad Review edition 3
 \quad$\cdot$\quad
 \formal{PeriodTheorem11}{Lean theorem}
 \quad$\cdot$\quad
@@ -111,14 +111,15 @@ Loops may change the class. The \emph{value} $I(t)$ must be
 path independent. Let $\Rper$ be the real field with all these
 graphs in real and imaginary coordinates, allowing real parameters.
 
-We answer Novikov's question \cite[p.~44]{Nov} with this choice of
-scalar branches. The proof of the quantitative estimate follows
-\formal{PeriodTheorem11}{\texttt{SharpPeriods.theorem11}}.
-We cite formal estimates for the lengths of intermediate
-constructions. The explicit oval count and the use of Saito's
-theory to identify the classical connection in \S\ref{sec:realization}
-are written arguments. Lean constructs a regular realization
-on the stratum by another route.
+Novikov \cite[p.~44]{Nov} proposes sharpness for Abelian
+integrals and periods as a natural conjecture. He leaves the
+branch convention open. We prove the conjecture for $\Rper$.
+The quantitative proof follows
+\formal{PeriodTheorem11}{\texttt{SharpPeriods.theorem11}},
+citing formal bounds for intermediate sizes. The global decomposition in
+the oval count and the use of Saito's theory in
+\S\ref{sec:realization} are written arguments.
+Lean constructs the regular realization on the stratum separately.
 
 \newpage
 \subsection{Inputs and bounds}\label{sec:size}
@@ -206,9 +207,8 @@ use the direct estimate at the end of \S\ref{sec:format}.
 
 
 For $j$ iterations, starting at $2^{20}+N$, put
-\begin{equation}\label{eq:rawK}
-  L_0(t)=2^{(t+1)^4},\qquad U_j(N)=L_0^{\circ j}(2^{20}+N),
-                    \qquad K(N)=U_{630}(N).
+\begin{equation}\label{eq:iterates}
+  L_0(t)=2^{(t+1)^4},\qquad U_j(N)=L_0^{\circ j}(2^{20}+N).
 \end{equation}
 \begin{theorem}\label{thm:main}
 There exists an effectively sharp filtration $\Omega$ on $\Rper$
@@ -218,8 +218,8 @@ a smooth pair with relative forms, or a supplied diagram with
 a cocycle as in Appendix~\ref{sec:diagrams}, the graph has costs
 \begin{equation}\label{eq:budget}
  \begin{aligned}
-       F_\Psi,\ F_\Omega&\le K(N),\\
-       D_\Psi&\le (K(N)+3)(D+K(N)+2)^{1000^{a+b+2}},\\
+       F_\Psi,\ F_\Omega&\le U_{630}(N),\\
+       D_\Psi&\le (U_{630}(N)+3)(D+U_{630}(N)+2)^{1000^{a+b+2}},\\
        D_\Omega&\le D .
  \end{aligned}
 \end{equation}
@@ -236,7 +236,7 @@ presentation as in Theorem~\ref{thm:main} on $U\subset\mathbb R$ and any real po
 of degree at most $d$,
 \begin{equation}\label{eq:consequence}
  b_0\{t\in U:P(t,\Re I(t),\Im I(t))=0\}
-              \le (D+d+2)^{e(K(N))}.
+              \le (D+d+2)^{e(U_{630}(N))}.
 \end{equation}
 Intersect the graph with $\{P=0\}$ and project to $t$.
 Here $b_0$ counts connected components, so a whole interval of
@@ -245,7 +245,7 @@ zeros counts once. No separation from singular fibers is assumed.
 \paragraph{Which conclusions need a presentation?}
 Sharpness requires no size data. The graph estimate does.
 We give no bound for constructing a diagram from equations of
-a singular pair. The elementary format in \eqref{eq:rawK}
+a singular pair. The elementary format in \eqref{eq:budget}
 implies no elementary bound on $e$. For finer estimates see
 \S\ref{sec:ledger}, and for unions of templates use \eqref{eq:combined}.
 
@@ -277,7 +277,7 @@ $D_U=\sum_P(1+\deg P)$ for the domain tests including all branch cuts and subdiv
 \]
 Neither $d_t$ nor $D_U$ has to increase the format. The size
 $N$ charges the presentation of the fiber polynomials,
-including the exponents. Use \eqref{eq:rawK} for $K(N)$. In \S\ref{sec:legendre} we obtain a
+including the exponents. In \S\ref{sec:legendre} we obtain a
 numerical format directly for an elliptic period.
 
 For an explicit size estimate in real affine coordinates, count
@@ -431,7 +431,7 @@ covers of projective space. For the \emph{cost} of these integrals
 we take the route through moments. Lean also proves that the
 periods and absolutely convergent semialgebraic integrals
 generate the same definable sets. See the
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/docs/SharpPeriods.md}{proof guide}
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/docs/SharpPeriods.md}{proof guide}
 for the exact statements and verification record.
 
 An alternative proof \cite[\S\S3.5--3.7, 4.4, 4.6 and Appendices B--C]{Cover}
@@ -712,11 +712,13 @@ The optimal order in $d,r$ is $r^2+dr$.
 For $r=0$ the worst case is $d$.
 \end{theorem}
 
-The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-periods/checks/ScopeCheck.lean}{formal graph theorem} gives Proposition~\ref{prop:elliptic}.
-In \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-periods/oval/Oval.lean}{\texttt{LegendreOval}},
+The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/checks/ScopeCheck.lean}{formal graph theorem} gives Proposition~\ref{prop:elliptic}.
+In \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/oval/Oval.lean}{\texttt{LegendreOval}},
 \texttt{upper} and \texttt{example107} sum the bounds in \texttt{Inputs}.
-The curve, Rolle and B\'ezout arguments establishing those inputs,
-optimal order and the Pfaffian comparison remain on paper.
+Lean also proves the B\'ezout bound and the count on disjoint
+regular graphs below. Constructing and counting those graphs,
+assembling the global bound, optimal order and the Pfaffian
+comparison remain on paper.
 
 \begin{proof}
 The idea is to apply the differential equation to the
@@ -740,8 +742,11 @@ Factor $P$ over $\mathbb R$, ignoring repetitions. A factor
 in $t$ alone contributes at most its degree. For every other
 irreducible factor $Q(t,y)$ of degree $m$, count the points
 $Q=Q_y=0$ separately. There are at most $m(m-1)$ by B\'ezout.
-Indeed a complex common factor gives a real one by
-conjugation, and $Q_y$ is nonzero of smaller degree.
+Here $Q_y$ is nonzero of smaller degree.
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/oval-rolle/PlaneBezout.lean}{\texttt{PlaneBezout.factor\_bound}}
+proves the real affine point bound by interpolation and
+dimension counting. \texttt{LegendreComparison.critical}
+applies it to $Q_y$.
 
 Each component of $\{Q=0,\ Q_y\ne0\}$ is an analytic graph
 over an open interval. The smooth curve has a tangent vector
@@ -778,27 +783,42 @@ zeros of $Lg$, by Rolle's theorem twice. If $Lg$ vanishes
 identically, $g/f$ is constant or strictly monotone.
 There is at most one component, even in case of identity.
 
+The Lean theorem
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/oval-rolle/RolleComparison.lean}{\texttt{LegendreComparison.on\_branch}}
+takes one such interval. It derives the pulled-back equation
+for $4\mathrm K(p)$ and proves both conclusions for every level $g/f=c$.
+It assumes differentiability of $p$, $g$ and $ug'$ and the
+stated range and nonvanishing conditions.
+
 \newpage
 \paragraph{One polynomial for all branches of a factor.}
-Multiplying $L(y/q)$ by $q^3(p')^2$ gives $A y''+B y'+C y$.
-Writing $H=p(1-p)p'$ and $J=(1-2p)(p')^2-p(1-p)p''$, we get
+Use $D=Q_y\partial_t-Q_t\partial_y$. Along any retained
+graph, differentiation in $t$ acts on polynomials as $D/Q_y$
+since $y'=-Q_t/Q_y$. Put
 \[
- \begin{split}
- A&=q^2 H,\qquad B=q^2 J-2qq'H,\\
- C&=(2(q')^2-qq'')H-qq'J-q^2(p')^3/4.
- \end{split}
+ N=p(1-p)(-Q_t q-yDq),\qquad T=p'Q_y .
 \]
-Their degrees are at most $5d-1,5d-2,5d-3$ respectively.
-Multiplication by $Q_y^3$ and implicit differentiation give
-the polynomial
+Then $ug'=N/(Tq^2)$. The quotient rule gives
 \[
- -A(Q_{tt}Q_y^2-2Q_{ty}Q_tQ_y+Q_{yy}Q_t^2)
-     -B Q_t Q_y^2+C y Q_y^3 .
+ Q_y T^2 q^3 Lg
+   = (DN)Tq-N\big((DT)q+2T Dq\big)-\tfrac14 p'yQ_y T^2 q^2 .
 \]
-Its degree is at most $5d+3m-5$. If divisible by $Q$,
+The multiplier on the left never vanishes here.
+The degrees of $N,T$ are at most $3d+m-1,d+m-2$.
+Applying $D$ adds at most $m-2$ to the degree unless
+the result is zero. Thus each term on the right has degree
+at most $5d+3m-5$. If $Q$ divides this polynomial,
 the identity case applies on all pieces. Otherwise B\'ezout
 bounds the sum of the zero counts of $Lg$ on the pieces
-by $m(5d+3m-5)$. The total for this factor is at most
+by $m(5d+3m-5)$. This counts each point only once since
+the graphs are disjoint in the plane.
+
+In Lean, \texttt{LegendreComparison.certificate} proves the
+formula and degree estimate. \texttt{LegendreComparison.pieces}
+derives the regularity needed by \texttt{on\_branch} from
+differentiable graphs and proves both cases for any supplied
+finite family of disjoint pieces. With the critical points and
+the piece count above, the total for this factor is at most
 \[
  m(m-1)+2\big(m^2+m(2d-1)\big)+m(5d+3m-5)
                  =6m^2+(9d-8)m .
@@ -1609,9 +1629,11 @@ The map $(b,c)\mapsto(c_jR_j-V\cdot\nabla R_j)_j$ acts on
 tuples of polynomials of degree $\le k-d$. Its target is the
 space of $q$-tuples of degree $\le k$. In monomial bases its
 matrix $M$ has $qr$ rows and entries linear in $s$ with integer
-coefficients. It has full row rank generically.
+coefficients. Full row rank holds generically. For $R_0=1-x^2$,
+$R_1=2$ the tuple is admissible but the second output has
+degree $\le k-d$, so rank drops.
 
-Here is the degree argument for the last assertion. Specialize
+To prove generic full rank, specialize
 to $R_j=\sum_{a=0}^m B_{ja}w_a$, where $w_0=1$,
 $w_a=x_a^d$ for $a>0$, and every square minor of $B$ is
 nonzero. Such a matrix exists by avoiding finitely many
@@ -2383,7 +2405,7 @@ These are direct estimates for the two input presentations.
 The counts for the one area system illustrate an intermediate
 step and are not added to either estimate.
 The worked
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-periods/examples/MarkedLogExample.lean}{example in Lean}
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/examples/MarkedLogExample.lean}{example in Lean}
 uses the three-test real integral directly. It proves convergence,
 identifies the value and gives the graph cost $(U_{630}(7),7)$
 in the geometric filtration. It also proves a component bound
@@ -2430,10 +2452,10 @@ $AZ$ to the degree. In the analytic filtration this gives
 This proves Lemma~\ref{lem:basis}. For several templates of size at most $N$ used
 piecewise, with $D=\sum_j D_j$, one may take
 \begin{equation}\label{eq:combined}
-     F_\Psi\le K(N),\qquad
-     D_\Psi\le(K(N)+3)\big((K(N)+3)D\big)^{H_{\rm CAD}(N)} .
+     F_\Psi\le U_{630}(N),\qquad
+     D_\Psi\le(U_{630}(N)+3)\big((U_{630}(N)+3)D\big)^{H_{\rm CAD}(N)} .
 \end{equation}
-Indeed $D_j\ge1$ and $D_j+K(N)+2\le(K(N)+3)D_j$.
+Indeed $D_j\ge1$ and $D_j+U_{630}(N)+2\le(U_{630}(N)+3)D_j$.
 The sum of the powers is bounded by the power of the sum.
 
 To pass to a common degree scale put
@@ -2471,7 +2493,7 @@ the required bound follows from
 The other operation axioms follow by monotonicity. The component
 polynomial for $\Psi$ in Proposition~\ref{prop:box}, evaluated
 at $(3d)^{q(F)}$, has primitive-recursive coefficients in $F$.
-No evaluation or inversion of $K$ enters this step.
+No evaluation or inversion of $U_{630}$ enters this step.
 Lemma~\ref{lem:reduct} gives $\Omega$ with effective sharp cell
 decomposition, retaining the costs in $\Xi$. A union over
 several templates takes maximum format and summed degree.
@@ -2516,8 +2538,8 @@ Taking $F=\max(A,k+r)$ gives $D_\Psi\le (3D_0)^{q(F)}$
 by the same inequalities. The unchanged $\Omega$ thus gives
 cost $(F,D_0)$. This counts the additional quantifier dimension
 without first eliminating the domain quantifiers. In
-\eqref{eq:consequence} use $D_0$ and $e(\max(K(N),k+r))$
-in place of $D$ and $e(K(N))$.
+\eqref{eq:consequence} use $D_0$ and $e(\max(U_{630}(N),k+r))$
+in place of $D$ and $e(U_{630}(N))$.
 
 
 \newpage
@@ -2962,8 +2984,8 @@ I.~M.~Gel'fand, M.~M.~Kapranov and A.~V.~Zelevinsky.
 Euler integrals and $A$-hypergeometric functions}}.
 Adv. Math. \textbf{84} (1990), 255--271.
 \bibitem{Comp}
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-ln/paper.pdf}{\emph{Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures}}.
-Companion preprint, review edition 2, 21 December 2026.
+\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-ln/paper.pdf}{\emph{Effective sharp o-minimality of log-Noetherian exponential and Pfaffian structures}}.
+Companion preprint, review edition 3, 22 December 2026.
 \bibitem{Cover}
 \href{https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/paper.pdf}{\emph{Effective sharp o-minimality of algebraic period functions}}.
 Review edition 1, 21 December 2026, \texttt{ea4afbb}.

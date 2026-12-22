@@ -1,6 +1,11 @@
 name: Build and replay all five papers from source
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'review-*'
+      # Edition 3 explicitly replays only affected proofs. See its receipt.
+      - '!review-2026-12-22-r3'
 permissions:
   contents: read
 jobs:
@@ -17,6 +22,8 @@ jobs:
             only: sphere
           - paper: speissegger
             only: compact-speissegger
+          - paper: speissegger
+            only: lines-speissegger
           - paper: kneser
           - paper: sharp-ln
           - paper: sharp-periods
@@ -47,6 +54,29 @@ jobs:
           args=()
           if [[ -n "$ONLY" ]]; then args+=(--only "$ONLY"); fi
           python3 scripts/check_headlines.py "$PAPER" --fresh "${args[@]}"
+      - name: Check the separate mathematical supplements using this build
+        shell: bash
+        env:
+          PAPER: ${{ matrix.paper }}
+          ONLY: ${{ matrix.only }}
+          LEAN_NUM_THREADS: 4
+          LAKE_NO_CACHE: 'true'
+          LAKE_ARTIFACT_CACHE: 'false'
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          case "$PAPER" in
+            dulac) python3 scripts/check_modules.py EndpointRules ;;
+            kneser)
+              python3 scripts/check_modules.py KneserVertex
+              python3 scripts/check_modules.py KneserJets ;;
+            sharp-ln) python3 scripts/check_modules.py GeneratedExp ;;
+            sharp-periods) python3 scripts/check_modules.py RolleComparison ;;
+            speissegger)
+              if [[ "$ONLY" == lines-speissegger ]]; then
+                python3 scripts/check_extensions.py orientation-speissegger --replay --expect-release
+                python3 scripts/check_extensions.py cyclicity-speissegger --replay --expect-release
+              fi ;;
+          esac
       - name: Record proof hashes or final build messages
         if: always()
         shell: bash

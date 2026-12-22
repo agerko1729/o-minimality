@@ -1,0 +1,3 @@
+Speissegger.Cyclicity.sphere_cyclicity Speissegger.Cyclicity.SphereCyclicity
+Speissegger.Cyclicity.plane_cyclicity Speissegger.Cyclicity.PlaneCyclicity
+Speissegger.Cyclicity.signed_finiteness Speissegger.Cyclicity.SignedFiniteness

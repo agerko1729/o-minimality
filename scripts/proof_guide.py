@@ -13,6 +13,8 @@ INTRO = """# Which proof should I check?
 
 To build and replay all five, run `python scripts/check_headlines.py` at the root. See [requirements, paper selection and fresh builds](HeadlineBuild.md).
 
+For the endpoint equations, two tetration supplements, generated exponential filtration and oval geometry, see [module-only rechecks](HeadlineBuild.md#rechecking-individual-supplements).
+
 Choose a claim below. Its link opens the formal statement or the guide to the exact archive entry. This page gives the [supplement commands](#supplement-commands) and the [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) distinguishes written deductions from formal results.
 
 - A build compiles the selected imports. An audit checks declarations and axioms. A replay submits proof terms to a kernel.
@@ -100,7 +102,9 @@ python scripts/check_extensions.py GROUP --replay --expect-release
     blocks.append(
         "Numbers count manifest entries. A single entry can bundle many theorems. "
         "`original-supplements` (alias `all`) selects six groups. `reviews` selects five. "
-        "Run `example-periods` and `compact-speissegger` separately. The [period subset](../scripts/check_period_subset.py) "
+        "Run `example-periods`, `compact-speissegger`, `lines-speissegger`, `cyclicity-speissegger` and `orientation-speissegger` separately. "
+        "See the [compact export diagnosis](CompactExport.md) if a cached build fails. "
+        "The [period subset](../scripts/check_period_subset.py) "
         "checks its selection and import inventory by default. Use "
         "`python -m scripts.check_period_subset --replay` to submit its separate export to Lean and Lean4Lean."
     )

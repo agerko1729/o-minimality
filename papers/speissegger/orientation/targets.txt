@@ -1,0 +1,2 @@
+Speissegger.Cyclicity.sign_choice Speissegger.Cyclicity.SignChoice
+Speissegger.Cyclicity.analytic_sign_choice Speissegger.Cyclicity.AnalyticSignChoice

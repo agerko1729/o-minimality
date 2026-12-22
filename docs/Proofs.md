@@ -14,8 +14,12 @@ Write $\mathcal M_{\rm end}$ for §2’s language of totalized endpoints and
 $\mathcal M_{\rm code}$ for the [formal construction](../DulacOmin/Source.lean).
 Appendix A.1 matches the five equations on common smaller domains. For these
 choices, substitution interprets every formula of the first language in the
-second, with the same free parameters. This is a written comparison. It does
-not cover arbitrary preassigned domains or give a converse interpretation.
+second, with the same free parameters. Lean checks the
+[five field identities](../papers/dulac/endpoints/EndpointRules.lean).
+The supplement also compares endpoints of two valid scalar
+initial-value problems with the same initial state whose fields
+agree on the unit time interval. The simultaneous choice of
+domains and interpretation of the whole language remain written steps. This conclusion does not cover arbitrary preassigned domains or give a converse interpretation.
 
 | Written assertion in $\mathcal M_{\rm end}$ | Corresponding result in $\mathcal M_{\rm code}$ |
 | --- | --- |
@@ -177,8 +181,8 @@ uses countability of isolated whole orbits, a lexicographic
 representative and the uniform component bound. It gives no numerical
 bound in terms of the degree.
 
-Lean proves the existence of sufficient subdivision bounds. The
-specific counts in the manuscript describe the written constructions.
+For Lemma 5.3, [Cuts.cuts](../DulacOmin/Cuts.lean) gives a set of at most $2m$ cut times for $m$ edges. Use the cuts interior to the trajectory’s time interval. This leaves at most $2m+1$ open gaps. On each, the formal conclusion gives an open cell or the common tangent test $Z$. For a return in Lemma 7.2, [Segment.bounded_of_cuts](../DulacOmin/ReturnCuts.lean) gives binary chain depth $2(n+2)$ when the first velocity coordinate has at most $n$ interior zeros. The paper’s bound of $2m+5$ counts closed segments and is a separate written estimate.
+
 For tangency, Lean works in small analytic flow boxes and uses a local
 differentiable selection. For first returns it joins the trajectory
 ends in an open complement. For index it compares lifted angles of

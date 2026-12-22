@@ -1,0 +1,8 @@
+PlaneBezout.bounded PlaneBezout.Bound
+PlaneBezout.factor_bound PlaneBezout.FactorBound
+LegendreComparison.counted LegendreComparison.Count
+LegendreComparison.identity_case LegendreComparison.IdentityCase
+LegendreComparison.on_branch LegendreComparison.OnBranch
+LegendreComparison.critical LegendreComparison.Critical
+LegendreComparison.certificate LegendreComparison.Certificate
+LegendreComparison.pieces LegendreComparison.Pieces

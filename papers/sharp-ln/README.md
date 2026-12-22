@@ -30,7 +30,10 @@ Lean also proves sharp cylindrical cell decomposition in each structure.
   from results of Carmon and of Binyamini, Carmon and Novikov once
   the LN base has sharp cell decomposition. Bounding the costs of
   the specified graphs requires a separate argument. Section 11
-  compares the written and formal proofs.
+  compares the written and formal proofs. An independent
+  [Lean proof and instructions](../../docs/SharpLN.md#adjoining-exponential-to-a-sharp-base)
+  cover the generated exponential filtration of Conjecture 25 for
+  a base with sharp cell estimates and only trivial degree-zero sets.
 
 **When does a Pfaffian graph have degree one?** For any chosen family
 of supported chains on open LN-definable domains, the expansion by

@@ -18,7 +18,7 @@ else:
 
 PAPERS = {
     "dulac": ("DulacOmin",),
-    "speissegger": ("sphere", "compact-speissegger"),
+    "speissegger": ("sphere", "compact-speissegger", "lines-speissegger"),
     "kneser": ("tetration",),
     "sharp-ln": ("SharpLN", "pfaffian"),
     "sharp-periods": ("review-sharp-periods",),
@@ -48,6 +48,9 @@ REQUIRED = {
         "Speissegger.CompactFamily.global_finiteness": "Speissegger.CompactFamily.GlobalFiniteness",
         "Speissegger.CompactFamily.ambient_finiteness": "Speissegger.CompactFamily.AmbientFiniteness",
         "Speissegger.CompactFamily.planar_finiteness": "Speissegger.CompactFamily.PlanarFiniteness",
+    },
+    "lines-speissegger": {
+        "Speissegger.AnalyticLines.global_finiteness": "Speissegger.AnalyticLines.GlobalFiniteness",
     },
     "tetration": {"KneserChallenge.verified": "KneserChallenge.Statement",
                   "Short.Full.real_tetration_oMinimal": "Short.Full.RealTheorem"},
@@ -180,7 +183,8 @@ def replay(group, out, log=None):
                 raise ValueError(f"Export changed during replay of {group}")
         else:
             proof = Path(".lake") / (group + ".ndjson")
-            run("python", "scripts/check_extensions.py", group, "--replay", outputs=(proof,))
+            flags = ("--expect-release",) if group in checks.SPHERE_SUPPLEMENTS else ()
+            run("python", "scripts/check_extensions.py", group, "--replay", *flags, outputs=(proof,))
     if not dry:
         result = {"directory": cwd, "commands": commands, "required": REQUIRED[group],
                   "manifest": record(manifest), "target_count": len(names), "proof": record(proof)}
@@ -195,7 +199,7 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="show scope and commands without building")
     parser.add_argument("--fresh", action="store_true", help="refuse local builds and disable Lake caches")
     parser.add_argument("--only", choices=PAPERS["speissegger"],
-                        help="select one of the two sphere projects for a smaller runner")
+                        help="select one sphere proof group")
     args = parser.parse_args(argv)
     if args.only and args.paper != "speissegger":
         parser.error("--only requires paper speissegger")
@@ -203,7 +207,7 @@ def main(argv=None):
     selected = [args.only] if args.only else groups(args.paper)
     print("Selected groups", ", ".join(selected))
     print("Omitted headline groups", ", ".join(g for g in groups("all") if g not in selected) or "none")
-    print("The full period supplement and mutation controls are separate checks.")
+    print("Local cyclicity, the full period supplement and mutation controls are separate checks.")
     if args.dry_run:
         for group in selected:
             replay(group, Path(".lake/headlines-RUN"))

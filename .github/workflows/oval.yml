@@ -1,8 +1,22 @@
 name: Lean replay of oval arithmetic
 on:
   pull_request:
+    paths:
+      - 'papers/sharp-periods/oval/**'
+      - 'scripts/check_oval.py'
+      - 'scripts/check_extensions.py'
+      - 'scripts/AuditAdditions.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/oval.yml'
   push:
     branches: [main]
+    paths:
+      - 'papers/sharp-periods/oval/**'
+      - 'scripts/check_oval.py'
+      - 'scripts/check_extensions.py'
+      - 'scripts/AuditAdditions.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/oval.yml'
 permissions:
   contents: read
 jobs:
