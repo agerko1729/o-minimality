@@ -7,7 +7,8 @@
 ## Results
 
 * **[Corollary 1.1](speissegger-arxiv.pdf#page=1).** For a family of tangent fields on the sphere jointly analytic on a neighborhood of $K \times S^2$ with $K$ compact, one finite bound on the number of limit cycles works throughout $K$. The [proof](speissegger-arxiv.pdf#page=38) uses finitely many parameter boxes. The set $K$ need not be definable. This answers the question of [Ilyashenko, conclusion, p. 38](https://www.mathnet.ru/eng/rm2786) and [Ilyashenko and Yakovenko, Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90). The bound depends on the family. [Gulkanov](https://arxiv.org/abs/2612.11525) obtains a perturbation-stable bound on an open dense class of smooth families. Corollary 1.1 uses no genericity assumption and asserts no such stability.
-* **[Local finite cyclicity and singular line fields](speissegger-arxiv.pdf#page=39).** Lean proves the local bound for arbitrary compact phase sets in the plane and on the sphere. For the [Global Finiteness Conjecture](https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf#page=6), the [closed theorem](analytic-lines/LineQuestion.lean) starts with jointly analytic local generators on an arbitrary open cover. The transition factors must be continuous and nonzero on the entire overlap in each sphere.
+* **[Theorem D](speissegger-arxiv.pdf#page=1)** proves the [Global Finiteness Conjecture](https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf#page=6) for singular line fields on the sphere. The [Lean statement](analytic-lines/LineQuestion.lean) permits jointly analytic local generators on an arbitrary open cover. On each sphere the multipliers are continuous and nowhere zero on entire overlaps, even at singularities.
+* **[Theorem E](speissegger-arxiv.pdf#page=1)** bounds whole cycles near any compact phase set for analytic vector fields on the sphere or in the plane. Isolation is tested in the original phase domain. Taking a single parameter and a limit periodic set gives the [Local Finiteness Conjecture](https://arxiv.org/pdf/math/0111053#page=7). See the [proofs of D and E](speissegger-arxiv.pdf#page=38).
 * **Theorem A.** For analytic tangent fields on the sphere, the expansion defines the full geometric correspondences between the ends of trajectories in a cell. In analytic coordinates extending through the ends, it defines the scalar maps on sufficiently short one-sided intervals. It also defines a short representative of every almost regular germ. This addresses Speissegger's questions on [correspondences](https://math.mcmaster.ca/~speisseg/blog/?p=14380) and [germs](https://math.mcmaster.ca/~speisseg/blog/?p=14452). Oscillation at the far end of a scalar interval can prevent definability on the whole interval.
 * **Theorem B.** For a globally subanalytic family $Y'=f(a,x,Y)$, the maximal solution graphs are jointly definable in the parameter $a$ and the initial point. Each phase domain must be open and the slope continuously differentiable in $(x,Y)$. No continuity in $a$ is required.
 * **Theorem C.** At fixed polynomial degree, first returns to connected definable sections with any fixed number of ordered marks are jointly definable. First hits of another target are local to a prescribed oriented passage. Semialgebraic families of sections detect limit cycles by isolated fixed points of partial return maps in the common expansion. Arbitrarily many extra circuits can destroy joint definability. This is a local interpretation of [Speissegger's proposal](https://arxiv.org/abs/1804.03585).
@@ -18,7 +19,7 @@
 
 ## Lean entry points
 
-Start with [the short statement of the two conjectures](anc/TwoConjectures.lean). Appendix B explains what Lean checks. Section B.2 identifies endpoints and functions on rays that both the written and formal expansions define. It does not establish equality of the two expansions. The [detailed declaration guide](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/speissegger/speissegger-arxiv.pdf#page=43) documents the original standalone proof.
+For the cycle bounds start with the first table below. For correspondence maps and almost regular germs start with [Speissegger’s two questions](anc/TwoConjectures.lean). Appendix B lists the claims checked by Lean. The [endpoint interpretation](../../docs/Proofs.md#which-endpoint-language) in §B.2 leaves equality of the two expansions open.
 
 | Topic | Statement | Proof |
 | --- | --- | --- |
@@ -125,6 +126,16 @@ Use Git, Python 3.11+, Lean 4.35.0 with Lake, and the [export and replay tools](
 cd papers/speissegger/anc
 python extract.py speissegger
 cd speissegger/lean
+python ../../check_sphere.py --dry-run
+python ../../check_sphere.py
+~~~
+
+These commands verify the extracted sources, print all nine targets and replay
+the four groups for Corollary 1.1 and Theorems D and E. For a single
+group, use e.g. `python ../../check_sphere.py analytic-lines`. For the
+maximal solutions, correspondence maps and germs, continue in the same directory.
+
+~~~sh
 lake build
 python ../../check_methods.py --all-checkers
 python ../../check_method_controls.py

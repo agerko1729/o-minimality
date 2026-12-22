@@ -1,4 +1,4 @@
-"""Check the correspondence submission and the displayed Lean statements.
+"""Check or assemble the sphere submission and verify the displayed statements.
 
 Use --show lean/Speissegger/InitialValue/Question.lean to read a source
 without extracting or building the standalone project.
@@ -7,11 +7,14 @@ import argparse
 import hashlib
 from pathlib import Path
 import sys
-from zipfile import ZipFile
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 # Proof payload of the standalone project at e59218c.
 SHA256 = "25651a1e1de1d5f90e4c414c114883da68eda1642846e8b1b6352adf052b6971"
+FROZEN = "anc/lean-sources.json"
+ZIP = ROOT / "speissegger-arxiv.zip"
 
 
 def excerpts(payload):
@@ -33,15 +36,45 @@ def check_guide(body, payload):
             sys.exit(f"The README excerpt for {title} differs from the proof archive")
 
 
+def verify_zip(path, files):
+    with ZipFile(path) as z:
+        names = z.namelist()
+        if len(names) != len(set(names)):
+            sys.exit("Duplicate ZIP entry")
+        if set(names) != set(files):
+            sys.exit("ZIP and source paths differ: " + ", ".join(sorted(set(names) ^ set(files))))
+        for name, data in files.items():
+            if z.read(name) != data:
+                sys.exit(f"ZIP contents differ from {name}")
+
+
+def pack(files):
+    # Fixed metadata and sorted paths avoid dependence on checkout timestamps.
+    with TemporaryDirectory(dir=ROOT) as tmp:
+        path = Path(tmp) / ZIP.name
+        with ZipFile(path, "w") as z:
+            for name, data in sorted(files.items()):
+                info = ZipInfo(name)
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+        verify_zip(path, files)
+        path.replace(ZIP)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--show", metavar="ARCHIVE_PATH",
-                        help="print an embedded file after checking the package")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--show", metavar="ARCHIVE_PATH",
+                      help="print an archived file after checking the package")
+    mode.add_argument("--pack", action="store_true",
+                      help="update the ZIP using its pinned original payload and the checked sources")
     args = parser.parse_args()
 
     anc = ROOT / "anc"
-    with ZipFile(ROOT / "speissegger-arxiv.zip") as z:
-        if hashlib.sha256(z.read("anc/lean-sources.json")).hexdigest() != SHA256:
+    with ZipFile(ZIP) as z:
+        frozen = z.read(FROZEN)
+        if hashlib.sha256(frozen).hexdigest() != SHA256:
             sys.exit("The embedded proof archive differs from the pinned edition")
     sys.path.insert(0, str(anc))
     from extract import sources
@@ -59,27 +92,29 @@ def main():
     if (anc / "TwoConjectures.lean").read_bytes() != payload[key].encode("utf-8"):
         sys.exit("Visible and embedded TwoConjectures.lean differ")
 
-    expected = {"main.tex"}
+    import check_sphere
+    sphere = check_sphere.source_files(anc, ROOT, ROOT.parents[1] / "scripts/AuditAdditions.lean")
+    check_sphere.verify(sphere)
+    files = {"main.tex": (ROOT / "main.tex").read_bytes(), FROZEN: frozen}
+    files.update(("anc/" + name, path.read_bytes()) for name, path in sphere.items())
     for p in anc.iterdir():
-        if p.is_file() and p.suffix in {".lean", ".json", ".txt", ".py"}:
-            expected.add(p.relative_to(ROOT).as_posix())
-    with ZipFile(ROOT / "speissegger-arxiv.zip") as z:
-        names = z.namelist()
-        if len(names) != len(set(names)):
-            sys.exit("Duplicate ZIP entry")
-        if set(names) != expected | {"anc/lean-sources.json"}:
-            sys.exit("ZIP and source paths differ: " + ", ".join(sorted(set(names) ^ expected)))
-        for name in sorted(expected):
-            if z.read(name) != (ROOT / name).read_bytes():
-                sys.exit(f"ZIP contents differ from {name}")
+        if p.is_file() and p.suffix in {".txt", ".py"}:
+            files["anc/" + p.name] = p.read_bytes()
     check_guide((ROOT / "README.md").read_text(encoding="utf-8"), payload)
+    if args.pack:
+        pack(files)
+    else:
+        verify_zip(ZIP, files)
 
     if args.show:
-        if args.show not in payload:
+        if args.show in payload:
+            sys.stdout.buffer.write(payload[args.show].encode("utf-8"))
+        elif args.show in files:
+            sys.stdout.buffer.write(files[args.show])
+        else:
             parser.error(f"unknown archive path {args.show}")
-        sys.stdout.buffer.write(payload[args.show].encode("utf-8"))
     else:
-        print(f"Checked {len(names)} ZIP entries, archived statements and README excerpts.")
+        print(f"Checked {len(files)} ZIP entries, archived statements and README excerpts.")
 
 
 if __name__ == "__main__":

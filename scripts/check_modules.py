@@ -13,12 +13,17 @@ else:
 # Each source directory has a separate manifest. All modules in the directory
 # must occur in the chosen import closure, even if the file has no targets.
 LOCAL = {
-    "EndpointRules": "dulac/endpoints",
-    "KneserJets": "kneser/jets",
+    "EndpointExpansion": "dulac/endpoints",
+    "KneserFinite": "kneser/jets",
     "KneserVertex": "kneser/supplement",
     "GeneratedExp": "sharp-ln/exponential",
+    "LeafCosts": "sharp-ln/leaves",
     "OvalBound": "sharp-periods/oval-rolle",
 }
+
+# Historical commands should still check the entire source directory.
+ALIASES = {"RolleComparison": "OvalBound", "EndpointRules": "EndpointExpansion",
+           "KneserJets": "KneserFinite"}
 
 
 def plan(entry, replay=False):
@@ -30,6 +35,8 @@ def plan(entry, replay=False):
     if entry not in modules or not checks.read_targets(directory / "targets.txt"):
         raise ValueError(f"Missing source or targets for {entry}")
     config = (project / "lakefile.toml").read_text(encoding="utf-8")
+    if entry == "KneserFinite":
+        config += checks.library("Simultaneous", src.parent / "checks", ["Simultaneous.Height"])
     config += checks.library(entry + "Supplement", src, modules)
     cfg = Path(".lake") / (entry + ".toml")
     lake = ["lake", "-f", str(cfg)]
@@ -66,13 +73,12 @@ def replay_targets(entry, project, prefix, env, dry_run=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("entry", choices=[*LOCAL, "RolleComparison"])
+    parser.add_argument("entry", choices=[*LOCAL, *ALIASES])
     parser.add_argument("--replay", action="store_true",
                         help="Export and replay the targets including dependencies")
     parser.add_argument("--dry-run", action="store_true", help="Show commands without building or writing")
     args = parser.parse_args()
-    # The full oval proof imports the one-branch comparison.
-    entry = "OvalBound" if args.entry == "RolleComparison" else args.entry
+    entry = ALIASES.get(args.entry, args.entry)
     project, cfg, config, commands = plan(entry, args.replay)
     print("Working directory", project.relative_to(checks.ROOT))
     if not args.dry_run:

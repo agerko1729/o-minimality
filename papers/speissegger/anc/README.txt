@@ -1,14 +1,56 @@
 Lean sources for Global finiteness for analytic families on the sphere
 
-Find the compact analytic vector-field theorem in compact/, the
-singular line-field theorem in analytic-lines/, and the local bounds
-and sign arguments in cyclicity/ and orientation/, respectively, at
-https://github.com/agerko1729/o-minimality/tree/review-2026-12-22-r3/papers/speissegger
-This ancillary package supplies the underlying globally subanalytic result.
-The extractor updates the two Git URLs for the pinned Dulac dependency.
-The recorded checks describe the original archive with its original URLs.
+Analytic families
 
-Where to start
+Start with these statements in anc/. Each folder has a targets.txt
+listing the theorem and its closed proposition on each line.
+
+  Corollary 1.1   compact/CompactQuestion.lean
+  Theorem D       analytic-lines/LineQuestion.lean
+  Theorem E       cyclicity/CyclicityQuestion.lean
+
+Corollary 1.1 bounds isolated periodic images of tangent vector
+fields on the sphere. Theorem D permits local generators of a singular
+line field on an arbitrary open cover. The continuous nonzero
+multipliers must work on the whole overlap in each sphere, including
+at singularities. See orientation/OrientationQuestion.lean for the
+choice of signs and cyclicity/SignedQuestion.lean for the signed sum.
+Theorem E counts whole cycles in a phase neighborhood of any compact
+set on the sphere or in the plane. Isolation is tested in the original
+phase domain. The Lean bounds use finite-dimensional parameter spaces.
+The extension to parameter manifolds is in the text.
+
+Extraction and verification of the analytic bounds
+
+From anc/ in the expanded submission, with Python 3.11 or later, run
+
+    python extract.py speissegger
+    cd speissegger/lean
+    python ../../check_sphere.py --dry-run
+
+The extractor verifies the original lean-sources.json and restores the
+standalone project and its verification records in a new directory.
+It updates two Git URLs for the pinned Dulac dependency without changing
+its revision. Keep the surrounding anc/ tree intact. The dry run checks
+the extracted project, the flat ancillary Lean imports, all four groups
+and their targets, and audit/AuditAdditions.lean. It lists the nine
+theorems without downloading dependencies or running Lean.
+
+To build and replay all four groups from this lean/ directory, use Git
+and Lean 4.35.0 with Lake, leanexport and leanchecker. Run
+
+    python ../../check_sphere.py
+
+To select just one group, append compact, analytic-lines, cyclicity or
+orientation. Lake fetches the pinned dependencies on first use. The
+script writes a separate configuration and the exports in .lake/. It
+builds each selected entry with its required imports, checks the private
+declarations and excluded dependencies, verifies the closed theorem
+types, and replays the exported proof terms in the official Lean kernel.
+Only propext, Classical.choice and Quot.sound are allowed. The script
+prints the export digests. Allow several GB for the exports alone.
+
+Correspondence maps, germs and globally subanalytic families
 
 TwoConjectures.lean gives the Cartesian formulation of the two conjectures
 in Speissegger's March 2022 lectures. One names full geometric maps and
@@ -61,18 +103,7 @@ Geometric statements, germ estimates and counterexamples
   SquareStatement     Failure of a product domain in a degree-seven family
   CubicQuestion       Two cubic examples of first hits in shrinking tubes
 
-Extraction
-
-In this anc directory, with Python 3.11 or later, run
-
-    python extract.py speissegger
-    cd speissegger/lean
-
-extract.py checks the SHA-256 digest of lean-sources.json and restores 531
-files in lean/ and 13 in checks/. It writes only to a new directory.
-Keep the flat ancillary files beside the extracted folder.
-
-Full build and verification
+Separate verification of Methods.Claims
 
 Use Lean 4.35.0, including Lake and the export and replay tools, and Git.
 Keep the pinned revisions from lake-manifest.json. In the extracted lean
@@ -105,7 +136,11 @@ four stages are needed. Without --all-checkers the script replays the
 proof in leanchecker and con-ron --verified only. The additional modes
 are lean4lean, nanoda_bin, leanchecker-paranoid and con-leche.
 
-Reference run
+Reference run for Methods.Claims
+
+The following record concerns the original standalone challenge and
+its original Git URLs. The nine analytic-family targets above have
+separate exports.
 
 The build reused the 502 compiled modules from the extracted Lean
 project and its pinned libraries. For the independent statements it

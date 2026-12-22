@@ -50,16 +50,15 @@ coefficients and starting point. The paper gives a
 
 ### Global finiteness on the sphere
 
-[Corollary 1.1](papers/speissegger/speissegger-arxiv.pdf#page=1)
-bounds the number of isolated periodic orbits uniformly for any jointly
-analytic family of tangent vector fields on the sphere over a compact
-parameter set. Lean checks the [vector-field statement](papers/speissegger/compact/CompactQuestion.lean).
-It also proves [local finite cyclicity](papers/speissegger/cyclicity/CyclicityQuestion.lean)
-in the plane and on the sphere. A separate
-[closed theorem for singular line fields](papers/speissegger/analytic-lines/LineQuestion.lean)
-starts from jointly analytic local generators with continuous nonzero
-multipliers on overlaps, including singularities. See the
-[Global Finiteness Conjecture and its proof](papers/speissegger/speissegger-arxiv.pdf#page=38).
+[Theorem D](papers/speissegger/speissegger-arxiv.pdf#page=1) proves the
+Global Finiteness Conjecture for [singular line fields](papers/speissegger/analytic-lines/LineQuestion.lean).
+One bound on the number of limit cycles works over any compact
+parameter set. The local generators must be jointly analytic with
+continuous, nowhere-zero multipliers on entire overlaps in each sphere,
+including singularities. [Corollary 1.1](papers/speissegger/compact/CompactQuestion.lean)
+treats global tangent vector fields. [Theorem E](papers/speissegger/cyclicity/CyclicityQuestion.lean)
+gives local finite cyclicity for vector fields on the sphere and in
+the plane. See the [proofs in §10.1](papers/speissegger/speissegger-arxiv.pdf#page=38).
 The paper also gives a common o-minimal
 expansion for maximal scalar solutions, geometric correspondence maps
 and almost regular germs. For the two questions of Speissegger, see
@@ -85,6 +84,9 @@ maps are definable over the log-Noetherian base. In the prefix
 convention, the rule for state $i$ uses only the independent variables
 and states through $i$. The paper gives
 conditions for assigning degree one to every graph in a family.
+For [individual Rolle leaves](docs/SharpPfaffian.md#individual-rolle-leaves),
+one filtration charges one extra unit of format and keeps the same
+positive degree at every stage.
 
 ### Sharp o-minimality for algebraic periods
 
@@ -105,6 +107,6 @@ or [look up a module](papers/sharp-periods/formal/guides/modules.md).
 ## Builds, sources and licenses
 
 - [Build the root Lean project](docs/Verification.md) or [run the checks for individual papers](docs/Extensions.md). Kneser’s tetration and the correspondence theorems use separate Lean projects.
-- [Verification of the five-paper edition](docs/receipts/2026-12-22-r3/checks.md) · [Legendre oval proof and replay](papers/sharp-periods/formal/README.md#the-elliptic-integral) · [Review response](docs/ReviewResponse.md).
+- [Review response and verification](docs/ReviewResponse.md) · [Individual replay commands](docs/Claims.md#individual-replay-commands) · [Tagged edition checks](docs/receipts/2026-12-22-r3/checks.md).
 - [See credits and licenses](CREDITS.md) for mathematical sources, software dependencies and the role of OpenAI Codex. The software licenses do not cover the manuscripts.
 - [Cite the papers or software](CITATION.bib) and [report a correction](CONTRIBUTING.md).

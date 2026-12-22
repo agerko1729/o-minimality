@@ -5,6 +5,7 @@ import json
 import re
 
 import check_extensions as checks
+import check_modules
 
 DOCS = checks.ROOT / "docs"
 PAGE = DOCS / "Claims.md"
@@ -13,9 +14,9 @@ INTRO = """# Which proof should I check?
 
 To build and replay all five, run `python scripts/check_headlines.py` at the root. See [requirements, paper selection and fresh builds](HeadlineBuild.md).
 
-For the endpoint equations, two tetration supplements, generated exponential filtration and Legendre oval, see [individual checks and kernel replay](HeadlineBuild.md#rechecking-individual-supplements).
+For each paper, choose a statement below. For the endpoint comparison, finite height, vertex limit, generated exponential filtration, Rolle leaves and Legendre oval, use the [individual replay commands](#individual-replay-commands).
 
-Choose a claim below. Its link opens the formal statement or the guide to the exact archive entry. This page gives the [supplement commands](#supplement-commands) and the [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) distinguishes written deductions from formal results.
+Each link opens a formal statement or a guide to its archive entry. Commands for the other results are listed under [supplement commands](#supplement-commands) and [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) lists the main written deductions.
 
 - A build compiles the selected imports. An audit checks declarations and axioms. A replay submits proof terms to a kernel.
 - A **name** selects a theorem. A **named type** also requires the exact constant shown, with no arguments or universe parameters. Its definition can still change. A matching export digest protects the bytes of the reachable proof and statement dependencies against such drift relative to the selected receipt.
@@ -49,6 +50,8 @@ def render():
     data = json.loads((DOCS / "claims.json").read_text(encoding="utf-8"))
     names = {g: checks.read_targets(checks.ROOT / checks.target_file(g)) for g in checks.GROUPS}
     hashes = checks.expected_exports(checks.CURRENT, names)
+    entries = {mod: checks.read_targets(checks.ROOT / "papers" / folder / "targets.txt")
+               for mod, folder in check_modules.LOCAL.items()}
     projects = project_targets()
     blocks = [INTRO.rstrip()]
     for title, claims in data["papers"].items():
@@ -61,6 +64,11 @@ def render():
                 typ = names[group][name]
                 row += f" · [`{group}`](#supplement-commands) · "
                 row += f"named type `{typ}`" if typ else "name"
+            elif group in entries:
+                typ = entries[group][name]
+                if not typ:
+                    raise ValueError(f"Missing named type for {name}")
+                row += f" · [`{group}`](#individual-replay-commands) · named type `{typ}`"
             else:
                 typ = projects[group][name]
                 if group not in data["runs"] or typ != item.get("type"):
@@ -69,6 +77,14 @@ def render():
                 row += f"isolated type `{typ}`" if typ else "name"
             blocks.extend([row, item["limit"]])
 
+    blocks.append("## Individual replay commands")
+    blocks.append("Run any one of these commands at the root. Each checks the "
+                  "theorem types, audits the axioms and replays the reachable proofs "
+                  "with Lean’s kernel. See [requirements and faster checks](HeadlineBuild.md#rechecking-individual-supplements).")
+    blocks.append("\n".join(["| Command | Targets |", "| --- | --- |", *[
+        f"| `python scripts/check_modules.py {mod} --replay` | "
+        f"[{len(entries[mod])}](../papers/{folder}/targets.txt) |"
+        for mod, folder in check_modules.LOCAL.items()]]))
     blocks.append("## Supplement commands")
     blocks.append(
         "Run at the repository root with Python 3.11+, the [pinned Lean compiler](../lean-toolchain) "

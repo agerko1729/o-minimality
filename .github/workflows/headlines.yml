@@ -10,6 +10,7 @@ on:
           - all
           - sphere-supplements
           - review-speissegger
+          - mathematical-supplements
   push:
     tags:
       - 'review-*'
@@ -32,7 +33,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ${{ fromJSON(inputs.scope == 'review-speissegger' && '["review-speissegger"]' || inputs.scope == 'sphere-supplements' && '["lines-speissegger","review-speissegger"]' || '["dulac","sphere","compact-speissegger","lines-speissegger","kneser","sharp-ln","sharp-periods"]') }}
+        group: >-
+          ${{ fromJSON(
+            inputs.scope == 'review-speissegger' && '["review-speissegger"]' ||
+            inputs.scope == 'sphere-supplements' && '["lines-speissegger","review-speissegger"]' ||
+            inputs.scope == 'mathematical-supplements' && '["EndpointExpansion","KneserFinite","LeafCosts"]' ||
+            '["dulac","sphere","compact-speissegger","lines-speissegger","kneser","sharp-ln","sharp-periods"]'
+          ) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -53,6 +60,10 @@ jobs:
         run: |
           df -h .
           case "$GROUP" in
+            EndpointExpansion|KneserFinite|LeafCosts)
+              test ! -e .lake
+              test ! -e papers/kneser/lean/.lake
+              python3 scripts/check_modules.py "$GROUP" --replay ;;
             review-speissegger)
               test ! -e .lake
               unset LEAN_PATH LEAN_SRC_PATH
@@ -66,11 +77,13 @@ jobs:
         if: success() || (failure() && matrix.group == 'lines-speissegger')
         run: |
           case "$GROUP" in
-            dulac) python3 scripts/check_modules.py EndpointRules ;;
+            dulac) python3 scripts/check_modules.py EndpointExpansion --replay ;;
             kneser)
               python3 scripts/check_modules.py KneserVertex
-              python3 scripts/check_modules.py KneserJets ;;
-            sharp-ln) python3 scripts/check_modules.py GeneratedExp ;;
+              python3 scripts/check_modules.py KneserFinite --replay ;;
+            sharp-ln)
+              python3 scripts/check_modules.py GeneratedExp
+              python3 scripts/check_modules.py LeafCosts --replay ;;
             sharp-periods) python3 scripts/check_modules.py OvalBound --replay ;;
             lines-speissegger)
               test -s .lake/lines-speissegger.ndjson
