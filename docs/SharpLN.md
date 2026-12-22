@@ -1,6 +1,6 @@
 # Effective sharp o-minimality of the LN exponential structure
 
-[Main theorems](../SharpLN/MainTheorem.lean) · [Filtration fields](../SharpLN/SharpStatement.lean) · [Independent statement checks](../SharpLNAudit.lean) · [Manuscript](../papers/sharp-ln/paper.pdf) · [Review](../papers/sharp-ln/REVIEW.md)
+[Main theorems](../SharpLN/MainTheorem.lean) · [Filtration fields](../SharpLN/SharpStatement.lean) · [Independent statement checks](../SharpLNAudit.lean) · [Manuscript](../papers/sharp-ln/paper.pdf) · [Review response](ReviewResponse.md#log-noetherian-and-pfaffian-structures)
 
 **Start with `sharp_ln_exp_original`.** It has no hypotheses. It proves effective sharp o-minimality and sharp cylindrical cell decomposition for the first-order expansion of the real field by real log-Noetherian graphs and unrestricted exponentiation. The formulation includes real parameters. The proof takes a different route from the manuscript in several places, described below. It is independent of the Pfaffian conventions (147)–(148). The separate [SharpPfaffian development](SharpPfaffian.md) proves Theorem 1.1 on the paper's reading of those conventions.
 
@@ -17,6 +17,8 @@ There is one assignment $A$ of format and degree to sets, and there are monotone
 An arbitrary [permutation of coordinates](../SharpLN/CoordinateArguments.lean) costs at most $(F+n,D+2)$. Cylindricity is relative to the fixed order of coordinates. [Recursive cylinders](../SharpLN/RecursiveCylinders.lean) give a partition at every projection level and first-order definable continuous finite endpoints. [The empty family](../SharpLN/SharpComparison.lean) is also allowed when $n\le F$.
 
 ## Where to read the proof
+
+In the manuscript the [proof of Theorem 1.2](../papers/sharp-ln/paper.pdf#page=47) constructs the sharp LN base and then adjoins the exponential. The [comparisons with earlier conjectures](../papers/sharp-ln/paper.pdf#page=7) are written arguments.
 
 These unconditional results are in [`SharpLN.MainTheorem`](../SharpLN/MainTheorem.lean). The namespace is `SharpLN`.
 
@@ -162,6 +164,8 @@ The filename above keeps the main LN export separate from
 the 13 scalar charge targets.
 
 ## Sources
+
+[T. W. Grimm, Appendix A.2](https://arxiv.org/html/2612.15655v1#A1.SS2) discusses Binyamini’s sharpness conjecture in the context of coupling functions. The results here concern the definable sets and their costs.
 
 - G. Binyamini, [*Log-Noetherian functions*](https://arxiv.org/abs/2405.16963v1), especially §§1.9, 2 and 6, for the LN formats and the conjecture. See also Proposition 13 for variation of argument and [*Multiplicity estimates: a Morse-theoretic approach*](https://arxiv.org/abs/1406.1858v2) for the trajectory estimate used in the manuscript.
 - G. Binyamini, D. Novikov and B. Zak, [*Sharply o-minimal structures and sharp cellular decomposition*](https://arxiv.org/abs/2209.10972v2), for the sharp rules and the presentation arguments in §§5.2–5.3.

@@ -1,11 +1,11 @@
 Title
-O-minimality of correspondence maps and almost regular germs
+Global finiteness for analytic families on the sphere
 
 Authors
 
 
 Abstract
-One o-minimal expansion of the real field defines full geometric correspondence maps of analytic fields on the sphere and short representatives of almost regular germs. This answers Speissegger's two questions with scalar maps taken as germs in coordinates analytic through the limiting points. In this expansion, maximal solutions of $Y'=f(a,x,Y)$ are jointly definable in the parameters and initial data for globally subanalytic $f$ of class $C^1$ on open phase fibres. Joint definability of first returns gives a uniform limit-cycle bound for each analytic family on the sphere over a compact parameter set (Ilyashenko and Yakovenko's Problem V). For polynomial fields we give a local version of Speissegger's 2018 proposal on parametric transitions. Allowing extra circuits can destroy definability even in a cubic family.
+In a jointly analytic family of tangent vector fields on the sphere, the number of limit cycles is bounded uniformly on each compact parameter set. No genericity or definability of the parameter set is required. We deduce finite cyclicity and treat the singular line fields of the Global Finiteness Conjecture. The argument counts isolated periodic orbit images using definable first returns. One o-minimal expansion also defines maximal scalar solutions jointly in their initial data and parameters, full geometric correspondence maps and short representatives of almost regular germs. The last two results answer Speissegger's questions when scalar maps are read as germs in coordinates analytic through the limiting points.
 
 Primary category
 math.DS
@@ -17,4 +17,4 @@ MSC classes
 03C64, 34C05, 34C25
 
 Comments
-49 pages. Review edition 1, 21 December 2026. The standalone Lean sources and replay instructions are ancillary files. Appendix B distinguishes these from the repository supplements and describes the use of generative AI.
+50 pages. Review edition 2, 21 December 2026. The standalone Lean sources and replay instructions are ancillary files. Appendix B distinguishes these from the repository supplements and describes the use of generative AI.

@@ -1,6 +1,6 @@
 # Lean proofs for algebraic periods
 
-[PDF](../paper.pdf) · [LaTeX](../paper.tex) · [Calculator](../README.md#calculate-a-bound) · [Detailed proof guide](../../../docs/SharpPeriods.md) · [Review](../REVIEW.md) · [Build instructions](#rebuild-and-replay)
+[PDF](../paper.pdf) · [LaTeX](../paper.tex) · [Calculator](../README.md#calculate-a-bound) · [Detailed proof guide](../../../docs/SharpPeriods.md) · [Claims and checks](../../../docs/Claims.md#algebraic-periods) · [Build instructions](#rebuild-and-replay)
 
 [`SharpPeriods.theorem11`](PeriodTheorem11.lean) proves Theorem 1.1 for the real field with single-valued scalar algebraic periods. It chooses **one filtration and one component exponent function** before the presentation, the initial cycle and the polynomial test. It gives effective sharp o-minimality and cylindrical cell decomposition in that same language.
 
@@ -35,8 +35,8 @@ open SharpPeriods
 
 #print axioms theorem11
 
-example : ∃ B G, Common.Sharp Rper B G ∧ Realized.Results B G periodFormat := by
-  obtain ⟨B, G, h, bounds, _⟩ := theorem11.1
+example : ∃ B G, Common.Sharp Rper B G ∧ Realized.Results B G (Counts.upper 630) := by
+  obtain ⟨B, G, h, _, bounds, _⟩ := theorem11.1
   exact ⟨B, G, h, bounds⟩
 
 example : Realized.Conclusion PerversePeriods.periods := by
@@ -52,7 +52,7 @@ example : Realized.Conclusion PerversePeriods.periods := by
 
 **Bound the cost of a presentation.** The estimates require [closed or relative forms](guides/periods.md#periodintrinsic), a [finite diagram with a cocycle](PeriodDiagramAtlas.lean), or a [real-valued semialgebraic integrand](PeriodTemplates/Tree.lean). The budgets include all coefficient maps and [branch restrictions](guides/periods.md#perioddomains). The integral estimate covers the absolute convergence locus and the graph there.
 
-Lean derives [equations for weighted moments](../../../docs/SharpPeriods.md#flat-equations-for-weighted-volumes), bounds their [integer coefficients](PeriodHeight/Theorem.lean), and uses [nilpotence modulo primes](PeriodBridge/Arithmetic.lean) to control singularities. This route leaves the paper’s cohomology quotient (4.3) and the size calculation in Lemma 4.5 outside the formal proof.
+Lean derives [equations for weighted moments](../../../docs/SharpPeriods.md#flat-equations-for-weighted-volumes), bounds their [integer coefficients](PeriodHeight/Theorem.lean), and uses [nilpotence modulo primes](PeriodBridge/Arithmetic.lean) to control singularities. [Lemma 4.2](../paper.pdf#page=21) explains these equations. For differentiation the paper uses a local flow and Lean estimates the error after smoothing the density. For regularity the paper invokes Katz and Lean analyzes the system at the boundary. [§4.9](../paper.pdf#page=32) explains the different choices of degree scale.
 
 ## Polydisc and Legendre languages
 
@@ -70,7 +70,7 @@ Lean derives [equations for weighted moments](../../../docs/SharpPeriods.md#flat
 
 [`Legendre.oval_eq`](../../../SharpPeriods/Legendre.lean) identifies the two-sheet integral with $4q\,\mathrm K(v)$ for $0<v<1$. A [constant weighted Wronskian](../../../SharpPeriods/LegendreReflection.lean) and [five Euler equations](../../../SharpPeriods/LegendreChain.lean) give two endpoint charts.
 
-For $v=p(t)$ and weight $q(t)$ of degrees at most $d\ge1$, [`Legendre.graph_cost`](../../../SharpPeriods/LegendreCost.lean) gives the analytic cost $(11,4d+8)$. [`Review.geometric_legendre`](../checks/ScopeCheck.lean) retains this cost in every compatible geometric filtration and includes the full main theorem. `Review.legendre_zero_bound` gives one exponent for all substitutions, weights and tests. The explicit quadratic and Pfaffian bounds in Appendix D and §2.3 are proved only in the manuscript. [`Boxes.ovalFamily_cost`](PeriodFamilies.lean) handles semialgebraic substitutions with several real parameters.
+For $v=p(t)$ and weight $q(t)$ of degrees at most $d\ge1$, [`Legendre.graph_cost`](../../../SharpPeriods/LegendreCost.lean) gives the analytic cost $(11,4d+8)$. [`Review.geometric_legendre`](../checks/ScopeCheck.lean) retains this cost in every compatible geometric filtration and includes the full main theorem. `Review.legendre_zero_bound` gives one exponent for all substitutions, weights and tests. The separate [arithmetic proof](../oval/Oval.lean) sums the bounds of [§2.4](../paper.pdf#page=9) and computes 107 and 2,358,251. `LegendreOval.upper` and `example107` require `Inputs`. The geometric inequalities, sharp order and Pfaffian comparison still require the written proof. [`Boxes.ovalFamily_cost`](PeriodFamilies.lean) handles semialgebraic substitutions with several real parameters.
 
 ### Partition lower bound
 

@@ -1,4 +1,5 @@
 """Check the source bytes cited in the paper. No Lean check runs here."""
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,12 +17,26 @@ def require(condition, message):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--restore-helpers", action="store_true",
+                        help="Restore the two historical scripts required by the frozen manifest")
+    args = parser.parse_args()
+    with ZipFile(HERE / "arxiv-source.zip") as archive:
+        bundle = archive.read("anc/sources.json")
+    require(sha256(bundle).hexdigest() == bundle_sha, "Archive digest mismatch")
+    archive_inputs = json.loads(bundle)
+    helpers = {"build.py", "check.ps1"}
+    missing = set()
     inputs = {}
     manifest = (root / "source-sha256.txt").read_bytes()
     require(sha256(manifest).hexdigest() == manifest_sha, "Manifest mismatch")
     for entry in manifest.decode().splitlines():
         expected, name = entry.split(maxsplit=1)
-        raw = (root / name).read_bytes()
+        if name in helpers and not (root / name).exists():
+            missing.add(name)
+            raw = archive_inputs[name].encode()
+        else:
+            raw = (root / name).read_bytes()
         require(sha256(raw).hexdigest() == expected, "Mismatch in " + name)
         inputs[name] = raw.decode("utf-8")
     require(len(inputs) == 718, "Incomplete manifest")
@@ -60,6 +75,11 @@ def main():
     for name, digest in checked["input_sha256"].items():
         if not name.startswith(".lake/"):
             require(sha256(inputs[name].encode()).hexdigest() == digest, "Mismatch in " + name)
+    if args.restore_helpers:
+        for name in sorted(missing):
+            with (root / name).open("xb") as out:
+                out.write(inputs[name].encode())
+            print("Restored frozen manifest entry", name)
     print("Matched 728 source and documentation files, including 715 Lean files.")
     print("Matched the TeX, release sources and comparison records in the arXiv package.")
     print("This checks bytes only. See README.md for the proof checks.")

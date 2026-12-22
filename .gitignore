@@ -1,4 +1,8 @@
 /.lake/
+/papers/kneser/lean/.lake/
+/papers/speissegger/lean/.lake/
+/papers/kneser/lean/build.py
+/papers/kneser/lean/check.ps1
 /papers/speissegger/anc/speissegger/
 __pycache__/
 *.aux

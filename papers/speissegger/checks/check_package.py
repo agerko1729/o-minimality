@@ -5,7 +5,6 @@ without extracting or building the standalone project.
 """
 import argparse
 import hashlib
-import json
 from pathlib import Path
 import sys
 from zipfile import ZipFile
@@ -41,10 +40,21 @@ def main():
     args = parser.parse_args()
 
     anc = ROOT / "anc"
-    raw = (anc / "lean-sources.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SHA256:
-        sys.exit("The embedded proof archive differs from the pinned edition")
-    payload = json.loads(raw)
+    with ZipFile(ROOT / "speissegger-arxiv.zip") as z:
+        if hashlib.sha256(z.read("anc/lean-sources.json")).hexdigest() != SHA256:
+            sys.exit("The embedded proof archive differs from the pinned edition")
+    sys.path.insert(0, str(anc))
+    from extract import sources
+    payload = sources()
+    lean = {n for n in payload if n.startswith("lean/")}
+    for name in sorted(lean):
+        if (ROOT / name).read_bytes() != payload[name].encode():
+            sys.exit(f"Source tree differs from pinned extraction at {name}")
+    for path in (ROOT / "lean").rglob("*.lean"):
+        if ".lake" not in path.parts and path.relative_to(ROOT).as_posix() not in lean:
+            sys.exit(f"Unpinned Lean source {path}")
+    if (ROOT / "lean/THIRD-PARTY.txt").read_bytes() != payload["checks/third-party.txt"].encode():
+        sys.exit("Visible and archived third-party notices differ")
     key = "lean/Speissegger/TwoConjectures.lean"
     if (anc / "TwoConjectures.lean").read_bytes() != payload[key].encode("utf-8"):
         sys.exit("Visible and embedded TwoConjectures.lean differ")
@@ -57,7 +67,7 @@ def main():
         names = z.namelist()
         if len(names) != len(set(names)):
             sys.exit("Duplicate ZIP entry")
-        if set(names) != expected:
+        if set(names) != expected | {"anc/lean-sources.json"}:
             sys.exit("ZIP and source paths differ: " + ", ".join(sorted(set(names) ^ expected)))
         for name in sorted(expected):
             if z.read(name) != (ROOT / name).read_bytes():

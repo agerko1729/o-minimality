@@ -1,2 +1,9 @@
 * text=auto eol=lf
 *.pdf binary
+# Keep archived source bytes including mixed line endings and trailing spaces.
+# The package checker compares every byte with the frozen bundle.
+papers/speissegger/lean/**/*.lean whitespace=-blank-at-eof,-blank-at-eol
+papers/speissegger/lean/CheckLocalCycles.lean -text whitespace=cr-at-eol,-blank-at-eof
+papers/speissegger/lean/Speissegger/Prepare/Algebra.lean -text whitespace=cr-at-eol,-blank-at-eof
+papers/speissegger/lean/Speissegger/Prepare/TwoVariable.lean -text whitespace=cr-at-eol,-blank-at-eof
+papers/speissegger/lean/THIRD-PARTY.txt -text -whitespace

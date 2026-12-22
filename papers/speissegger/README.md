@@ -1,4 +1,4 @@
-# O-minimality of correspondence maps and almost regular germs
+# Global finiteness for analytic families on the sphere
 
 [PDF](speissegger-arxiv.pdf) · [LaTeX](main.tex) · [Lean guide](#lean-entry-points) · [Review response](../../docs/ReviewResponse.md#correspondence-maps-germs-and-families) · [Verification and historical records](#verification-and-historical-records)
 
@@ -6,24 +6,25 @@
 
 ## Results
 
+* **[Corollary 1.1](speissegger-arxiv.pdf#page=1).** For a family of tangent fields on the sphere jointly analytic on a neighborhood of $K \times S^2$ with $K$ compact, one finite bound on the number of limit cycles works throughout $K$. The [proof](speissegger-arxiv.pdf#page=38) uses finitely many parameter boxes. The set $K$ need not be definable. This answers the question of [Ilyashenko, conclusion, p. 38](https://www.mathnet.ru/eng/rm2786) and [Ilyashenko and Yakovenko, Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90). The bound depends on the family. The singular line-field formulation of the [Global Finiteness Conjecture](https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf#page=6) and the reduction to finite cyclicity are written deductions.
 * **Theorem A.** For analytic tangent fields on the sphere, the expansion defines the full geometric correspondences between the ends of trajectories in a cell. In analytic coordinates extending through the ends, it defines the scalar maps on sufficiently short one-sided intervals. It also defines a short representative of every almost regular germ. This addresses Speissegger's questions on [correspondences](https://math.mcmaster.ca/~speisseg/blog/?p=14380) and [germs](https://math.mcmaster.ca/~speisseg/blog/?p=14452). Oscillation at the far end of a scalar interval can prevent definability on the whole interval.
 * **Theorem B.** For a globally subanalytic family $Y'=f(a,x,Y)$, the maximal solution graphs are jointly definable in the parameter $a$ and the initial point. Each phase domain must be open and the slope continuously differentiable in $(x,Y)$. No continuity in $a$ is required.
-* **[Corollary 1.1](speissegger-arxiv.pdf#page=2).** For a family of tangent fields on the sphere jointly analytic on a neighborhood of $K \times S^2$ with $K$ compact, one finite bound on the number of limit cycles works throughout $K$. The [proof](speissegger-arxiv.pdf#page=37) uses finitely many parameter boxes. The set $K$ need not be definable. This answers the question of [Ilyashenko, conclusion, p. 38](https://www.mathnet.ru/eng/rm2786) and [Ilyashenko and Yakovenko, Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90). The bound depends on the family.
 * **Theorem C.** At fixed polynomial degree, first returns to connected definable sections with any fixed number of ordered marks are jointly definable. First hits of another target are local to a prescribed oriented passage. Semialgebraic families of sections detect limit cycles by isolated fixed points of partial return maps in the common expansion. Arbitrarily many extra circuits can destroy joint definability. This is a local interpretation of [Speissegger's proposal](https://arxiv.org/abs/1804.03585).
 
 [Kaiser, Rolin and Speissegger](https://doi.org/10.1515/crelle.2009.081) proposed a common expansion for transition maps. The [Dulac paper](../dulac/README.md) treats joint polynomial returns to connected targets. Section 1.1 identifies the inputs from that work and the [Hilbert16 exposition](https://hexagonmath.org/2612.02523v1). The paper gives no numerical limit-cycle bound as a function of degree.
 
-[Proposition 10.2](speissegger-arxiv.pdf#page=37) gives a common Lipschitz bound for oriented parametrizations of cycles in one globally subanalytic family. If the cycles converge as sets, a subsequence of the parametrizations converges to a definable loop. The loop may retrace its path. The archived `LimitQuestion.Limits` treats supplied circuits and their subarcs. `LimitQuestion.PolynomialLimits` starts from orbit images of compactified polynomial fields. In the general case the paper chooses a least positive period. The written [counterexample](ADVERSARIAL.md#would-one-jointly-smooth-family-suffice-in-proposition-102) shows why smooth dependence alone cannot guarantee the bound.
+[Proposition 10.2](speissegger-arxiv.pdf#page=40) gives a common Lipschitz bound for oriented parametrizations of cycles in one globally subanalytic family. If the cycles converge as sets, a subsequence of the parametrizations converges to a definable loop. The loop may retrace its path. The archived `LimitQuestion.Limits` treats supplied circuits and their subarcs. `LimitQuestion.PolynomialLimits` starts from orbit images of compactified polynomial fields. In the general case the paper chooses a least positive period. The written [counterexample](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/speissegger/ADVERSARIAL.md#would-one-jointly-smooth-family-suffice-in-proposition-102) shows why smooth dependence alone cannot guarantee the bound.
 
 ## Lean entry points
 
-Start with [the short statement of the two conjectures](anc/TwoConjectures.lean). Appendix B explains what Lean checks. Section B.6 identifies endpoints and functions on rays that both the written and formal expansions define. It does not establish equality of the two expansions.
+Start with [the short statement of the two conjectures](anc/TwoConjectures.lean). Appendix B explains what Lean checks. Section B.2 identifies endpoints and functions on rays that both the written and formal expansions define. It does not establish equality of the two expansions. The [detailed declaration guide](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/speissegger/speissegger-arxiv.pdf#page=43) documents the original standalone proof.
 
 | Topic | Statement | Proof |
 | --- | --- | --- |
 | Simultaneous theorem | [Statement](anc/MethodsClaims.lean) | [Proof](anc/MethodsProof.lean) |
 | Scalar initial value problems | [`InitialValue.Families`](#initial-value-question) | [Common theorem](anc/MethodsProof.lean) |
-| Uniform bound on cycles | [`Bounds.Claim`](anc/BoundQuestion.lean) · [Cycle count](#cycle-count) | [`Appendix.bounded`](anc/AppendixProof.lean) · [Counting](anc/BoundUniform.lean) |
+| Compact analytic families | [Sphere and plane](compact/CompactQuestion.lean) | [Finite graph description](compact/CompactGraph.lean) · [Orbit bound](compact/CompactProof.lean) |
+| Globally subanalytic families | [`Bounds.Claim`](anc/BoundQuestion.lean) · [Cycle count](#cycle-count) | [`Appendix.bounded`](anc/AppendixProof.lean) · [Counting](anc/BoundUniform.lean) |
 | Puiseux reduction | [Cases](anc/PuiseuxQuestion.lean) · [Descent](anc/PuiseuxDescentQuestion.lean) | [Reduction](anc/PuiseuxReduction.lean) · [Fixed rectangle](anc/PuiseuxFixed.lean) |
 | Separate rectangle theorem | [Statement](anc/PuiseuxStandaloneQuestion.lean) | [Proof](anc/PuiseuxStandalone.lean) |
 | Polynomial sections | [Statement](anc/AlgebraicQuestion.lean) | [Proof](anc/AlgebraicProof.lean) |
@@ -37,7 +38,7 @@ Start with [the short statement of the two conjectures](anc/TwoConjectures.lean)
 
 ### Initial value question
 
-The [common theorem](anc/MethodsProof.lean) includes `InitialValue.Families` through [`Appendix.OriginalAt`](anc/AppendixClaims.lean). In the [standalone archive](anc/lean-sources.json), see `lean/Speissegger/InitialValue/Question.lean` and `lean/Speissegger/InitialValue.lean`. `uIcc` is the closed interval between two abscissae in either order. The maximal interval is open. A solution's values outside it are immaterial.
+The [common theorem](anc/MethodsProof.lean) includes `InitialValue.Families` through [`Appendix.OriginalAt`](anc/AppendixClaims.lean). See the [question](lean/Speissegger/InitialValue/Question.lean) and [proof](lean/Speissegger/InitialValue.lean). `uIcc` is the closed interval between two abscissae in either order. The maximal interval is open. A solution's values outside it are immaterial.
 
 <details>
 <summary>Read the endpoint and maximality predicates in Lean</summary>
@@ -77,7 +78,7 @@ def Families (L : FirstOrder.Language) [L.Structure ℝ] : Prop :=
 
 ### Cycle count
 
-[`Bounds.Claim`](anc/BoundQuestion.lean) uses extended cardinality. An infinite collection of isolated orbits cannot satisfy a finite bound. The proof [sums section bounds](anc/BoundProof.lean) obtained by counting isolated diagonal fixed points. The [finite-cover deduction for analytic families](speissegger-arxiv.pdf#page=37) is on paper. In the standalone archive, `lean/Speissegger/FamilyQuestion.lean` specifies the spherical phase hypotheses. The following definitions from `lean/Speissegger/CycleQuestion.lean` use an ambient open neighborhood and compare whole orbits contained in the phase set `M`.
+[`Bounds.Claim`](anc/BoundQuestion.lean) uses extended cardinality. An infinite collection of isolated orbits cannot satisfy a finite bound. The proof [sums section bounds](anc/BoundProof.lean) obtained by counting isolated diagonal fixed points. The [compact-family statement](compact/CompactQuestion.lean) assumes joint analyticity at every point of the compact product. Its [proof](compact/CompactProof.lean) extends radially and describes the graphs by finitely many restricted analytic terms. The [phase hypotheses](lean/Speissegger/FamilyQuestion.lean) for the underlying family bound are separate. These [definitions](lean/Speissegger/CycleQuestion.lean) use an ambient open neighborhood and compare whole orbits contained in the phase set `M`.
 
 <details>
 <summary>Read periodicity and isolation in Lean</summary>
@@ -109,11 +110,11 @@ python papers/speissegger/checks/check_package.py
 python papers/speissegger/checks/check_package.py --show lean/Speissegger/InitialValue/Question.lean
 ~~~
 
-Inside the ZIP, `main.tex` is the manuscript. The loose Lean and Python files in `anc/` supplement the standalone project stored in `anc/lean-sources.json`. The latter includes `lean/lake-manifest.json` and `checks/third-party.txt`. Use `--show checks/third-party.txt` to read the upstream credits. See [credits and software licenses](../../CREDITS.md). The manuscript is excluded from those licenses.
+Browse the [standalone sources](lean/Speissegger/) and the [Lake manifest](lean/lake-manifest.json). The ZIP contains the frozen JSON payload including the verification records. Only the Git URL for the pinned Dulac revision changes on extraction. Use `--show checks/third-party.txt` to read the archived notices. See [credits and licenses](../../CREDITS.md).
 
 ### Standalone Lean project
 
-Use Git, Python 3.11+, Lean 4.35.0 with Lake, and the [export and replay tools](anc/README.txt). Start at the repository root. Extraction verifies the [source archive](anc/lean-sources.json) and requires a fresh destination. Keep the extracted dependency pins and the adjacent files in `anc/`.
+Use Git, Python 3.11+, Lean 4.35.0 with Lake, and the [export and replay tools](anc/README.txt). Start at the repository root. Extraction verifies the [submission ZIP](speissegger-arxiv.zip) and requires a fresh destination. Keep the extracted dependency pins and the adjacent files in `anc/`.
 
 ~~~sh
 cd papers/speissegger/anc
@@ -128,6 +129,12 @@ The [replay script](anc/check_methods.py) compares 39 closed theorem types and a
 
 ### Repository checks
 
+For the compact parameter set and the planar analogue run
+
+~~~sh
+python scripts/check_extensions.py compact-speissegger --replay --expect-release
+~~~
+
 The modules in `formal/` and `checks/` are outside the ZIP. Return to the repository root with the [root dependencies](../../lake-manifest.json), `leanexport` and `leanchecker`.
 
 ~~~sh
@@ -135,12 +142,10 @@ python scripts/check_extensions.py speissegger --replay
 python scripts/check_extensions.py review-speissegger --replay
 ~~~
 
-The first command checks [joint stratification, progression, Tarski–Seidenberg and the other formal targets](formal/targets.txt). The second checks the [scalar endpoint counterexample](checks/targets.txt). Both replay the exports with Lean's kernel. See the [verification record](../../docs/AdversarialReview.md).
+The first command checks [joint stratification, progression, Tarski–Seidenberg and the other formal targets](formal/targets.txt). The second checks the [scalar endpoint counterexample](checks/targets.txt). Both replay the exports with Lean's kernel. See the [verification record](../../docs/receipts/e59218c/checks.md).
 
 ## Verification and historical records
 
-- [Standalone verification record](verification.txt) and [internal assessment](REVIEW.md) of 18 December 2026, revision `222ed5b`. The [assessment PDF](speissegger-referee-review.pdf) is an internal AI review.
-- [Internal assessment of 21 December 2026](ADVERSARIAL.md), for the manuscript archived at `e59218c`. See the [separate replay records](../../docs/AdversarialReview.md) for the targets and checker modes.
-- [Response to the review of `e59218c`](../../docs/ReviewResponse.md) including the scope of the compact-family corollary.
-
-This unsigned preprint used OpenAI Codex for mathematics, formalization, writing and review. It awaits independent human refereeing.
+- [Standalone verification record](verification.txt)
+- [Kernel replay and scope of the compact-family proof](../../docs/receipts/2026-12-21-r2/checks.md)
+- [Technical review response](../../docs/ReviewResponse.md#correspondence-maps-germs-and-families)

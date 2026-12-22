@@ -1,0 +1,12 @@
+name = "speissegger"
+version = "0.1.0"
+defaultTargets = ["Speissegger"]
+leanOptions = { autoImplicit = false }
+
+[[require]]
+name = "dulac_ominimality"
+git = "https://github.com/agerko1729/o-minimality.git"
+rev = "add2524669959257b82388c5a0e7d5694039099f"
+
+[[lean_lib]]
+name = "Speissegger"

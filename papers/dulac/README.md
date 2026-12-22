@@ -1,6 +1,6 @@
 # A common o-minimal structure for Dulac maps and first returns
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](../../docs/Proofs.md) · [Review response](../../docs/ReviewResponse.md#dulac-maps-and-first-returns) · [Internal review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](../../docs/Proofs.md) · [Review response](../../docs/ReviewResponse.md#dulac-maps-and-first-returns)
 
 A Dulac map sends a point entering a saddle sector to the first point
 where its trajectory meets the outlet. The paper gives **one**
@@ -56,7 +56,7 @@ theorems. No equality of their definable sets is claimed.
 
 For general analytic topological saddles, the proof of Theorem 8.2
 in the Dulac library takes a proper planar resolution as input.
-The [Speissegger supplement](../speissegger/formal/AnalyticSaddle.lean)
+The [analytic chart proof](formal/AnalyticSaddle.lean)
 proves existence and definability of actual first hits from the
 orbital chart, without a resolution hypothesis.
 
@@ -75,7 +75,7 @@ python scripts/check_extensions.py review-dulac --replay
 
 The first build includes several thousand Hilbert16 modules.
 See the [main audit](../../docs/Verification.md), the
-[return checks and replay record](../../docs/AdversarialReview.md)
+[return checks and replay record](../../docs/receipts/e59218c/checks.md)
 and the [instructions for the Speissegger supplement](../../docs/Extensions.md).
 
 ## Sources

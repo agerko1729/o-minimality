@@ -21,7 +21,7 @@
 \newcommand{\Ran}{\mathbb R_{\mathrm{an}}}
 \numberwithin{equation}{section}
 
-\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b}
+\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2}
 \newcommand{\companion}[2]{\href{\project/#1}{#2}}
 \newcommand{\abelproject}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
 \newcommand{\R}{\mathbb R}
@@ -44,10 +44,10 @@
 
 \title{A common o-minimal structure\\for Dulac maps and first returns}
 \author{}
-\date{\small 21 December 2026 \quad Review edition 1\\
+\date{\small 21 December 2026 \quad Review edition 2\\
 Prepared with OpenAI Codex \quad
 \companion{DulacOmin/Theorems.lean}{Lean statements} \quad
-\href{https://github.com/agerko1729/o-minimality/tree/main/papers/dulac}{Project and current edition}}
+\href{https://github.com/agerko1729/o-minimality/issues}{Project contact}}
 \makeatletter
 \renewcommand{\@maketitle}{%
   \begin{center}
@@ -123,6 +123,25 @@ asked for joint definability near hyperbolic polycycles
 question the field is fixed for each named map. In the second
 the coefficients are variables in the graph itself.
 
+\paragraph{What the proof assumes.}
+We use intermediate finiteness and passage theorems from the
+376-page Hilbert16 exposition~\cite{H} and the associated Lean
+library~\cite{Lean}. Its \src{formalization.yaml}{source record}
+identifies a private anonymous manuscript of 944 pages as the
+text formalized and reports AI review only. The public exposition
+and the OpenAI preprint~\cite{OpenAI} have different numbering.
+The private text is unnecessary to run the proofs. Its precise
+correspondence with the public works cannot be checked from this
+repository.
+
+\paragraph{What we add.}
+Counting the zeros of passage equations leaves open whether a
+zero lies on a trajectory. We select actual trajectories, allow
+the coefficients to vary, recover entire first returns and
+characterize when disconnected targets admit a joint graph.
+The index criterion extends the passage result beyond simple
+equilibria. None of these deductions assumes a bound on cycles.
+
 \subsection{Main results}
 Write $\Ran$ for the ordered real field with restricted analytic
 functions and $\Ranexp$ for its expansion by the unrestricted
@@ -159,7 +178,10 @@ on a sufficiently short positive inlet interval.
 \begin{theorem}[Individual analytic fields]\label{thm:individual}
 There is an o-minimal expansion $\M$ of $\Ranexp$ defining all
 Dulac maps of real analytic planar fields at hyperbolic saddles
-and isolated saddle-nodes. In particular, if $\cD$ is the
+and isolated saddle-nodes, for sectors and sections as above.
+One may take either the endpoint expansion $\M_{\rm end}$ of
+Section~\ref{sec:analytic} or the expansion $\M_{\rm code}$ of
+Appendix~\ref{sec:atoms}. In particular, if $\cD$ is the
 collection of these maps, then
 \[
     \bigl(\Ran,(\graph D)_{D\in\cD}\bigr)
@@ -206,6 +228,12 @@ all local joint transition graphs $(\lambda,s,D_\lambda(s))$
 of these families, over the corresponding $\Lambda$ and for
 passages in $U$, is o-minimal.
 \end{theorem}
+
+The written proofs use $\M_{\rm end}$. Lean proves both theorems
+in $\M_{\rm code}$, including existence of the short hits for
+supplied sectors and gates. The comparison in Appendix~\ref{sec:atoms}
+is one-way and uses common smaller domains. The theorems require
+no equality of the two structures.
 
 The equilibrium may move, split or disappear. For instance,
 $\dot x=x^2+\mu$, $\dot y=-y$ has no equilibrium for $\mu>0$.
@@ -337,23 +365,69 @@ For the corresponding arguments in the OpenAI preprint
 \cite{OpenAI} see the comparison in \cite[\S14, Table~25]{H}.
 
 \subsection{The component bound}
-An endpoint function in \cite[Definitions 4.1--4.5]{H} gives the
-state at time $1$ of a scalar initial-value problem. Each analytic
-kernel, list of rates and choice of orientation is fixed. The
-ordinary parameters of the kernel, the initial state, the profile
-amplitudes and the clocks are independent real arguments. The clocks
-measure lengths or rates and may be unbounded. For example, one
-endpoint takes $(p,b,\zeta,L,W)$ to $z(1)$ for
-\[
- z(0)=\zeta,\qquad z'=-Wz+L f(p,b e^{-L(1-t)},z),\qquad 0\le t\le1,
-\]
-where $f$ is analytic near $(p_0,0,0)$ and $f(p,0,z)=0$.
-The smallness bounds on $p-p_0,b,\zeta$ are independent of $L,W>0$.
-Allowing the damping $W$ to vary independently of the length $L$
-is important even for a saddle with varying eigenvalue ratio.
+The five endpoint functions of \cite[Definitions~4.1--4.6]{H}
+use normalized time $0\le t\le1$.
+% BEGIN five endpoint models
+Here are the five equations in that source's notation, with the
+unweighted and weighted variants of the first grouped together.
+Put $z(0)=\zeta$ and read off $z(1)$. Use a fixed analytic germ
+$f=f(p,v,u,z)$, with a possibly empty list $v$, and put
+$f_0=f(p,v,0,z)$ and $h=f-f_0$. Only $u$ is set to zero in
+this subtraction. Write $E_{0,s}=e^{-st}$ and $E_{1,s}=e^{-s(1-t)}$.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll@{}}
+Model & Clock domain & Right side of $z'$\\ \hline
+1. Ordinary box & $0<L<2$ & $bf$ or $bE_{e,\lambda L} f$\\
+                 & $L>1$ & $bf_0+Lc h$ or $LB E_{e,\lambda L} f$\\
+2. Damped root   & $L,W>0$ & $-Wz+Lh$\\
+3. Two-clock annulus & cone below & $Lh$\\
+4. Additive root & additive domain below & $-U(x+\delta q)z+\epsilon U h$\\
+5. Additive annulus & same domain & $(V-q)h$
+\end{tabular}
+\end{center}
+The choices of row, variant, bases $e,d_i,e_j\in\{0,1\}$ and
+rational rates are fixed. Rates $\lambda,r_j,s_i$ are positive.
+The ordinary parameters $p$ range in a small open box.
+The state $\zeta$, amplitudes $a_j,b_i$ and gains $b,B,c$ range
+independently in small open intervals about zero, fixed before
+varying the clocks.
 
-For each model with its fixed data, choose the open domain given by
-\cite[Theorem 10.3]{H}. Make all these choices before considering
+\emph{Exponential profiles.} In 1 and 2 take $u_j=a_j E_{e_j,r_j L}$
+and omit $v$. In 3 take $v_i=b_i E_{d_i,s_i W}$,
+$u_j=a_j E_{e_j,\alpha_j L+\beta_j W}$. The cone is
+\[
+ L>0,\qquad k_0 L<W<k_1 L,\qquad \alpha_j L+\beta_j W>m_jL
+ \quad\text{for every }j,
+\]
+with fixed real $0\le k_0<k_1$, $m_j>0$. The coefficients
+$\alpha_j,\beta_j$ may have either sign.
+
+\emph{Additive profiles.} Take $p_+>q>b_0>0$ and
+$|\delta|<\delta_0<1/2$, with $b_0,\delta_0$ fixed.
+Let $\chi(x)=x+\delta q\log(x/q)$ and choose the unique $V>q$
+with $\chi(V)=p_+$, possible since $\chi'>1/2$ on $[q,\infty)$.
+Put $U=\log(V/q)$, $P_{0,s}(x)=(x/q)^{-s}$ and
+$P_{1,s}(x)=(x/p_+)^s$. In 4 take $u_j=a_j P_{e_j,r_j}(x)$ and
+omit $v$. Use $(\epsilon,x)=(1,qe^{Ut})$ or $(-1,qe^{U(1-t)})$.
+In 5 use $x=q+(V-q)t$, $A_0=q$, $A_1=p_+$ and
+\[
+ v_i=b_i P_{d_i,s_i}(x),\qquad
+ u_j=a_j(x/A_{e_j})^{\beta_j}\exp(-4r_j|\chi(x)-A_{e_j}|).
+\]
+The absolute value means $\chi(x)-q$ or $p_+-\chi(x)$ according
+to the base. These signed expressions continue analytically.
+The upper power uses $p_+$ even when $p_+\ne V$.
+% END five endpoint models
+
+For example in the damped equation, varying $W$ independently
+of $L$ permits a varying saddle ratio.
+
+For each model choose an open domain allowed by
+\cite[Theorem 10.3]{H}. Use the common restrictions of
+Appendix~\ref{sec:atoms} when comparing structures.
+Make these choices before considering
 any polynomial field. The endpoints are real analytic on their
 domains \cite[Proposition 4.7]{H}. The allowed expressions of
 \cite[Definition 4.10]{H} use real constants, coordinates,
@@ -1924,20 +1998,12 @@ first-order. Analytic holonomies restore the original sections.
 
 \clearpage
 \appendix
-\section{Derivation from the Lean source}\label{sec:lean}
+\section{The two endpoint expansions}\label{sec:lean}
 
-The source~\cite{Lean} uses auxiliary equations and an abstract
-notion of representation. Its passage theorem has a different
-form from \cite[Proposition 4.34]{H}. We give here a route through
-the source statements that suffices for the two main theorems,
-addressing two difficulties. Local uniqueness in a system of
-equations does not by itself select a globally definable branch.
-Also, a witness for a local passage may vary along the trajectory
-even while the rule parameters must stay fixed. Declaration names link
-to files at the cited revision. Identify finite-dimensional
-real vector spaces with Euclidean spaces in fixed linear coordinates.
-
-\subsection{Two classes of atoms}\label{sec:atoms}
+The issue is whether a generator in one language can be replaced
+by a formula in the other. All finite-dimensional real spaces
+below have fixed linear coordinates.
+\subsection{A common choice of domains}\label{sec:atoms}
 In the namespace \textsf{Hilbert16.Interior.Bridge}, an
 \idecl{BridgeAtom}{Atom} consists of an open argument set and a
 function analytic near every point of its closure. Given a class
@@ -2057,245 +2123,21 @@ on $W,H$ and the conclusion about the return graph refer to
 the chosen expansion. Lean allows arbitrary $\M_{\rm code}$-definable
 inputs and proves the conclusion there. Sections~\ref{sec:mono}--\ref{sec:returns}
 give the argument throughout in $\M_{\rm end}$. The
-\href{https://github.com/agerko1729/o-minimality/blob/main/docs/Proofs.md}{statement guide}
+\companion{docs/Proofs.md}{statement guide}
 pairs the individual assertions. The generator comparison above
 is a written argument.
 
-\paragraph{Why change the class of atoms?}
-The class $\T$ supplies the finiteness theorem. For the geometric
-argument we need atoms with definable domains and graphs.
-Let $\J$ consist of the resulting endpoint atoms. Their analytic
-extension to the finite boundary is recorded in
-\idecl{BridgeCorners}{BridgeCorners} and
-\idecl{BridgeActionCorners}{BridgeActionCorners}. Each has Code
-over $\J$ by \idecl{BridgeCode}{Code.atom}. It follows that
-\textsf{Supply}~$\J$ holds, using the same smaller domains.
-This step makes available a class of atoms with definable
-domains and graphs for the geometric construction. No inclusion
-between $\T$ and $\J$ is needed. Lean takes the larger
-class \textsf{defAtoms} of all atoms with definable graphs
-on their specified domains.
-
-In fact $\T$ need not consist of definable atoms. Take the
-identically zero function with open argument set
-$\bigcup_{n\ge1}(1/(2n+1),1/(2n))$.
-Every jet is zero and passes the
-\decl{Insertion/Channels}{channel test}. But the graph on
-that argument set projects onto infinitely many disjoint
-intervals. Naming this graph would destroy o-minimality.
-
-\subsection{The two individual endpoint equations}
-\decl{Flags/Intrinsic/Bound}{supply\_source} proves
-\decl{Interior/BridgeSupply}{Supply}\ $\T$. Its fields
-\textsf{root} and \textsf{large} provide domains and representations
-for~\eqref{eq:D} and~\eqref{eq:G}. Take the ordinary parameter space
-to be zero-dimensional and the list of profiles to have length
-one. In both cases the kernel enters through $f(u,z)-f(0,z)$.
-The convention for the ends of the time interval is given by
-\decl{Interior/Layer}{side}.
-
-For~\eqref{eq:D}, use \textsf{root} with \textsf{weighted} false,
-unit $1$, unused rate \textsf{lam} equal to $1$, layer rate $1$
-and \textsf{endAt} false. The arguments of
-\decl{Interior/Model}{Model.field} given by
-\decl{Interior/Damping}{Damped.encode} are $(L,0,0,1,W)$ in its
-five scalar slots. The conditions
-\decl{Interior/RootRules}{Damped.Kit.mem\_domain} and
-\decl{Interior/Domain}{Model.mem\_domain} allow all $L,W>0$.
-
-For~\eqref{eq:G}, use \textsf{large} with \textsf{up} true for
-$\epsilon=1$ and false for $\epsilon=-1$. Setting
-\textsf{endAt} equal to \textsf{up} places the layer at the
-lower end $q$ in either orientation. Hence
-\decl{Interior/LargeRoot}{Additive.rescale} leaves the amplitude
-unchanged and \decl{Interior/LargeRoot}{Additive.kernel} with
-\decl{Interior/Residual}{Residual.field} gives~\eqref{eq:G}.
-In \decl{Interior/LargeRule}{Additive.Kit.domain} choose $q_0$
-above \textsf{low} and $\delta_0$ strictly between zero and
-\textsf{width}. The product restrictions and~\eqref{eq:domain}
-follow from \decl{Interior/AdditiveGraph}{Additive.mem\_inputBox}
-and \decl{Interior/AdditiveRange}{Additive.mem\_domain}.
-The prescribed rate $r$ is rational.
-
-The interpretation of an endpoint on these domains follows from
-\decl{Interior/Endpoint}{Solves.endpoint} and
-\decl{Interior/Endpoint}{analytic\_endpoint}. In particular the
-domains can be restricted to ensure the estimates of
-Section~\ref{sec:input}.
-
-
-\subsection{Definability of the equations and domains}
-\begin{lemma}\label{lem:written}
-A datum satisfying \idecl{BridgeDomain}{Written} over $\J$ has
-definable domain and equations in $\M$.
-\end{lemma}
-\begin{proof}
-Apply \textsf{Written.basic} to get one \idecl{BridgeCode}{Lift}
-for the equations and the positive margins on the open domain $U$.
-The lift $u(x)$ is continuous, with linear projection $b(u(x))=x$.
-It solves $r(u(x))=0$ and the joint output is $F(u(x))$. Near
-each lifted point, $r(v)=0$ implies $v=u(b(v))$.
-
-On the permitted argument sets, $r,F$ are polynomial expressions
-in jets of atoms at linear arguments. A jet here is a finite
-list of derivatives, each definable when the atom is definable
-on an open domain. Each compact analytic atom
-admits a definable analytic representative on a definable open
-superset of its argument set. Indeed, cover its closure by finitely
-many open boxes on which the atom extends past the closures. The
-representatives agree on overlaps as restrictions of a single
-function. Members of $\J$ and the exponential already have
-definable graphs on definable open domains. Thus $r,F$ admit
-continuous definable representatives on a definable open set
-containing $u(U)$, agreeing with $r,F$ near every point of $u(U)$.
-
-Using these representatives form the definable locus
-\[
-                   r(v)=0,\qquad F_{\rm margins}(v)>0
-\]
-with componentwise inequalities. Near a lifted point $b(v)\in U$,
-so $u(U)$ is relatively open in this locus by local uniqueness.
-If $u(x_n)\to v$ in the locus then $x_n\to b(v)$, and the margins
-are eventually bounded below by a common positive number.
-By \decl{Margins}{Domain.complete} the set in $U$ on which all
-margins meet such a lower bound is closed in the ambient space.
-Thus $b(v)\in U$ and $v=u(b(v))$ by continuity. The lifted image
-is relatively closed as well. It is a union of finitely many
-definable components. We are considering one set in all
-variables, so choosing this finite subcollection requires
-no uniform rule for selecting components. Applying $(b,F)$ to that image proves the
-lemma.
-\end{proof}
-
-\subsection{The finite partition and the derivative test}
-Apply \idecl{SceneFinal}{Scene.complete} and
-\idecl{ScenePartition}{Scene.written\_partition} with
-\textsf{Supply}~$\J$. For $P_a\not\equiv0$, the sets in
-\idecl{Partition}{Partition} cover the regular locus in $D$ and
-their interiors in $D$ contain no zero of $P_a$. These sets
-are \idecl{Presented}{Presented}. They are finite unions of
-fibres of definable families at possibly arbitrary labels.
-Indeed, \idecl{BasicSets}{CompactData} gives compact analytic
-extensions of the equations, margins and output, and by
-\textsf{Domain.complete} the domain is relatively open and closed
-in the positive-margin locus, as in Lemma~\ref{lem:written}.
-
-With the actual labels, the interiors cover $D$ off a set of
-dimension at most one, by the frontier dimension bound and
-$P_a\not\equiv0$. Treat the labels as free parameters for the
-cell decomposition in Section~\ref{sec:mono} and quantify them in
-\eqref{eq:component}. At the actual labels Lemma~\ref{lem:cuts}
-gives coverage with a uniform bound. At arbitrary labels
-we intersect with $\{P_a\ne0\}$ and use only verified tangencies.
-By Lemma~\ref{lem:tangent} such choices can miss a genuine
-passage but cannot create a spurious one.
-
-For a \src{Dulac/Dynamics/Transitions.lean}{positive-time segment}
-in one interior, \idecl{Terminal}{serves} and
-\idecl{BridgeAtlas}{written\_rules} give one of finitely many rules
-with a witness satisfying \decl{Assembly/System}{Physical}.
-By Lemma~\ref{lem:written} the rule is a pair of definable
-equations
-\[
-              G(p,A,B,z)=0,\qquad F(p,A,B,z)=0
-\]
-on a definable open domain. The tuple $p$ is common to the field.
-The witness $z$ may depend on the endpoint pair. At the witness
-$G_z$ is square and invertible, and $F$ is scalar.
-Eliminating $z$ locally yields a residual with nonzero endpoint
-differential. It vanishes on nearby flow pairs by the vanishing
-clause of \textsf{Physical} and continuous dependence along a
-compact segment in an open set. Any witness passage with
-those endpoints suffices for this differentiation, even if the
-witness does not specify the original travel time. Include the rules with exchanged
-endpoints to treat the opposite order.
-
-Replace \eqref{eq:tangent} by the existence of $z$ satisfying the
-rule, with $G_z$ invertible and
-\[
-             n=F_B-F_zG_z^{-1}G_B\ne0,\qquad nV_a(B)=0.
-\]
-Implicit differentiation identifies $n$ with the outlet derivative
-of the residual, so \eqref{eq:normal} proves both tests at true
-pairs. Along a definable path in the test set choose the rule and
-$z$ definably, then partition so the rule is fixed and the path
-and lift are $C^1$ on the open pieces. Differentiating the two
-equations with $p,A$ fixed gives
-\[
-  G_B B'+G_z z'=0,\qquad F_B B'+F_z z'=0.
-\]
-Elimination of $z'$ now gives $nB'=0$. This proves Lemma~\ref{lem:tangent}
-for the formal version of the rules and completes the deduction.
-
-\subsection{Differences in the formal proofs}
-The preceding derivation uses definable paths to prove
-Lemma~\ref{lem:tangent}. The companion proof uses analytic
-flow boxes small enough that their coordinates are definable.
-If a test set in a box had infinitely many transverse values,
-one rule would realize a whole interval of them. Over this
-interval we can select a point of the test set and an
-auxiliary witness together, differentiably at some point.
-The transverse coordinate of the selected point has derivative
-one by construction and zero by tangency. For the passage
-rules tangency follows from the two differentiated equations.
-Thus only finitely many transverse values occur
-locally. Near each point of the test set its transverse
-coordinate is therefore constant. Each leaf's intersection
-with the test set is open in the test set, so a connected
-component stays on one leaf.
-
-For first returns, coincident endpoints already give a simple
-closed orbit. For distinct endpoints we can avoid triangulating
-a path in $W$. Suppose there are two crossings. Keep a compact
-subarc of the transversal and a compact middle part of the
-trajectory, each containing both crossings. The connected set
-$W$ misses both compact sets, so it lies in one component of
-their open complement. There we can join the trajectory endpoints
-by a simple arc. In trajectory time take the last contact with
-this connector before the retained middle part and the first
-contact after it. The intervening trajectory and the subarc
-of the connector between the contacts form a Jordan curve
-with both crossings on its trajectory portion.
-
-The index proof uses a variant of the chord argument of
-Hopf~\cite{Hopf}, adapted from
-\src{Dulac/Dynamics/Turning.lean}{the Dulac turning proof}.
-It avoids a turning number theorem for curves with corners. Parametrize the loop with period one. Let $k$ be
-the winding of the field along the simple loop oriented
-as in the proof. Locally the field and short forward chords
-have positive projection on a common direction, even at
-the two transverse corners. By compactness we may thus
-deform sufficiently short chords continuously to the field
-by straight-line interpolation, without passing through zero.
-Their winding is $k$. Lift the angle of the chord from $s$ to
-$t$ on the strip $s<t<s+1$. One interchange
-$(s,t)\mapsto(t,s+1)$ reverses the chord. On the connected
-strip the angle increment is therefore a constant odd multiple
-of $\pi$. Two interchanges advance both arguments by one
-period, with increment $2k\pi$ as seen on short chords. Hence
-one interchange gives $k\pi$ and $k$ is odd.
-
-Let $p$ be off the loop, $w$ the winding about $p$, and $q$
-a Euclidean nearest point to $p$ on the loop. For every
-other loop point $z$, the dot product of $z-q$ and $z-p$
-is positive, since
-\[
-    2(z-q)\cdot(z-p)=|z-q|^2+|z-p|^2-|q-p|^2>0 .
-\]
-Along the loop cut at $q$, the difference of their lifted
-angles thus varies by less than $\pi$. Slide a short incoming
-chord at $q$ forward to the outgoing chord of the same duration.
-The chord angles differ by less than $\pi$ because the chords
-stay in one open half-plane. The radius angles near $q$ differ
-by less than $\pi$ by continuity. Interchanging the incoming
-chord adds $k\pi$, and advancing the incoming radius by one
-period adds $2w\pi$. Together these three bounds give
-\companion{DulacOmin/IndexSign.lean}{$|2w-k|<3$}.
-Opposite strict signs of the integers $k$ and $w$ would
-give $|2w-k|\ge3$, so $kw\ge0$. By index additivity,
-$k=\sum_i n_i w_i$, where $n_i$ are the local indices and $w_i$
-the windings about the zeros in $G$. If every $n_i\le0$,
-multiplication by $k$ gives $k^2\le0$, a contradiction.
+\paragraph{How the geometric proof uses these functions.}
+Lean first obtains the component bound for analytic functions
+represented in the source algebra. It then works with atoms
+whose domains and graphs are definable. This suffices for the
+endpoint equations by the construction above. Local uniqueness
+of an auxiliary variable would not alone give a definable branch.
+On a finite partition the witnesses vary within the chosen rule.
+The derivative test holds the rule parameters fixed and follows
+the component tangent to the field. The
+\companion{docs/Proofs.md}{proof guide} links the precise
+branch and tangency conditions and the full derivation.
 
 \subsection{Formal scope and credits}
 
@@ -2333,7 +2175,10 @@ velocity zeros. The separate
 names each reference arc using analytic flow on a compact
 time interval. \companion{papers/dulac/checks/DisconnectedReturn/Marks.lean}
 {\textsf{DisconnectedReturn.Marks}} treats the first quintic.
-The example with a moving puncture is proved here only on paper.
+Lean also checks the
+\companion{papers/dulac/checks/DisconnectedReturn/Interiors.lean}{general moving-puncture test}.
+The example in which each fixed puncture misses the obstruction
+is on paper.
 
 The project also proves the global first-return,
 periodic-orbit and index results and
@@ -2349,11 +2194,11 @@ types, then constructs and proves definable the
 \companion{DulacOmin/ResolutionSector.lean}{first hit in a saddle sector}.
 For polynomial topological saddles it needs no resolution.
 
-The later \companion{papers/speissegger/formal/SaddleCheck.lean}
+The theorem \companion{papers/dulac/formal/SaddleCheck.lean}
 {\textsf{analytic\_charts}} gives a second proof in $\M_{\rm code}$
 for analytic fields, at any centre. Here is the shortcut. On a
 small box with closure in the chart, the field is globally
-subanalytic. The \companion{papers/speissegger/formal/AnalyticSaddle.lean}
+subanalytic. The \companion{papers/dulac/formal/AnalyticSaddle.lean}
 {supplement} uses definability of monotone passages for such
 fields. The square argument at the start of
 Section~\ref{sec:resolution} gives at most one meeting per

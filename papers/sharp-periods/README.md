@@ -1,6 +1,6 @@
 # Effective sharp o-minimality of algebraic period functions
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/README.md) · [Guides by topic](formal/README.md#guides-by-topic) · [Review response](../../docs/ReviewResponse.md#algebraic-periods) · [Internal review](REVIEW.md)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/README.md) · [Guides by topic](formal/README.md#guides-by-topic) · [Review response](../../docs/ReviewResponse.md#algebraic-periods)
 
 How often can a polynomial relation hold along a branch of a period integral? **Theorem 1.1** gives a bound on the number of connected components of the zero set on the real line. An interval of zeros counts once.
 
@@ -22,17 +22,17 @@ For quantitative bounds, supply a smooth fiber with a closed form, a smooth pair
 
 ## Reading the paper
 
-- **§§1–2** define the input costs, compare prior work, and illustrate the bounds with a Legendre oval.
-- **§§3–4 and Appendix A** explain why arbitrary branches are definable and how explicit presentations give quantitative bounds. The proof reduces integrals to volumes, then approximates those volumes by periods on special covers with computable differential equations.
-- **[§4.8](paper.pdf#page=50)** works through the relative period $\log t-(t-1)$ on $1\lt t\lt 2$. Compare the two charts, weighted volume and pole cutoffs with the [Lean proof for the real integral](examples/MarkedLogExample.lean). The [example guide](../../docs/SharpPeriods.md#worked-example-on-the-marked-punctured-line) gives the commands and explains which steps are formalized.
-- **§§5–10** derive bounds for quantified formulas from analytic zero estimates. A [short deduction after Proposition 2.1](paper.pdf#page=8) gives the analytic bound from the [log-Noetherian paper](../sharp-ln/README.md). The cost estimates from geometric data in §4 are specific to periods.
-- **Appendices B–C** give the size calculations. **Appendix D** gives a direct zero bound for the oval.
+- [§1.1](paper.pdf#page=2) defines the input costs and states the general bound. [§1.2](paper.pdf#page=4) compares earlier results.
+- [Proposition 2.1](paper.pdf#page=7) deduces the analytic bound from the [log-Noetherian theorem](../sharp-ln/README.md). [Theorem 2.4](paper.pdf#page=9) gives a direct count on the Legendre oval.
+- [§3](paper.pdf#page=13) puts scalar period branches in the analytic structure. [Proposition 4.1](paper.pdf#page=19) puts real semialgebraic integrals in the period structure.
+- [§§4.4–4.6](paper.pdf#page=21) derive equations for moments of weighted volumes, rule out irregular singularities and bound the size of the resulting graphs.
+- [§4.7](paper.pdf#page=28) and [Appendix A](paper.pdf#page=34) explain how to integrate cycles with controlled cost. [§4.8](paper.pdf#page=30) computes the relative period $\log t-(t-1)$ on $1\lt t\lt 2$ in two charts and as a real integral. The [example guide](../../docs/SharpPeriods.md#worked-example-on-the-marked-punctured-line) links the corresponding Lean proof.
 
 ## Written and formal results
 
-[Theorem 1.1 in Lean](formal/PeriodTheorem11.lean) proves the scalar result and the simultaneous estimates using equations for moments of weighted volumes. The paper’s cohomology quotient in (4.3), the size calculation in Lemma 4.5 and Saito’s mixed Hodge module theorem in §3 are outside that verification. See the [verification record](../../docs/SharpPeriods.md#verification) for the checked declarations and kernel replays. The manuscript awaits independent peer review.
+[Theorem 1.1 in Lean](formal/PeriodTheorem11.lean) proves the scalar theorem, including the simultaneous graph and zero estimates. The manuscript cites formal estimates for the sizes of intermediate constructions. It uses a flow to differentiate the moments, invokes classical regularity and mixed Hodge module theorems, and constructs its final filtration with a larger degree allowance than Lean uses. The [verification record](../../docs/SharpPeriods.md#verification) identifies the declarations checked. The manuscript awaits independent peer review.
 
-For real polynomials $p,q$ of degree at most $d\ge1$, the oval has period $4q(t)\mathrm K(p(t))$ on $0<p(t)<1$. Here $\mathrm K$ is the complete elliptic integral of the first kind in the parameter convention. [Lean](checks/ScopeCheck.lean) gives graph cost $(11,4d+8)$ and a component bound $(4d+r+10)^e$ with one exponent for all $d,r,p,q$ and tests. **Appendix D** gives the explicit bound $6r^2+(9d-8)r+2d-1$ for $r\ge1$, of optimal order $r^2+dr$. The maximum for $r=0$ is $d$. This estimate and the Pfaffian estimate in §2.3 are proved only in the manuscript.
+For real polynomials $p,q$ of degree at most $d\ge1$, the oval has period $4q(t)\mathrm K(p(t))$ on $0<p(t)<1$. Here $\mathrm K$ is the complete elliptic integral of the first kind in the parameter convention. [Lean](checks/ScopeCheck.lean) gives graph cost $(11,4d+8)$ and a component bound $(4d+r+10)^e$ with one exponent for all $d,r,p,q$ and tests. **Theorem 2.4** gives the explicit bound $6r^2+(9d-8)r+2d-1$ for $r\ge1$, of optimal order $r^2+dr$. The maximum for $r=0$ is $d$. The separate [arithmetic check](oval/Oval.lean) in Lean proves the degree and factor totals and computes 107 and 2,358,251. Its `LegendreOval.upper` and `example107` assume the count inequalities in `Inputs`. The proof that the curve satisfies them, optimal order and the Pfaffian comparison are in the manuscript.
 
 ## Additional results in Lean
 
@@ -46,21 +46,21 @@ Run the [calculator](checks/period_bounds.py) from this directory. For example,
 python checks/period_bounds.py elliptic 5 --test-degree 2
 ~~~
 
-The graph cost is at most $(11,28)$. Appendix D bounds the number of components by **107** on the full domain $0<p(t)<1$.
+The graph cost is at most $(11,28)$. Theorem 2.4 bounds the number of components by **107** on the full domain $0<p(t)<1$.
 
 For general inputs the calculator prints symbolic bounds before and after rescaling the degree. For a sign budget use $D=1+\sum_R(1+\deg R)$ over distinct polynomial tests $R$, treating the zero polynomial as constant.
 
 - `template N D a b` takes the inputs of §1.1 with description size `N`, sign budget `D`, `a` real coefficient slots and `b` real parameter coordinates.
-- `quantified N D a b r` covers the case in §4.7. Compute `D` after renaming bound variables. Here `r` is the largest number of bound variables in a single prefix.
+- `quantified N D a b r` covers the case in §4.9. Compute `D` after renaming bound variables. Here `r` is the largest number of bound variables in a single prefix.
 - For a rational coefficient map, `affine h L dx b k skeleton dt domain` computes the input budgets. Count `h` real fiber and auxiliary coordinates, `L` real polynomial occurrences of degree at most `dx` supplying all slots, and form degree `k`. Use `skeleton` for the size with coefficient placeholders, `dt` for the maximum degree of slot numerators and denominators, and `domain` for the sum of one plus the degree over distinct domain and subdivision tests.
 
 ~~~sh
-python checks/period_bounds.py template 6 2 2 1 --elementary
+python checks/period_bounds.py template 6 2 2 1
 python checks/period_bounds.py affine 1 2 3 1 1 20 2 7 --lean-bound
 python checks/period_bounds.py quantified 8 4 2 3 3
 ~~~
 
-The default is $K(N)=L_1(2^{20}+N)$ as defined on page 2. Use `--elementary` for the manuscript’s 917,504 iterations of $L_0$, or `--lean-bound` for the 630 iterations proved for the [specified formal inputs](../../docs/SharpPeriods.md#realized-periods). The calculator does not validate the input description, evaluate a period or compute the general exponent.
+The default is $K(N)=U_{630}(N)$ from (1.2), for the [specified tree and chart inputs](../../docs/SharpPeriods.md#realized-periods). The `--cover-bound` option uses the [cover construction](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/paper.tex) and 917,504 iterations. It requires a bound on the **total** description length. A cap on individual trees need not satisfy that condition. The calculator does not validate the input description, evaluate a period or compute the general exponent.
 
 ## Rebuild and check
 
@@ -73,4 +73,4 @@ python checks/check_new.py
 node checks/check_surface.js
 ~~~
 
-These check arithmetic, the tables of operations and selected examples. Use the [Lean replay instructions](formal/README.md#rebuild-and-replay) to check formal proofs.
+These check the arithmetic, the worked examples and the separate [cover calculation](checks/cover_schedule.txt). Use the [Lean replay instructions](formal/README.md#rebuild-and-replay) to check formal proofs.

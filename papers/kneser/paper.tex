@@ -30,7 +30,7 @@
 \newcommand{\reg}{\mathrm{reg}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\abelref}[2]{\href{https://github.com/archernikov/abel-formalization/blob/acf1a5a138aa966e1380e4af3100e6c286d00fe6/AbelFormalization/#1.lean}{#2}}
-\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/e59218c1977310c9bdafeb4676821e824a471b3b/papers/kneser/#1}{#2}}
+\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/kneser/#1}{#2}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,10 +41,10 @@
 
 \title{O-minimality of $\mathbb R_{\mathrm{an},\exp}$ with Kneser's tetration}
 \author{}
-\date{\small 21 December 2026 \quad Review edition 1\\
+\date{\small 21 December 2026 \quad Review edition 2\\
 Prepared with OpenAI Codex \quad
 \projectref{lean/CrossCheck/Challenge.lean}{Lean statement} \quad
-\href{https://github.com/agerko1729/o-minimality/tree/main/papers/kneser}{Project and current edition}}
+\href{https://github.com/agerko1729/o-minimality/issues}{Project contact}}
 \makeatletter
 \renewcommand{\@maketitle}{%
   \begin{center}
@@ -65,11 +65,8 @@ of Chernikov, Kaplan and Padgett for $x\mapsto e^x-1$ and use
 Boshernitzan's growth estimates to give a shorter proof of the
 key bound on algebraic relations. Independently, we construct
 Kneser's inverse tetration by a contractive integral equation.
-Among holomorphic Abel maps on his fundamental region, normalization
-and injectivity in the interior single out this map. We disprove
-a proposed boundary test for injectivity. Lean verifies preservation
-and agreement with a formalization of Kneser's construction.
-The stronger uniqueness tests and the counterexample are on paper.
+Lean verifies preservation and agreement with a formalization
+of Kneser's construction.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -164,8 +161,9 @@ even allowing errors smaller than every inverse power of the
 largest argument leaves the codimension strictly below $p+m$.
 Section~\ref{sub:finite} proves the upper bound by counting
 finitely many growth rates. With Satz~9 this finishes the title
-theorem. Appendix~\ref{app:long} gives a second proof of the
-bound by the logarithmic descent used in Lean.
+theorem. Lean proves the same height bound by a longer
+logarithmic descent. The \projectref{lean/PROOF.md}{proof guide}
+links the full derivation.
 
 \emph{Identification.}
 Sections~\ref{sec:integral} through~\ref{sub:unique} construct
@@ -210,7 +208,9 @@ We do not prove quantifier elimination in that language.
 
 Padgett's seminar abstract~\cite{Leeds} describes joint
 work with Bagayoko and Kaplan on applying Lion's criterion
-to transexponential equations. Fu~\cite[Theorems 1.1 and 2.8]{Fu}
+to transexponential equations. The announcement leaves the
+extent of overlap with Theorem~\ref{thm:preservation} unclear.
+We make no priority claim for the application to $e^x$. Fu~\cite[Theorems 1.1 and 2.8]{Fu}
 obtained a conditional result over $\Rae$ assuming a compatible,
 locally finite triangulation of a set of regular values. We
 use Lion's criterion without that assumption.
@@ -917,7 +917,7 @@ stage needs to be specified. We will prove
 \end{equation}
 
 Section~\ref{sub:finite} proves \eqref{eq:upper} directly from
-these definitions. Appendix~\ref{app:long} instead takes
+these definitions. The Lean descent takes
 successive logarithms of the largest remaining argument.
 Two examples explain the strict inequality and the
 need to allow unequal depths.
@@ -943,6 +943,11 @@ this example. Already at depths $(0,1)$ the arguments coincide.
 This is precisely a pair combined in Lemma~\ref{lem:sep}.
 
 \subsection{The upper height bound}\label{sub:finite}
+
+Lean checks the final count conditionally on the algebraic
+and growth estimates used below. Its unconditional preservation
+theorem uses a separate logarithmic descent. See
+Section~\ref{sec:formal} for the precise distinction.
 
 This proof starts from \eqref{eq:upper} as the desired
 inequality. Each jet gives variables with distinct rates
@@ -1154,6 +1159,29 @@ belong to $H$. For $r=d$ the \emph{only} failed comparison
 in the proposition is at depths $(0,d)$, yet $\htp H=2$.
 
 \clearpage
+\paragraph{Comparison in one variable.}
+Fix $d\ge0$ and take $p=0$, $m=1$, $d_1=\max\{1,d\}$
+and exact Taylor coefficients.
+At depth zero the polynomial ring is a domain, so the height
+bound forces $H=0$. Consequently, for every nonzero real
+polynomial $Q$ in $d+2$ variables there is an integer $N\ge0$
+such that for all sufficiently large $x$,
+\[
+        |Q(x,A(x),A'(x),\ldots,A^{(d)}(x))|\ge x^{-N}.
+\]
+Otherwise choose $x_j\ge j+2$ with the left side less than
+$x_j^{-j}$. After rescaling by factorials this gives a nonzero
+element of $H$. There is no separation condition between indices
+when $m=1$.
+
+It also follows from Boshernitzan's estimates
+\cite[(3.13)--(3.18) and p.~278]{Bos}. Indeed in the Laurent
+variables of Section~\ref{sub:finite} in decreasing order of growth,
+the lexicographically leading monomial dominates and its
+reciprocal grows at most polynomially in $x$. With several
+blocks the Abel values themselves can satisfy exact relations,
+as in the example following \eqref{eq:upper}.
+
 \section{Construction of the holomorphic Abel map}\label{sec:integral}
 
 We now construct $F$ in Theorem~\ref{thm:complex}. The desired
@@ -1745,238 +1773,6 @@ Now $A_K(1)=0$, and Lemma~\ref{lem:inverse} gives the range and
 the analytic inverse. This proves Theorem~\ref{thm:complex}
 up to the historical identification in Section~\ref{sec:history}.
 
-\subsection{Can injectivity be tested on the chord?}\label{sub:chord}
-
-One might try to check the sign or the vertex limits just
-on the chord. Trappmann and Kouznetsov~\cite[pp.~68, 70--71]{TK}
-propose a stronger boundary test. Their Criterion~3 requires
-the imaginary part along the initial curve to increase
-strictly from $-\infty$ to $+\infty$. On a rectifiable initial
-curve this gives Criterion~2, since the image is simple and
-disjoint from its translate by one. The inference on p.~71
-from Criterion~2 to Criterion~1 fails, even for $\exp$
-and its chord. This leaves their uniqueness result under
-Criterion~1 untouched, since that criterion assumes injectivity.
-
-\begin{proposition}\label{prop:chord}
-Fix $z_0$ in the interior of $\Omega$ with $\Im z_0>0$,
-and $\lambda\in\R$. There is a holomorphic $G$ on $\Omega$,
-real with $G'>0$ on $[a,R]$, satisfying $G(1)=0$ and
-$G(e^{u_t})=G(u_t)+1$, for which $t\mapsto\Im G(u_t)$
-is a strictly increasing bijection from $(-b,b)$ onto $\R$.
-Yet $G(z_0)=G(\bar z_0)=\lambda$.
-\end{proposition}
-
-\begin{proof}
-Limits on the edges need not hold when one approaches
-an omitted vertex from inside the region.
-Set $V=\exp(2\pi\ii F)$ and $G=F+h\circ V$. Since the two
-edges have the same $V$-image, any holomorphic $h$ on the
-punctured plane preserves the increment. We will arrange
-a collision in the interior while controlling $G'$ on the
-real interval and the imaginary part of $G$ on the entire chord.
-
-\emph{Where to approximate.}
-By Proposition~\ref{prop:tile}, $V$ identifies precisely
-the paired edges and covers $X=\C\setminus\{0\}$.
-Parametrize $\Omega$ by $0\le r\le1$, $-b<t<b$, using
-\[
-     y=(1-r)t+rR\sin t,\qquad
-     x=a+r\big(\sqrt{R^2-y^2}-a\big).
-\]
-Given $x+\ii y$, the second formula determines $r$ and
-the first then determines $t$ continuously, since $b<\pi/2$
-and $R\sin b=b$. At $r=0,1$ the points are $u_t,e^{u_t}$.
-After identifying these sides, $V(x+\ii y)$ maps the cylinder
-homeomorphically onto $X$. Indeed the continuous bijection is
-proper by Proposition~\ref{prop:vertex}, since the approach
-to the vertices as $t\to\pm b$ is uniform in $r$.
-The circle $t=0$ maps to the unit circle. The image $\Gamma$
-of $r=0$ is a closed embedded real analytic curve. Write
-\[
-       w(s)=F(u_{b\tanh s}),\qquad v(s)=e^{2\pi\ii w(s)}
-       \quad(s\in\R).
-\]
-Then $v$ parametrizes $\Gamma$ with $v'\ne0$ by
-Proposition~\ref{prop:tile}. Reflection in the real axis
-induces $J(\xi)=1/\bar\xi$ on $X$ and takes $v(s)$ to $v(-s)$.
-
-\emph{What to approximate.}
-Since $\Im w'(0)=bF'(a)>0$, choose a smooth even
-$\rho:\R\to[0,1]$ zero near zero and equal to one outside a
-small interval on which $\Im w'>0$. Set
-\[
-  \eta(0)=0,\quad \eta'=(1-\rho)\Im w'+\rho,\qquad
-  q(v(s))=\ii\big(\eta(s)-\Im w(s)\big).
-\]
-Then $\eta'\ge c>0$ for some $c$, $\eta$ is odd and
-$q$ vanishes near $v(0)$. Put $p=V(z_0)$.
-Both $p,Jp$ lie off $\Gamma$ and off the unit circle.
-Take an annulus $E_\delta$ given by $|t|\le\delta$,
-so small that it misses both points and $q=0$ near
-$\Gamma\cap E_\delta$ on the curve. On
-$K=E_\delta\cup\{p,Jp\}$ prescribe zero on the annulus,
-$q(p)=\lambda-F(z_0)$ and $q(Jp)=\overline{q(p)}$.
-
-\emph{Approximation with interpolation.}
-We need the approximation error to be arbitrarily small even
-far out on the noncompact curve $\Gamma$. Manne, Wold and
-{\O}vrelid~\cite[Theorem~3.1 (i), (i)$'$, (iv)]{MWO} give
-$C^1$ Carleman approximation with a positive continuous
-error tolerance and finite interpolation on the Stein manifold $X$.
-For the convexity hypotheses take compact subarcs exhausting
-$\Gamma$, and annuli $E_d$ with $d\uparrow b$ exhausting $X$.
-A subarc alone, or joined to an annulus, has no relatively
-compact complementary component in $X$. In the cylinder one
-can move off $r=0$ and escape to an end. Adding two isolated
-points leaves this possible. By Runge's theorem the compact
-sets in these exhaustions coincide with their holomorphic hulls.
-Thus $\Gamma$ and $K\cup\Gamma$ are holomorphically convex
-and $\Gamma$ has bounded exhaustion hulls. Indeed the hull
-of $E_d\cup\Gamma$ adds no points.
-
-Here the totally real set in Theorem~3.1 is $\Gamma$ and its
-finite interpolation set in $K$ is $\{1,p,Jp\}$. No holomorphy
-of the prescribed values along the whole chord is required.
-The curve is totally real, since its tangent is a real line
-in a complex line. Extend the data smoothly to $X$,
-locally constant near $K$ and with complex-linear differential
-on $\Gamma$. In the local holomorphic coordinate $s+\ii l$
-inverting the complexification of $v$, extend $g=q\circ v$
-by $g(s)+\ii l g'(s)$. A smooth partition of unity preserves
-the common first jets on the curve.
-
-Now take $h$ holomorphic on $X$, interpolating $q$ at $1,p,Jp$.
-Make $|h|$ uniformly small on $E_\delta$ and
-$|((h-q)\circ v)'|<c/2$ everywhere, using a derivative
-tolerance below $c/(2(1+|v'|))$ along $\Gamma$.
-Averaging $h(\xi)$ with $\overline{h(J\xi)}$ preserves the
-interpolation and smallness on $E_\delta$. Since
-$q(J\xi)=\overline{q(\xi)}$ and $Jv(s)=v(-s)$, the error
-$e=(h-q)\circ v$ becomes $(e(s)+\overline{e(-s)})/2$.
-Its derivative still has modulus less than $c/2$.
-By Cauchy's estimate we may ensure $|h'|<1/(4\pi)$
-on the unit circle in the interior of the annulus.
-
-Set $G=F+h(V)$. It is real on $[a,R]$, where
-$G'/F'=1+2\pi\ii Vh'(V)>1/2$. Interpolation gives the
-normalization and both prescribed values. On the chord
-the derivative in $s$ of the imaginary part exceeds $c/2$,
-so the imaginary part increases onto $\R$.
-\end{proof}
-
-In fact the entire map $H(w)=w+h(e^{2\pi\ii w})$ has
-$H(w+1)=H(w)+1$. Omitting a value would omit all its
-integer translates, impossible by Picard's little theorem.
-Since $G=H\circ F$, the integer translates of $G(\Omega)$
-still cover $\C$. The failed part of Criterion~1 is injectivity.
-
-One can even arrange infinitely many preimages of the chosen
-$\lambda$. Take distinct upper interior points $z_n$ tending
-to the upper vertex, with $V(z_n)\notin K\cup\Gamma$.
-Their images under $V$ and $J\circ V$ form a closed discrete set in
-$X$ escaping to zero and infinity. By \cite[Theorem~3.1 (iii)]{MWO}
-interpolate $\lambda-F(z_n)$ and its conjugate at these points
-as well. The averaging leaves all those values unchanged.
-
-On $\R$ we have $H(0)=0$ and $H'>1/2$.
-Thus $H\circ A_K$ has range $(-2,\infty)$ and gives the
-real continuation of $G$. Varying $\lambda$ gives distinct
-continuations by the identity theorem. Their inverses qualify
-for Theorem~\ref{thm:preservation} individually.
-
-\subsection{Uniqueness under a bound on the number of preimages}\label{sub:valence}
-
-How badly must the boundary test fail? The second test below
-implies that for \emph{every} $G$ in Proposition~\ref{prop:chord}
-the number of distinct interior preimages is unbounded as the
-target varies. The first test removes the reality assumption
-for a competing injection.
-
-\begin{proposition}\label{prop:valence}
-Let $G$ be holomorphic on $\Omega$ with $G(1)=0$ and
-$G(e^{u_t})=G(u_t)+1$ for $-b<t<b$. Each of the following
-conditions suffices for $G=F$.
-\begin{enumerate}
- \item $G$ is injective on $\Omega$.
- \item Each value has at most $N$ distinct preimages in
- $\Omega^\circ$ for some fixed $N<\infty$, and
- $\Im G(u_t)\to\pm\infty$ as $t\to\pm b$, respectively.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-In both cases we have the interior bound, with $N=1$ in the
-first case. As in Section~\ref{sub:unique}, the edge identity
-alone makes $W(F(z)+k)=G(z)+k$ well defined and entire.
-Since $W(w+1)=W(w)+1$, the difference descends to a
-holomorphic function $h$ on $\C\setminus\{0\}$,
-\[
-             W(w)=w+h(e^{2\pi\ii w}).
-\]
-Mejdi~\cite[Theorem~3.5]{Mejdi} uses this coordinate to show
-that a bound $|W(w)-w|\le Ce^{c\Im w}$ with $c<2\pi$ high
-in the upper half-plane makes zero removable for $h$. Here
-the preimage count will bound the spherical area of $W$ on
-disks. This limits $h$ to a Laurent polynomial. The two
-tests then rule out its poles by different arguments.
-
-Proposition~\ref{prop:vertex} and compactness away from the
-vertices give $|\Re F|\le C(1+|\Im F|)$ on $\Omega$.
-So the disk $|w|\le r$ meets only $O(1+r)$ of the
-tiles $F(\Omega)+k$. On each tile interior $W$ takes each
-value at most $N$ times. Use the spherical area estimate
-underlying the Ahlfors--Shimizu characteristic~\cite{Shimizu}.
-For the
-nonnegative subharmonic function $u=\log(1+|W|^2)$,
-\[
-   \int_{F(\Omega^\circ)+k}\Delta u\,dA
-     =\int_{F(\Omega^\circ)+k}\frac{4|W'|^2}{(1+|W|^2)^2}\,dA
-     \le N\int_{\C}\frac{4\,dA(v)}{(1+|v|^2)^2}=4\pi N .
-\]
-Here $dA$ is planar area. Change variables away from the
-critical points. The tile edges have area zero. Thus the
-circular mean $m(r)$ of $u$ satisfies
-$2\pi r m'(r)=\int_{|w|<r}\Delta u\,dA=O(1+r)$ by Green's
-formula. In particular $m(r)=O(1+r)$. The Poisson kernel
-on the circle of radius $2r$ gives $u(w)\le3m(2r)$ for
-$|w|\le r$. Now take $0\le\Re w\le1$ and set
-$\xi=e^{2\pi\ii w}$. Since $|\Im w|=|\log|\xi||/(2\pi)$,
-the growth bound for $W$ gives at most polynomial growth
-of $h(\xi)$ in $1/|\xi|$ at zero and in $|\xi|$ at infinity.
-This proves the assertion about $h$.
-
-In case 1, $W'$ never vanishes. This holds inside each tile
-by injectivity. At an edge point a disk is covered by two
-adjacent tiles, both containing the edge. A critical point
-there would give at least two distinct local preimages of
-the value at any sufficiently close, different edge point,
-by the local power normal form. That edge point belongs to
-both tiles, so one tile would contain two preimages.
-Thus $W'=1+2\pi\ii\,\xi h'(\xi)$ is a Laurent polynomial
-without zeros on the punctured plane. It must be a monomial.
-Its constant coefficient is $1$, so $W'=1$.
-
-In case 2, let $w=F(u_t)$ as $t\uparrow b$.
-Proposition~\ref{prop:vertex} gives $\Im w\to+\infty$ and,
-since $a>0$, $\Re w\to-\infty$. If $h$ has a pole of order
-$j>0$ at zero, the leading term $c e^{-2\pi\ii jw}$ dominates
-both $w$ and the other terms. Its continuous argument
-$\arg c-2\pi j\Re w$ crosses arbitrarily large numbers of
-the form $2\pi n-\pi/2$. Along such a sequence $\Im G(u_t)$
-tends to $-\infty$, a contradiction. At $t\downarrow-b$,
-$\Im w\to-\infty$ and $\Re w\to-\infty$ by reflection of
-$F$. A pole at infinity would similarly make $\Im G(u_t)$
-tend to $+\infty$ along a sequence. Hence $h$ is constant.
-
-In either case $W(0)=0$ fixes the additive constant.
-\end{proof}
-
-In the first test we remove the edges from the injectivity
-hypothesis in Corollary~\ref{cor:interior}. In the second
-test a lower bound for $\Im G(u_t)$ near $b$
-and an upper bound near $-b$ already suffice. The two
-sequences in the proof violate even these one-sided bounds.
-
 \section{Identification with Kneser's construction}\label{sec:history}
 
 Kneser~\cite[p.~56]{Kneser} sought a real analytic square
@@ -2266,127 +2062,6 @@ Lemma~\ref{lem:inverse}, so the preservation theorem applies
 directly to the inverse in \eqref{eq:shift}.
 \end{proof}
 
-\subsection{Kneser's vertex series and injectivity in the interior}
-\label{sub:vertexseries}
-
-Kneser~\cite[p.~67]{Kneser} announced an expansion of
-$\Psi$ without proof. Its printed range $0\le m\le n$
-omits a necessary linear term. This issue has no bearing on
-Satz~9. The periodic correction used below appears in the
-numerical constructions of Levenstein~\cite{Lev} and
-Paulsen~\cite[(4)--(5)]{Paulsen}. We prove convergence by
-using the tiling already obtained from the leading asymptotic
-alone. The resulting series describes the shape of the tile
-at each end, which we need for interior injectivity.
-
-\begin{proposition}\label{prop:vertexseries}
-Write $s=z-\zeta$ and $\tau=2\pi\ii/\zeta$. Near the upper
-vertex in $\Omega$,
-\[
- F(\zeta+s)=\frac{\log s}{\zeta}
-            +\sum_{m,n\ge0} c_{mn}s^{m+n\tau},
- \qquad c_{10}=\frac{1}{2\zeta(1-\zeta)} .
-\]
-With principal powers the sum converges uniformly and
-absolutely on a sufficiently small slit disk. For $\Psi$
-add $2$ to the constant term.
-\end{proposition}
-\begin{proof}
-By \eqref{eq:B} the function $w-B(w)/\zeta$ has period one
-on $\HH$. Thus $w-B(w)/\zeta=p(e^{2\pi\ii w})$ for a
-holomorphic $p$ on the punctured unit disk. As $\Im w\to\infty$
-write $w=F(z)+k$. Then $z\to\zeta$ by compactness away
-from the vertices and Proposition~\ref{prop:vertex}.
-The integer cancels. Since $\psi(\zeta+s)=\log s+\ell(s)$
-with $\ell(s)=\log(\chi(\zeta+s)/s)$ holomorphic at zero,
-the same proposition gives
-$F(z)-\psi(z)/\zeta=o(\Im w)$. Thus $p(\xi)$ grows at
-most logarithmically as $\xi\to0$, a removable singularity.
-
-Let $J$ be the inverse germ at zero of
-$\xi\mapsto\xi\exp(-2\pi\ii p(\xi))$. Substituting
-$\xi=e^{2\pi\ii F(z)}$ shows that the correction to
-$\zeta^{-1}\log s$ is the value at $v=s^\tau$ of
-\[
-                \ell(s)/\zeta+p\big(J(v e^{\tau\ell(s)})\big).
-\]
-Expand in independent powers of $s$ and $v$ in a bidisk at
-$(0,0)$. The bounds in \S\ref{sub:paired} give
-$\Re\tau=2\pi b/|\zeta|^2>1$. On the slit disk
-$|s^\tau|\le e^{\pi|\Im\tau|}|s|^{\Re\tau}$.
-The series converges as claimed by shrinking the disk.
-
-Comparing quadratic terms in $\chi(e^z)=\zeta\chi(z)$ gives
-$\chi(\zeta+s)=s+s^2/(2(1-\zeta))+O(s^3)$.
-This gives $c_{10}$. In the printed range every nonconstant
-term has real exponent at least $\Re\tau$. Absolute convergence
-at one radius on a ray bounds their sum at smaller radii by
-$O(|s|^{\Re\tau})$, incompatible with $c_{10}\ne0$.
-\end{proof}
-
-\begin{corollary}\label{cor:interior}
-In test 1 of Proposition~\ref{prop:valence}, injectivity
-on $\Omega^\circ$ suffices. Holomorphy at the edges and
-the Abel identity there are still required.
-\end{corollary}
-\begin{proof}
-The area argument of Proposition~\ref{prop:valence} uses
-only the bound on interior preimages. With $N=1$ it gives
-$W(w)=w+h(e^{2\pi\ii w})$ with
-$h$ a Laurent polynomial. We show that any pole at zero
-or infinity forces the images of the two ends of the
-\emph{same open tile} to overlap.
-
-Put $\kappa=a/b>0$. At the upper end the tangent lines
-of the lens give $-\pi/2\le\arg s\le-\pi/2+b$.
-For $w=F(\zeta+s)$ we now have
-\[
- b(\Re w+\kappa\Im w)=\arg s+\Im(\zeta c_{00})+o(1).
-\]
-Thus $\Re w+\kappa|\Im w|$ lies within $o(1)$ of a
-fixed interval of length one at both ends, by reflection.
-Write $\beta$ for its midpoint. For large $|\Im w|$,
-all points within $1/4$ of that midpoint in this coordinate
-belong to the open tile. Indeed the integer translates cover and
-none of the other translates can contain them. Edges are
-shared. In particular disks of fixed positive radius about
-\[
-             p_\sigma(T)=\beta+(-\kappa+\sigma\ii)T,
-                 \qquad \sigma=\pm1,
-\]
-lie in the open tile for large $T$.
-
-Fix an end $\sigma$ with a pole of order $j\ge1$ and leading
-term $c e^{-2\pi\ii\sigma j w}$. We choose the height $T$ so
-this term at $p_\sigma(T)$ has modulus $r$. Its argument
-$\theta_\sigma$ then varies linearly with $\log r$,
-\[
- T=\frac{\log(r/|c|)}{2\pi j},\qquad
- \theta_\sigma(r)=\arg c-2\pi\sigma j\beta+
-                            \sigma\kappa\log(r/|c|).
-\]
-Then $W(p_\sigma(T)+v)/(r e^{\ii\theta_\sigma(r)})$
-converges uniformly on a small fixed disk in $v$ to
-$e^{-2\pi\ii\sigma j v}$. The limit takes the value $1$
-simply at zero. By Rouch\'e's theorem, along any sequence
-$r\to\infty$, targets of the form
-$r e^{\ii\theta_\sigma(r)}(1+o(1))$ are eventually attained there.
-
-For two poles take arbitrarily large $r$ with
-$\theta_+(r)-\theta_-(r)\in2\pi\Z$, possible because
-the difference has slope $2\kappa$ in $\log r$. Both ends
-then reach the same target. For a pole only at end $\sigma$,
-the opposite end gives
-\[
- W\big(p_{-\sigma}(r/\sqrt{1+\kappa^2})\big)
-       =r\,\frac{-\kappa-\sigma\ii}{\sqrt{1+\kappa^2}}+O(1).
-\]
-Choose arbitrarily large $r$ with $e^{\ii\theta_\sigma(r)}$
-equal to the unit coefficient here. This exact value of $W$
-is then attained at the pole end too. Both cases contradict
-injectivity. Hence $h$ is constant and $W(0)=0$ gives $W(w)=w$.
-\end{proof}
-
 \section{Formal statements and verification}\label{sec:formal}
 
 There are three questions to check in Lean. Does the geometric
@@ -2525,7 +2200,7 @@ identities and an ambient dimension bound.
 \emph{Results proved only in the text.}
 These include the endpoint and derivative counterexamples in
 Remark~\ref{rem:phase}, the one-variable consequence of
-Proposition~\ref{prop:upper}, the Laurent substitutions,
+\eqref{eq:upper}, the Laurent substitutions,
 jet estimates and optimality example of \S\ref{sub:finite},
 the chord counterexample and preimage tests
 (Propositions~\ref{prop:chord} and~\ref{prop:valence}), and
@@ -2567,11 +2242,11 @@ matrix in the formal version of \eqref{eq:jet}. The transformed interpolation er
 negligible at the new scale. After stabilization, the formal
 Lie calculation extracts a first-derivative monomial with nonzero
 coefficient in the ideal generated by the invariant polynomial.
-This suffices for the cancellation in Appendix~\ref{app:long}.
+This suffices for the cancellation in the descent.
 See \projectref{lean/Short/RankStep.lean}{\code{Short/RankStep.lean}}
-for Lemma~\ref{lem:one} and
+for a single logarithmic step and
 \projectref{lean/Short/Descent.lean}{\code{Short/Descent.lean}}
-for the stabilization in Lemma~\ref{lem:fixed}.
+for stabilization of a polynomial.
 
 For the vertex limit, Lean proves that the leading coefficient
 has positive imaginary part. Proposition~\ref{prop:vertex}
@@ -2622,13 +2297,15 @@ Python and the four tools listed in the
 Run
 \begingroup\small
 \begin{verbatim}
+  python ../check_sources.py --restore-helpers
   python CrossCheck/cache.py
   lake --no-cache --fail-fast build Short
   lake env python CrossCheck/crosscheck.py --expect-release
   lake env python CrossCheck/controls.py
 \end{verbatim}
 \endgroup
-The third command also checks the original export hashes.
+The first restores two archived scripts for the source comparison.
+Neither is executed. The fourth command also checks the original export hashes.
 The last tests that changing the normalization or interpreting
 every restricted analytic symbol as zero causes comparison to fail.
 Both altered statements were rejected. These controls check the
@@ -2666,326 +2343,368 @@ and license for the work adapted from \cite{Chernikov}.
 
 \clearpage
 \appendix
-\section{Descent through logarithmic scales}\label{app:long}
+\section{Further uniqueness tests for the Abel map}
 
-This proof uses the rings and evaluations of
-Section~\ref{sec:descent} and the ordering and power gaps of
-Lemma~\ref{lem:sep} at all fixed depths. It proves~\eqref{eq:upper}
-without the change to reciprocal growth variables.
-No estimate is needed on the number of steps to stabilization.
+This appendix can be read after Sections~\ref{sec:univalence}
+and~\ref{sec:history}. It uses their tiling and vertex
+coordinates. The following refinements, series comparison and
+counterexample are on paper only. None is needed for the
+o-minimality or identification theorem.
 
-\subsection{One change of scale}\label{sub:onestep}
+\subsection{Can injectivity be tested on the chord?}\label{sub:chord}
 
-\begin{lemma}[One logarithm]\label{lem:one}
-Choose $i$ with eventually largest $x_i=M$ and increase $k_i$ by
-one. Let $M'$ and $H'$ denote the new scale and ideal. Then
-$(M')^N=o(M)$ for every fixed $N>0$, and $\htp H'\ge\htp H$.
-\end{lemma}
+One might try to check the sign or the vertex limits just
+on the chord. Trappmann and Kouznetsov~\cite[pp.~68, 70--71]{TK}
+propose a stronger boundary test. Their Criterion~3 requires
+the imaginary part along the initial curve to increase
+strictly from $-\infty$ to $+\infty$. On a rectifiable initial
+curve this gives Criterion~2, since the image is simple and
+disjoint from its translate by one. The inference on p.~71
+from Criterion~2 to Criterion~1 fails, even for $\exp$
+and its chord. This leaves their uniqueness result under
+Criterion~1 untouched, since that criterion assumes injectivity.
+
+\begin{proposition}\label{prop:chord}
+Fix $z_0$ in the interior of $\Omega$ with $\Im z_0>0$,
+and $\lambda\in\R$. There is a holomorphic $G$ on $\Omega$,
+real with $G'>0$ on $[a,R]$, satisfying $G(1)=0$ and
+$G(e^{u_t})=G(u_t)+1$, for which $t\mapsto\Im G(u_t)$
+is a strictly increasing bijection from $(-b,b)$ onto $\R$.
+Yet $G(z_0)=G(\bar z_0)=\lambda$.
+\end{proposition}
+
 \begin{proof}
-The scale bound follows from Lemma~\ref{lem:sep} for the other
-indices and from $(\log M)^N=o(M)$ for $i$ itself.
-For height we use the
-\abelref{SaturatedSpecializationHeight}{specialization of a
-saturated ideal} from~\cite{Chernikov}. Set $\tau=1/x_i$
-in the change of variables. We will set $\tau=0$ in the resulting
-relations only after removing common powers of $\tau$. This
-retains height and creates an error negligible at scale $M'$.
+Limits on the edges need not hold when one approaches
+an omitted vertex from inside the region.
+Set $V=\exp(2\pi\ii F)$ and $G=F+h\circ V$. Since the two
+edges have the same $V$-image, any holomorphic $h$ on the
+punctured plane preserves the increment. We will arrange
+a collision in the interior while controlling $G'$ on the
+real interval and the imaginary part of $G$ on the entire chord.
 
-Adjoin $X_i$, evaluated at $x_i$, to the old ring if it is
-missing. Call the resulting ring $\widetilde{\mathcal R}$.
-Extension preserves the height of $H$ and every element of the
-extended ideal still evaluates negligibly at scale $M$.
-Write $\mathcal R'$ for the new ring, using $Z_r$ in place of
-$Y_{ir}$. There is an isomorphism
-$\widetilde{\mathcal R}[X_i^{-1}]\to\mathcal R'[\tau,\tau^{-1}]$
-given by
-\begin{equation}\label{eq:change}
-           X_i\mapsto\tau^{-1},\qquad Y_{ir}\mapsto\tau^r S_r(Z)
-\end{equation}
-and fixing the other symbols. Indeed $S$ is invertible.
+\emph{Where to approximate.}
+By Proposition~\ref{prop:tile}, $V$ identifies precisely
+the paired edges and covers $X=\C\setminus\{0\}$.
+Parametrize $\Omega$ by $0\le r\le1$, $-b<t<b$, using
+\[
+     y=(1-r)t+rR\sin t,\qquad
+     x=a+r\big(\sqrt{R^2-y^2}-a\big).
+\]
+Given $x+\ii y$, the second formula determines $r$ and
+the first then determines $t$ continuously, since $b<\pi/2$
+and $R\sin b=b$. At $r=0,1$ the points are $u_t,e^{u_t}$.
+After identifying these sides, $V(x+\ii y)$ maps the cylinder
+homeomorphically onto $X$. Indeed the continuous bijection is
+proper by Proposition~\ref{prop:vertex}, since the approach
+to the vertices as $t\to\pm b$ is uniform in $r$.
+The circle $t=0$ maps to the unit circle. The image $\Gamma$
+of $r=0$ is a closed embedded real analytic curve. Write
+\[
+       w(s)=F(u_{b\tanh s}),\qquad v(s)=e^{2\pi\ii w(s)}
+       \quad(s\in\R).
+\]
+Then $v$ parametrizes $\Gamma$ with $v'\ne0$ by
+Proposition~\ref{prop:tile}. Reflection in the real axis
+induces $J(\xi)=1/\bar\xi$ on $X$ and takes $v(s)$ to $v(-s)$.
 
-Extend $H$ to $\widetilde{\mathcal R}[X_i^{-1}]$ and take its
-image under \eqref{eq:change}. Contract this ideal to
-$\mathcal R'[\tau]$, obtaining $K$. Every minimal prime of $K$
-avoids $\tau$ by saturation. Localizing at an element outside
-a prime preserves its height since every smaller prime also
-avoids that element. Thus $\htp K\ge\htp H$. Write $K_0$ for
-the image of $K$ under specialization at $\tau=0$. For
-each prime $P\supset K_0$ of $\mathcal R'$, $(P,\tau)$ strictly
-contains a minimal prime above $K$ and has height $\htp P+1$
-by Section~\ref{sub:height}. Hence $\htp K_0\ge\htp K$.
+\emph{What to approximate.}
+Since $\Im w'(0)=bF'(a)>0$, choose a smooth even
+$\rho:\R\to[0,1]$ zero near zero and equal to one outside a
+small interval on which $\Im w'>0$. Set
+\[
+  \eta(0)=0,\quad \eta'=(1-\rho)\Im w'+\rho,\qquad
+  q(v(s))=\ii\big(\eta(s)-\Im w(s)\big).
+\]
+Then $\eta'\ge c>0$ for some $c$, $\eta$ is odd and
+$q$ vanishes near $v(0)$. Put $p=V(z_0)$.
+Both $p,Jp$ lie off $\Gamma$ and off the unit circle.
+Take an annulus $E_\delta$ given by $|t|\le\delta$,
+so small that it misses both points and $q=0$ near
+$\Gamma\cap E_\delta$ on the curve. On
+$K=E_\delta\cup\{p,Jp\}$ prescribe zero on the annulus,
+$q(p)=\lambda-F(z_0)$ and $q(Jp)=\overline{q(p)}$.
 
-It remains to prove $K_0\subseteq H'$. Put $\tau=1/x_i$ and
-temporarily evaluate $Z$ at $S^{-1}((\tau^{-r}Y_{ir})_r)$
-using the old evaluations on the right. This makes
-\eqref{eq:change} exact. Every element of $K$ is negligible
-at scale $M$ because Laurent multipliers are polynomially
-bounded there. By \eqref{eq:jet} and \eqref{eq:inter}, the
-temporary $Z$ differs from the new jet $(a_r(Lx_i))_r$ by
-$O(M^{-1})$. Indeed multiplication by $\tau^{-r}$ costs at
-most $M^{d_i}$ and $S^{-1}$ is linear. After the first step
-in this block the change of jets is exact.
+\emph{Approximation with interpolation.}
+We need the approximation error to be arbitrarily small even
+far out on the noncompact curve $\Gamma$. Manne, Wold and
+{\O}vrelid~\cite[Theorem~3.1 (i), (i)$'$, (iv)]{MWO} give
+$C^1$ Carleman approximation with a positive continuous
+error tolerance and finite interpolation on the Stein manifold $X$.
+For the convexity hypotheses take compact subarcs exhausting
+$\Gamma$, and annuli $E_d$ with $d\uparrow b$ exhausting $X$.
+A subarc alone, or joined to an annulus, has no relatively
+compact complementary component in $X$. In the cylinder one
+can move off $r=0$ and escape to an end. Adding two isolated
+points leaves this possible. By Runge's theorem the compact
+sets in these exhaustions coincide with their holomorphic hulls.
+Thus $\Gamma$ and $K\cup\Gamma$ are holomorphically convex
+and $\Gamma$ has bounded exhaustion hulls. Indeed the hull
+of $E_d\cup\Gamma$ adds no points.
 
-All retained symbols are polynomially bounded at scale $M'$.
-In particular the unchanged $t_i$ equals $A(Lx_i)+k_i+1$
-with $k_i$ the old depth. In any fixed polynomial of
-$\mathcal R'[\tau]$, using the true jet and setting $\tau=0$
-therefore changes the value by $O(M^{-1}(M')^d)$ for some $d$.
-By the scale bound this error is negligible at scale $M'$,
-as is the old value. This proves the inclusion.
+Here the totally real set in Theorem~3.1 is $\Gamma$ and its
+finite interpolation set in $K$ is $\{1,p,Jp\}$. No holomorphy
+of the prescribed values along the whole chord is required.
+The curve is totally real, since its tangent is a real line
+in a complex line. Extend the data smoothly to $X$,
+locally constant near $K$ and with complex-linear differential
+on $\Gamma$. In the local holomorphic coordinate $s+\ii l$
+inverting the complexification of $v$, extend $g=q\circ v$
+by $g(s)+\ii l g'(s)$. A smooth partition of unity preserves
+the common first jets on the curve.
+
+Now take $h$ holomorphic on $X$, interpolating $q$ at $1,p,Jp$.
+Make $|h|$ uniformly small on $E_\delta$ and
+$|((h-q)\circ v)'|<c/2$ everywhere, using a derivative
+tolerance below $c/(2(1+|v'|))$ along $\Gamma$.
+Averaging $h(\xi)$ with $\overline{h(J\xi)}$ preserves the
+interpolation and smallness on $E_\delta$. Since
+$q(J\xi)=\overline{q(\xi)}$ and $Jv(s)=v(-s)$, the error
+$e=(h-q)\circ v$ becomes $(e(s)+\overline{e(-s)})/2$.
+Its derivative still has modulus less than $c/2$.
+By Cauchy's estimate we may ensure $|h'|<1/(4\pi)$
+on the unit circle in the interior of the annulus.
+
+Set $G=F+h(V)$. It is real on $[a,R]$, where
+$G'/F'=1+2\pi\ii Vh'(V)>1/2$. Interpolation gives the
+normalization and both prescribed values. On the chord
+the derivative in $s$ of the imaginary part exceeds $c/2$,
+so the imaginary part increases onto $\R$.
 \end{proof}
 
-\begin{remark}
-For instance the relation $Y_{i2}=0$ would become
-$\tau^2(Z_2-Z_1/2)=0$. Substituting $\tau=0$ immediately loses the whole
-relation. Contraction after inverting $\tau$ retains $Z_2-Z_1/2=0$.
-It matters that we contract the whole ideal. Consider the two
-generators $Y_{i2}$ and $Y_{i2}+Y_{i3}$. Even after dividing each
-transformed generator by $\tau^2$, the rows $S_2$ and
-$S_2+\tau S_3$ specialize to the same row $S_2$. Subtracting
-and dividing by $\tau$ before specialization recovers $S_3$.
-Thus contraction retains both independent equations.
-\end{remark}
+In fact the entire map $H(w)=w+h(e^{2\pi\ii w})$ has
+$H(w+1)=H(w)+1$. Omitting a value would omit all its
+integer translates, impossible by Picard's little theorem.
+Since $G=H\circ F$, the integer translates of $G(\Omega)$
+still cover $\C$. The failed part of Criterion~1 is injectivity.
 
-\subsection{A single polynomial after stabilization}\label{sub:stable}
+One can even arrange infinitely many preimages of the chosen
+$\lambda$. Take distinct upper interior points $z_n$ tending
+to the upper vertex, with $V(z_n)\notin K\cup\Gamma$.
+Their images under $V$ and $J\circ V$ form a closed discrete set in
+$X$ escaping to zero and infinity. By \cite[Theorem~3.1 (iii)]{MWO}
+interpolate $\lambda-F(z_n)$ and its conjugate at these points
+as well. The averaging leaves all those values unchanged.
 
-Keep $I$ fixed and apply Lemma~\ref{lem:one} repeatedly, always
-choosing the eventually largest argument. Some indices may
-never be chosen. In the example $s_i(\nu)=T(i\nu)$ the largest
-index is chosen at every finite depth because $\nu\to\infty$ first.
-Let $U\subseteq I$ consist of the indices chosen infinitely
-often. It is nonempty. Past some finite stage each $i\in U$ has been
-chosen at least once and all indices outside $U$ have stopped changing.
+On $\R$ we have $H(0)=0$ and $H'>1/2$.
+Thus $H\circ A_K$ has range $(-2,\infty)$ and gives the
+real continuation of $G$. Varying $\lambda$ gives distinct
+continuations by the identity theorem. Their inverses qualify
+for Theorem~\ref{thm:preservation} individually.
 
-The ring now has the fixed form $D[Y]$, with $Y$ the positive-order
-jets for $U$. The coefficient ring $D$ consists of $\Oa$, all symbols
-for $I\setminus U$, and the original $t_i$ for $i\in U$. Each of its
-elements has fixed evaluations along the sequence, independent of the
-stage. The evaluations of $Y$ continue to change. Let $H_j$ be the ideal of negligible evaluations at stage $j$.
+\subsection{Uniqueness under a bound on the number of preimages}\label{sub:valence}
 
-We require monotonicity only for the contractions to $D$.
-The coefficient ideals $P_j=H_j\cap D$ increase, since each new
-scale is eventually smaller than the preceding one and the
-coefficient evaluations are unchanged. No inclusion
-$H_j\subseteq H_{j+1}$ in $D[Y]$ has been proved. The $P_j$
-stabilize at some $P$ by Noetherianity of $D$. In the rest of
-this subsection and the next, take $j$ beyond stabilization.
-We show that
-\begin{equation}\label{eq:ext}
-                               H_j=P\,D[Y].
-\end{equation}
+How badly must the boundary test fail? The second test below
+implies that for \emph{every} $G$ in Proposition~\ref{prop:chord}
+the number of distinct interior preimages is unbounded as the
+target varies. The first test removes the reality assumption
+for a competing injection.
 
-Thus no cancellation between the different monomials in $Y$
-can make a polynomial negligible unless all its coefficients
-are already negligible. If this fails, we follow one offending
-polynomial until it stops changing.
-
-In block $i\in U$ give $Y_{ir}$ weight $r$ and all variables
-of other blocks weight zero. Let $\inm_i f$ be the sum of terms
-of least $i$-weight of $f$. Write $\sigma_i$ for substitution of the
-triangular forms in \eqref{eq:jet} in block $i$ alone.
-
-\begin{lemma}[Stabilization of a polynomial]\label{lem:fixed}
-If \eqref{eq:ext} fails at a stage $j_0$ after the coefficient
-ideals stabilize, then for some $j\ge j_0$ the image of $H_j$ in $(D/P)[Y]$
-contains a nonzero polynomial homogeneous for each block weight
-and invariant under every $\sigma_i$, $i\in U$.
-\end{lemma}
-\begin{proof}
-Start at $j=j_0$ with a nonzero $f$ in the image. At stage $j$,
-from a lift in $H_j$ delete all terms with coefficients in $P$.
-This is allowed since $P\,D[Y]\subseteq H_j$, and the resulting
-lift and $f$ have identical support. When the chosen index is $i$,
-carry forward
-\begin{equation}\label{eq:move}
-                               \sigma_i(\inm_i f).
-\end{equation}
-Indeed apply \eqref{eq:change} to the lift, divide by $\tau$ to
-the power of its least $i$-weight, and specialize at zero. Before
-specialization the polynomial belongs to $K$ in the proof of
-Lemma~\ref{lem:one}. After specialization it belongs to $H_{j+1}$
-and reduces to \eqref{eq:move}, which is nonzero by invertibility
-of $\sigma_i$. Delete terms with coefficients in $P$ again at every
-step, so that least weights are computed on identical supports.
-This works even if $D/P$ has zero divisors.
-
-Sum the \emph{maximum} weights of $f$ in the blocks of $U$ to
-get $W^+$, and the \emph{minimum} weights to get $W^-$. Each
-change of polynomial in \eqref{eq:move} decreases the pair
-$(W^+,W^-)$ lexicographically. Indeed, if $f$ is inhomogeneous
-in block $i$, its maximum there drops to its old minimum.
-No other maximum increases.
-
-If $f$ is homogeneous in that block, the step is just $\sigma_i$.
-In every other block it preserves weights and, being invertible,
-cannot annihilate a nonzero weight component. In block $i$ the
-top component stays exactly $f$. Any change adds a lower
-component, decreasing $W^-$ at fixed $W^+$.
-
-Since $0\le W^-\le W^+$, even the integer
-$W^+(W^++1)/2+W^-$ drops at every change. Its initial value
-bounds the number of changes. Eventually the polynomial
-stays fixed. Each block recurs after that stage, so the
-polynomial is homogeneous in each and fixed by every $\sigma_i$.
-\end{proof}
-
-\paragraph{A cancellation followed through three logarithms.}
-With one argument $x$ and exact jets, suppose $(xA'(x))'$
-were negligible along a sequence $x\to\infty$. Its polynomial
-$2XY_2+Y_1$ becomes $2\tau Z_2$ under \eqref{eq:change}.
-Indeed the two first-derivative terms cancel. Divide by
-$\tau$ and specialize at zero as in Lemma~\ref{lem:one}.
-Renaming the jets at each new depth gives successive
-negligible polynomials
-\[
-  \begin{array}{c|cccc}
-   \text{argument}&x&Lx&L^{\circ 2}x&L^{\circ 3}x\\ \hline
-   \text{polynomial}&2XY_2+Y_1&2Y_2&2Y_2-Y_1&-Y_1 .
-  \end{array}
-\]
-The last step keeps only weight one. At $v=L^{\circ 3}x$
-it asserts $A'(v)=o(v^{-2})$, contradicting
-Lemma~\ref{lem:est}. This example needs no stabilization.
-
-The quotient $D/P$ can have zero divisors. Take one argument $s\to\infty$
-with exact jets and let a bounded coordinate $w$ alternate
-between $0$ and $1/t$, where $t=A(s)\to\infty$.
-Then $w\to0$ and $(wt)(wt-1)\in P$ although neither factor
-belongs to $P$. At every fixed depth each has absolute value
-$1$ infinitely often.
-
-\subsection{Removing higher derivatives}
-
-We adapt the \abelref{TerminalInvariantDerivations}{Lie algebra
-calculation} of~\cite{Chernikov} to a single polynomial.
-The idea is to turn invariance under substitution into
-differential equations for the polynomial, then eliminate the
-variables in descending order.
-
-\begin{lemma}[Invariants]\label{lem:inv}
-Over any commutative $\mathbb Q$-algebra, a polynomial
-homogeneous for each block weight and invariant under each
-$\sigma_i$ is a coefficient times a monomial in the $Y_{i1}$.
-\end{lemma}
-\begin{proof}
-In a single block omit the index $i$, put $d=d_i$ and write
-$g(v)=\sum_{r=1}^d Y_r v^r$ modulo $v^{d+1}$. The substitution $S$
-acts by $g(v)\mapsto g(\log(1+v))$. A homogeneous $f$ fixed by $S$
-is fixed by the substitutions
-\[
-    S_\lambda\colon g(v)\mapsto
-          g\big(\lambda^{-1}\log(1+\lambda v)\big).
-\]
-The inner expression at $\lambda=0$ is defined by the truncated
-polynomial expansion, which gives $v$ there.
-Indeed each term lowering the weight by $j$ acquires the factor
-$\lambda^j$, and all components of positive weight drop already
-vanish. This is a polynomial identity in $\lambda$.
-
-Define derivations $W_j$ for $j\ge1$ by
-\[
- W_j g(v)=v^{j+1}g'(v),\qquad
- W_jY_r=\begin{cases}(r-j)Y_{r-j}&r>j,\\0&r\le j.\end{cases}
-\]
-The coefficient of $\lambda$ in $S_\lambda$ as an operator on
-polynomials is $-W_1/2$. The coefficient of $\lambda^2$ is
-$W_1^2/8+W_2/12$. To check the latter on $g$, expand the inner
-argument as $v-\lambda v^2/2+\lambda^2 v^3/3+\cdots$ and use
-$W_1^2g=2v^3g'+v^4g''$. The product rule gives the same formulas
-on every polynomial. Invariance implies $W_1 f=W_2 f=0$.
-On the generators, the commutator $[W_j,W_k]=W_jW_k-W_kW_j$
-satisfies
-\[
-                 [W_j,W_k]=(j-k)W_{j+k}.
-\]
-Taking $j=1$ and $k\ge2$ yields $W_j f=0$ for all $j\ge1$.
-
-For $d\ge2$, $W_{d-1}f=Y_1\partial_{Y_d} f=0$. Multiplication by
-an indeterminate is injective, and positive integers are invertible
-in the coefficient ring. Thus $f$ does not involve $Y_d$.
-Descending in $d$ removes all $Y_r$ with $r\ge2$.
-Apply this in each block and use homogeneity.
-\end{proof}
-
-The coefficient $1/12$ matters. For instance, substitution of
-$v+c_2v^2+c_3v^3+\cdots$ in $g$ adds
-$(c_3-c_2^2)Y_1^2$ to $Y_1Y_3-Y_2^2$. This homogeneous
-polynomial survives if $c_3=c_2^2$. For $\log(1+v)$ the
-difference is $1/3-1/4=1/12$.
-
-We can now prove \eqref{eq:ext}. If it fails, Lemmas~\ref{lem:fixed}
-and~\ref{lem:inv} give a nonzero $u\prod_{i\in U}Y_{i1}^{e_i}$,
-$u\in D/P$, in the image of some later $H_j$. Lift it to
-$H_j$ with the same support. Here $Y_{i1}=A'(x_i)$ and
-$1/Y_{i1}=O(M^2)$ by Lemma~\ref{lem:est}. The negligible
-value of the product forces its lifted coefficient to evaluate
-negligibly too. That coefficient belongs to $H_j\cap D=P$,
-contradicting $u\ne0$.
-
-\subsection{The upper bound and the contradiction}
-
-\begin{proposition}[Strict height bound]\label{prop:upper}
-For any sequence with the convergence, ordering, power gaps
-and initial estimates specified at the start of this section,
-$\htp H_{I,k}<p+|I|$ for every nonempty $I$ and every vector
-of finite depths.
+\begin{proposition}\label{prop:valence}
+Let $G$ be holomorphic on $\Omega$ with $G(1)=0$ and
+$G(e^{u_t})=G(u_t)+1$ for $-b<t<b$. Each of the following
+conditions suffices for $G=F$.
+\begin{enumerate}
+ \item $G$ is injective on $\Omega$.
+ \item Each value has at most $N$ distinct preimages in
+ $\Omega^\circ$ for some fixed $N<\infty$, and
+ $\Im G(u_t)\to\pm\infty$ as $t\to\pm b$, respectively.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Use strong induction on $|I|$. Suppose $\htp H_{I,k}\ge p+|I|$
-at the given stage. Lemma~\ref{lem:one} preserves this lower
-bound until \eqref{eq:ext} holds. Then $\htp P=\htp H_j\ge p+|I|$.
+In both cases we have the interior bound, with $N=1$ in the
+first case. As in Section~\ref{sub:unique}, the edge identity
+alone makes $W(F(z)+k)=G(z)+k$ well defined and entire.
+Since $W(w+1)=W(w)+1$, the difference descends to a
+holomorphic function $h$ on $\C\setminus\{0\}$,
+\[
+             W(w)=w+h(e^{2\pi\ii w}).
+\]
+Mejdi~\cite[Theorem~3.5]{Mejdi} uses this coordinate to show
+that a bound $|W(w)-w|\le Ce^{c\Im w}$ with $c<2\pi$ high
+in the upper half-plane makes zero removable for $h$. Here
+the preimage count will bound the spherical area of $W$ on
+disks. This limits $h$ to a Laurent polynomial. The two
+tests then rule out its poles by different arguments.
 
-If $U=I$, $P\subset\Oa[t_i\mid i\in I]$ has full height.
-By Section~\ref{sub:height} it contains a nonzero real
-polynomial in one $t_i$. Its value must tend to zero, but
-$t_i=A(s_i)\to+\infty$, which is impossible.
+Proposition~\ref{prop:vertex} and compactness away from the
+vertices give $|\Re F|\le C(1+|\Im F|)$ on $\Omega$.
+So the disk $|w|\le r$ meets only $O(1+r)$ of the
+tiles $F(\Omega)+k$. On each tile interior $W$ takes each
+value at most $N$ times. Use the spherical area estimate
+underlying the Ahlfors--Shimizu characteristic~\cite{Shimizu}.
+For the
+nonnegative subharmonic function $u=\log(1+|W|^2)$,
+\[
+   \int_{F(\Omega^\circ)+k}\Delta u\,dA
+     =\int_{F(\Omega^\circ)+k}\frac{4|W'|^2}{(1+|W|^2)^2}\,dA
+     \le N\int_{\C}\frac{4\,dA(v)}{(1+|v|^2)^2}=4\pi N .
+\]
+Here $dA$ is planar area. Change variables away from the
+critical points. The tile edges have area zero. Thus the
+circular mean $m(r)$ of $u$ satisfies
+$2\pi r m'(r)=\int_{|w|<r}\Delta u\,dA=O(1+r)$ by Green's
+formula. In particular $m(r)=O(1+r)$. The Poisson kernel
+on the circle of radius $2r$ gives $u(w)\le3m(2r)$ for
+$|w|\le r$. Now take $0\le\Re w\le1$ and set
+$\xi=e^{2\pi\ii w}$. Since $|\Im w|=|\log|\xi||/(2\pi)$,
+the growth bound for $W$ gives at most polynomial growth
+of $h(\xi)$ in $1/|\xi|$ at zero and in $|\xi|$ at infinity.
+This proves the assertion about $h$.
 
-Otherwise let $J=I\setminus U$ and let $k'$ be the vector of
-current depths restricted to $J$. Then
-$D=\mathcal R_{J,k'}[t_i\mid i\in U]$. Contract $P$ to
-$\mathcal R_{J,k'}$ by eliminating these $|U|$ symbols.
-The resulting ideal has height at least $p+|I\setminus U|$.
-Its elements are still negligible at the smaller or equal scale
-of the remaining indices. They belong to the ideal of negligible
-evaluations for $I\setminus U$ at the current depths, contrary
-to the induction hypothesis. This argument includes the base
-case since $U$ is nonempty.
+In case 1, $W'$ never vanishes. This holds inside each tile
+by injectivity. At an edge point a disk is covered by two
+adjacent tiles, both containing the edge. A critical point
+there would give at least two distinct local preimages of
+the value at any sufficiently close, different edge point,
+by the local power normal form. That edge point belongs to
+both tiles, so one tile would contain two preimages.
+Thus $W'=1+2\pi\ii\,\xi h'(\xi)$ is a Laurent polynomial
+without zeros on the punctured plane. It must be a monomial.
+Its constant coefficient is $1$, so $W'=1$.
+
+In case 2, let $w=F(u_t)$ as $t\uparrow b$.
+Proposition~\ref{prop:vertex} gives $\Im w\to+\infty$ and,
+since $a>0$, $\Re w\to-\infty$. If $h$ has a pole of order
+$j>0$ at zero, the leading term $c e^{-2\pi\ii jw}$ dominates
+both $w$ and the other terms. Its continuous argument
+$\arg c-2\pi j\Re w$ crosses arbitrarily large numbers of
+the form $2\pi n-\pi/2$. Along such a sequence $\Im G(u_t)$
+tends to $-\infty$, a contradiction. At $t\downarrow-b$,
+$\Im w\to-\infty$ and $\Re w\to-\infty$ by reflection of
+$F$. A pole at infinity would similarly make $\Im G(u_t)$
+tend to $+\infty$ along a sequence. Hence $h$ is constant.
+
+In either case $W(0)=0$ fixes the additive constant.
 \end{proof}
 
-Return to the sequence of regular zeros and its interpolation
-coefficients. At depth zero with all $m$ indices, identify $X_i$ with $s_i$.
-Then $H$ contains the ideal
-of exact relations from Proposition~\ref{prop:lower}. Its
-height is therefore both at least $p+m$ and strictly less
-than $p+m$. This rules out the sequence of regular zeros
-and proves $P(m,0)$. Lemma~\ref{lem:adj} completes the proof
-of Proposition~\ref{prop:count}. The reduction in
-Section~\ref{sec:criterion} now proves
-Theorem~\ref{thm:preservation}.
+In the first test we remove the edges from the injectivity
+hypothesis in Corollary~\ref{cor:interior}. In the second
+test a lower bound for $\Im G(u_t)$ near $b$
+and an upper bound near $-b$ already suffice. The two
+sequences in the proof violate even these one-sided bounds.
 
-\paragraph{Comparison in one variable.}
-Fix $d\ge0$ and take $p=0$, $m=1$, $d_1=\max\{1,d\}$
-and exact Taylor coefficients.
-At depth zero the polynomial ring is a domain, so the height
-bound forces $H=0$. Consequently, for every nonzero real
-polynomial $Q$ in $d+2$ variables there is an integer $N\ge0$
-such that for all sufficiently large $x$,
+\subsection{Kneser's vertex series and injectivity in the interior}
+\label{sub:vertexseries}
+
+Kneser~\cite[p.~67]{Kneser} announced an expansion of
+$\Psi$ without proof. Its printed range $0\le m\le n$
+omits a necessary linear term. This issue has no bearing on
+Satz~9. The periodic correction used below appears in the
+numerical constructions of Levenstein~\cite{Lev} and
+Paulsen~\cite[(4)--(5)]{Paulsen}. We prove convergence by
+using the tiling already obtained from the leading asymptotic
+alone. The resulting series describes the shape of the tile
+at each end, which we need for interior injectivity.
+
+\begin{proposition}\label{prop:vertexseries}
+Write $s=z-\zeta$ and $\tau=2\pi\ii/\zeta$. Near the upper
+vertex in $\Omega$,
 \[
-        |Q(x,A(x),A'(x),\ldots,A^{(d)}(x))|\ge x^{-N}.
+ F(\zeta+s)=\frac{\log s}{\zeta}
+            +\sum_{m,n\ge0} c_{mn}s^{m+n\tau},
+ \qquad c_{10}=\frac{1}{2\zeta(1-\zeta)} .
 \]
-Otherwise choose $x_j\ge j+2$ with the left side less than
-$x_j^{-j}$. After rescaling by factorials this gives a nonzero
-element of $H$. There is no separation condition between indices
-when $m=1$.
+With principal powers the sum converges uniformly and
+absolutely on a sufficiently small slit disk. For $\Psi$
+add $2$ to the constant term.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:B} the function $w-B(w)/\zeta$ has period one
+on $\HH$. Thus $w-B(w)/\zeta=p(e^{2\pi\ii w})$ for a
+holomorphic $p$ on the punctured unit disk. As $\Im w\to\infty$
+write $w=F(z)+k$. Then $z\to\zeta$ by compactness away
+from the vertices and Proposition~\ref{prop:vertex}.
+The integer cancels. Since $\psi(\zeta+s)=\log s+\ell(s)$
+with $\ell(s)=\log(\chi(\zeta+s)/s)$ holomorphic at zero,
+the same proposition gives
+$F(z)-\psi(z)/\zeta=o(\Im w)$. Thus $p(\xi)$ grows at
+most logarithmically as $\xi\to0$, a removable singularity.
 
-It also follows from Boshernitzan's estimates
-\cite[(3.13)--(3.18) and p.~278]{Bos}. Indeed in the Laurent
-variables of Section~\ref{sub:finite} in decreasing order of growth,
-the lexicographically leading monomial dominates and its
-reciprocal grows at most polynomially in $x$. With several
-blocks the Abel values themselves can satisfy exact relations,
-as in the example following \eqref{eq:upper}.
+Let $J$ be the inverse germ at zero of
+$\xi\mapsto\xi\exp(-2\pi\ii p(\xi))$. Substituting
+$\xi=e^{2\pi\ii F(z)}$ shows that the correction to
+$\zeta^{-1}\log s$ is the value at $v=s^\tau$ of
+\[
+                \ell(s)/\zeta+p\big(J(v e^{\tau\ell(s)})\big).
+\]
+Expand in independent powers of $s$ and $v$ in a bidisk at
+$(0,0)$. The bounds in \S\ref{sub:paired} give
+$\Re\tau=2\pi b/|\zeta|^2>1$. On the slit disk
+$|s^\tau|\le e^{\pi|\Im\tau|}|s|^{\Re\tau}$.
+The series converges as claimed by shrinking the disk.
 
+Comparing quadratic terms in $\chi(e^z)=\zeta\chi(z)$ gives
+$\chi(\zeta+s)=s+s^2/(2(1-\zeta))+O(s^3)$.
+This gives $c_{10}$. In the printed range every nonconstant
+term has real exponent at least $\Re\tau$. Absolute convergence
+at one radius on a ray bounds their sum at smaller radii by
+$O(|s|^{\Re\tau})$, incompatible with $c_{10}\ne0$.
+\end{proof}
+
+\begin{corollary}\label{cor:interior}
+In test 1 of Proposition~\ref{prop:valence}, injectivity
+on $\Omega^\circ$ suffices. Holomorphy at the edges and
+the Abel identity there are still required.
+\end{corollary}
+\begin{proof}
+The area argument of Proposition~\ref{prop:valence} uses
+only the bound on interior preimages. With $N=1$ it gives
+$W(w)=w+h(e^{2\pi\ii w})$ with
+$h$ a Laurent polynomial. We show that any pole at zero
+or infinity forces the images of the two ends of the
+\emph{same open tile} to overlap.
+
+Put $\kappa=a/b>0$. At the upper end the tangent lines
+of the lens give $-\pi/2\le\arg s\le-\pi/2+b$.
+For $w=F(\zeta+s)$ we now have
+\[
+ b(\Re w+\kappa\Im w)=\arg s+\Im(\zeta c_{00})+o(1).
+\]
+Thus $\Re w+\kappa|\Im w|$ lies within $o(1)$ of a
+fixed interval of length one at both ends, by reflection.
+Write $\beta$ for its midpoint. For large $|\Im w|$,
+all points within $1/4$ of that midpoint in this coordinate
+belong to the open tile. Indeed the integer translates cover and
+none of the other translates can contain them. Edges are
+shared. In particular disks of fixed positive radius about
+\[
+             p_\sigma(T)=\beta+(-\kappa+\sigma\ii)T,
+                 \qquad \sigma=\pm1,
+\]
+lie in the open tile for large $T$.
+
+Fix an end $\sigma$ with a pole of order $j\ge1$ and leading
+term $c e^{-2\pi\ii\sigma j w}$. We choose the height $T$ so
+this term at $p_\sigma(T)$ has modulus $r$. Its argument
+$\theta_\sigma$ then varies linearly with $\log r$,
+\[
+ T=\frac{\log(r/|c|)}{2\pi j},\qquad
+ \theta_\sigma(r)=\arg c-2\pi\sigma j\beta+
+                            \sigma\kappa\log(r/|c|).
+\]
+Then $W(p_\sigma(T)+v)/(r e^{\ii\theta_\sigma(r)})$
+converges uniformly on a small fixed disk in $v$ to
+$e^{-2\pi\ii\sigma j v}$. The limit takes the value $1$
+simply at zero. By Rouch\'e's theorem, along any sequence
+$r\to\infty$, targets of the form
+$r e^{\ii\theta_\sigma(r)}(1+o(1))$ are eventually attained there.
+
+For two poles take arbitrarily large $r$ with
+$\theta_+(r)-\theta_-(r)\in2\pi\Z$, possible because
+the difference has slope $2\kappa$ in $\log r$. Both ends
+then reach the same target. For a pole only at end $\sigma$,
+the opposite end gives
+\[
+ W\big(p_{-\sigma}(r/\sqrt{1+\kappa^2})\big)
+       =r\,\frac{-\kappa-\sigma\ii}{\sqrt{1+\kappa^2}}+O(1).
+\]
+Choose arbitrarily large $r$ with $e^{\ii\theta_\sigma(r)}$
+equal to the unit coefficient here. This exact value of $W$
+is then attained at the pole end too. Both cases contradict
+injectivity. Hence $h$ is constant and $W(0)=0$ gives $W(w)=w$.
+\end{proof}
+
+\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \small

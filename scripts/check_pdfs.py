@@ -1,4 +1,5 @@
 """Check the five PDFs offline. Requires pypdf 6 and the linked Git history."""
+import argparse
 from pathlib import Path
 import re
 import subprocess
@@ -10,27 +11,30 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/agerko1729/o-minimality/"
 
 
-def repository_link(url, pinned, moving):
+def repository_link(url, pinned, moving, candidate=None):
     if not url.startswith(REPO):
         return
     parts = unquote(urlsplit(url[len(REPO):]).path).split("/")
     if parts[0] not in ("tree", "blob"):
         return
     revision, path = parts[1], "/".join(parts[2:])
-    if revision == "main":
+    if revision == "main" or revision == candidate:
         if not (ROOT / path).exists():
             raise SystemExit(f"Missing current path {url}")
         moving.add(path)
     elif re.fullmatch("[0-9a-f]{40}", revision):
         pinned.add(f"{revision}:{path}")
+    elif re.fullmatch(r"review-\d{4}-\d{2}-\d{2}-r\d+", revision):
+        pinned.add(f"refs/tags/{revision}:{path}")
     else:
         raise SystemExit(f"Unrecognized Git revision in {url}")
 
 
-def check_pdf(path, pinned, moving):
+def check_pdf(path, pinned, moving, candidate):
     pdf = PdfReader(path)
     names = pdf.named_destinations
     count = len(pdf.pages)
+    contact = False
     links = 0
     for name, dest in names.items():
         n = pdf.get_destination_page_number(dest)
@@ -49,18 +53,36 @@ def check_pdf(path, pinned, moving):
                 if not isinstance(name, str) or name not in names:
                     raise SystemExit(f"Unknown destination {name} in {path} p. {n}")
                 links += 1
-            repository_link(action.get("/URI", ""), pinned, moving)
+            url = action.get("/URI", "")
+            contact |= url == REPO + "issues" and n == 1
+            repository_link(url, pinned, moving, candidate)
+    if not contact:
+        raise SystemExit(f"Missing project contact on page 1 of {path}")
     print(f"{path.parent.name}  {count} pages, {links} internal links, {len(names)} destinations")
     return count
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", action="store_true",
+                        help="Check edition paths in this checkout before publishing the tag")
+    opts = parser.parse_args()
+    bib = (ROOT / "CITATION.bib").read_text(encoding="utf-8")
+    urls = re.findall(r"url\s*=\s*\{(" + re.escape(REPO) + r"[^}]+)\}", bib)
+    versions = {url[len(REPO):].split("/")[1] for url in urls}
+    if len(urls) != 6 or len(versions) != 1 or "main" in versions:
+        raise SystemExit("Expected five paper citations and software at one fixed revision")
+    candidate = next(iter(versions)) if opts.candidate else None
+    if candidate:
+        print(f"Checking {candidate} against checkout files. Tag not verified.")
     receipt = (ROOT / "docs" / "review-files.sha256").read_text(encoding="ascii")
     pdfs = [ROOT / line.split("  ")[1] for line in receipt.splitlines() if line.endswith(".pdf")]
     if len(set(pdfs)) != 5:
         raise SystemExit("Expected five manuscripts")
     pinned, moving = set(), set()
-    pages = {p.resolve(): check_pdf(p, pinned, moving) for p in pdfs}
+    for url in urls:
+        repository_link(url, pinned, moving, candidate)
+    pages = {p.resolve(): check_pdf(p, pinned, moving, candidate) for p in pdfs}
 
     keys = sorted(pinned)
     objects = subprocess.run(["git", "cat-file", "--batch-check"], cwd=ROOT, check=True,

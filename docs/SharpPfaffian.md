@@ -3,11 +3,11 @@
 **Start with [`sharp_ln_pfaffian_original`](../SharpPfaffian/Pfaffian/Original.lean).**
 It proves the closed proposition `OriginalClaims` in the namespace
 `SharpLN.Pfaffian`. This is [Theorem 1.1](../papers/sharp-ln/paper.pdf)
-on the paper's reading of (146)–(148).
+on the paper's reading of (146)–(148). See [§1.1](../papers/sharp-ln/paper.pdf#page=2) for the general stage bound and [§10.2](../papers/sharp-ln/paper.pdf#page=53) for the proof. The concrete input bound on page 1 is checked by [input_comparison](../SharpPfaffian/Pfaffian/Original.lean) for every selection of outputs.
 [Theorem 1.2](SharpLN.md) supplies the LN base. It has a separate
 proof and verification record.
 
-[Corollary 10.3 of the paper](../papers/sharp-ln/REVIEW.md#does-the-full-pfaffian-closure-have-sharp-costs)
+[Corollary 10.3 of the paper](../papers/sharp-ln/paper.pdf#page=54)
 adds a written argument for the full Pfaffian closure with costs
 for individual Rolle leaves. The formal scalar tower is relevant to
 the structural conclusion. The identification with the full closure
@@ -79,7 +79,7 @@ the stronger hypotheses.
 The [analytic branch theorem](../SharpPfaffian/Geometry/README.md)
 handles counted analytic extensions locally independent of later states.
 Its family theorem allows both ordinary and analytic systems in one
-family. In [the standalone proof of Proposition 11.1](../papers/sharp-ln/checks/MixedRows.lean)
+family. In [the standalone proof of Proposition A.1](../papers/sharp-ln/checks/MixedRows.lean)
 the disjunction is **inside** the quantifier over states. One system
 can have both kinds of rows. See `SharpLN.Triangular.Mixed.Rows`,
 `estimates` and `ln_mixed_extension`. The auxiliary coefficients
@@ -92,6 +92,8 @@ uses the relative theorem on a different base. It preserves the
 sharp graph bounds for intrinsic periods while adjoining finite
 triangular $C^1$ systems. The [period audit](SharpPeriods.md#verification)
 covers this application.
+
+Source comments label the [branch theorem](../papers/sharp-ln/paper.pdf#page=62) as Proposition 11.1 and the [fixed-domain example](../papers/sharp-ln/paper.pdf#page=70) as §11.6. The corresponding locations are Proposition A.1 and §A.6.
 
 ## Proof guide
 

@@ -11,6 +11,8 @@ PAGE = DOCS / "Claims.md"
 
 INTRO = """# Which proof should I check?
 
+To build and replay all five, run `python scripts/check_headlines.py` at the root. See [requirements, paper selection and fresh builds](HeadlineBuild.md).
+
 Choose a claim below. Its link opens the formal statement or the guide to the exact archive entry. This page gives the [supplement commands](#supplement-commands) and the [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) distinguishes written deductions from formal results.
 
 - A build compiles the selected imports. An audit checks declarations and axioms. A replay submits proof terms to a kernel.
@@ -25,8 +27,7 @@ def project_targets():
     k = checks.ROOT / "papers/kneser/checks/checked.json"
     k_targets = json.loads(k.read_text(encoding="utf-8"))["literal_proposition_types"]
     anc = checks.ROOT / "papers/speissegger/anc"
-    payload = json.loads((anc / "lean-sources.json").read_text(encoding="utf-8"))
-    pairs = json.loads(payload["lean/final-pairs.json"])
+    pairs = json.loads((anc.parent / "lean/final-pairs.json").read_text(encoding="utf-8"))
     # The standalone script expects to run inside the extracted directory.
     # Read its two literal additions without importing or executing it.
     for node in ast.parse((anc / "check_methods.py").read_text(encoding="utf-8")).body:
@@ -99,7 +100,7 @@ python scripts/check_extensions.py GROUP --replay --expect-release
     blocks.append(
         "Numbers count manifest entries. A single entry can bundle many theorems. "
         "`original-supplements` (alias `all`) selects six groups. `reviews` selects five. "
-        "Run `example-periods` separately. The [period subset](../scripts/check_period_subset.py) "
+        "Run `example-periods` and `compact-speissegger` separately. The [period subset](../scripts/check_period_subset.py) "
         "checks its selection and import inventory by default. Use "
         "`python -m scripts.check_period_subset --replay` to submit its separate export to Lean and Lean4Lean."
     )

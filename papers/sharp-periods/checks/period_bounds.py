@@ -6,7 +6,7 @@ i-th FUNCTION in the recurrence printed below. No period is evaluated.
 import argparse
 from math import comb
 
-# Lemma 4.5. All general entry points delegate to formula().
+# Review edition 1, cover argument (Lemma 4.5).
 INDEX = 1
 FIXED_ITERATES = 917504
 # SharpPeriods.Realized.Conclusion and SharpPeriods.Slots.Conclusion.
@@ -35,12 +35,9 @@ def affine(h,L,dx,b,k,skeleton,dt,domain):
 def formula(N,D,a,b,*,elementary=False,lean_bound=False):
     if a<0 or b<0 or N<a+b+2 or D<1:raise ValueError("need a,b >= 0, N >= a+b+2 and D >= 1")
     if elementary and lean_bound:
-        raise ValueError("choose either the manuscript or the Lean iteration bound")
-    if elementary or lean_bound:
-        steps = LEAN_ITERATES if lean_bound else FIXED_ITERATES
-        F = f"iterate(L[0],{steps},{FLOOR+N})"
-    else:
-        F = f"L[{INDEX}]({FLOOR+N})"
+        raise ValueError("choose one presentation")
+    steps = FIXED_ITERATES if elementary else LEAN_ITERATES
+    F = f"iterate(L[0],{steps},{FLOOR+N})"
     return F,"("+F+"+3)*("+F+"+"+str(D+2)+")**(1000**"+str(a+b+2)+")",D
 
 def quantified(N,D,a,b,r,*,elementary=False,lean_bound=False):
@@ -56,7 +53,7 @@ def example(d):
     return 11,4*d+8
 
 def oval_components(d, r):
-    """Appendix D. Optimal order of growth for the single oval, outside Lean."""
+    """Theorem 2.4. For the single real oval. LegendreOval.upper checks the conditional arithmetic."""
     if d < 1 or r < 0:
         raise ValueError("need d >= 1 and test degree r >= 0")
     return 6*r*r + (9*d - 8)*r + 2*d - 1 if r else d
@@ -79,10 +76,10 @@ def main():
                            help="also give the explicit component bound for a test of degree R")
         else:
             bounds = q.add_mutually_exclusive_group()
-            bounds.add_argument("--elementary", action="store_true",
-                                help="use the fixed number of L[0] iterations in Lemma 4.5")
+            bounds.add_argument("--cover-bound", "--elementary", dest="elementary", action="store_true",
+                                help="use review edition 1, Lemma 4.5 (requires its total-length bound)")
             bounds.add_argument("--lean-bound", action="store_true",
-                                help=f"use {LEAN_ITERATES} iterations for the explicit presentations in Lean")
+                                help=f"use {LEAN_ITERATES} iterations for the chart, diagram and integral presentations (default)")
         for n in names:q.add_argument(n,type=int)
     args=p.parse_args();v=[getattr(args,n) for n in fields[args.cmd]]
     if args.cmd=="elliptic":
@@ -90,16 +87,17 @@ def main():
             p.error("elliptic requires d >= 1 and a nonnegative test degree")
         print("Direct (format,degree) bound in both filtrations", example(args.d))
         if args.test_degree is not None:
-            print("Components for the fixed oval (Appendix D, outside Lean) <=",
+            print("Components for the fixed oval (Theorem 2.4, geometry outside Lean) <=",
                   oval_components(args.d, args.test_degree))
             print("Alternative Pfaffian bound <=", oval_pfaffian(args.d, args.test_degree))
         return
     if args.cmd=="affine":v=affine(*v)
     print("L[0](t) = 2**((t+1)**4). L[i+1](t) = t iterations of L[i] starting at t.")
-    if args.lean_bound:
-        print("Applies to the explicit period and integral presentations in SharpPeriods.Realized.")
-    if args.elementary or args.lean_bound:
-        print("iterate(f,k,t) applies f exactly k times starting at t.")
+    if args.elementary:
+        print("Cover argument, review edition 1. N must bound the total description length.")
+    else:
+        print("Theorem 1.1. Supply the chart, diagram or real integral data of section 1.1.")
+    print("The calculator does not validate the presentation. iterate(f,k,t) applies f k times.")
     if args.cmd=="quantified":
         F,raw,Fnew,d=quantified(*v,elementary=args.elementary,lean_bound=args.lean_bound)
         print("Before rescaling, format <=",F,"and degree <=",raw)

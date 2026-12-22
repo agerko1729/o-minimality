@@ -16,7 +16,7 @@ of the earlier proofs.
 
 | Paper | Result | Statement |
 | --- | --- | --- |
-| Dulac, Theorem 8.2 | Definability of prescribed transitions and actual sector first hits without the resolution hypothesis | [AnalyticChartClaims](../papers/speissegger/formal/SaddleCheck.lean) |
+| Dulac, Theorem 8.2 | Definability of prescribed transitions and actual sector first hits without the resolution hypothesis | [AnalyticChartClaims](../papers/dulac/formal/SaddleCheck.lean) |
 | Correspondence maps, Appendix B | Uniform strata, outgoing cells, joint progression, local endpoint equations and semialgebraic polynomial sections | [Extensions.Claims](../papers/speissegger/formal/ExtensionsQuestion.lean) |
 | Kneser, §9 | Identification of the translated logarithmic cells, normalized Abel coordinate and inverse with the released function | [Identification](../papers/kneser/formal/KneserHistoryQuestion.lean) · [Proof guide](../papers/kneser/formal/README.md) |
 | LN and Pfaffian structures, Theorem 1.1 | Sharp cell decomposition and component bounds for analytic Pfaffian extensions with simultaneous original charges | [OriginalClaims](../SharpPfaffian/Pfaffian/Original.lean) · [Proof guide and verification](SharpPfaffian.md) |
@@ -44,7 +44,7 @@ while retaining the graph bounds in the sharp base filtration.
 
 ## Checks added in the review
 
-The [21 December 2026 review](AdversarialReview.md) gives a separate
+The [21 December 2026 review](receipts/e59218c/checks.md) gives a separate
 verification record for the five manuscripts. To rebuild the additional
 statements and replay their proof terms, run
 
@@ -62,7 +62,7 @@ The dated export checksums identify proof streams only.
 ## Choosing a baseline
 
 Each [receipt](receipts/) is labeled by source revision or review edition.
-The [edition record](receipts/2026-12-21-r1/checks.md) identifies the
+The [edition record](receipts/2026-12-21-r2/checks.md) identifies the
 new runs and the proof hashes carried over from earlier checks.
 The smaller `sharp-periods` export is in [`dd852f7`](receipts/dd852f7/exports.sha256).
 The expanded export is in [`e59218c`](receipts/e59218c/exports.sha256).
@@ -104,9 +104,13 @@ replace `original-supplements` with `periods`, `kneser`,
 `speissegger`, `sharp-ln`, `sharp-periods` or `pfaffian`.
 
 The [build script](../scripts/check_extensions.py) generates group-specific
-Lake configurations in `.lake/`. It extracts the Speissegger sources
-from the checked archive and compares the extracted Lean files byte for
-byte on reuse. SharpLN is available in the checkout. Its original sources
+Lake configurations in `.lake/`. For the correspondence groups it checks the
+visible Lean files against the frozen submission, allowing just the Git
+URL change in the two Lake files. The group `compact-speissegger`
+builds three [compact analytic family theorems](../papers/speissegger/compact/CompactQuestion.lean).
+The older `speissegger` group includes both the chart files under
+`papers/dulac/formal` and the correspondence supplements.
+ SharpLN is available in the checkout. Its original sources
 were merged from `fda4407` and use the root toolchain and dependency manifest.
 
 Each command builds the entry module and runs the
@@ -244,7 +248,7 @@ change the export path to the desired group, and run
 
 ## How the dynamics proofs fit together
 
-The [saddle argument](../papers/speissegger/formal/AnalyticSaddle.lean)
+The [saddle argument](../papers/dulac/formal/AnalyticSaddle.lean)
 uses a small ball in the orbital chart. The chart bounds crossings and
 the later sphere and plane results name the monotone passages in the
 original expansion. This proves the topological saddle result at any

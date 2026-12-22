@@ -1,6 +1,6 @@
 # Comparing the two constructions of Kneser's coordinate
 
-[Paper](../paper.pdf) · [Lean statement](KneserHistoryQuestion.lean) · [Proof](KneserComparison.lean) · [O-minimality proof guide](../lean/PROOF.md) · [Review](../REVIEW.md)
+[Paper](../paper.pdf) · [Lean statement](KneserHistoryQuestion.lean) · [Proof](KneserComparison.lean) · [O-minimality proof guide](../lean/PROOF.md)
 
 **Which tetration does Lean name?** [`Short.Kneser.History.identification`](KneserComparison.lean) proves the closed proposition [`Identification`](KneserHistoryQuestion.lean). For the real [geometric coordinate](../lean/Short/KneserSpec.lean) $A$, the normalized Kneser coordinate is $\Psi=A+2$. On $t>-2$, [`Short.Kneser.T`](../lean/Short/UnconditionalStatement.lean) equals $\Psi^{-1}(t+2)$.
 
@@ -30,4 +30,4 @@ python scripts/check_extensions.py kneser --replay
 
 This builds the comparison, [audits the declarations](../../../scripts/AuditAdditions.lean) and replays the [target](targets.txt) with Lean's kernel. It permits only `propext`, `Classical.choice` and `Quot.sound`.
 
-The [recorded export](../../../docs/extension-exports.sha256) is 344,089,373 bytes with SHA-256 `d420c6f0033783a1324803286d10fd187e82ec538bbac299efd700e239a54e2d`. Lean's kernel, `lean4lean` and `con-ron --verified` accepted the same export. The command above runs only Lean's kernel. See the [verification record](../../../docs/AdversarialReview.md) and the [separate checks for the o-minimality theorem](../README.md#rebuild-and-verify).
+The [recorded export](../../../docs/extension-exports.sha256) is 344,089,373 bytes with SHA-256 `d420c6f0033783a1324803286d10fd187e82ec538bbac299efd700e239a54e2d`. Lean's kernel, `lean4lean` and `con-ron --verified` accepted the same export. The command above runs only Lean's kernel. See the [verification record](../../../docs/receipts/e59218c/checks.md) and the [separate checks for the o-minimality theorem](../README.md#rebuild-and-verify).
