@@ -14,7 +14,9 @@
 \hypersetup{pdftitle={Effective sharp o-minimality of algebraic period functions},
   pdfsubject={Primitive recursive bounds on the format and degree of period graphs},colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
 \newcommand{\formal}[2]{%
-  \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/formal/#1.lean}{#2}}
+  \href{https://github.com/agerko1729/o-minimality/blob/a61ceced18acf0e45d54608466816e92c1aedd50/papers/sharp-periods/formal/#1.lean}{#2}}
+\newcommand{\ovalproof}[2]{%
+  \href{https://github.com/agerko1729/o-minimality/blob/a61ceced18acf0e45d54608466816e92c1aedd50/papers/sharp-periods/oval-rolle/#1.lean}{#2}}
 \makeatletter
 \renewcommand{\section}{\@startsection{section}{1}{0pt}
   {-3.1ex plus -0.6ex minus -0.2ex}{1.45ex plus 0.2ex}
@@ -55,9 +57,11 @@
 \maketitle
 \vspace{-4.6em}
 \begin{center}\small
-22 December 2026 \quad$\cdot$\quad Review edition 3
+22 December 2026 \quad$\cdot$\quad Lean \texttt{a61cece}
 \quad$\cdot$\quad
-\formal{PeriodTheorem11}{Lean theorem}
+\formal{PeriodTheorem11}{Thm.~1.1}
+\quad$\cdot$\quad
+\ovalproof{OvalBound}{Thm.~2.4}
 \quad$\cdot$\quad
 \href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-periods}{Project}
 \quad$\cdot$\quad
@@ -116,10 +120,10 @@ integrals and periods as a natural conjecture. He leaves the
 branch convention open. We prove the conjecture for $\Rper$.
 The quantitative proof follows
 \formal{PeriodTheorem11}{\texttt{SharpPeriods.theorem11}},
-citing formal bounds for intermediate sizes. The global decomposition in
-the oval count and the use of Saito's theory in
-\S\ref{sec:realization} are written arguments.
-Lean constructs the regular realization on the stratum separately.
+citing formal bounds for intermediate sizes. Lean proves the
+\ovalproof{OvalStatement}{explicit oval upper bound} independently.
+The use of Saito's theory in \S\ref{sec:realization} is a written
+argument. Lean constructs the regular realization on the stratum separately.
 
 \newpage
 \subsection{Inputs and bounds}\label{sec:size}
@@ -431,7 +435,7 @@ covers of projective space. For the \emph{cost} of these integrals
 we take the route through moments. Lean also proves that the
 periods and absolutely convergent semialgebraic integrals
 generate the same definable sets. See the
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/docs/SharpPeriods.md}{proof guide}
+\href{https://github.com/agerko1729/o-minimality/blob/a61ceced18acf0e45d54608466816e92c1aedd50/docs/SharpPeriods.md}{proof guide}
 for the exact statements and verification record.
 
 An alternative proof \cite[\S\S3.5--3.7, 4.4, 4.6 and Appendices B--C]{Cover}
@@ -712,13 +716,14 @@ The optimal order in $d,r$ is $r^2+dr$.
 For $r=0$ the worst case is $d$.
 \end{theorem}
 
-The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/checks/ScopeCheck.lean}{formal graph theorem} gives Proposition~\ref{prop:elliptic}.
-In \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/oval/Oval.lean}{\texttt{LegendreOval}},
-\texttt{upper} and \texttt{example107} sum the bounds in \texttt{Inputs}.
-Lean also proves the B\'ezout bound and the count on disjoint
-regular graphs below. Constructing and counting those graphs,
-assembling the global bound, optimal order and the Pfaffian
-comparison remain on paper.
+The \href{https://github.com/agerko1729/o-minimality/blob/a61ceced18acf0e45d54608466816e92c1aedd50/papers/sharp-periods/checks/ScopeCheck.lean}{formal graph theorem} gives Proposition~\ref{prop:elliptic}.
+For Theorem~\ref{thm:oval},
+\ovalproof{OvalBound}{\texttt{LegendreBound.upper}} proves
+\eqref{eq:ellcount} on the full domain, and \texttt{constant\_bound}
+proves the upper bound for $r=0$.
+The \ovalproof{OvalStatement}{statements} count distinct connected
+components and assert finiteness. The lower examples and the
+Pfaffian comparison are written arguments.
 
 \begin{proof}
 The idea is to apply the differential equation to the
@@ -734,39 +739,49 @@ of degree at most $dr$. It either vanishes throughout or
 has at most $dr$ roots.
 
 \paragraph{How many branches?}
-Otherwise omit $E=\{t\in U:p'(t)q(t)=0\}$, of size at most
-$2d-1$. The open set $U\setminus E$ has at most $2d$
-intervals. On the monotonicity intervals above we get at
-most $d$ pieces before removing the zeros of $q$.
-Factor $P$ over $\mathbb R$, ignoring repetitions. A factor
-in $t$ alone contributes at most its degree. For every other
-irreducible factor $Q(t,y)$ of degree $m$, count the points
-$Q=Q_y=0$ separately. There are at most $m(m-1)$ by B\'ezout.
-Here $Q_y$ is nonzero of smaller degree.
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/oval-rolle/PlaneBezout.lean}{\texttt{PlaneBezout.factor\_bound}}
-proves the real affine point bound by interpolation and
-dimension counting. \texttt{LegendreComparison.critical}
-applies it to $Q_y$.
+Assume now $P,q\ne0$ and $p$ nonconstant.
+Use all real roots of $p'q$ as cuts, at most $2d-1$.
+Omit the cuts in $U$ for now, calling this set $E$.
+Between cuts, $p$ is strictly monotone, so $U$ meets
+each gap in at most one interval.
+Factor $P$ over $\mathbb R$. A factor in $t$ alone
+contributes at most its degree. For any other irreducible
+factor $Q(t,y)$ of degree $m$, $Q_y$ is nonzero of smaller
+degree. Count $Q=Q_y=0$ separately, including both singular
+points and vertical tangencies. There are at most $m(m-1)$
+such points by \ovalproof{PlaneBezout}{affine B\'ezout}.
 
-Each component of $\{Q=0,\ Q_y\ne0\}$ is an analytic graph
-over an open interval. The smooth curve has a tangent vector
-$(1,-Q_t/Q_y)$ everywhere, so the abscissa is strictly
-monotone along it. There are at most $m^2$ such graphs.
-To see this, mark one point on each. Both ends of each
-graph either escape to infinity or approach $Q_y=0$,
-by semialgebraic monotonicity and the implicit function theorem.
-On each side of each mark the graph therefore meets
-$Q_y=\pm\epsilon$ or a circle of radius $R$ about zero
-for small $\epsilon>0$ and large $R$. Choose levels avoiding
-common factors. The two level curves and the circle give at
-most $2m(m-1)+2m$ intersections in all. Divide by two.
+On $Q=0$, $Q_y\ne0$, the implicit function theorem gives
+local analytic graphs over $t$. Two graphs meeting at a point
+agree on their common interval by local uniqueness and
+continuity. Gluing all graphs through a point gives a
+\ovalproof{ImplicitGraphs}{maximal graph} over an open interval.
+It is relatively open and closed in this locus. Indeed, the
+local graph at any regular limit point meets it and thus extends
+it to that point. These graphs are the connected components.
 
-Restrict these graphs to $U\setminus E$. Put one vertical
-line in each gap between successive intervals, even a gap
-of just one point. For an original graph contributing $k>0$
-pieces, its projection crosses at least $k-1$ such cuts.
-Each line meets at most $m$ graphs since it cannot divide
-$Q$. Hence there are at most $m^2+m(2d-1)$ retained pieces.
+Mark one point on each graph in any finite nonempty selection.
+Choose $\epsilon>0$ small and $R$ large so that all marks satisfy
+$|Q_y|>\epsilon$ and $t^2+y^2<R^2$. Truncate each graph by
+the two weak inequalities. The truncation is compact by
+relative closedness, since $Q_y$ stays away from zero.
+Where both inequalities are strict, the graph continues
+to both sides within the truncation. Its least and greatest
+abscissas therefore lie on opposite sides of the mark, with a
+constraint tight at each extremum. Both points are common zeros of $Q$ and
+\[
+             (Q_y^2-\epsilon^2)(t^2+y^2-R^2).
+\]
+The product is nonzero at the marks, so $Q$ does not divide it.
+Its degree is at most $2m$. The graphs are disjoint, so B\'ezout
+bounds twice the size of the selection by $2m^2$. Since this
+holds for every finite selection, there are at most $m^2$ graphs.
+
+Every vertical cut meets at most $m$ graphs. Indeed, if
+$t-a$ divided $Q$, irreducibility would force $Q_y=0$. Each crossing adds at most one
+piece. Between cuts, restricting to $U$ leaves an interval
+or nothing. Thus the \ovalproof{GraphCount}{decomposition}
+over $U\setminus E$ has at most $m^2+m(2d-1)$ pieces.
 
 \paragraph{Comparing with one branch.}
 The change of variable $v=p(t)$ in the Legendre equation
@@ -783,12 +798,8 @@ zeros of $Lg$, by Rolle's theorem twice. If $Lg$ vanishes
 identically, $g/f$ is constant or strictly monotone.
 There is at most one component, even in case of identity.
 
-The Lean theorem
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/oval-rolle/RolleComparison.lean}{\texttt{LegendreComparison.on\_branch}}
-takes one such interval. It derives the pulled-back equation
-for $4\mathrm K(p)$ and proves both conclusions for every level $g/f=c$.
-It assumes differentiability of $p$, $g$ and $ug'$ and the
-stated range and nonvanishing conditions.
+In Lean, \ovalproof{RolleComparison}{\texttt{LegendreComparison.on\_branch}}
+treats every level $g/f=c$.
 
 \newpage
 \paragraph{One polynomial for all branches of a factor.}
@@ -813,20 +824,17 @@ bounds the sum of the zero counts of $Lg$ on the pieces
 by $m(5d+3m-5)$. This counts each point only once since
 the graphs are disjoint in the plane.
 
-In Lean, \texttt{LegendreComparison.certificate} proves the
-formula and degree estimate. \texttt{LegendreComparison.pieces}
-derives the regularity needed by \texttt{on\_branch} from
-differentiable graphs and proves both cases for any supplied
-finite family of disjoint pieces. With the critical points and
-the piece count above, the total for this factor is at most
+Lean checks the residual in \texttt{LegendreComparison.certificate}
+and sums the Rolle bounds in \texttt{pieces}. Adding the critical
+points gives a cost per factor of at most
 \[
  m(m-1)+2\big(m^2+m(2d-1)\big)+m(5d+3m-5)
                  =6m^2+(9d-8)m .
 \]
-This also covers a vertical factor. The sum of the degrees
-is at most $r$. Add $2d-1$ just once for $E$.
-Taking unions can only reduce the sum of the component
-counts. This proves \eqref{eq:ellcount}.
+This covers vertical factors too. Sum using $\sum m\le r$
+and $\sum m^2\le r^2$, then add $2d-1$ once for $E$.
+Each interval or point of the \ovalproof{OvalComponents}{cover}
+lies in one component, giving \eqref{eq:ellcount}.
 
 \paragraph{Both orders of growth are necessary.}
 Take $q=1$ and $p$ the Chebyshev polynomial of degree $d$.
@@ -860,14 +868,14 @@ test can have degree $r$ in the first integral itself.
 \paragraph{Size and scope of the improvement.}
 
 
-For $d=5$ and $r=2$ the lower examples give at least
-$10$ components in the worst case. The upper bound
-\eqref{eq:ellcount} is $107$, compared with $2{,}358{,}251$
-by the Pfaffian argument. The quadratic bound still holds if
-on each whole component of $U$ we replace $f$ by a different
-constant multiple $c f$. In the comparison on each piece
-we then solve $g/f=c$. The branch and exceptional-point
-counts are unchanged.
+At $d=5$, $r=2$, the worst-case count lies between $10$
+and $107$. The Pfaffian estimate gives $2{,}358{,}251$.
+Assuming only the degree bounds,
+\ovalproof{OvalBound}{\texttt{example107}} proves $107$
+for $4q\mathrm K(p)$ and \texttt{period107} for the two-sheet integral.
+Replacing $f$ by $cf$ with a separate constant on each component of
+$U$ preserves \eqref{eq:ellcount}. On each piece solve $g/f=c$.
+The branch and exceptional-point counts are unchanged.
 
 Arbitrary additional cuts invalidate a bound in $d,r$ alone.
 For $p(t)=t$ and $q=1$
@@ -2405,7 +2413,7 @@ These are direct estimates for the two input presentations.
 The counts for the one area system illustrate an intermediate
 step and are not added to either estimate.
 The worked
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/examples/MarkedLogExample.lean}{example in Lean}
+\href{https://github.com/agerko1729/o-minimality/blob/a61ceced18acf0e45d54608466816e92c1aedd50/papers/sharp-periods/examples/MarkedLogExample.lean}{example in Lean}
 uses the three-test real integral directly. It proves convergence,
 identifies the value and gives the graph cost $(U_{630}(7),7)$
 in the geometric filtration. It also proves a component bound
@@ -2849,7 +2857,7 @@ C.~Dupont and J.~Fres\'an.
 \bibitem{EK}
 H.~Esnault and M.~Kerz.
 \href{https://arxiv.org/abs/2506.07498v2}{\emph{Algebraic flat connections and o-minimality}}.
-arXiv:2506.07498v2.
+Preprint, arXiv:2506.07498v2.
 \bibitem{FBK}
 J.~Fern\'andez de Bobadilla and J.~Koll\'ar.
 \href{https://doi.org/10.5427/jsing.2012.5f}{\emph{Homotopically trivial deformations}}.
