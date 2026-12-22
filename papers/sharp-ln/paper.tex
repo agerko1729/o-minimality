@@ -22,10 +22,10 @@ exponential and Pfaffian structures}
     {\LARGE\bfseries\color{ink}\@title\par}
     \vskip 0.5em
     {\small\color{mute}22 December 2026\, \textbullet\,
-     Review edition 3\, \textbullet\, Unsigned AI-assisted preprint\\[2pt]
+     Lean \texttt{e5028ee2b}\, \textbullet\, Unsigned AI-assisted preprint\\[2pt]
      \href{https://github.com/agerko1729/o-minimality/tree/main/papers/sharp-ln}{Project}\,
      \textbullet\,
-     \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/docs/SharpLN.md}{Lean proofs}\,
+     \href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/docs/SharpLN.md}{Lean proofs}\,
      \textbullet\,
      \href{https://github.com/agerko1729/o-minimality/issues}{Contact}\par}
     \ifx\@author\@empty\else
@@ -127,9 +127,9 @@ Write $\RLPF$ for the full expansion. Its sharpness requires
 no bound on the costs of the maps. This answers
 \cite[Conjecture~4]{BinLN} under the displayed derivative rule.
 Lean uses signed counts and ray exits in place of parts of
-our analytic proof. Proposition~\ref{prop:polyleaves},
-Corollary~\ref{cor:rolle} and parts of
-\S\ref{sec:conjectures} have written proofs only (\S\ref{sec:lean}).
+our analytic proof. Section~\ref{sec:lean} records the scope of
+the formal results, including the cost of an individual Rolle
+leaf in Corollary~\ref{cor:rolle}.
 
 \newpage
 \subsection{Sharp costs, the proof strategy and Pfaffian data}
@@ -595,7 +595,7 @@ from its boundary.
 These estimates and those for compact limits arose jointly
 with the \href{https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/paper.pdf}{polydisc argument}
 for algebraic periods. Here we must also control inner
-lateral boundaries. The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-periods/paper.pdf}{period theorem}
+lateral boundaries. The \href{https://github.com/agerko1729/o-minimality/blob/27cb0651ac2dac996f62502658cf14dcbfcb64b8/papers/sharp-periods/paper.pdf}{period theorem}
 uses Theorem~\ref{thm:exp} and its Lean proof uses our
 Sharp LN library. Neither of our main theorems depends
 on the period result.
@@ -4046,17 +4046,13 @@ pass to the chosen reduct.\hfill$\square$
 \newpage
 \subsection{The Pfaffian closure and individual Rolle leaves}\label{sec:rolle}
 
-For the \emph{definable sets} of the full Pfaffian closure,
-Jones and Speissegger \cite[Theorem~1]{JS} give a short route.
-Iterate adjoining total $C^1$ scalar solutions with total $C^1$
-rules definable at the preceding stage. Their theorem identifies
-the union with the closure. Lemma~\ref{lem:uniformstage}
-and the diagonal construction at the end of the proof below
-then give effective sharpness with sharp cells.
-
-How much does it cost to name \emph{one} leaf from the equations
-of a distribution? The generation theorem gives no such bound.
-We use a second tower, adjoining all the leaves at each step.
+Jones and Speissegger \cite[Theorem~1]{JS} generate the Pfaffian
+closure by successively adjoining total $C^1$ scalar solutions
+with total $C^1$ rules definable at the preceding stage.
+Lemma~\ref{lem:uniformstage} and the diagonal construction below
+then give effective sharpness with sharp cells. How much does it
+cost to name \emph{one} leaf from the distribution? For this
+we adjoin the leaves themselves at each step.
 
 Let $d$ be a $C^1$ hyperplane distribution on an open
 $U\subset\mathbb R^n$, $n\ge1$. Write $I_d=\{(x,v):x\in U,\
@@ -4073,7 +4069,7 @@ intersection with the positive horizontal ray prevents
 o-minimality. The radial segment between two hits is
 everywhere transverse to the line field.
 
-\begin{corollary}[Written proof only]\label{cor:rolle}
+\begin{corollary}[Individual leaf costs]\label{cor:rolle}
 For every effectively sharply o-minimal $\mathcal S$,
 its Pfaffian closure admits an effective sharp filtration
 $\Omega$ with sharp cell decomposition retaining positive
@@ -4088,6 +4084,12 @@ This bounds the cost of each individual leaf. It does not give joint
 definability for an arbitrary family of choices. For instance,
 labeling the horizontal lines by $L_t=\{y=\sin t\}$ on
 $t\in\mathbb R$ would define the unrestricted sine.
+
+The \href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/papers/sharp-ln/leaves/LeafStatement.lean}{Lean result}
+starts with sharp \emph{cell} bounds. It proves the displayed
+cost in the least expansion closed under these leaves, testing
+kernels directly in $I_d$. The reduction from unary bounds
+(\S\ref{sec:direct}) and the identification by \cite{Nest,JS} are written.
 
 \begin{proof}
 Use $\mathcal S_0=\mathcal S$. Form $\mathcal S_{s+1}$ by
@@ -4157,8 +4159,14 @@ $-Q_{i,tk}/Q_{i,tt}$ for $k\ne t$. These rules are $C^1$ in
 the ambient variables, so the graph is $C^2$. The kernels
 in Lemma~\ref{lem:clean} now give precisely $E_j$.
 No chart or frame has to be counted globally.
+The same slope equations explain maximality. An integral
+hypersurface through a hit agrees locally with the leaf by
+ODE uniqueness along radial segments in the graph base.
+Its preimage of $L$ is therefore open, and closed by relative
+closedness. Connectedness gives containment in $L$.
 
 \paragraph{One fewer leaf.}
+We quantify the induction of \cite[Theorem~2.6]{Spe}.
 Include the ranks needed for $E_j,E_{j-1}$ and for
 Lemma~\ref{lem:lex}. Since $H_j$ is closed in $W$, that
 lemma for projection to a point finds a representative of
@@ -4255,16 +4263,15 @@ gives the asserted $(F+1,D)$ in $\Omega$.
 \newpage
 \section{What the Lean proofs certify}\label{sec:lean}
 
-In this \href{https://github.com/agerko1729/o-minimality/tree/review-2026-12-22-r3}{edition}
-Proposition~\ref{prop:polyleaves}, Corollary~\ref{cor:rolle},
-Conjectures 29 and 33 and the comparison on p.~\pageref{sec:ag}
-are outside Lean. For Conjecture~25 the
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-ln/exponential/GeneratedExp.lean}{generated bound}
+For the scope of the leaf theorem see p.~\pageref{cor:rolle}.
+Proposition~\ref{prop:polyleaves}, Conjectures 29 and 33 and
+the comparison on p.~\pageref{sec:ag} are outside Lean. For Conjecture~25 the
+\href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/papers/sharp-ln/exponential/GeneratedExp.lean}{generated bound}
 in Lean assumes sharp base cells and trivial degree-zero sets.
 The reductions in \S\ref{sec:conjectures} are written.
 
 \paragraph{Theorem~\ref{thm:exp} and Corollary~\ref{cor:expformula}.}
-In \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/SharpLN/MainTheorem.lean}{\texttt{SharpLN}},
+In \href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/SharpLN/MainTheorem.lean}{\texttt{SharpLN}},
 \texttt{sharp\_ln\_exp\_original} has no hypotheses. It uses one
 filtration for the original graph charges, the exponential and
 the formulas. In the same file \texttt{annular\_multiplicities}
@@ -4273,7 +4280,7 @@ in Section~\ref{sec:log}, with punctures omitted. Identification
 with the length of a local algebra is outside these statements.
 The exponent is chosen before the radii and test coefficients.
 
-The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/docs/SharpLN.md}{proof guide}
+The \href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/docs/SharpLN.md}{proof guide}
 explains several changes of method. Lean uses signed counts
 on regular cuts for Lemma~\ref{lem:fibers}, tangency and
 Lie series for Theorem~\ref{thm:regular}, and counts exits
@@ -4281,13 +4288,13 @@ along a ray for Theorem~\ref{thm:log}. In particular it
 does not check the current identity \eqref{eq:mainidentity},
 the winding argument, or each numerical majorant displayed here.
 For Theorem~\ref{thm:criterion} the
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/SharpPfaffian/Extension/Criterion.lean}{general criterion}
+\href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/SharpPfaffian/Extension/Criterion.lean}{general criterion}
 in Lean assumes projection strata. Lean constructs these in the LN
 application. Its proof of the sign bound in
 Proposition~\ref{prop:real} covers the systems on LN charts.
 
 \paragraph{Theorem~\ref{thm:main}.}
-The \href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/SharpPfaffian/Pfaffian/Original.lean}{Pfaffian theorem}
+The \href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/SharpPfaffian/Pfaffian/Original.lean}{Pfaffian theorem}
 \texttt{sharp\_ln\_pfaffian\_original} uses
 \eqref{eq:witness}. Analyticity is required of the chain and
 the composite output. No ambient analyticity of a partial
@@ -4307,24 +4314,24 @@ conventions on paper.
 \paragraph{Relative and branch results.}
 In \texttt{relative\_extension} the base needs an effective
 sharp \emph{cell} estimate and trivial degree zero
-(\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/SharpPfaffian/Extension/Sharp.lean}{\texttt{Sharp}}).
+(\href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/SharpPfaffian/Extension/Sharp.lean}{\texttt{Sharp}}).
 For the unary hypothesis of Theorem~\ref{thm:relative},
 first enlarge the base once as in \S\ref{sec:direct}.
 This retains each positive pair and gives cell bounds.
 Keep only empty and full sets at degree zero. Every input
 of old degree $d_i$ is now available at $\max(1,d_i)$
 at the same format. Since
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/SharpPfaffian/Chain/Data.lean}{\texttt{Charged}}
+\href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/SharpPfaffian/Chain/Data.lean}{\texttt{Charged}}
 asks for a bound on \emph{each} input, $1+\sum_i d_i$
 suffices even for many zero degrees. This reduction
 for arbitrary bases is on paper. The Lean conclusion names
 all joint graphs and tests in \texttt{Chain.Graphs}.
 A reduct gives any subfamily. See the
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/docs/SharpPfaffian.md}{Pfaffian proof guide}.
+\href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/docs/SharpPfaffian.md}{Pfaffian proof guide}.
 For Proposition~\ref{prop:analyticbranch},
 \texttt{families\_verified} permits a mixture of whole chains.
 The supplement
-\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/sharp-ln/checks/MixedRows.lean}{\texttt{MixedRows.lean}}
+\href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/papers/sharp-ln/checks/MixedRows.lean}{\texttt{MixedRows.lean}}
 permits the choice of rule type for each row separately.
 In source comments, Proposition~11.1 and \S11.6 refer to
 Proposition~\ref{prop:analyticbranch} and \S\ref{sec:fixed}.
