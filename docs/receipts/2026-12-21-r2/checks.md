@@ -1,6 +1,6 @@
 # Review edition 2
 
-[Edition files](../../review-files.sha256) · [Expected supplement digests](exports.sha256) · [Claims and limits](../../Claims.md) · [How to rebuild](../../HeadlineBuild.md)
+[Edition files](https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/docs/review-files.sha256) · [Expected supplement digests](exports.sha256) · [Claims and limits](../../Claims.md) · [How to rebuild](../../HeadlineBuild.md)
 
 The manuscripts are dated 21 December 2026. Verification continued on 22 December. The [GitHub jobs](https://github.com/agerko1729/o-minimality/actions) identify the commits they check. Keep a fresh build, a replay of an existing proof term and a mathematical reading of the specification separate.
 
@@ -16,6 +16,8 @@ git cat-file -p refs/tags/review-2026-12-21-r2
 [Pull request 7](https://github.com/agerko1729/o-minimality/pull/7) links the CI runs.
 The annotation records checks completed after the source commit without changing its bytes.
 
+See the [compact export diagnosis](../../CompactExport.md) for the cause of the difference between the two builds. The historical digest below belongs to the cached build.
+
 ## Local checks
 
 The compiler was Lean 4.35.0 on x86-64 Windows, source revision `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The SHA-256 of `leanchecker.exe` was `9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137`.
@@ -28,7 +30,7 @@ The compiler was Lean 4.35.0 on x86-64 Windows, source revision `eb6cafb7290e8bd
 
 ## Manuscripts and packages
 
-All five papers were typeset and their PDF links checked. Both submission ZIPs were refreshed. The [finite checks](../../../scripts/check_edition.py) cover the edition file hashes, equality of the two endpoint tables, statement guide, local documentation, source inventories, numerical examples and regression tests. The [Node calculation](../../../papers/sharp-periods/checks/check_surface.js) checks the surface ranks. The two period schedules rejected 22 and 275 deliberate changes respectively. All 818 period guide entries and four example anchors have their own links. The six guides contain 67,104 whitespace-separated words, compared with 162,564 at the reviewed revision.
+All five papers were typeset and their PDF links checked. Both submission ZIPs were refreshed. The [finite checks](../../../scripts/check_edition.py) cover the edition file hashes, equality of the two endpoint tables, statement guide, local documentation, source inventories, numerical examples and regression tests. The [Node calculation](https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/sharp-periods/checks/check_surface.js) checks the surface ranks. The two period schedules rejected 22 and 275 deliberate changes respectively. All 818 period guide entries and four example anchors have their own links. The six guides contain 67,104 whitespace-separated words, compared with 162,564 at the reviewed revision.
 
 ## Fresh builds
 

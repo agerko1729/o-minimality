@@ -54,7 +54,21 @@ Four links explain the quantifiers in the closed theorem.
    The separate [arithmetic proof](../papers/sharp-periods/oval/Oval.lean)
    checks the degree and factor totals in Theorem 2.4 and computes 107 and
    2,358,251. Its `Inputs` must still be proved for the actual polynomial
-   test curve, using Rolle, Bézout and the interval count.
+   test curve. The [one-interval comparison](../papers/sharp-periods/oval-rolle/RolleComparison.lean)
+   uses the actual integral, its Picard–Fuchs equation and Rolle's theorem.
+   It gives at most two more intersections than zeros of the residual
+   when those zeros are finite. For a residual that vanishes throughout,
+   the intersection set is the whole interval or has at most one point.
+   [Affine Bézout](../papers/sharp-periods/oval-rolle/PlaneBezout.lean)
+   and `LegendreComparison.critical` bound the points $Q=Q_y=0$ of
+   a nonvertical irreducible factor $Q$. `certificate` proves the
+   numerator formula and its degree. `pieces` bounds the total
+   across supplied disjoint regular graphs of $Q$ by
+   $m(5d+3m-5)+2k$ for $k$ graphs when $Q$ does not divide that
+   numerator. In the divisible case each graph gives at most one component.
+   Constructing and counting the graphs, assembling the global count,
+   optimality and the Pfaffian comparison remain on paper.
+   See the [hypotheses and check command](../papers/sharp-periods/formal/README.md#the-elliptic-integral).
 
 The [comparison on a geometric stratum](#geometric-periods) constructs
 the regular algebraic differential module used by the scalar theorem.
@@ -609,7 +623,7 @@ $$
 These estimates apply to [real-valued semialgebraic integrands](../papers/sharp-periods/formal/PeriodTemplates/Tree.lean)
 on their absolute convergence loci as well as to the three period
 presentations. For the [tree and chart descriptions](../papers/sharp-periods/paper.pdf#page=2)
-use $A=K(N)=U_{630}(N)$, where
+use $A=U_{630}(N)$, where
 $U_j(N)=L_0^{\circ j}(2^{20}+N)$ and $L_0(t)=2^{(t+1)^4}$.
 `Counts.upper 630` gives this function. In the Lean declarations
 `periodFormat` denotes the larger function $N\mapsto U_{2^{20}+N}(N)$.
@@ -827,7 +841,7 @@ of states, the degrees and the absolute values of **all** the
 integer coefficients are at most
 
 $$
-L_0^{\circ 17}(2^{20}+N)\le K(N),\qquad L_0(t)=2^{(t+1)^4}.
+L_0^{\circ 17}(2^{20}+N)\le U_{630}(N),\qquad L_0(t)=2^{(t+1)^4}.
 $$
 
 The input parameter values may be arbitrary reals. Here $N$ bounds
@@ -973,7 +987,7 @@ argument can now be made effective.
    graph and convergence locus this declaration uses `periodFormat`
    and retains degree $D$ in the integral language.
    [`Realized.Results`](../papers/sharp-periods/formal/PeriodRealized/Estimates.lean)
-   gives the tree estimate in the scalar period language at $K(N)$.
+   gives the tree estimate in the scalar period language at $U_{630}(N)$.
    [`Templates.verified`](../papers/sharp-periods/formal/PeriodTemplates/Theorem.lean)
    also gives the smaller $U_{255}$ and allows quantified cuts.
    The sharp filtration supplies effective cell decomposition and

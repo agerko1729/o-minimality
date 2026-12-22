@@ -6,7 +6,8 @@
 
 ## Results
 
-* **[Corollary 1.1](speissegger-arxiv.pdf#page=1).** For a family of tangent fields on the sphere jointly analytic on a neighborhood of $K \times S^2$ with $K$ compact, one finite bound on the number of limit cycles works throughout $K$. The [proof](speissegger-arxiv.pdf#page=38) uses finitely many parameter boxes. The set $K$ need not be definable. This answers the question of [Ilyashenko, conclusion, p. 38](https://www.mathnet.ru/eng/rm2786) and [Ilyashenko and Yakovenko, Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90). The bound depends on the family. The singular line-field formulation of the [Global Finiteness Conjecture](https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf#page=6) and the reduction to finite cyclicity are written deductions.
+* **[Corollary 1.1](speissegger-arxiv.pdf#page=1).** For a family of tangent fields on the sphere jointly analytic on a neighborhood of $K \times S^2$ with $K$ compact, one finite bound on the number of limit cycles works throughout $K$. The [proof](speissegger-arxiv.pdf#page=38) uses finitely many parameter boxes. The set $K$ need not be definable. This answers the question of [Ilyashenko, conclusion, p. 38](https://www.mathnet.ru/eng/rm2786) and [Ilyashenko and Yakovenko, Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90). The bound depends on the family. [Gulkanov](https://arxiv.org/abs/2612.11525) obtains a perturbation-stable bound on an open dense class of smooth families. Corollary 1.1 uses no genericity assumption and asserts no such stability.
+* **[Local finite cyclicity and singular line fields](speissegger-arxiv.pdf#page=39).** Lean proves the local bound for arbitrary compact phase sets in the plane and on the sphere. For the [Global Finiteness Conjecture](https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf#page=6), the [closed theorem](analytic-lines/LineQuestion.lean) starts with jointly analytic local generators on an arbitrary open cover. The transition factors must be continuous and nonzero on the entire overlap in each sphere.
 * **Theorem A.** For analytic tangent fields on the sphere, the expansion defines the full geometric correspondences between the ends of trajectories in a cell. In analytic coordinates extending through the ends, it defines the scalar maps on sufficiently short one-sided intervals. It also defines a short representative of every almost regular germ. This addresses Speissegger's questions on [correspondences](https://math.mcmaster.ca/~speisseg/blog/?p=14380) and [germs](https://math.mcmaster.ca/~speisseg/blog/?p=14452). Oscillation at the far end of a scalar interval can prevent definability on the whole interval.
 * **Theorem B.** For a globally subanalytic family $Y'=f(a,x,Y)$, the maximal solution graphs are jointly definable in the parameter $a$ and the initial point. Each phase domain must be open and the slope continuously differentiable in $(x,Y)$. No continuity in $a$ is required.
 * **Theorem C.** At fixed polynomial degree, first returns to connected definable sections with any fixed number of ordered marks are jointly definable. First hits of another target are local to a prescribed oriented passage. Semialgebraic families of sections detect limit cycles by isolated fixed points of partial return maps in the common expansion. Arbitrarily many extra circuits can destroy joint definability. This is a local interpretation of [Speissegger's proposal](https://arxiv.org/abs/1804.03585).
@@ -23,6 +24,10 @@ Start with [the short statement of the two conjectures](anc/TwoConjectures.lean)
 | --- | --- | --- |
 | Simultaneous theorem | [Statement](anc/MethodsClaims.lean) | [Proof](anc/MethodsProof.lean) |
 | Scalar initial value problems | [`InitialValue.Families`](#initial-value-question) | [Common theorem](anc/MethodsProof.lean) |
+| Local cyclicity | [Compact products](cyclicity/CyclicityQuestion.lean) | [Local bounds](cyclicity/CyclicityLocal.lean) |
+| Orienting generators | [Patch conditions](orientation/OrientationQuestion.lean) | [Sign choice on the sphere](orientation/OrientationProof.lean) |
+| Singular line fields | [Analytic families](analytic-lines/LineQuestion.lean) | [Full bound](analytic-lines/LineProof.lean) |
+| Counting after orientation | [Weighted generators](cyclicity/SignedQuestion.lean) | [Orbit and isolation equivalence](cyclicity/CyclicityProof.lean) |
 | Compact analytic families | [Sphere and plane](compact/CompactQuestion.lean) | [Finite graph description](compact/CompactGraph.lean) · [Orbit bound](compact/CompactProof.lean) |
 | Globally subanalytic families | [`Bounds.Claim`](anc/BoundQuestion.lean) · [Cycle count](#cycle-count) | [`Appendix.bounded`](anc/AppendixProof.lean) · [Counting](anc/BoundUniform.lean) |
 | Puiseux reduction | [Cases](anc/PuiseuxQuestion.lean) · [Descent](anc/PuiseuxDescentQuestion.lean) | [Reduction](anc/PuiseuxReduction.lean) · [Fixed rectangle](anc/PuiseuxFixed.lean) |
@@ -129,11 +134,18 @@ The [replay script](anc/check_methods.py) compares 39 closed theorem types and a
 
 ### Repository checks
 
-For the compact parameter set and the planar analogue run
+For the compact global bounds and the separate local and line-field results, run
 
 ~~~sh
 python scripts/check_extensions.py compact-speissegger --replay --expect-release
+python scripts/check_extensions.py lines-speissegger --replay --expect-release
+python scripts/check_extensions.py cyclicity-speissegger --replay --expect-release
+python scripts/check_extensions.py orientation-speissegger --replay --expect-release
 ~~~
+
+To check the line-field result alone use `lines-speissegger`. Starting with the original patches, the proof constructs a [finite cover](analytic-lines/PatchCover.lean), [restricted-analytic formulas](analytic-lines/PatchGraph.lean) and [continuously differentiable fields](analytic-lines/PatchRegular.lean). The nonempty spherical slices are [connected caps](analytic-lines/PatchSigns.lean). A [double-cover argument](orientation/OrientationProof.lean) gives one choice of signs at each parameter. [Refinement](analytic-lines/PatchImages.lean) and [time change](cyclicity/CyclicityProof.lean) preserve periodic images and their isolation. The last two commands check the local vector-field bounds, the reduction for a given finite system and both orientation results separately.
+
+The compact group requires the same digest on Linux and Windows. A mixed build can load a stale private proof even when the public objects agree. See [how to identify and rebuild the affected module](../../docs/CompactExport.md).
 
 The modules in `formal/` and `checks/` are outside the ZIP. Return to the repository root with the [root dependencies](../../lake-manifest.json), `leanexport` and `leanchecker`.
 
@@ -147,5 +159,5 @@ The first command checks [joint stratification, progression, Tarski–Seidenberg
 ## Verification and historical records
 
 - [Standalone verification record](verification.txt)
-- [Kernel replay and scope of the compact-family proof](../../docs/receipts/2026-12-21-r2/checks.md)
+- [Kernel replay and scope of the compact-family proof](../../docs/receipts/2026-12-22-r3/checks.md)
 - [Technical review response](../../docs/ReviewResponse.md#correspondence-maps-germs-and-families)

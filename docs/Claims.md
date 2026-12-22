@@ -2,6 +2,8 @@
 
 To build and replay all five, run `python scripts/check_headlines.py` at the root. See [requirements, paper selection and fresh builds](HeadlineBuild.md).
 
+For the endpoint equations, two tetration supplements, generated exponential filtration and oval geometry, see [module-only rechecks](HeadlineBuild.md#rechecking-individual-supplements).
+
 Choose a claim below. Its link opens the formal statement or the guide to the exact archive entry. This page gives the [supplement commands](#supplement-commands) and the [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) distinguishes written deductions from formal results.
 
 - A build compiles the selected imports. An audit checks declarations and axioms. A replay submits proof terms to a kernel.
@@ -16,7 +18,7 @@ Choose a claim below. Its link opens the formal statement or the guide to the ex
 
 [`DulacOmin.physical_maps`](../DulacOmin/Theorems.lean) · [`root-dulac`](#root-dulac) · name
 
-Read `dulac_transition` for existence and `Common.firstReturns` for the trace. The five-domain comparison with the manuscript is [on paper](Proofs.md#which-endpoint-language).
+Read `dulac_transition` for existence and `Common.firstReturns` for the trace. A separate [check of the five equations](../papers/dulac/README.md#five-endpoint-equations) compares the pointwise fields and proves endpoint agreement on valid inputs. The [interpretation on common domains](Proofs.md#which-endpoint-language) remains written. Lean bounds [cut times](../DulacOmin/Cuts.lean) by twice the number of edges.
 
 **Proposition 7.4. Disconnected targets**
 
@@ -36,7 +38,31 @@ This route requires an orbital chart and, for actual sector hits, admissible gat
 
 [`Speissegger.CompactFamily.global_finiteness`](../papers/speissegger/compact/CompactQuestion.lean) · [`compact-speissegger`](#supplement-commands) · named type `Speissegger.CompactFamily.GlobalFiniteness`
 
-Joint analyticity in local chart coordinates. The parameter set need only be compact. The [proof](../papers/speissegger/compact/CompactProof.lean) also treats an ambient analytic extension and planar cycles contained in a compact set. The [line-field, manifold and cyclicity reductions](../papers/speissegger/speissegger-arxiv.pdf#page=38) are written.
+Joint analyticity in local chart coordinates. The parameter set need only be compact. The [proof](../papers/speissegger/compact/CompactProof.lean) also treats an ambient analytic extension and planar cycles contained in a compact set. The [extension to parameter manifolds](../papers/speissegger/speissegger-arxiv.pdf#page=38) is written.
+
+**Global Finiteness Conjecture for analytic singular line fields (§10.1)**
+
+[`Speissegger.AnalyticLines.global_finiteness`](../papers/speissegger/analytic-lines/LineQuestion.lean) · [`lines-speissegger`](#supplement-commands) · named type `Speissegger.AnalyticLines.GlobalFiniteness`
+
+Any compact parameter set in real coordinate space and any open cover of its product with the sphere. Each local generator is tangent and jointly analytic in charts. On each sphere, transition factors are continuous and nonzero on entire overlaps, even at common zeros. The [proof](../papers/speissegger/analytic-lines/LineProof.lean) constructs all the inputs to the two reductions below. It counts isolated regular periodic images without multiplicity. No bound stable under perturbation of the family is asserted.
+
+**Local finite cyclicity for vector fields (§10.1)**
+
+[`Speissegger.Cyclicity.sphere_cyclicity`](../papers/speissegger/cyclicity/CyclicityQuestion.lean) · [`cyclicity-speissegger`](#supplement-commands) · named type `Speissegger.Cyclicity.SphereCyclicity`
+
+The sphere and plane results give open neighbourhoods of compact parameter and phase sets and bound the number of whole cycles there, with isolation tested in the original domain. The plane target is `plane_cyclicity`. Take a singleton parameter and a compact limit periodic set. This supplies a local count. The results about convergence of oriented circuits have separate hypotheses.
+
+**Uniform bound for coherently oriented singular line fields (§10.1)**
+
+[`Speissegger.Cyclicity.signed_finiteness`](../papers/speissegger/cyclicity/SignedQuestion.lean) · [`cyclicity-speissegger`](#supplement-commands) · named type `Speissegger.Cyclicity.SignedFiniteness`
+
+Requires finitely many weighted generators with globally subanalytic, continuously differentiable tangent sums for all sign choices and one coherent choice per parameter. The [proof](../papers/speissegger/cyclicity/CyclicityProof.lean) identifies the unoriented periodic images and their isolation.
+
+**Orienting compatible generators on each sphere (§10.1)**
+
+[`Speissegger.Cyclicity.sign_choice`](../papers/speissegger/orientation/OrientationQuestion.lean) · [`orientation-speissegger`](#supplement-commands) · named type `Speissegger.Cyclicity.SignChoice`
+
+Assumes connected open patches covering the sphere, generators vanishing off their patches, continuous nonzero multipliers on entire overlaps, and either density of regular points or the zero field. The [proof](../papers/speissegger/orientation/OrientationProof.lean) produces the coherent signs needed above. The second target, `analytic_sign_choice`, deduces the density alternative from local analyticity inside each patch.
 
 **Theorem A. Geometric correspondences and almost regular germs**
 
@@ -80,7 +106,7 @@ For general families the passage from orbit images to parametrized circuits is w
 
 [`KneserChallenge.verified`](../papers/kneser/lean/CrossCheck/Challenge.lean) · [`standalone-kneser`](#standalone-kneser) · isolated type `KneserChallenge.Statement`
 
-The [proof](../papers/kneser/lean/CrossCheck/ChallengeProof.lean) uses the longer descent. The chord, finite-valence and vertex-series results are separate written claims.
+The [proof](../papers/kneser/lean/CrossCheck/ChallengeProof.lean) uses the longer descent. The chord, finite-valence and vertex-series results are separate written claims. Proposition 8.1’s exact logarithmic limit at the vertex has a separate [proof](../papers/kneser/supplement/KneserVertex.lean) and [audit](../papers/kneser/README.md#exact-vertex-limit).
 
 **Theorem 1.2. Preservation for one normalized solution**
 
@@ -98,7 +124,7 @@ Comparison of this specification with Kneser’s German text is a reading obliga
 
 [`KneserScope.BoundedEval.localized_scales_height`](../papers/kneser/checks/Simultaneous/Height.lean) · [`review-kneser`](#supplement-commands) · name
 
-This target takes localization and growth data. The jet construction and sharp cutoff are written. See [Simultaneous](../papers/kneser/checks/Simultaneous.lean) for the incompatibility theorem.
+This target takes localization and growth data. [Two steps of the shorter proof](../papers/kneser/README.md#finite-depths-and-perturbed-jets) use growth estimates on exact jets to control perturbations and reduce the power-gap tests to pairs with a maximal depth. Obtaining the estimates and the common localization remains on paper. The optimality example is written. See [Simultaneous](../papers/kneser/checks/Simultaneous.lean) for the incompatibility theorem.
 
 ## Log-Noetherian and Pfaffian structures
 
@@ -106,7 +132,7 @@ This target takes localization and growth data. The jet construction and sharp c
 
 [`SharpLN.sharp_ln_exp_original`](../SharpLN/MainTheorem.lean) · [`root-ln`](#root-ln) · name
 
-Lean counts nearby fibers. The identification with local analytic length and the deductions of earlier conjectures under the stated degree and format conventions are written.
+Lean counts nearby fibers. The identification with local analytic length remains written. For Conjecture 25 a [supplement](../papers/sharp-ln/exponential/GeneratedExp.lean) treats the generated exponential filtration with graph cost (2,1), assuming a sharp base with cell estimates and only trivial degree-zero sets. The reduction from weaker conventions and the analytic inclusions for Conjectures 29 and 33 are on paper.
 
 **Theorem 1.1. Pfaffian chains over LN**
 
@@ -150,7 +176,7 @@ The example checks the real-integral route in the geometric filtration. Identifi
 
 [`SharpPeriods.Review.legendre_zero_bound`](../papers/sharp-periods/checks/ScopeCheck.lean) · [`review-sharp-periods`](#supplement-commands) · name
 
-Lean gives one exponent for all substitutions, weights and tests on the full domain. [Theorem 2.4](../papers/sharp-periods/paper.pdf#page=9) proves the explicit bound of 107 for degrees 5 and 2. The [arithmetic](../papers/sharp-periods/oval/Oval.lean) replays with `python scripts/check_oval.py`. It assumes the geometric and analytic inequalities. The full estimate is written.
+Lean gives one exponent for all substitutions, weights and tests on the full domain. [Theorem 2.4](../papers/sharp-periods/paper.pdf#page=9) proves the explicit bound of 107 for degrees 5 and 2. The [arithmetic](../papers/sharp-periods/oval/Oval.lean) replays with `python scripts/check_oval.py`. It assumes the geometric and analytic inequalities. For disjoint regular graph pieces of one irreducible factor, [the comparison theorem](../papers/sharp-periods/oval-rolle/RolleComparison.lean) uses the actual elliptic integral, a polynomial residual, two applications of Rolle and [affine Bézout](../papers/sharp-periods/oval-rolle/PlaneBezout.lean). The number and existence of those pieces, the global assembly and optimality still require the text.
 
 ## Supplement commands
 
@@ -163,13 +189,16 @@ python scripts/check_extensions.py GROUP --replay --expect-release
 
 The dry run lists omissions and the expected digest without fetching packages. Replay uses `leanexport` and `leanchecker`. Instead of `--replay`, `--three-kernels` also requires compatible `lean4lean` and `nanoda_bin`. Without either replay flag the driver builds and audits only.
 
-The [default baseline](receipts/2026-12-21-r2/exports.sha256) identifies each expected `.lake/GROUP.ndjson`. The [edition record](receipts/2026-12-21-r2/checks.md) distinguishes fresh replays from inherited results. Omit `--expect-release` to test kernel acceptance without requiring byte identity. See [how to use the two historical period receipts](Extensions.md#choosing-a-baseline).
+The [default baseline](receipts/2026-12-22-r3/exports.sha256) identifies each expected `.lake/GROUP.ndjson`. The [edition record](receipts/2026-12-22-r3/checks.md) distinguishes fresh replays from inherited results. Omit `--expect-release` to test kernel acceptance without requiring byte identity. See [how to use the two historical period receipts](Extensions.md#choosing-a-baseline).
 
 | Group | Import | Named types / targets | Digest prefix |
 | --- | --- | ---: | --- |
-| `compact-speissegger` | `CompactProof` | [3 / 3](../papers/speissegger/compact/targets.txt) | `bda7c3c28b9f` |
+| `compact-speissegger` | `CompactProof` | [3 / 3](../papers/speissegger/compact/targets.txt) | `e1a8c7fa011f` |
+| `cyclicity-speissegger` | `CyclicityProof` | [3 / 3](../papers/speissegger/cyclicity/targets.txt) | `30c4e313eb2a` |
 | `example-periods` | `MarkedLogExample` | [2 / 2](../papers/sharp-periods/examples/targets.txt) | `4c7766bee14e` |
 | `kneser` | `KneserComparison` | [1 / 1](../papers/kneser/formal/targets.txt) | `d420c6f00337` |
+| `lines-speissegger` | `LineProof` | [1 / 1](../papers/speissegger/analytic-lines/targets.txt) | `547b964e4f2f` |
+| `orientation-speissegger` | `OrientationProof` | [2 / 2](../papers/speissegger/orientation/targets.txt) | `57fb7bb58a65` |
 | `periods` | `SharpPeriods` | [0 / 12](../docs/period-targets.txt) | `eae4ca290ba7` |
 | `pfaffian` | `SharpPfaffian` | [13 / 95](../docs/pfaffian-targets.txt) | `156c007741df` |
 | `review-dulac` | `DisconnectedReturn` | [2 / 21](../papers/dulac/checks/targets.txt) | `283dc5218483` |
@@ -181,7 +210,7 @@ The [default baseline](receipts/2026-12-21-r2/exports.sha256) identifies each ex
 | `sharp-periods` | `PeriodResults` | [145 / 847](../papers/sharp-periods/formal/targets.txt) | `b2da7860bf73` |
 | `speissegger` | `Extensions` | [6 / 19](../papers/speissegger/formal/targets.txt) | `b25802d58db4` |
 
-Numbers count manifest entries. A single entry can bundle many theorems. `original-supplements` (alias `all`) selects six groups. `reviews` selects five. Run `example-periods` and `compact-speissegger` separately. The [period subset](../scripts/check_period_subset.py) checks its selection and import inventory by default. Use `python -m scripts.check_period_subset --replay` to submit its separate export to Lean and Lean4Lean.
+Numbers count manifest entries. A single entry can bundle many theorems. `original-supplements` (alias `all`) selects six groups. `reviews` selects five. Run `example-periods`, `compact-speissegger`, `lines-speissegger`, `cyclicity-speissegger` and `orientation-speissegger` separately. See the [compact export diagnosis](CompactExport.md) if a cached build fails. The [period subset](../scripts/check_period_subset.py) checks its selection and import inventory by default. Use `python -m scripts.check_period_subset --replay` to submit its separate export to Lean and Lean4Lean.
 
 ## Root and standalone commands
 

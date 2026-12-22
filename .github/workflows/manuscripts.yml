@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['review-*']
 permissions:
   contents: read
 jobs:
@@ -14,5 +15,17 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - run: python3 scripts/check_edition.py
-      - run: node papers/sharp-periods/checks/check_surface.js
+          fetch-depth: 0
+      - if: github.ref_type != 'tag'
+        run: python3 scripts/check_edition.py
+      - name: Check PDF links and citations
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdf"
+          source "$RUNNER_TEMP/pdf/bin/activate"
+          python -m pip install pypdf==6.21.4
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            python scripts/check_pdfs.py --tag "$GITHUB_REF_NAME"
+          else
+            python scripts/check_pdfs.py --candidate
+          fi

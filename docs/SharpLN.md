@@ -18,7 +18,7 @@ An arbitrary [permutation of coordinates](../SharpLN/CoordinateArguments.lean) c
 
 ## Where to read the proof
 
-In the manuscript the [proof of Theorem 1.2](../papers/sharp-ln/paper.pdf#page=47) constructs the sharp LN base and then adjoins the exponential. The [comparisons with earlier conjectures](../papers/sharp-ln/paper.pdf#page=7) are written arguments.
+In the manuscript the [proof of Theorem 1.2](../papers/sharp-ln/paper.pdf#page=47) constructs the sharp LN base and then adjoins the exponential. For the [earlier conjectures](../papers/sharp-ln/paper.pdf#page=7), a [separate proof](#adjoining-exponential-to-a-sharp-base) covers the generated costs in Conjecture 25 when the base already has sharp cells and only trivial degree-zero sets.
 
 These unconditional results are in [`SharpLN.MainTheorem`](../SharpLN/MainTheorem.lean). The namespace is `SharpLN`.
 
@@ -126,11 +126,29 @@ The decisive step is [`Presentation.chart_strata`](../SharpLN/ChartGeometry.lean
 
 [`effective_of_chart_strata`](../SharpLN/ChartCriterion.lean) combines the estimates. The [first-order comparison](../SharpLN/FirstOrder.lean) proves exhaustion. The [sharp rules](../SharpLN/SharpOperations.lean) and [original graph costs](../SharpLN/OriginalRegrading.lean) hold for the same filtration. [`sharp_ln_exp_original`](../SharpLN/MainTheorem.lean) has no cover, boundary, trajectory, or zero-count assumption.
 
+The [general graph criterion](../SharpPfaffian/Extension/Criterion.lean) in Lean assumes bounds on strata for projections. The proof above constructs the required strata for LN charts. This checks the application of Theorem 6.1 without proving its full generality. The [sign bound](../SharpLN/MorseCounts.lean) likewise covers the chart systems used in Proposition 6.5.
+
 ## Scope
 
 Primitive recursiveness concerns uniform **integer bounds** and the coefficient lists of the bounding polynomials. The theorem does not supply an algorithm for deciding predicates about unknown real coefficients or effective access to geometric witnesses.
 
-This is an AI-assisted proof. Kernel verification applies to the Lean statements. It leaves the current identity, the winding calculation, the particular majorants in the text and the reading of Binyamini's syntax to mathematical review. Section 12 of the manuscript summarizes these differences. The [relative extension](SharpPfaffian.md#other-closed-results) takes a stronger input on arbitrary bases than the written Theorem 10.1. The formal LN base meets it.
+This is an AI-assisted proof. Kernel verification applies to the Lean statements. It leaves the current identity, the winding calculation, the particular majorants in the text and the reading of Binyamini's syntax to mathematical review. [Section 11](../papers/sharp-ln/paper.pdf#page=57) summarizes these differences. The [relative extension](SharpPfaffian.md#other-closed-results) takes a stronger input on arbitrary bases than the written Theorem 10.1. The formal LN base meets it.
+
+## Adjoining exponential to a sharp base
+
+[GeneratedExp.verified](../papers/sharp-ln/exponential/GeneratedExp.lean) proves the step of Conjecture 25 that starts with a [sharp base](../SharpPfaffian/Extension/Sharp.lean). It needs bounds for compatible cylindrical decompositions and permits only empty and full sets at degree zero. It does not require analytic generation or effective bounds.
+
+The new generators are all base sets at their given costs and the unrestricted exponential graph at $(2,1)$. The [least closure under the sharp operations](../SharpLN/Filtration.lean) has a component bound $(D+2)^{2K(F)}$ in every dimension. An enlargement defining exactly the same sets gives sharp cell estimates. The function $K$ is primitive recursive if the input bound is. The [scalar step](../SharpPfaffian/Geometry/Step.lean) applied to $f'=f$ uses format three for the coefficient graph. The supplement lowers the charge on the solution graph to format two by allowing one extra unit of format for an entire expression when applying that step.
+
+The reduction from weak sharpness and the estimate for arbitrary degree-zero predicates in §1.5 remain written. So do the inclusions and comparisons for Conjectures 29 and 33.
+
+From the repository root run the following using the pinned dependencies. This supplement is outside the original Pfaffian export. The [edition inventory](review-files.sha256) covers its source and targets.
+
+~~~sh
+python scripts/check_modules.py GeneratedExp
+~~~
+
+The audit checks the [closed proposition](../papers/sharp-ln/exponential/targets.txt) and follows proof dependencies for axioms. The final command replays the supplement using the official kernel and trusts the imported objects.
 
 ## Reproduce the checks
 

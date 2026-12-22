@@ -30,7 +30,7 @@
 \newcommand{\reg}{\mathrm{reg}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\abelref}[2]{\href{https://github.com/archernikov/abel-formalization/blob/acf1a5a138aa966e1380e4af3100e6c286d00fe6/AbelFormalization/#1.lean}{#2}}
-\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-21-r2/papers/kneser/#1}{#2}}
+\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/kneser/#1}{#2}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,7 +41,7 @@
 
 \title{O-minimality of $\mathbb R_{\mathrm{an},\exp}$ with Kneser's tetration}
 \author{}
-\date{\small 21 December 2026 \quad Review edition 2\\
+\date{\small 22 December 2026 \quad Review edition 3\\
 Prepared with OpenAI Codex \quad
 \projectref{lean/CrossCheck/Challenge.lean}{Lean statement} \quad
 \href{https://github.com/agerko1729/o-minimality/issues}{Project contact}}
@@ -944,10 +944,11 @@ This is precisely a pair combined in Lemma~\ref{lem:sep}.
 
 \subsection{The upper height bound}\label{sub:finite}
 
-Lean checks the final count conditionally on the algebraic
-and growth estimates used below. Its unconditional preservation
-theorem uses a separate logarithmic descent. See
-Section~\ref{sec:formal} for the precise distinction.
+Lean checks the test at maximal depths, stability under jet
+perturbations and the final height count separately.
+The exact growth and localization arguments below are written.
+Lean's unconditional theorem uses logarithmic descent
+(Section~\ref{sec:formal}).
 
 This proof starts from \eqref{eq:upper} as the desired
 inequality. Each jet gives variables with distinct rates
@@ -2196,12 +2197,17 @@ Section~\ref{sub:finite}. Its inputs include the two localizations,
 bounded evaluations in the second ring, negligibility of the
 transported ideal at the fastest scale, the gaps, reciprocal
 identities and an ambient dimension bound.
+The \projectref{jets/KneserJets.lean}{jet supplement} proves that
+the tests at maximal depths suffice. It differentiates rational
+expressions formally. Given the exact growth bands and coefficient
+error bounds, it proves that the perturbed $q_j$ have errors
+$O(u^C e^{-u})$, retain their bands and inherit power gaps.
 
 \emph{Results proved only in the text.}
 These include the endpoint and derivative counterexamples in
 Remark~\ref{rem:phase}, the one-variable consequence of
 \eqref{eq:upper}, the Laurent substitutions,
-jet estimates and optimality example of \S\ref{sub:finite},
+exact jet estimates and optimality example of \S\ref{sub:finite},
 the chord counterexample and preimage tests
 (Propositions~\ref{prop:chord} and~\ref{prop:valence}), and
 both results of \S\ref{sub:vertexseries}.
@@ -2248,9 +2254,12 @@ for a single logarithmic step and
 \projectref{lean/Short/Descent.lean}{\code{Short/Descent.lean}}
 for stabilization of a polynomial.
 
-For the vertex limit, Lean proves that the leading coefficient
-has positive imaginary part. Proposition~\ref{prop:vertex}
-evaluates it as $-1/\zeta$. For uniqueness, Lean proves the tiling property for both
+The archived proof of divergence uses the sign of the imaginary part.
+Separately, \projectref{supplement/KneserVertex.lean}{\code{KneserVertex.verified}}
+proves Proposition~\ref{prop:vertex}, including the value $-1/\zeta$
+along both edges and in the interior. It integrates the imaginary part
+of the regular kernel to obtain $g(b)=\pi\ii/\zeta$.
+For uniqueness, Lean proves the tiling property for both
 candidates. Their transition $W$ is an entire homeomorphism fixing
 the nonnegative integers. Properness gives $|W(z)|\to\infty$ at
 infinity. Hence $1/W(1/z)$ extends holomorphically at zero.
@@ -2332,7 +2341,9 @@ or later and run from the repository root
 \endgroup
 The commands audit the dependencies and replay the comparison
 and the \projectref{checks/targets.txt}{seven review targets}
-in separate exports.
+in separate exports. For the jet and vertex supplements use the
+\projectref{README.md}{separate instructions} for running Lean in the
+standalone project.
 
 \paragraph{Acknowledgment of AI assistance.}
 OpenAI Codex was used in developing the arguments, adapting
@@ -2587,7 +2598,7 @@ sequences in the proof violate even these one-sided bounds.
 \label{sub:vertexseries}
 
 Kneser~\cite[p.~67]{Kneser} announced an expansion of
-$\Psi$ without proof. Its printed range $0\le m\le n$
+$\Psi$ without proof. Its \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0187/LOG_0008.pdf\#page=13}{printed range} $0\le m\le n$
 omits a necessary linear term. This issue has no bearing on
 Satz~9. The periodic correction used below appears in the
 numerical constructions of Levenstein~\cite{Lev} and

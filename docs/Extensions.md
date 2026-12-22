@@ -20,7 +20,7 @@ of the earlier proofs.
 | Correspondence maps, Appendix B | Uniform strata, outgoing cells, joint progression, local endpoint equations and semialgebraic polynomial sections | [Extensions.Claims](../papers/speissegger/formal/ExtensionsQuestion.lean) |
 | Kneser, §9 | Identification of the translated logarithmic cells, normalized Abel coordinate and inverse with the released function | [Identification](../papers/kneser/formal/KneserHistoryQuestion.lean) · [Proof guide](../papers/kneser/formal/README.md) |
 | LN and Pfaffian structures, Theorem 1.1 | Sharp cell decomposition and component bounds for analytic Pfaffian extensions with simultaneous original charges | [OriginalClaims](../SharpPfaffian/Pfaffian/Original.lean) · [Proof guide and verification](SharpPfaffian.md) |
-| LN and Pfaffian structures, §11.6 | Scalar intersection bound from the full rule graph and failure of a uniform bound from a fixed local restriction | [Charged intersections](../papers/sharp-ln/formal/ChargedCrossings.lean) · [ChargeObstruction](../papers/sharp-ln/formal/PfaffianCharge.lean) |
+| LN and Pfaffian structures, §A.6 | Scalar intersection bound from the full rule graph and failure of a uniform bound from a fixed local restriction | [Charged intersections](../papers/sharp-ln/formal/ChargedCrossings.lean) · [ChargeObstruction](../papers/sharp-ln/formal/PfaffianCharge.lean) |
 | Algebraic periods, Theorem 1.1 | Effective sharpness and cell decomposition for geometric scalar periods. Uniform bounds for the three explicit presentations and absolutely convergent integrals of real-valued semialgebraic functions | [Theorem](../papers/sharp-periods/formal/PeriodTheorem11.lean) · [Proof guide](../papers/sharp-periods/formal/README.md) · [Verification](SharpPeriods.md) |
 
 The [period proof](SharpPeriods.md#geometric-periods) constructs a
@@ -62,7 +62,7 @@ The dated export checksums identify proof streams only.
 ## Choosing a baseline
 
 Each [receipt](receipts/) is labeled by source revision or review edition.
-The [edition record](receipts/2026-12-21-r2/checks.md) identifies the
+The [edition record](receipts/2026-12-22-r3/checks.md) identifies the
 new runs and the proof hashes carried over from earlier checks.
 The smaller `sharp-periods` export is in [`dd852f7`](receipts/dd852f7/exports.sha256).
 The expanded export is in [`e59218c`](receipts/e59218c/exports.sha256).
@@ -108,6 +108,12 @@ Lake configurations in `.lake/`. For the correspondence groups it checks the
 visible Lean files against the frozen submission, allowing just the Git
 URL change in the two Lake files. The group `compact-speissegger`
 builds three [compact analytic family theorems](../papers/speissegger/compact/CompactQuestion.lean).
+For the [local cycle bounds and conditional line-field proof](../papers/speissegger/cyclicity/targets.txt)
+use `cyclicity-speissegger`. The full [global line-field result](../papers/speissegger/analytic-lines/LineQuestion.lean)
+is in `lines-speissegger`. Those three groups use the same [private proof check](CompactExport.md).
+The [orientation theorem](../papers/speissegger/orientation/targets.txt) has its own group,
+`orientation-speissegger`. It imports the line-field definitions and can be replayed without
+the analytic orbit bound.
 The older `speissegger` group includes both the chart files under
 `papers/dulac/formal` and the correspondence supplements.
  SharpLN is available in the checkout. Its original sources

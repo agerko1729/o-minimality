@@ -12,7 +12,7 @@ $$
 
 has at most $(D+r+2)^e$ components. The exponent depends on the size of the fixed description. It works for every initial cycle. Quantified descriptions of the domain can increase the exponent.
 
-This is one consequence of the paper’s answer to [Novikov’s question about sharp o-minimality for periods](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44). One filtration assigns bounds on *format* and *degree* to all sets definable using these scalar periods and real parameters. At fixed format, the component bound is polynomial in the degree. The same structure admits effective sharp cylindrical cell decomposition.
+[Novikov](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44) proposed sharpness for Abelian integrals and periods as a natural conjecture, leaving the branch convention open. Theorem 1.1 proves it for the scalar branches defined below. One filtration assigns bounds on *format* and *degree* to all sets definable using these scalar periods and real parameters. At fixed format, the component bound is polynomial in the degree. The same structure admits effective sharp cylindrical cell decomposition.
 
 ## Which periods?
 
@@ -32,7 +32,11 @@ For quantitative bounds, supply a smooth fiber with a closed form, a smooth pair
 
 [Theorem 1.1 in Lean](formal/PeriodTheorem11.lean) proves the scalar theorem, including the simultaneous graph and zero estimates. The manuscript cites formal estimates for the sizes of intermediate constructions. It uses a flow to differentiate the moments, invokes classical regularity and mixed Hodge module theorems, and constructs its final filtration with a larger degree allowance than Lean uses. The [verification record](../../docs/SharpPeriods.md#verification) identifies the declarations checked. The manuscript awaits independent peer review.
 
-For real polynomials $p,q$ of degree at most $d\ge1$, the oval has period $4q(t)\mathrm K(p(t))$ on $0<p(t)<1$. Here $\mathrm K$ is the complete elliptic integral of the first kind in the parameter convention. [Lean](checks/ScopeCheck.lean) gives graph cost $(11,4d+8)$ and a component bound $(4d+r+10)^e$ with one exponent for all $d,r,p,q$ and tests. **Theorem 2.4** gives the explicit bound $6r^2+(9d-8)r+2d-1$ for $r\ge1$, of optimal order $r^2+dr$. The maximum for $r=0$ is $d$. The separate [arithmetic check](oval/Oval.lean) in Lean proves the degree and factor totals and computes 107 and 2,358,251. Its `LegendreOval.upper` and `example107` assume the count inequalities in `Inputs`. The proof that the curve satisfies them, optimal order and the Pfaffian comparison are in the manuscript.
+For real polynomials $p,q$ of degree at most $d\ge1$, the oval has period $4q(t)\mathrm K(p(t))$ on $0<p(t)<1$. Here $\mathrm K$ is the complete elliptic integral of the first kind in the parameter convention. [Lean](checks/ScopeCheck.lean) gives graph cost $(11,4d+8)$ and a component bound $(4d+r+10)^e$ with one exponent for all $d,r,p,q$ and tests. **Theorem 2.4** gives the explicit bound $6r^2+(9d-8)r+2d-1$ for $r\ge1$, of optimal order $r^2+dr$. The maximum for $r=0$ is $d$.
+
+[Lean](oval-rolle/RolleComparison.lean) compares the actual elliptic integral with the test curve by Rolle’s theorem. For an irreducible factor of degree $m$, it proves the critical point bound $m(m-1)$ when the vertical derivative is nonzero as a polynomial. It constructs a single residual numerator of degree at most $5d+3m-5$. Unless the factor divides it, [affine Bézout](oval-rolle/PlaneBezout.lean) and `LegendreComparison.pieces` give at most $m(5d+3m-5)+2k$ intersections across $k$ supplied disjoint regular graphs. In the divisible case each graph gives at most one component.
+
+The global decomposition, the bound on $k$, the exceptional cases, optimal order and the Pfaffian comparison remain on paper. The [arithmetic proof](oval/Oval.lean) computes 107 and 2,358,251. `LegendreOval.upper` and `example107` still assume the count inequalities in `Inputs`. See the [proof hypotheses and checks](formal/README.md#the-elliptic-integral).
 
 ## Additional results in Lean
 
@@ -60,17 +64,29 @@ python checks/period_bounds.py affine 1 2 3 1 1 20 2 7 --lean-bound
 python checks/period_bounds.py quantified 8 4 2 3 3
 ~~~
 
-The default is $K(N)=U_{630}(N)$ from (1.2), for the [specified tree and chart inputs](../../docs/SharpPeriods.md#realized-periods). The `--cover-bound` option uses the [cover construction](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/paper.tex) and 917,504 iterations. It requires a bound on the **total** description length. A cap on individual trees need not satisfy that condition. The calculator does not validate the input description, evaluate a period or compute the general exponent.
+The default is $U_{630}(N)$ from (1.2)–(1.3), for the [specified tree and chart inputs](../../docs/SharpPeriods.md#realized-periods). The `--cover-bound` option uses the [cover construction](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/paper.tex) and 917,504 iterations. It requires a bound on the **total** description length. A cap on individual trees need not satisfy that condition. The calculator does not validate the input description, evaluate a period or compute the general exponent.
 
 ## Rebuild and check
 
-From this directory run `pdflatex -no-shell-escape -halt-on-error paper.tex` three times. Run the following checks with Python 3.8+ and Node.js 18+.
+Run `pdflatex -no-shell-escape -halt-on-error paper.tex` three times here. For the iteration counts, rank tests, worked examples and oval arithmetic, run the following with Python 3.8+.
 
 ~~~sh
 python checks/check_index.py --all --test-mutations
-python checks/check_constants.py
 python checks/check_new.py
-node checks/check_surface.js
 ~~~
 
-These check the arithmetic, the worked examples and the separate [cover calculation](checks/cover_schedule.txt). Use the [Lean replay instructions](formal/README.md#rebuild-and-replay) to check formal proofs.
+See the [Lean instructions](formal/README.md#rebuild-and-replay) for the main proofs and the separate [Rolle comparison](formal/README.md#the-elliptic-integral).
+
+<details>
+<summary>Optional tests for the cover proof in review edition 1</summary>
+
+The [cover schedule](checks/edition1/cover_schedule.txt), pole calculations and variable-radius inequalities belong to a separate proof. These tests require Python 3.8+ and Node.js 18+ and run only when explicitly requested.
+
+~~~sh
+python checks/edition1/check_index.py --all --test-mutations
+python checks/edition1/check_examples.py
+python checks/edition1/check_constants.py
+node checks/edition1/check_surface.js
+~~~
+
+</details>

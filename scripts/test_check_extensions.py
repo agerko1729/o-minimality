@@ -2,6 +2,7 @@
 from contextlib import chdir, redirect_stdout
 import io
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -12,6 +13,7 @@ from zipfile import ZipFile
 
 from scripts import check_extensions as checks
 from scripts import check_period_subset as subset
+from scripts import check_modules
 
 
 class ReplayTests(unittest.TestCase):
@@ -178,18 +180,52 @@ class ReplayTests(unittest.TestCase):
 
     def test_sphere_configs(self):
         with chdir(checks.ROOT):
-            for group in [checks.COMPACT, "speissegger"]:
+            for group in [*checks.SPHERE_SUPPLEMENTS, "speissegger"]:
                 lake, src, targets = checks.setup(group)
                 libs = tomllib.loads(Path(lake[-1]).read_text(encoding="utf-8"))["lean_lib"]
                 libs = {lib["name"]: lib for lib in libs}
                 self.assertEqual(libs["Speissegger"]["srcDir"], "papers/speissegger/lean")
                 self.assertTrue((src / (checks.module(group) + ".lean")).is_file())
                 self.assertTrue(checks.read_targets(targets))
-                if group == checks.COMPACT:
-                    self.assertEqual(libs["CompactFamily"]["roots"],
-                                     ["CompactGraph", "CompactProof", "CompactQuestion"])
+                if group in checks.SPHERE_SUPPLEMENTS:
+                    self.assertTrue(all(checks.read_targets(targets).values()))
+                    self.assertNotIn("DulacCharts", libs)
+                    if group != checks.ORIENTATION:
+                        self.assertEqual(libs["CompactFamily"]["roots"],
+                                         ["CompactGraph", "CompactProof", "CompactQuestion"])
+                    if group != checks.COMPACT:
+                        self.assertIn("SignedQuestion", libs["LocalCyclicity"]["roots"])
+                    if group in (checks.ORIENTATION, checks.LINES):
+                        self.assertIn("OrientationProof", libs["Orientation"]["roots"])
                 else:
                     self.assertEqual(libs["DulacCharts"]["roots"], ["AnalyticSaddle", "SaddleCheck"])
+
+    def test_local_supplement_plans(self):
+        for entry, folder in check_modules.LOCAL.items():
+            with self.subTest(entry=entry):
+                project, cfg, config, commands = check_modules.plan(entry)
+                src = checks.ROOT / "papers" / folder
+                lib = tomllib.loads(config)["lean_lib"][-1]
+                self.assertEqual((project / lib["srcDir"]).resolve(), src)
+                self.assertTrue(lib["leanOptions"]["warningAsError"])
+                self.assertEqual(commands[0][-1], "+" + entry)
+                self.assertEqual((project / commands[1][-1]).resolve(), src / "targets.txt")
+                self.assertEqual((project / commands[1][-4]).resolve(), checks.ROOT / "scripts/AuditAdditions.lean")
+                self.assertEqual([cmd[-1] for cmd in commands[2:]], lib["roots"])
+                self.assertIn(entry, lib["roots"])
+                self.assertEqual(cfg.parent, Path(".lake"))
+                self.assertTrue(all("--fresh" not in cmd for cmd in commands))
+
+    def test_compact_release(self):
+        group = checks.COMPACT
+        # The source and all three targets are unchanged between these editions.
+        # A stale private proof accounts for the entire old difference.
+        current = checks.expected_exports("2026-12-22-r3", [group])
+        original = checks.expected_exports("2026-12-21-r2", [group])
+        self.assertEqual(current[group], "e1a8c7fa011fc19b922d31315ede6bcfd197d3dc3ec0dafb682a9ad7f121ed44")
+        self.assertNotEqual(original[group], current[group])
+        for name in original.keys() - {group}:
+            self.assertEqual(current[name], original[name])
 
     def test_speissegger_submission(self):
         root = checks.ROOT / "papers" / "speissegger"
@@ -207,6 +243,13 @@ class ReplayTests(unittest.TestCase):
         tex = (root / "main.tex").read_text(encoding="utf-8")
         abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
         meta = (root / "metadata.txt").read_text(encoding="utf-8")
+        title = re.search(r"(\d+ \w+ \d{4}) .* (Review edition \d+)", tex)
+        self.assertIsNotNone(title)
+        date, edition = title.groups()
+        self.assertIn(f"{edition}, {date}.", meta.split("Comments\n")[1])
+        url = re.search(r"https://github\.com/agerko1729/o-minimality/tree/review-[^}]+", tex)
+        self.assertIsNotNone(url)
+        self.assertIn(url.group(), (root / "anc/README.txt").read_text(encoding="utf-8"))
         self.assertEqual(" ".join(abstract.replace("~", " ").split()),
                          meta.split("Abstract\n")[1].split("\n\n")[0])
 

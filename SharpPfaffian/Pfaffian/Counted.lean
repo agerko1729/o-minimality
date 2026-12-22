@@ -9,8 +9,8 @@ public import SharpPfaffian.Pfaffian.Transfer
 
 Count the chain length and the domain, coefficient and output
 graphs in one common base. No condition is imposed on the cost
-of the attained image. This is the comparison in Section 12 for
-finite presentations of the literal prefix rules.
+of the attained image. Section 11 distinguishes this input bound
+from the single-index conversion in Appendix A.2.
 -/
 
 set_option autoImplicit false

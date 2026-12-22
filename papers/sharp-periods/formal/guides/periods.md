@@ -152,7 +152,7 @@ has two parts.
    analytic cost is
    $\big(A,(A+3)(D+A+2)^{1000^{b+a+2}}\big)$.
    The sharp cost is $(A,D)$. Here $A$ may be `periodFormat` or
-   $K(N)=L_0^{\circ 630}(2^{20}+N)$.
+   $U_{630}(N)=L_0^{\circ 630}(2^{20}+N)$.
 
 [PeriodCyclic](../PeriodCyclic.lean) · [PeriodCommon/Restricted](../PeriodCommon/Restricted.lean) · [Full note](https://github.com/agerko1729/o-minimality/blob/ea4afbbb90e1995be5d40e1cccc246f72c2b37a9/papers/sharp-periods/formal/guides/periods.md#periodrealized)
 

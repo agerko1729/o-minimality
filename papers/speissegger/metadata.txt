@@ -5,7 +5,7 @@ Authors
 
 
 Abstract
-In a jointly analytic family of tangent vector fields on the sphere, the number of limit cycles is bounded uniformly on each compact parameter set. No genericity or definability of the parameter set is required. We deduce finite cyclicity and treat the singular line fields of the Global Finiteness Conjecture. The argument counts isolated periodic orbit images using definable first returns. One o-minimal expansion also defines maximal scalar solutions jointly in their initial data and parameters, full geometric correspondence maps and short representatives of almost regular germs. The last two results answer Speissegger's questions when scalar maps are read as germs in coordinates analytic through the limiting points.
+In a jointly analytic family of tangent vector fields on the sphere, the number of limit cycles is bounded uniformly on each compact parameter set. No genericity or definability of the parameter set is required. We prove local finite cyclicity and the Global Finiteness Conjecture for analytic line fields with singularities. The latter requires nonvanishing transition factors on entire overlaps. We count isolated periodic orbit images using definable first returns. One o-minimal expansion also defines maximal scalar solutions jointly in their initial data and parameters, full geometric correspondence maps and short representatives of almost regular germs. The last two results answer Speissegger's questions when scalar maps are read as germs in coordinates analytic through the limiting points.
 
 Primary category
 math.DS
@@ -17,4 +17,4 @@ MSC classes
 03C64, 34C05, 34C25
 
 Comments
-50 pages. Review edition 2, 21 December 2026. The standalone Lean sources and replay instructions are ancillary files. Appendix B distinguishes these from the repository supplements and describes the use of generative AI.
+50 pages. Review edition 3, 22 December 2026. The standalone Lean sources and replay instructions are ancillary files. Appendix B distinguishes these from the repository supplements and describes the use of generative AI.

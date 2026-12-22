@@ -4,6 +4,8 @@
 
 [`SharpPeriods.theorem11`](PeriodTheorem11.lean) proves Theorem 1.1 for the real field with single-valued scalar algebraic periods. It chooses **one filtration and one component exponent function** before the presentation, the initial cycle and the polynomial test. It gives effective sharp o-minimality and cylindrical cell decomposition in that same language.
 
+For the scalar theorem, use `review-sharp-periods` in the [check instructions](#rebuild-and-replay). The import closure of `PeriodTheorem11` contains 2,425 of the 5,597 modules in this directory, counting the theorem module itself. [PeriodResults](PeriodResults.lean) also imports the other 3,172, including the mixed Hodge and boundary results.
+
 ## Guides by topic
 
 For the main theorem, start with the [three definitions and two Lean examples](#what-to-check-first). To find a particular import, search the [alphabetical module index](guides/modules.md). Each topic guide groups the results by the question they answer. Expand a note for the hypotheses, proof and source files.
@@ -70,7 +72,22 @@ Lean derives [equations for weighted moments](../../../docs/SharpPeriods.md#flat
 
 [`Legendre.oval_eq`](../../../SharpPeriods/Legendre.lean) identifies the two-sheet integral with $4q\,\mathrm K(v)$ for $0<v<1$. A [constant weighted Wronskian](../../../SharpPeriods/LegendreReflection.lean) and [five Euler equations](../../../SharpPeriods/LegendreChain.lean) give two endpoint charts.
 
-For $v=p(t)$ and weight $q(t)$ of degrees at most $d\ge1$, [`Legendre.graph_cost`](../../../SharpPeriods/LegendreCost.lean) gives the analytic cost $(11,4d+8)$. [`Review.geometric_legendre`](../checks/ScopeCheck.lean) retains this cost in every compatible geometric filtration and includes the full main theorem. `Review.legendre_zero_bound` gives one exponent for all substitutions, weights and tests. The separate [arithmetic proof](../oval/Oval.lean) sums the bounds of [§2.4](../paper.pdf#page=9) and computes 107 and 2,358,251. `LegendreOval.upper` and `example107` require `Inputs`. The geometric inequalities, sharp order and Pfaffian comparison still require the written proof. [`Boxes.ovalFamily_cost`](PeriodFamilies.lean) handles semialgebraic substitutions with several real parameters.
+For $v=p(t)$ and weight $q(t)$ of degrees at most $d\ge1$, [`Legendre.graph_cost`](../../../SharpPeriods/LegendreCost.lean) gives the analytic cost $(11,4d+8)$. [`Review.geometric_legendre`](../checks/ScopeCheck.lean) retains this cost in every compatible geometric filtration and includes the full main theorem. `Review.legendre_zero_bound` gives one exponent for all substitutions, weights and tests. The separate [arithmetic proof](../oval/Oval.lean) sums the bounds of [§2.4](../paper.pdf#page=9) and computes 107 and 2,358,251. `LegendreOval.upper` and `example107` require `Inputs`. The global decomposition, graph count, exceptional cases, sharp order and Pfaffian comparison still require the written proof. [`Boxes.ovalFamily_cost`](PeriodFamilies.lean) handles semialgebraic substitutions with several real parameters.
+
+[LegendreComparison.on_branch](../oval-rolle/RolleComparison.lean) pulls back the Picard–Fuchs equation for the actual elliptic integral. On one open interval with $0<p<1$ and $p'q\ne0$, put $g=y/q$ and $u=p(1-p)/p'$. Assume $p$, $g$ and $ug'$ are differentiable there. If the residual $(ug')'-p'g/4$ has $n$ zeros, there are at most $n+2$ intersections at any fixed level $g=4c\,\mathrm K(p)$. If the residual vanishes throughout, the intersection set is either the whole interval or has at most one point.
+
+[PlaneBezout.bounded](../oval-rolle/PlaneBezout.lean) bounds the number of distinct common real zeros of relatively prime bivariate polynomials by the product of the total degrees, assuming the first polynomial is nonzero. Interpolate on an arbitrary finite subset in sufficiently large degree. The kernel of evaluation contains every difference $Pa-Qb$ of the chosen degree. The relations $(a,b)=(Qc,Pc)$ and the triangular monomial count give the bound by rank-nullity. Hence the whole set is finite.
+
+For one irreducible polynomial $Q$ of degree at most $m$, [LegendreComparison.critical](../oval-rolle/RolleComparison.lean) counts $Q=Q_y=0$ when $Q_y$ is a nonzero polynomial. For the regular part, supply $k$ differentiable graphs $y(t)$ over open intervals on which $Q=0$, $0<p<1$ and $Q_y p_t q\ne0$. The graphs must be disjoint in the plane. The input polynomials $p,q$ have total degree at most $d$ and $p_y=0$. Writing $D=Q_y\partial_t-Q_t\partial_y$ gives the derivative $D/Q_y$ along every graph. `certificate` computes a single polynomial of degree at most $5d+3m-5$ whose zeros there coincide with the residual zeros. `pieces` bounds their total by $m(5d+3m-5)$ and the intersection total by $m(5d+3m-5)+2k$ unless $Q$ divides this polynomial. In the divisible case each level set is the full interval or has at most one point. The levels may differ across graphs.
+
+From the root, use the [module driver](../../../scripts/check_modules.py) with the
+[pinned packages](../../../lake-manifest.json) and [Lean toolchain](../../../lean-toolchain).
+It builds both files with their required imports, audits the [eight closed targets](../oval-rolle/targets.txt)
+and rechecks the two modules against their compiled imports.
+
+~~~sh
+python scripts/check_modules.py RolleComparison
+~~~
 
 ### Partition lower bound
 

@@ -1,7 +1,9 @@
 Lean sources for Global finiteness for analytic families on the sphere
 
-The compact-family proofs are in papers/speissegger/compact at
-https://github.com/agerko1729/o-minimality/tree/review-2026-12-21-r2/papers/speissegger
+Find the compact analytic vector-field theorem in compact/, the
+singular line-field theorem in analytic-lines/, and the local bounds
+and sign arguments in cyclicity/ and orientation/, respectively, at
+https://github.com/agerko1729/o-minimality/tree/review-2026-12-22-r3/papers/speissegger
 This ancillary package supplies the underlying globally subanalytic result.
 The extractor updates the two Git URLs for the pinned Dulac dependency.
 The recorded checks describe the original archive with its original URLs.

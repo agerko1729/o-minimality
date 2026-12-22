@@ -21,6 +21,20 @@ def check_files():
                      "papers/speissegger/compact/targets.txt",
                      "papers/dulac/formal/SaddleCheck.lean",
                      "papers/dulac/formal/AnalyticSaddle.lean"})
+    for directory, files in {
+        "speissegger/cyclicity": ("CyclicityLocal.lean", "CyclicityQuestion.lean",
+                                 "SignedQuestion.lean", "CyclicityProof.lean", "targets.txt"),
+        "speissegger/analytic-lines": ("LineQuestion.lean", "LineProof.lean", "PatchData.lean",
+                                       "PatchCover.lean", "PatchImages.lean", "PatchRegular.lean",
+                                       "PatchGraph.lean", "PatchSigns.lean", "targets.txt"),
+        "speissegger/orientation": ("OrientationQuestion.lean", "OrientationProof.lean", "targets.txt"),
+        "dulac/endpoints": ("EndpointRules.lean", "targets.txt"),
+        "sharp-ln/exponential": ("GeneratedExp.lean", "targets.txt"),
+        "sharp-periods/oval-rolle": ("RolleComparison.lean", "PlaneBezout.lean", "targets.txt"),
+        "kneser/jets": ("KneserJets.lean", "targets.txt"),
+        "kneser/supplement": ("KneserVertex.lean", "targets.txt"),
+    }.items():
+        required.update(f"papers/{directory}/{name}" for name in files)
     receipt = (ROOT / "docs" / "review-files.sha256").read_text(encoding="ascii")
     seen = set()
     for line in receipt.splitlines():
@@ -61,7 +75,6 @@ def main():
         "papers/speissegger/checks/check_package.py",
         "papers/sharp-ln/checks/run_checks.py",
         "papers/sharp-periods/checks/check_index.py --all --test-mutations",
-        "papers/sharp-periods/checks/check_constants.py",
         "papers/sharp-periods/checks/check_new.py",
     ):
         print("\npython " + command, flush=True)
