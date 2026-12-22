@@ -2,6 +2,7 @@
 from contextlib import chdir, redirect_stdout
 import io
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -242,6 +243,13 @@ class ReplayTests(unittest.TestCase):
         tex = (root / "main.tex").read_text(encoding="utf-8")
         abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
         meta = (root / "metadata.txt").read_text(encoding="utf-8")
+        title = re.search(r"(\d+ \w+ \d{4}) .* (Review edition \d+)", tex)
+        self.assertIsNotNone(title)
+        date, edition = title.groups()
+        self.assertIn(f"{edition}, {date}.", meta.split("Comments\n")[1])
+        url = re.search(r"https://github\.com/agerko1729/o-minimality/tree/review-[^}]+", tex)
+        self.assertIsNotNone(url)
+        self.assertIn(url.group(), (root / "anc/README.txt").read_text(encoding="utf-8"))
         self.assertEqual(" ".join(abstract.replace("~", " ").split()),
                          meta.split("Abstract\n")[1].split("\n\n")[0])
 
