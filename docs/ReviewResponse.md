@@ -15,7 +15,7 @@ This response follows the [revision assessed](https://github.com/agerko1729/o-mi
 | 7. Unify the layout | [Common navigation and commands](Claims.md#individual-replay-commands). The libraries and standalone projects keep their paths for the reasons below. |
 | 8. Correct the GitHub description | The [public description](https://github.com/agerko1729/o-minimality) now names global finiteness of limit cycles on the sphere and the subjects of all five papers. |
 
-The papers remain unsigned and AI-assisted. Each gives a [public project contact](https://github.com/agerko1729/o-minimality/issues). No independent referee report, submission or outreach is claimed. The following questions are particularly important before submission.
+The papers remain unsigned and AI-assisted. Each gives a [public project contact](https://github.com/agerko1729/o-minimality/issues). No researcher was contacted, and the papers have not been submitted for refereeing in this round. The following questions are particularly important before submission.
 
 - Do the periodic-image, isolation and overlap conventions in Corollary 1.1 and §10.1 of the sphere paper cover the historical questions as understood by specialists in dynamics?
 - Does Binyamini intend the derivative dependencies and the partial-graph costs used here for (147)–(148)?
@@ -51,7 +51,7 @@ The proof starts with effective base cell estimates. Deriving these from unary b
 
 ## Algebraic periods
 
-**Theorem 2.4 (pp. 13–14, 20–21).** The assessment predates the [unconditional proof](../papers/sharp-periods/oval-rolle/OvalBound.lean). For each relevant irreducible factor of degree $m$ and positive degree cap $d$, Lean constructs at most $m^2+m(2d-1)$ regular graphs. It handles the vertical factors, exceptional fibres and degenerate cases and sums the counts. Both 107 targets require only the three polynomial degree bounds, for the integral and the two-sheet period respectively. See the [statement, proof and verification record](../papers/sharp-periods/formal/README.md#the-elliptic-integral). The lower examples, optimality and Pfaffian comparison remain written. No rerun was needed.
+**Theorem 2.4 (pp. 13–14, 20–21).** The assessment predates the [unconditional proof](../papers/sharp-periods/oval-rolle/OvalBound.lean). For each relevant irreducible factor of degree $m$ and positive degree cap $d$, Lean constructs at most $m^2+m(2d-1)$ regular graphs. It handles the vertical factors, exceptional fibres and degenerate cases and sums the counts. Both 107 targets require only the three polynomial degree bounds, for the integral and the two-sheet period respectively. See the [statement, proof and verification record](../papers/sharp-periods/formal/README.md#the-elliptic-integral). The lower examples, optimality and Pfaffian comparison remain written. No further Lean replay was needed.
 
 **Scope and corrections.** The [period theorem](SharpPeriods.md#geometric-periods) uses the single-valued scalar interpretation of [Novikov’s conjecture](https://ims.nus.edu.sg/wp-content/uploads/2025/11/2025_6-Model-Theory-Scientific-Report-v2.pdf#page=44). The cost of finding a diagram for a singular pair is outside the bound. The full application of Saito’s theory, general Lemma 2.2 and the two-chart example remain written. We agree with the corrections to the lift rank (12 in the exceptional example, 14 generically) and the flow derivative reference (4.5). See the [exact rational check](../papers/sharp-periods/checks/check_new.py). The assessment’s numerical experiments and statement counts refer to 978b6ff. We do not treat them as new checks or extend the 110-statement tally to the amended papers.
 
@@ -76,5 +76,25 @@ cd776d376e443b378630b508dd0afd1be85141894c3fe129e9bb8cbf3edb7424  KneserFinite.n
 ~~~
 
 **Clean Linux build (pp. 16, 22–23).** [Run 51113330678](https://github.com/agerko1729/o-minimality/actions/runs/51113330678) selects only the sphere supplements and scalar window. Revision [628b16b](https://github.com/agerko1729/o-minimality/tree/628b16be31f2685d933d029f3b9135426172ff9d) adds the workflow selection. The sphere proof sources, dependency pins, target order and audit are identical to those at the assessed revision. No library theorem is replaced with an assumption. See the run for the results.
+
+**Scalar-window comparison.** The [clean Ubuntu job](https://github.com/agerko1729/o-minimality/actions/runs/51113330678/job/157839243055) built the three targets in manifest order, passed the kernel replay and reproduced the published digest. Recompiling the example on Windows against the pinned imports gave the same stream. Both have 155,092,523 bytes and 2,878,026 lines. The two SHA-256 values below allow a reader to distinguish a change confined to the first line (exporter metadata) from a change in the proof records.
+
+~~~text
+357cd741c965d099353a0032bd813dd079a75328f4e7d4fe79b3f17b4dfed732  whole stream
+1443b769367e08b478c25c72f6f5d8f9f925ffeafabaf6d1862f81309fe3d8fe  after line 1
+~~~
+
+All six target orders on Windows gave different lengths. None reproduced the reported prefix `ded3babb`, even with variations in metadata, byte order mark, line endings and final newlines. With the manifest order, adding expression metadata also failed to reproduce it. To localize another difference, keep the original stream and use these commands on a POSIX system. They read existing bytes without rebuilding.
+
+~~~sh
+s=.lake/review-speissegger.ndjson
+wc -lc "$s"
+sha256sum "$s"
+tail -n +2 "$s" | sha256sum
+LC_ALL=C grep '^{"in":' "$s" | sha256sum
+tail -n +2 "$s" | LC_ALL=C grep -v '^{"in":' | sha256sum
+~~~
+
+The digest of the name records is `e5a7aa11ed45ead605e0927a9319e62624832e53b2ec8ba9d8bee9fa3ba4946e`. That of the other records after line 1 is `0b9f85ec88218a2b4ca542eed83a50b97c301ef19f26de8a4665321b0dd5f65b`. The name records give meaning to references in other records, so neither partial digest can substitute for the complete comparison.
 
 **Differing exports (p. 22).** The [compact-family discrepancy](CompactExport.md) was caused by a stale Windows private proof referring to two deprecated names. The assessment gives only a prefix for the different scalar-window stream and sizes for the two different log-Noetherian and Pfaffian streams. Without those streams we cannot identify the first difference or assign the same cause. We retained the [pinned digests](receipts/2026-12-22-r3/exports.sha256). The [complete Linux build at 923c1cc](https://github.com/agerko1729/o-minimality/actions/runs/51019677502) remains the reference for the unchanged main proofs.
