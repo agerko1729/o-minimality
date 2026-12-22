@@ -63,11 +63,17 @@ python scripts/check_modules.py EndpointRules
 ~~~
 
 Replace `EndpointRules` with `KneserJets`, `KneserVertex`, `GeneratedExp`
-or `RolleComparison`. The last selection includes `PlaneBezout`. This
+or `OvalBound`. The last selection includes the graph decomposition,
+Rolle comparison and affine Bézout theorem. This
 driver uses the root project or Kneser's separately pinned project. It
 asks Lake to build only the entry and its imports, audits the local
 declarations and their dependencies, then submits each new module to
-`leanchecker`. This mode trusts compiled imports during replay. The
+`leanchecker`. This mode trusts compiled imports during replay.
+Add `--replay` to export the targets and recheck their entire proof
+dependency graph. For example, run
+`python scripts/check_modules.py OvalBound --replay` for the
+[Legendre oval](../papers/sharp-periods/formal/README.md#the-elliptic-integral).
+The
 [sphere groups](../papers/speissegger/README.md#repository-checks)
 use full proof exports. Only the headline groups in the table are
 included in the local headline driver and its JSON record.

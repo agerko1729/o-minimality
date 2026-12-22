@@ -92,18 +92,19 @@ The real field with single-valued scalar branches of algebraic periods
 on semialgebraic domains admits effective sharp cell decomposition.
 The paper derives graph bounds from descriptions of the fibers and
 forms. For singular pairs these descriptions include a supplied diagram.
-The [bounds calculator](papers/sharp-periods/README.md#calculate-a-bound)
-gives the explicit bound 107 in the elliptic-oval example. Lean checks
-individual steps of [the oval argument](papers/sharp-periods/paper.pdf#page=9).
-The global estimate still depends on the written curve decomposition.
-The general
-proof uses the log-Noetherian theorem and equations for weighted volumes. Browse the
+For the [Legendre oval](papers/sharp-periods/paper.pdf#page=9),
+[Lean proves](papers/sharp-periods/oval-rolle/OvalStatement.lean) that a
+conic test has at most **107 connected components** on the full parameter
+domain when the substitution and weight have degree at most five.
+The [calculator](papers/sharp-periods/README.md#calculate-a-bound)
+evaluates the bound for other degrees. The general period theorem uses the
+log-Noetherian theorem and equations for weighted volumes. Browse the
 [Lean proofs by topic](papers/sharp-periods/formal/README.md#guides-by-topic)
 or [look up a module](papers/sharp-periods/formal/guides/modules.md).
 
 ## Builds, sources and licenses
 
 - [Build the root Lean project](docs/Verification.md) or [run the checks for individual papers](docs/Extensions.md). Kneser’s tetration and the correspondence theorems use separate Lean projects.
-- [Tagged edition](https://github.com/agerko1729/o-minimality/tree/review-2026-12-22-r3) · [Verification record](docs/receipts/2026-12-22-r3/checks.md) and the [response to the technical assessment](docs/ReviewResponse.md).
+- [Verification of the five-paper edition](docs/receipts/2026-12-22-r3/checks.md) · [Legendre oval proof and replay](papers/sharp-periods/formal/README.md#the-elliptic-integral) · [Review response](docs/ReviewResponse.md).
 - [See credits and licenses](CREDITS.md) for mathematical sources, software dependencies and the role of OpenAI Codex. The software licenses do not cover the manuscripts.
 - [Cite the papers or software](CITATION.bib) and [report a correction](CONTRIBUTING.md).

@@ -216,6 +216,19 @@ class ReplayTests(unittest.TestCase):
                 self.assertEqual(cfg.parent, Path(".lake"))
                 self.assertTrue(all("--fresh" not in cmd for cmd in commands))
 
+    def test_oval_replay(self):
+        root, cfg, _, commands = check_modules.plan("OvalBound", replay=True)
+        self.assertEqual(len(commands), 2)  # build, then audit
+        targets = checks.read_targets(root / commands[1][-1])
+        self.assertEqual(targets["LegendreBound.example107"], "LegendreBound.Example107")
+        self.assertEqual(targets["LegendreBound.period107"], "LegendreBound.Period107")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            check_modules.replay_targets("OvalBound", root, ["lake", "-f", str(cfg), "env"],
+                                         {}, dry_run=True)
+        self.assertIn("leanexport OvalBound -- " + " ".join(targets), out.getvalue())
+        self.assertIn("leanchecker --from-export", out.getvalue())
+
     def test_compact_release(self):
         group = checks.COMPACT
         # The source and all three targets are unchanged between these editions.

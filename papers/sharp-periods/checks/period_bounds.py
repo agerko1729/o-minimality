@@ -53,7 +53,7 @@ def example(d):
     return 11,4*d+8
 
 def oval_components(d, r):
-    """Theorem 2.4. For the single real oval. LegendreOval.upper checks the conditional arithmetic."""
+    """Theorem 2.4 for the real oval. See LegendreBound.upper and constant_bound."""
     if d < 1 or r < 0:
         raise ValueError("need d >= 1 and test degree r >= 0")
     return 6*r*r + (9*d - 8)*r + 2*d - 1 if r else d
@@ -87,7 +87,7 @@ def main():
             p.error("elliptic requires d >= 1 and a nonnegative test degree")
         print("Direct (format,degree) bound in both filtrations", example(args.d))
         if args.test_degree is not None:
-            print("Components for the fixed oval (Theorem 2.4, geometry outside Lean) <=",
+            print("Components for the real Legendre oval (Theorem 2.4) <=",
                   oval_components(args.d, args.test_degree))
             print("Alternative Pfaffian bound <=", oval_pfaffian(args.d, args.test_degree))
         return

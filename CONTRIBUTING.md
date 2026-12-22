@@ -46,14 +46,21 @@ local page ranges and historical Git objects. On a tag, the workflow passes
 `--tag TAG` and compares the five PDFs and citations with their tagged files.
 It checks the committed PDFs without typesetting them.
 
+To amend a single paper between tagged editions, commit the proof and guide
+first. In the next commit, link the PDF's first page to that proof commit
+and include the updated TeX and PDF. Then cite the full manuscript commit
+hash in `CITATION.bib`. Preserve these commits when merging. The checker
+verifies the proof inputs, manuscript files and unchanged citations.
+
 When the counting argument or its tools change, the [oval workflow](.github/workflows/oval.yml)
-replays the conditional arithmetic. See the [headline build guide](docs/HeadlineBuild.md)
+replays the conditional arithmetic. For the full geometric theorem, run
+`python scripts/check_modules.py OvalBound --replay`. See the [headline build guide](docs/HeadlineBuild.md)
 for the edition jobs and the local driver.
 
 ## Editions
 
 The [citation records](CITATION.bib) identify the papers. See the
 [technical review response](docs/ReviewResponse.md) and
-[verification record](docs/receipts/2026-12-21-r2/checks.md).
+[verification record](docs/receipts/2026-12-22-r3/checks.md).
 Historical editions and internal AI assessments remain accessible through
 [Git history](https://github.com/agerko1729/o-minimality/commits/main/).

@@ -17,11 +17,11 @@ LOCAL = {
     "KneserJets": "kneser/jets",
     "KneserVertex": "kneser/supplement",
     "GeneratedExp": "sharp-ln/exponential",
-    "RolleComparison": "sharp-periods/oval-rolle",
+    "OvalBound": "sharp-periods/oval-rolle",
 }
 
 
-def plan(entry):
+def plan(entry, replay=False):
     directory = checks.ROOT / "papers" / LOCAL[entry]
     project = directory.parent / "lean" if directory.parent.name == "kneser" else checks.ROOT
     src = Path(os.path.relpath(directory, project))
@@ -37,18 +37,43 @@ def plan(entry):
         [*lake, "build", "+" + entry],
         [*lake, "env", "lean", "--root=" + str(home), "--run",
          str(home / "scripts/AuditAdditions.lean"), entry, str(src), str(src / "targets.txt")],
-        # Recheck the new modules individually. External imports are trusted.
-        *[[*lake, "env", "leanchecker", name] for name in modules],
     ]
+    if not replay:
+        # Recheck the new modules individually. External imports are trusted.
+        commands.extend([*lake, "env", "leanchecker", name] for name in modules)
     return project, cfg, config, commands
+
+
+def replay_targets(entry, project, prefix, env, dry_run=False):
+    """Replay the reachable proof terms, including imported dependencies."""
+    names = checks.read_targets(checks.ROOT / "papers" / LOCAL[entry] / "targets.txt")
+    export = project / ".lake" / f"{entry}.ndjson"
+    write = [*prefix, "leanexport", entry, "--", *names]
+    read = [*prefix, "leanchecker", "--from-export", str(export)]
+    print(" ".join(write), ">", export, flush=True)
+    if not dry_run:
+        with export.open("wb") as stream:
+            subprocess.run(write, cwd=project, env=env, stdout=stream, check=True)
+        digest = checks.export_digest(export)
+        checks.check_export(export, names)
+    print(" ".join(read), flush=True)
+    if not dry_run:
+        subprocess.run(read, cwd=project, env=env, check=True)
+        if checks.export_digest(export) != digest:
+            raise SystemExit("Export changed during replay")
+        print(f"{entry}: {export.stat().st_size} bytes, SHA-256 {digest}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("entry", choices=LOCAL)
+    parser.add_argument("entry", choices=[*LOCAL, "RolleComparison"])
+    parser.add_argument("--replay", action="store_true",
+                        help="Export and replay the targets including dependencies")
     parser.add_argument("--dry-run", action="store_true", help="Show commands without building or writing")
     args = parser.parse_args()
-    project, cfg, config, commands = plan(args.entry)
+    # The full oval proof imports the one-branch comparison.
+    entry = "OvalBound" if args.entry == "RolleComparison" else args.entry
+    project, cfg, config, commands = plan(entry, args.replay)
     print("Working directory", project.relative_to(checks.ROOT))
     if not args.dry_run:
         (project / ".lake").mkdir(exist_ok=True)
@@ -60,6 +85,8 @@ def main():
         print(" ".join(command), flush=True)
         if not args.dry_run:
             subprocess.run(command, cwd=project, env=env, check=True)
+    if args.replay:
+        replay_targets(entry, project, ["lake", "-f", str(cfg), "env"], env, args.dry_run)
 
 
 if __name__ == "__main__":

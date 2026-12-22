@@ -30,7 +30,10 @@ def check_files():
         "speissegger/orientation": ("OrientationQuestion.lean", "OrientationProof.lean", "targets.txt"),
         "dulac/endpoints": ("EndpointRules.lean", "targets.txt"),
         "sharp-ln/exponential": ("GeneratedExp.lean", "targets.txt"),
-        "sharp-periods/oval-rolle": ("RolleComparison.lean", "PlaneBezout.lean", "targets.txt"),
+        "sharp-periods/oval-rolle": ("PlaneBezout.lean", "RolleComparison.lean",
+                                     "ImplicitGraphs.lean", "GraphCount.lean", "OvalDomain.lean",
+                                     "OvalStatement.lean", "OvalComponents.lean", "OvalBound.lean",
+                                     "targets.txt"),
         "kneser/jets": ("KneserJets.lean", "targets.txt"),
         "kneser/supplement": ("KneserVertex.lean", "targets.txt"),
     }.items():
@@ -69,7 +72,7 @@ def main():
     for command in (
         "scripts/proof_guide.py --check",
         "scripts/check_docs.py",
-        "-m unittest scripts.test_check_docs scripts.test_check_extensions scripts.test_period_index scripts.test_check_headlines",
+        "-m unittest scripts.test_check_docs scripts.test_check_extensions scripts.test_period_index scripts.test_check_headlines scripts.test_check_pdfs",
         "-m scripts.check_period_subset",
         "papers/kneser/check_sources.py",
         "papers/speissegger/checks/check_package.py",

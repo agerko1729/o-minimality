@@ -72,22 +72,41 @@ Lean derives [equations for weighted moments](../../../docs/SharpPeriods.md#flat
 
 [`Legendre.oval_eq`](../../../SharpPeriods/Legendre.lean) identifies the two-sheet integral with $4q\,\mathrm K(v)$ for $0<v<1$. A [constant weighted Wronskian](../../../SharpPeriods/LegendreReflection.lean) and [five Euler equations](../../../SharpPeriods/LegendreChain.lean) give two endpoint charts.
 
-For $v=p(t)$ and weight $q(t)$ of degrees at most $d\ge1$, [`Legendre.graph_cost`](../../../SharpPeriods/LegendreCost.lean) gives the analytic cost $(11,4d+8)$. [`Review.geometric_legendre`](../checks/ScopeCheck.lean) retains this cost in every compatible geometric filtration and includes the full main theorem. `Review.legendre_zero_bound` gives one exponent for all substitutions, weights and tests. The separate [arithmetic proof](../oval/Oval.lean) sums the bounds of [§2.4](../paper.pdf#page=9) and computes 107 and 2,358,251. `LegendreOval.upper` and `example107` require `Inputs`. The global decomposition, graph count, exceptional cases, sharp order and Pfaffian comparison still require the written proof. [`Boxes.ovalFamily_cost`](PeriodFamilies.lean) handles semialgebraic substitutions with several real parameters.
+[Theorem 2.4](../paper.pdf#page=9) concerns the real parameter set
 
-[LegendreComparison.on_branch](../oval-rolle/RolleComparison.lean) pulls back the Picard–Fuchs equation for the actual elliptic integral. On one open interval with $0<p<1$ and $p'q\ne0$, put $g=y/q$ and $u=p(1-p)/p'$. Assume $p$, $g$ and $ug'$ are differentiable there. If the residual $(ug')'-p'g/4$ has $n$ zeros, there are at most $n+2$ intersections at any fixed level $g=4c\,\mathrm K(p)$. If the residual vanishes throughout, the intersection set is either the whole interval or has at most one point.
+$$
+S=\{t : 0<p(t)<1,\quad P(t,4q(t)\mathrm K(p(t)))=0\}.
+$$
 
-[PlaneBezout.bounded](../oval-rolle/PlaneBezout.lean) bounds the number of distinct common real zeros of relatively prime bivariate polynomials by the product of the total degrees, assuming the first polynomial is nonzero. Interpolate on an arbitrary finite subset in sufficiently large degree. The kernel of evaluation contains every difference $Pa-Qb$ of the chosen degree. The relations $(a,b)=(Qc,Pc)$ and the triangular monomial count give the bound by rank-nullity. Hence the whole set is finite.
+Read the [statements](../oval-rolle/OvalStatement.lean) independently of the [proof](../oval-rolle/OvalBound.lean). For degrees of $p,q$ at most $d\ge1$ and total degree of $P$ at most $r\ge1$, `LegendreBound.upper` proves that the set of connected components of $S$ is finite and has cardinality at most $6r^2+(9d-8)r+2d-1$. The components are the distinct values of `connectedComponentIn S t` for $t\in S$. For a constant test, `constant_bound` proves the upper bound $d$.
 
-For one irreducible polynomial $Q$ of degree at most $m$, [LegendreComparison.critical](../oval-rolle/RolleComparison.lean) counts $Q=Q_y=0$ when $Q_y$ is a nonzero polynomial. For the regular part, supply $k$ differentiable graphs $y(t)$ over open intervals on which $Q=0$, $0<p<1$ and $Q_y p_t q\ne0$. The graphs must be disjoint in the plane. The input polynomials $p,q$ have total degree at most $d$ and $p_y=0$. Writing $D=Q_y\partial_t-Q_t\partial_y$ gives the derivative $D/Q_y$ along every graph. `certificate` computes a single polynomial of degree at most $5d+3m-5$ whose zeros there coincide with the residual zeros. `pieces` bounds their total by $m(5d+3m-5)$ and the intersection total by $m(5d+3m-5)+2k$ unless $Q$ divides this polynomial. In the divisible case each level set is the full interval or has at most one point. The levels may differ across graphs.
+**For degrees 5 and 2, the only inputs are the three polynomial degree bounds.** `LegendreBound.example107` uses $\mathrm K$, the complete elliptic integral in the parameter convention. `LegendreBound.period107` gives the same bound of **107** with the two oriented sheets in [the integral definition](../../../SharpPeriods/Legendre.lean). The proof uses `SharpPeriods.Legendre.oval_eq` on $0<p<1$. The lower bounds, optimal order and the Pfaffian comparison remain written.
 
-From the root, use the [module driver](../../../scripts/check_modules.py) with the
-[pinned packages](../../../lake-manifest.json) and [Lean toolchain](../../../lean-toolchain).
-It builds both files with their required imports, audits the [eight closed targets](../oval-rolle/targets.txt)
-and rechecks the two modules against their compiled imports.
+#### How the upper bound is proved
+
+1. [Parameter intervals](../oval-rolle/OvalDomain.lean). The domain is covered by $d$ intervals, including critical parameters. For nonconstant $p$ and nonzero $q$, use all real roots of $p'q$ as cuts, at most $2d-1$. Between cuts the admissible set is an interval or empty.
+2. [Maximal graphs](../oval-rolle/ImplicitGraphs.lean). The implicit function theorem and uniqueness glue local graphs on $Q=0$, $Q_y\ne0$. Each connected component is one analytic graph over an open interval. Inside a closed disk with $|Q_y|\ge\epsilon>0$ its restriction is compact.
+3. [Counting the graphs](../oval-rolle/GraphCount.lean). Mark one point on each of any finite nonempty collection of graphs of an irreducible factor $Q$ of degree $m$. Choose the disk radius $R$ and $\epsilon$ so all marks lie strictly inside both constraints. At the left and right extrema of each truncated graph, $(Q_y^2-\epsilon^2)(t^2+y^2-R^2)$ vanishes. These points are distinct, and any mark excludes divisibility by $Q$. [Affine Bézout](../oval-rolle/PlaneBezout.lean) gives at most $2m^2$ such points, hence at most $m^2$ graphs in all. A vertical cut meets at most $m$ graphs. `LegendreComparison.decompose` constructs at most $m^2+m(2d-1)$ pieces over the admissible intervals.
+4. [Counting intersections](../oval-rolle/RolleComparison.lean). The critical set $Q=Q_y=0$ costs at most $m(m-1)$ points if $Q_y$ is a nonzero polynomial. On each regular piece write $g=y/q$ and $u=p(1-p)/p'$. One polynomial of degree at most $5d+3m-5$ detects the zeros of $(ug')'-p'g/4$. Unless $Q$ divides it, Bézout and two applications of Rolle give at most $m(5d+3m-5)+2k$ intersections across the $k$ pieces. In the divisible case each piece contributes the whole interval, one point or nothing.
+5. [Global assembly](../oval-rolle/OvalBound.lean). A vertical factor costs at most its degree. For every factor the cost is at most $6m^2+(9d-8)m$. Sum using additivity of degree, then add admissible hits at the cuts just once. A zero test gives the full domain. A constant substitution or zero weight gives a polynomial test of degree at most $dr$ which may vanish identically. [Finite interval covers](../oval-rolle/OvalComponents.lean) bound the number of components in all cases.
+
+#### Replay just this proof
+
+From the repository root, with the [pinned packages](../../../lake-manifest.json) and [Lean toolchain](../../../lean-toolchain), run
 
 ~~~sh
-python scripts/check_modules.py RolleComparison
+python scripts/check_modules.py OvalBound --replay
 ~~~
+
+The [driver](../../../scripts/check_modules.py) builds the oval sources and required imports, audits the [15 closed targets](../oval-rolle/targets.txt) and all local declarations, checks the exported types, bodies and axioms, and runs `leanchecker --from-export` on the reachable proof terms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Without `--replay` the driver rechecks individual modules against compiled imports.
+
+**Verification on 22 December 2026.** On Windows x86-64 with Lean 4.35.0, we compiled `SharpPeriods.Legendre` and the eight oval modules from source in a new directory, using the pinned mathlib build. The audit covered 377 local declarations and 50,702 declarations including dependencies. The official kernel accepted the complete 341,223,130-byte export of the 15 targets. Its SHA-256 was `b00094e4b9495eaeea4d90c90c208369a6aea6b9e1eb59ad6af1095a13d5bacd`. This digest records the Windows run. No fresh Linux build or independent checker run was performed for this amendment.
+
+The separate [arithmetic calculation](../oval/Oval.lean) uses `LegendreOval.Inputs` and needs only Lean's standard library. The global proof imports neither that file nor the general sharp period theorem.
+
+#### Relation to the general graph bounds
+
+[`Legendre.graph_cost`](../../../SharpPeriods/LegendreCost.lean) gives analytic cost $(11,4d+8)$. [`Review.geometric_legendre`](../checks/ScopeCheck.lean) retains this cost in every compatible geometric filtration and includes the full main theorem. `Review.legendre_zero_bound` gives one exponent for all substitutions, weights and tests. [`Boxes.ovalFamily_cost`](PeriodFamilies.lean) handles semialgebraic substitutions with several real parameters.
 
 ### Partition lower bound
 

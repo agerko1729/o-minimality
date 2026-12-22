@@ -70,7 +70,7 @@ jobs:
               python3 scripts/check_modules.py KneserVertex
               python3 scripts/check_modules.py KneserJets ;;
             sharp-ln) python3 scripts/check_modules.py GeneratedExp ;;
-            sharp-periods) python3 scripts/check_modules.py RolleComparison ;;
+            sharp-periods) python3 scripts/check_modules.py OvalBound --replay ;;
             speissegger)
               if [[ "$ONLY" == lines-speissegger ]]; then
                 python3 scripts/check_extensions.py orientation-speissegger --replay --expect-release

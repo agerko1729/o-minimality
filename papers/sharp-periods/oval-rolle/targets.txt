@@ -6,3 +6,10 @@ LegendreComparison.on_branch LegendreComparison.OnBranch
 LegendreComparison.critical LegendreComparison.Critical
 LegendreComparison.certificate LegendreComparison.Certificate
 LegendreComparison.pieces LegendreComparison.Pieces
+LegendreGraphs.components LegendreGraphs.Components
+LegendreGraphs.maximal_bound LegendreGraphs.MaximalBound
+LegendreComparison.decompose LegendreComparison.Decomposition
+LegendreBound.upper LegendreBound.UpperBound
+LegendreBound.constant_bound LegendreBound.ConstantBound
+LegendreBound.example107 LegendreBound.Example107
+LegendreBound.period107 LegendreBound.Period107
