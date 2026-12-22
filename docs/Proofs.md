@@ -14,12 +14,29 @@ Write $\mathcal M_{\rm end}$ for §2’s language of totalized endpoints and
 $\mathcal M_{\rm code}$ for the [formal construction](../DulacOmin/Source.lean).
 Appendix A.1 matches the five equations on common smaller domains. For these
 choices, substitution interprets every formula of the first language in the
-second, with the same free parameters. Lean checks the
-[five field identities](../papers/dulac/endpoints/EndpointRules.lean).
-The supplement also compares endpoints of two valid scalar
-initial-value problems with the same initial state whose fields
-agree on the unit time interval. The simultaneous choice of
-domains and interpretation of the whole language remain written steps. This conclusion does not cover arbitrary preassigned domains or give a converse interpretation.
+second, with the same free parameters. The
+[closed Lean theorem](../papers/dulac/endpoints/EndpointExpansion.lean)
+chooses widths and lower thresholds for every rule, within arbitrary
+prescribed limits. All further narrowings work simultaneously.
+
+1. Check the [five fields and domains](../papers/dulac/endpoints/EndpointDomains.lean)
+   against [the model identities](../papers/dulac/endpoints/EndpointRules.lean).
+2. [Solve the equations on the smaller domains](../papers/dulac/endpoints/EndpointSupply.lean).
+   The [uniqueness proof](../papers/dulac/endpoints/EndpointValues.lean)
+   uses the signed analytic field for the annulus and the absolute-value
+   equation on the closed unit interval.
+3. [Interpret the first-order language](../papers/dulac/endpoints/EndpointLanguage.lean).
+   Each partial graph is the image of a total analytic parametrization.
+   Input maps coded without endpoint atoms may fix unused coordinates.
+   The base language names restricted analytic functions, arithmetic
+   and the exponential. It defines the analytic box pullbacks of §2
+   by composition. Lean’s conclusion is `Definable sourceAtoms S`.
+   The [named language](../DulacOmin/EndpointsLanguage.lean) can include
+   each such relation as a predicate.
+
+This gives inclusion of definable sets with parameters on the chosen
+domains. It gives neither the converse nor a result for preassigned
+larger domains.
 
 | Written assertion in $\mathcal M_{\rm end}$ | Corresponding result in $\mathcal M_{\rm code}$ |
 | --- | --- |

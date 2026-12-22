@@ -21,7 +21,7 @@
 \newcommand{\Ran}{\mathbb R_{\mathrm{an}}}
 \numberwithin{equation}{section}
 
-\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3}
+\newcommand{\project}{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a}
 \newcommand{\companion}[2]{\href{\project/#1}{#2}}
 \newcommand{\abelproject}{https://github.com/archernikov/abel-formalization/tree/e5c3d233c4bd4220ec3b8e52a05ff6e42c2ef3a3}
 \newcommand{\R}{\mathbb R}
@@ -44,7 +44,7 @@
 
 \title{A common o-minimal structure\\for Dulac maps and first returns}
 \author{}
-\date{\small 22 December 2026 \quad Review edition 3\\
+\date{\small 22 December 2026 \quad Lean \texttt{e5028ee2b}\\
 Prepared with OpenAI Codex \quad
 \companion{DulacOmin/Theorems.lean}{Lean statements} \quad
 \href{https://github.com/agerko1729/o-minimality/issues}{Project contact}}
@@ -2123,16 +2123,16 @@ on $W,H$ and the conclusion about the return graph refer to
 the chosen expansion. Lean allows arbitrary $\M_{\rm code}$-definable
 inputs and proves the conclusion there. Sections~\ref{sec:mono}--\ref{sec:returns}
 give the argument throughout in $\M_{\rm end}$. The
-\companion{docs/Proofs.md}{statement guide}
-pairs the individual assertions. A separate
-\companion{papers/dulac/endpoints/EndpointRules.lean}{Lean supplement}
-verifies the five pointwise field identities, including the signed
-profiles and both additive bases. Given two valid initial-value
-problems with the same initial state and equal fields on the unit
-time interval, it proves equality of their endpoints. For validity
-past the ends use the signed analytic continuations of the annulus
-profiles. The simultaneous choice of domains and interpretation
-of the whole language remain written steps.
+\companion{docs/Proofs.md}{statement guide} pairs the assertions.
+The \companion{papers/dulac/endpoints/EndpointExpansion.lean}{Lean comparison theorem}
+chooses a width and threshold for every rule at once.
+It proves the interpretation above on those domains and on
+every further narrowing. It names total pullbacks by analytic
+maps with Code over the empty atom set and proves that
+each partial graph is the image of one such parametrization.
+For the annulus, the signed field is analytic near the
+solution curve, even at times zero and one. It agrees with the absolute-value formula
+on $[0,1]$, where uniqueness fixes the terminal value.
 
 \paragraph{How the geometric proof uses these functions.}
 Lean first obtains the component bound for analytic functions

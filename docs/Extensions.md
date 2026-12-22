@@ -1,6 +1,9 @@
 # Supplementary Lean proofs
 
 [Find the statement, commands and recorded digest for a claim](Claims.md).
+For the endpoint language, finite height, vertex limit, generated
+exponential filtration, individual Rolle leaves or Legendre oval,
+choose an [individual replay command](Claims.md#individual-replay-commands).
 The two standalone challenge proofs use their own environments.
 
 The [earlier main branch](https://github.com/agerko1729/o-minimality/tree/8627cd3d7ae71fcc03dc6842a45222d7d98880f3)

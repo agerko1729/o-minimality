@@ -1,6 +1,16 @@
-name: Build and replay all five papers from source
+name: Build and replay proofs from source
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        description: Proofs to build from source
+        default: all
+        options:
+          - all
+          - sphere-supplements
+          - review-speissegger
+          - mathematical-supplements
   push:
     tags:
       - 'review-*'
@@ -12,21 +22,24 @@ jobs:
   proofs:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
-    name: ${{ matrix.paper }} ${{ matrix.only }}
+    name: ${{ matrix.group }}
+    env:
+      GROUP: ${{ matrix.group }}
+      LEAN_NUM_THREADS: 4
+      LAKE_NO_CACHE: 'true'
+      LAKE_ARTIFACT_CACHE: 'false'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      PYTHONUNBUFFERED: 1
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - paper: dulac
-          - paper: speissegger
-            only: sphere
-          - paper: speissegger
-            only: compact-speissegger
-          - paper: speissegger
-            only: lines-speissegger
-          - paper: kneser
-          - paper: sharp-ln
-          - paper: sharp-periods
+        group: >-
+          ${{ fromJSON(
+            inputs.scope == 'review-speissegger' && '["review-speissegger"]' ||
+            inputs.scope == 'sphere-supplements' && '["lines-speissegger","review-speissegger"]' ||
+            inputs.scope == 'mathematical-supplements' && '["EndpointExpansion","KneserFinite","LeafCosts"]' ||
+            '["dulac","sphere","compact-speissegger","lines-speissegger","kneser","sharp-ln","sharp-periods"]'
+          ) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -43,40 +56,50 @@ jobs:
           rm lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
       - name: Run from a fresh checkout
-        env:
-          PAPER: ${{ matrix.paper }}
-          ONLY: ${{ matrix.only }}
-          LEAN_NUM_THREADS: 4
-          PYTHONUNBUFFERED: 1
         shell: bash
         run: |
           df -h .
-          args=()
-          if [[ -n "$ONLY" ]]; then args+=(--only "$ONLY"); fi
-          python3 scripts/check_headlines.py "$PAPER" --fresh "${args[@]}"
+          case "$GROUP" in
+            EndpointExpansion|KneserFinite|LeafCosts)
+              test ! -e .lake
+              test ! -e papers/kneser/lean/.lake
+              python3 scripts/check_modules.py "$GROUP" --replay ;;
+            review-speissegger)
+              test ! -e .lake
+              unset LEAN_PATH LEAN_SRC_PATH
+              python3 scripts/check_extensions.py review-speissegger --replay --expect-release ;;
+            sphere|compact-speissegger|lines-speissegger)
+              python3 scripts/check_headlines.py speissegger --only "$GROUP" --fresh ;;
+            *) python3 scripts/check_headlines.py "$GROUP" --fresh ;;
+          esac
       - name: Check the separate mathematical supplements using this build
         shell: bash
-        env:
-          PAPER: ${{ matrix.paper }}
-          ONLY: ${{ matrix.only }}
-          LEAN_NUM_THREADS: 4
-          LAKE_NO_CACHE: 'true'
-          LAKE_ARTIFACT_CACHE: 'false'
-          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        if: success() || (failure() && matrix.group == 'lines-speissegger')
         run: |
-          case "$PAPER" in
-            dulac) python3 scripts/check_modules.py EndpointRules ;;
+          case "$GROUP" in
+            dulac) python3 scripts/check_modules.py EndpointExpansion --replay ;;
             kneser)
               python3 scripts/check_modules.py KneserVertex
-              python3 scripts/check_modules.py KneserJets ;;
-            sharp-ln) python3 scripts/check_modules.py GeneratedExp ;;
+              python3 scripts/check_modules.py KneserFinite --replay ;;
+            sharp-ln)
+              python3 scripts/check_modules.py GeneratedExp
+              python3 scripts/check_modules.py LeafCosts --replay ;;
             sharp-periods) python3 scripts/check_modules.py OvalBound --replay ;;
-            speissegger)
-              if [[ "$ONLY" == lines-speissegger ]]; then
-                python3 scripts/check_extensions.py orientation-speissegger --replay --expect-release
-                python3 scripts/check_extensions.py cyclicity-speissegger --replay --expect-release
-              fi ;;
+            lines-speissegger)
+              test -s .lake/lines-speissegger.ndjson
+              status=0
+              for group in orientation-speissegger cyclicity-speissegger; do
+                python3 scripts/check_extensions.py "$group" --replay --expect-release || status=1
+              done
+              exit "$status" ;;
           esac
+      - name: Compare the window export with and without its metadata line
+        if: always() && matrix.group == 'review-speissegger'
+        shell: bash
+        run: |
+          wc -lc .lake/review-speissegger.ndjson
+          sha256sum .lake/review-speissegger.ndjson
+          tail -n +2 .lake/review-speissegger.ndjson | sha256sum
       - name: Record proof hashes or final build messages
         if: always()
         shell: bash

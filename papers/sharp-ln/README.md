@@ -8,6 +8,8 @@ costs, **format** $F$ and **degree** $D$. In each of the structures
 below, one bound $(D+2)^{E(F)}$ works in every dimension, with $E$
 primitive recursive. At fixed format the bound is polynomial in degree.
 Lean also proves sharp cylindrical cell decomposition in each structure.
+To reproduce the pagination of the PDF, run
+`xelatex -no-shell-escape -halt-on-error paper.tex` three times here.
 
 ## What to read
 
@@ -48,11 +50,27 @@ assumes an effective cell bound and reserves degree zero for empty
 and full sets.
 
 [Section 11](paper.pdf#page=57) identifies results with written proofs
-only. Proposition 9.1 gives
-the optimal unary exponent $2^{F-1}$ for expressions built from
-polynomial zero sets. [Corollary 10.3](paper.pdf#page=54) treats the full Pfaffian
-closure and bounds a Rolle leaf from its domain and distribution.
-These estimates apply to individual leaves. An arbitrary family of choices need not be jointly definable.
+only. These include Proposition 9.1 on the optimal unary exponent
+$2^{F-1}$ for expressions built from polynomial zero sets.
+
+## Individual Rolle leaves
+
+[Corollary 10.3](paper.pdf#page=54) bounds the cost of each Rolle
+leaf in the Pfaffian closure. Suppose the open domain and the
+relation “$v$ belongs to the hyperplane at $x$” both cost $(F,D)$,
+with $D>0$. Then each leaf costs $(F+1,D)$ **in the same filtration**.
+An arbitrary family of choices need not be jointly definable.
+
+The [Lean statement](leaves/LeafStatement.lean) starts from an
+effective sharp cell estimate on the base. The
+[proof](leaves/LeafCosts.lean) constructs a sharp filtration of the
+least expansion closed under the specified leaves. It retains every
+positive base cost even if degree zero was nontrivial. Two steps are
+on paper. Section 9 gives cell estimates starting from unary bounds,
+and Section 10 identifies the least expansion with the full Pfaffian
+closure using results of Lion and Speissegger and of Jones and
+Speissegger. See the [proof guide](../../docs/SharpPfaffian.md#individual-rolle-leaves)
+for the geometric hypotheses, proof modules and replay command.
 
 ## Scalar equations in Lean
 

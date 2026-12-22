@@ -30,7 +30,7 @@
 \newcommand{\reg}{\mathrm{reg}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\abelref}[2]{\href{https://github.com/archernikov/abel-formalization/blob/acf1a5a138aa966e1380e4af3100e6c286d00fe6/AbelFormalization/#1.lean}{#2}}
-\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/review-2026-12-22-r3/papers/kneser/#1}{#2}}
+\newcommand{\projectref}[2]{\href{https://github.com/agerko1729/o-minimality/blob/e5028ee2b14641385ccbfe56d1bf356981001a0a/papers/kneser/#1}{#2}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,7 +41,7 @@
 
 \title{O-minimality of $\mathbb R_{\mathrm{an},\exp}$ with Kneser's tetration}
 \author{}
-\date{\small 22 December 2026 \quad Review edition 3\\
+\date{\small 22 December 2026 \quad Lean \texttt{e5028ee2b}\\
 Prepared with OpenAI Codex \quad
 \projectref{lean/CrossCheck/Challenge.lean}{Lean statement} \quad
 \href{https://github.com/agerko1729/o-minimality/issues}{Project contact}}
@@ -61,9 +61,9 @@ preserves o-minimality. The same holds for any one solution
 of $T(0)=1$ and $T(t+1)=\exp(T(t))$ on $t>-2$ that is analytic with
 positive derivative at every point of $[0,1]$. No o-minimal expansion
 can define two distinct normalized solutions. We adapt the proof
-of Chernikov, Kaplan and Padgett for $x\mapsto e^x-1$ and use
-Boshernitzan's growth estimates to give a shorter proof of the
-key bound on algebraic relations. Independently, we construct
+of Chernikov, Kaplan and Padgett for $x\mapsto e^x-1$.
+Counting growth rates from Boshernitzan's estimates bounds the
+height of the ideal of relations. Independently, we construct
 Kneser's inverse tetration by a contractive integral equation.
 Lean verifies preservation and agreement with a formalization
 of Kneser's construction.
@@ -161,9 +161,9 @@ even allowing errors smaller than every inverse power of the
 largest argument leaves the codimension strictly below $p+m$.
 Section~\ref{sub:finite} proves the upper bound by counting
 finitely many growth rates. With Satz~9 this finishes the title
-theorem. Lean proves the same height bound by a longer
-logarithmic descent. The \projectref{lean/PROOF.md}{proof guide}
-links the full derivation.
+theorem. Lean checks the \projectref{jets/KneserFinite.lean}{finite
+count} separately. The \projectref{lean/PROOF.md}{standalone proof of
+preservation} uses logarithmic descent.
 
 \emph{Identification.}
 Sections~\ref{sec:integral} through~\ref{sub:unique} construct
@@ -206,11 +206,15 @@ the term germs form a Hardy field closed under
 composition~\cite[pp.~1--2, Theorem~1.2]{Padgett}.
 We do not prove quantifier elimination in that language.
 
-Padgett's seminar abstract~\cite{Leeds} describes joint
+Padgett's Leeds seminar abstract~\cite{Leeds} describes joint
 work with Bagayoko and Kaplan on applying Lion's criterion
-to transexponential equations. The announcement leaves the
-extent of overlap with Theorem~\ref{thm:preservation} unclear.
-We make no priority claim for the application to $e^x$. Fu~\cite[Theorems 1.1 and 2.8]{Fu}
+to transexponential equations. Bagayoko's
+\href{https://vincentbagayoko.neocities.org/research/research_statement}{September
+2024 research statement (\S4.1)} names Kneser's solution as
+a candidate and formulates related embedding conjectures.
+The extent of overlap with Theorem~\ref{thm:preservation}
+remains unclear. We make no priority claim for the application
+to $e^x$. Fu~\cite[Theorems 1.1 and 2.8]{Fu}
 obtained a conditional result over $\Rae$ assuming a compatible,
 locally finite triangulation of a set of regular values. We
 use Lion's criterion without that assumption.
@@ -228,10 +232,12 @@ impossible there. Section~\ref{sub:jet} explains the change
 in the derivatives and in the domains of the inverse iterates.
 
 They group arguments by bounded differences of Abel values and
-prove stabilization for an iteration on ideals. We take the
-largest argument at each step. Once the coefficient ideals
-stabilize, we follow one polynomial and adapt their Lie algebra
-calculation. Our second proof uses Boshernitzan's growth rates.
+prove stabilization for an iteration on ideals. In our descent
+we take the largest argument at each step. Once the coefficient
+ideals stabilize, we follow one polynomial and adapt their
+Lie algebra calculation. The finite proof in
+Section~\ref{sub:finite} combines Boshernitzan's growth rates
+with a chain of prime ideals for the graph of rational functions.
 The comparison is with their public Lean development, as the
 manuscript it formalizes is private.
 
@@ -876,10 +882,9 @@ in the stated ideal.
 \section{Counting growth rates at finitely many depths}\label{sec:descent}
 
 The Jacobian gave a lower bound on the height of the ideal of
-exact relations. We give two proofs of a smaller upper bound,
-both valid even for relations with very small errors. To compare
-the bounds we must specify the error scale and the ring of
-polynomials at each logarithmic depth.
+exact relations. We prove a smaller upper bound, even allowing
+very small errors. First we specify the error scale and the ring
+of polynomials at each logarithmic depth.
 
 \subsection{The ideal of negligible relations}
 
@@ -944,18 +949,17 @@ This is precisely a pair combined in Lemma~\ref{lem:sep}.
 
 \subsection{The upper height bound}\label{sub:finite}
 
-Lean checks the test at maximal depths, stability under jet
-perturbations and the final height count separately.
-The exact growth and localization arguments below are written.
-Lean's unconditional theorem uses logarithmic descent
+The \projectref{jets/KneserFinite.lean}{Lean proof} checks
+Proposition~\ref{prop:finite} from the stated data, including
+approximate jets at depth zero. The proof of the title theorem
+in the standalone Lean project uses a separate descent
 (Section~\ref{sec:formal}).
 
-This proof starts from \eqref{eq:upper} as the desired
-inequality. Each jet gives variables with distinct rates
-of growth. Passing to their reciprocals lets us build a chain
-of ideals \emph{above} the negligible relations, gaining one
-unit of height per rate. The dimension of the ambient ring
-then bounds how high the chain can start.
+The key is to find rational functions of the stage variables
+with distinct rates of growth. We adjoin one indeterminate
+for each reciprocal rate. Its graph equation contributes one
+unit of height. After eliminating the original variables, the
+gaps show that the remaining relations have height at most $p$.
 
 \begin{proposition}[Finite depth]\label{prop:finite}
 At a fixed stage $(I,k)$ we have $\htp H_{I,k}<p+|I|$.
@@ -1008,7 +1012,7 @@ fixed derivatives in $v$ are bounded by powers of $u_{j+1}$.
 Start with $e_0=0$. Since $1/b_j=e^{-u_{j+1}}/b_{j+1}$,
 the claim at $j$ bounds every fixed derivative of $e_j/b_j$
 by $e^{-u_{j+1}}$ times a power of $u_{j+1}$, by the product
-and chain rules. Thus $q_j\sim b_j$, is eventually positive, and
+and chain rules. Thus $q_j\sim b_j$, so $q_j$ is eventually positive and
 \[
        e_{j+1}=\partial\log b_{j+1}+
                      \partial\log(1+e_j/b_j).
@@ -1023,13 +1027,7 @@ Starting with $q_0=1/\alpha_1$, perform the recursion
 with $\partial\alpha_r=(r+1)\alpha_{r+1}/\alpha_1$.
 Thus $q_0,\ldots,q_{d-1}$ are rational in
 $\alpha_1,\ldots,\alpha_d$ alone. For example,
-$q_1=-2\alpha_2/\alpha_1^2$. Conversely
-\[
-   \alpha_1=1/q_0,\qquad
-   \alpha_{r+1}=\alpha_1\,\partial\alpha_r/(r+1),\qquad
-   \partial q_j=q_jq_{j+1}.
-\]
-So $\alpha_r$ is a Laurent polynomial in $q_0,\ldots,q_{r-1}$.
+$q_1=-2\alpha_2/\alpha_1^2$.
 
 Insert the approximate jets \emph{after} forming these rational
 expressions. An $O(e^{-u})$ error in each
@@ -1047,59 +1045,73 @@ If $k_i=0$ keep $X_i$ and put
 \[
            \alpha=S^{-1}\big((X_i^rY_{ir})_{r=1}^{d_i}\big).
 \]
-By \eqref{eq:jet} and \eqref{eq:inter}, this is the jet at
-$u=Lx_i$ up to $O(1/x_i)=O(e^{-u})$. In each block replace
-the $d_i$ derivative variables by $q_0,\ldots,q_{d_i-1}$
-and retain $t_i$.
+The error after multiplying entry $r$ by $x_i^r$ is
+$O(x_i^{r-d_i-1})$ by \eqref{eq:inter}. Solve the triangular
+system \eqref{eq:jet} in increasing order of $r$. Its
+coefficients are constants and its diagonal is one, so every
+recovered entry differs from the jet at $u=Lx_i$ by at most
+$O(1/x_i)=O(e^{-u})$.
 
 For instance, at depth zero with $d_i=2$, the three variables
-other than $t_i$ become
+other than $t_i$ give the functions
 \[
        X_i,\qquad q_0=\frac1{X_iY_{i1}},\qquad
        q_1=-\frac{2X_i^2Y_{i2}+X_iY_{i1}}{(X_iY_{i1})^2}.
 \]
 Cancellation in the last numerator reveals a slower rate.
-The three variables lie between $cU$ and $CU^2$ for
+The three values lie between $cU$ and $CU^2$ for
 $U=x_i$, $\log x_i$ and $\log\log x_i$, respectively.
 
-\emph{Preserving height.}
-The old variables are Laurent polynomials in the new ones,
-using $Y_{ir}=X_i^{-r}S_r(\alpha)$ when $k_i=0$. Thus the
-$n$ new variables generate the same rational function field
-over the fraction field of $\Oa$ and are algebraically
-independent as formal symbols. Let $D$ be the polynomial ring
-over $\Oa$ in their \emph{reciprocals}. Its Laurent ring
-$\Lambda$ is also a localization of $R$. Indeed invert each
-$X_i$ present and each $t_i$, then $\alpha_1$ and the successive
-$q_j$ of each block. Since each denominator is already a unit,
-this just inverts numerators. No arbitrary germ is inverted.
+\emph{Choosing the $h$ rates.}
+The $q_j$ and the retained $X_i$ give one rate between $cU$
+and $CU^2$ for each $U=L^{\circ j}s_i$, $j\in D_i$.
+Power gaps pass to the rates because every fixed power of the
+slower $U$ is negligible compared with the faster $U$.
+Across blocks this follows from the boundary tests, and within
+each block from $(\log u)^N=o(u)$ for all fixed $N>0$.
+Take the eventually smallest $U$ and add its block's $t_i$.
+Since $t_i=A(U)+j=O(\log U)$, it is slower than all the others.
+Thus in decreasing order the $h$ rates $Z_1,\ldots,Z_h$ tend
+to infinity, are polynomially bounded in $M$ and satisfy
+$Z_{j+1}^N=o(Z_j)$ for each fixed $N$.
 
-All new variables tend to infinity and grow at most polynomially
-at scale $M$. Hence evaluations in $D$ are bounded and those
-in $\Lambda$ grow at most polynomially at $M$.
-The ideal $H\Lambda$ is still negligible at $M$ and proper.
-The contraction $H\Lambda\cap D$ has height at least $\htp H$.
-Indeed localization preserves the heights of surviving primes
-of $R$, and the minimal primes over the contraction to $D$
-survive localization by saturation.
+\emph{Adjoining the graph equations.}
+Write $1/Z_j=G_j/F_j$ on a tail with $F_j,G_j\in R$
+and $1/F_j$ polynomially bounded in $M$. To see why the
+denominator bound survives clearing fractions, start with
+denominator one. Sums and products use the product of the
+denominators. When inverting $z=b/a$ we have $1/b=(1/a)(1/z)$.
+The estimates above bound $1/z$ at each such step, including
+the final inversion of the rate.
 
-\emph{Counting separated rates.}
-Each new variable other than a $t_i$ lies between $cU$ and
-$CU^2$ for one of the numbers $U=L^{\circ j}s_i$, $j\in D_i$,
-with one variable per number. The required power gaps
-hold across indices by hypothesis and within each index
-since $(\log u)^N=o(u)$ for all fixed $N>0$. Take the
-eventually smallest such $U$ and include its block's $t_i$
-as one more variable. Since $t_i=A(U)+j=O(\log U)$,
-it is slower than all the others. This gives $h$ variables
-$Z_1,\ldots,Z_h$ with $Z_{j+1}^N=o(Z_j)$, in decreasing order.
+Adjoin $h$ indeterminates $B_j$ evaluated at $1/Z_j$, and let
+$K$ be the ideal of negligible relations at $M$ in $R'=R[B]$.
+It contains $HR'$ and $F_j B_j-G_j$. If $F_j P\in K$ then
+$P\in K$, by the bound on $1/F_j$. Thus every minimal prime
+$\mathfrak q$ over $K$ avoids every $F_j$
+(Section~\ref{sub:height}).
 
-In $D$ let $J_j$ consist of the elements whose values are
-negligible at scale $Z_j$. Put $J_{h+1}$ equal to the set
-of elements whose values simply tend to zero. Boundedness
-of all evaluations in $D$ makes these proper ideals.
-We have $H\Lambda\cap D\subseteq J_1$. For $1\le j\le h$,
-writing $B_j=1/Z_j\in D$, we have
+Fix such a $\mathfrak q$. To construct a chain below it, map
+$R'$ to $(R'/\mathfrak q)[B]$ by reducing the coefficients in
+$R$ modulo $\mathfrak q$. Send the first $j$ symbols $B_i$
+to their residue classes and leave the rest indeterminate.
+The kernels are prime and increase with $j$, since we can
+always specialize the next symbol. Since $F_j$ has nonzero
+residue, $F_j B_j-G_j$ enters the kernel precisely when
+$B_j$ is specialized. This gives $h$ strict inclusions.
+The first kernel ($j=0$) contains
+$HR'$ and the last is $\mathfrak q$. Hence
+$\htp H+h\le\htp K$.
+
+\emph{Eliminating the original variables.}
+Regard $R'$ as $D[V_1,\ldots,V_n]$ with $D=\Oa[B]$.
+By Section~\ref{sub:height}, $\htp K\le\htp(K\cap D)+n$.
+Every evaluation in $D$ converges. Let $J_j\subset D$ consist
+of the elements negligible at $Z_j$ and $J_{h+1}$ of those
+tending to zero. These are proper ideals, and $K\cap D\subseteq
+J_1$ since $Z_1$ is polynomially bounded in $M$.
+We apply the \abelref{SaturatedSpecializationHeight}{saturation
+argument} of~\cite{Chernikov}. For $1\le j\le h$ we have
 \[
         J_j\subseteq J_{j+1},\qquad
         J_j=J_j:B_j^\infty,\qquad B_j\in J_{j+1}.
@@ -1108,11 +1120,13 @@ Indeed a fixed power of $Z_j$ preserves negligibility at that
 scale, and $1/Z_j$ is negligible at the next scale, or tends
 to zero at the last step. Thus each prime over $J_{j+1}$
 contains some minimal prime over $J_j$. The inclusion is
-strict since the latter avoids $B_j$. Counting these increases gives
+strict since the latter avoids $B_j$. Hence
+$\htp J_1+h\le\htp J_{h+1}\le\dim D=p+h$. Combining the
+two counts gives
 \[
-    \htp H+h\le\htp J_1+h\le\htp J_{h+1}\le\dim D=p+n,
+    \htp H+h\le\htp K\le\htp(K\cap D)+n\le p+n,
 \]
-as required.
+and $n-h=|I|-1$.
 \end{proof}
 
 To finish the proof, take all $m$ indices at depth
@@ -1140,8 +1154,9 @@ $s_2=E^{\circ r}(s_1)$, $r\ge1$, the height is exactly
 Indeed the growth rates used above, apart from $t_1$, correspond
 to the integer intervals $[-d,0]$ and $[r-d,r]$ of iterates
 of $E$ applied to $s_1$, with negative integers denoting logarithms.
-Keep the full Laurent ring but omit one scale at each overlap.
-The height count gives $\htp H\le 1+\max(0,d+1-r)$.
+Adjoin only one reciprocal for each distinct depth and one
+for $t_1$. There are $\max(0,d+1-r)$ duplicated depths,
+so the same two counts give $\htp H\le 1+\max(0,d+1-r)$.
 
 For the reverse inequality $t_2-t_1-r$ already gives height one.
 Adjoin $r-1$ symbols $P_j$ for $L^{\circ j}s_2$, $1\le j<r$.
@@ -1175,13 +1190,17 @@ $x_j^{-j}$. After rescaling by factorials this gives a nonzero
 element of $H$. There is no separation condition between indices
 when $m=1$.
 
-It also follows from Boshernitzan's estimates
-\cite[(3.13)--(3.18) and p.~278]{Bos}. Indeed in the Laurent
-variables of Section~\ref{sub:finite} in decreasing order of growth,
-the lexicographically leading monomial dominates and its
-reciprocal grows at most polynomially in $x$. With several
-blocks the Abel values themselves can satisfy exact relations,
-as in the example following \eqref{eq:upper}.
+This one-block bound also follows directly from Boshernitzan's
+estimates~\cite[(3.13)--(3.18) and p.~278]{Bos}.
+Indeed $\alpha_1=1/q_0$, $\alpha_{r+1}=\alpha_1\partial\alpha_r/(r+1)$
+and $\partial q_j=q_j q_{j+1}$ give Laurent polynomials for
+the jet at $Lx$. Then \eqref{eq:jet} recovers the jet at $x$.
+The substitutions are invertible as rational functions, so
+$Q$ becomes a nonzero Laurent polynomial in $X,q_0,\ldots,q_{d-1},t$.
+In this order its lexicographically leading monomial dominates,
+and the reciprocal of that monomial grows at most polynomially
+in $x$. With several blocks the Abel values themselves can
+satisfy exact relations, as in the example following \eqref{eq:upper}.
 
 \section{Construction of the holomorphic Abel map}\label{sec:integral}
 
@@ -2190,24 +2209,23 @@ equation and injectivity on $\HH$ proved in the comparison.
 They check the precise strip and the failure of the forward
 equation off it.
 
-In \projectref{checks/Simultaneous/Height.lean}{\code{checks/Simultaneous/Height.lean}}
-the theorem
-\code{localized\_scales\_height} checks the last height count in
-Section~\ref{sub:finite}. Its inputs include the two localizations,
-bounded evaluations in the second ring, negligibility of the
-transported ideal at the fastest scale, the gaps, reciprocal
-identities and an ambient dimension bound.
-The \projectref{jets/KneserJets.lean}{jet supplement} proves that
-the tests at maximal depths suffice. It differentiates rational
-expressions formally. Given the exact growth bands and coefficient
-error bounds, it proves that the perturbed $q_j$ have errors
-$O(u^C e^{-u})$, retain their bands and inherit power gaps.
+\projectref{jets/KneserFinite.lean}{\code{KneserFinite.verified}}
+proves Proposition~\ref{prop:finite}. The
+\projectref{jets/KneserStage.lean}{stage ring} uses analytic
+germs at zero after translating $w_*$. Its inputs are the
+Abel hypotheses, the sequence limits, the initial error bound
+\eqref{eq:inter} and the tests at maximal depths.
+\projectref{jets/KneserGrowth.lean}{\code{KneserJets.growth}}
+includes Boshernitzan's estimate $q_j/b_j\to1$.
+Lean solves the triangular system, controls every division
+and proves the \projectref{jets/KneserRates.lean}{height bound
+for rational functions} using the graph equations and
+\projectref{checks/Simultaneous/Height.lean}{saturation}.
 
 \emph{Results proved only in the text.}
 These include the endpoint and derivative counterexamples in
 Remark~\ref{rem:phase}, the one-variable consequence of
-\eqref{eq:upper}, the Laurent substitutions,
-exact jet estimates and optimality example of \S\ref{sub:finite},
+\eqref{eq:upper} and the sharp cutoff example of \S\ref{sub:finite},
 the chord counterexample and preimage tests
 (Propositions~\ref{prop:chord} and~\ref{prop:valence}), and
 both results of \S\ref{sub:vertexseries}.
@@ -2331,7 +2349,7 @@ The SHA-256 digest of \code{sources.json} is
 \emph{Additional proofs on GitHub.}
 The digest and the 49-target check exclude these additions.
 To check the comparison, the two-graph obstruction, the
-strip restriction and the height count, use Python 3.11
+strip restriction and the abstract saturation lemma, use Python 3.11
 or later and run from the repository root
 \begingroup\small
 \begin{verbatim}
@@ -2341,9 +2359,16 @@ or later and run from the repository root
 \endgroup
 The commands audit the dependencies and replay the comparison
 and the \projectref{checks/targets.txt}{seven review targets}
-in separate exports. For the jet and vertex supplements use the
-\projectref{README.md}{separate instructions} for running Lean in the
-standalone project.
+in separate exports. The finite-depth and vertex proofs use
+the standalone project's library. See the
+\projectref{README.md}{verification guide} for prerequisites
+and run from the repository root
+\begingroup\small
+\begin{verbatim}
+  python scripts/check_modules.py KneserFinite --replay
+  python scripts/check_modules.py KneserVertex --replay
+\end{verbatim}
+\endgroup
 
 \paragraph{Acknowledgment of AI assistance.}
 OpenAI Codex was used in developing the arguments, adapting

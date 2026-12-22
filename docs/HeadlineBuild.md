@@ -27,13 +27,19 @@ The driver clears `LEAN_PATH` and `LEAN_SRC_PATH`, checks the Lean release commi
 
 The [Linux workflow](../.github/workflows/headlines.yml) gives separate
 runners to the standalone comparison and the two global bounds. To run
-one of them use `speissegger --only sphere`, `speissegger --only compact-speissegger`
+one locally use `speissegger --only sphere`, `speissegger --only compact-speissegger`
 or `speissegger --only lines-speissegger`.
 It runs on manual dispatch and future `review-*` tags. The
 [edition 3 exception](receipts/2026-12-22-r3/checks.md) limits new checks
 to affected results and preserves the edition 2 record for the rest.
-All jobs start with `--fresh`. Read the run log and verify that each job
-finished with a receipt at the same commit. A partial run or a timeout
+For a manual GitHub run, select `sphere-supplements` for line fields,
+orientation, cyclicity and the scalar window example, or
+`review-speissegger` for the window alone. Select `mathematical-supplements`
+for `EndpointExpansion`, `KneserFinite` and `LeafCosts` only.
+Each job starts on a new
+runner with build caches disabled. The headline driver writes a receipt.
+The supplement steps report kernel results and digest comparisons directly
+in the job log. Verify that all selected steps passed. A partial run or a timeout
 does not certify the five results.
 
 ## What is checked
@@ -58,19 +64,17 @@ To check one module separately, run the
 [module driver](../scripts/check_modules.py) from the root.
 
 ~~~sh
-python scripts/check_modules.py EndpointRules --dry-run
-python scripts/check_modules.py EndpointRules
+python scripts/check_modules.py EndpointExpansion --dry-run
+python scripts/check_modules.py EndpointExpansion --replay
 ~~~
 
-Replace `EndpointRules` with `KneserJets`, `KneserVertex`, `GeneratedExp`
-or `OvalBound`. The last selection includes the graph decomposition,
-Rolle comparison and affine Bézout theorem. This
-driver uses the root project or Kneser's separately pinned project. It
-asks Lake to build only the entry and its imports, audits the local
-declarations and their dependencies, then submits each new module to
-`leanchecker`. This mode trusts compiled imports during replay.
-Add `--replay` to export the targets and recheck their entire proof
-dependency graph. For example, run
+See [all six commands and target lists](Claims.md#individual-replay-commands).
+The driver builds the entry and its imports in the root project or
+Kneser's separately pinned project. It audits local declarations
+and their dependencies. With `--replay`, it exports the targets
+and rechecks all reachable proof terms. Without that flag, it
+submits each local module to `leanchecker` against trusted compiled
+imports. For example, run
 `python scripts/check_modules.py OvalBound --replay` for the
 [Legendre oval](../papers/sharp-periods/formal/README.md#the-elliptic-integral).
 The

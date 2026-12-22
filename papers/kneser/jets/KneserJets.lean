@@ -32,7 +32,7 @@ def Close (u x y : Seq) : Prop := Poly u x ∧ Small u (y-x)
 
 variable {u c x y v w : Seq} (hu : Tendsto u atTop atTop)
 
-private theorem Bound.plus (ha : Bound u c x) (hb : Bound u c y)
+theorem Bound.plus (ha : Bound u c x) (hb : Bound u c y)
     (hu : Tendsto u atTop atTop) : Bound u c (x+y) := by
   obtain ⟨k,hk⟩ := ha
   obtain ⟨l,hl⟩ := hb
@@ -49,7 +49,7 @@ private theorem Bound.plus (ha : Bound u c x) (hb : Bound u c y)
       mul_le_mul_of_nonneg_right hs (mul_nonneg (pow_nonneg (by linarith) _) (abs_nonneg _))
     _ = _ := by rw [pow_succ', mul_assoc]
 
-private theorem Bound.times (ha : Bound u c x) (hb : Poly u y) : Bound u c (x*y) := by
+theorem Bound.times (ha : Bound u c x) (hb : Poly u y) : Bound u c (x*y) := by
   obtain ⟨k,hk⟩ := ha
   obtain ⟨l,hl⟩ := hb
   refine ⟨k+l, ?_⟩
@@ -59,21 +59,21 @@ private theorem Bound.times (ha : Bound u c x) (hb : Poly u y) : Bound u c (x*y)
   rw [abs_mul, pow_add, mul_right_comm]
   exact mul_le_mul hn hm (abs_nonneg _) ((abs_nonneg _).trans hn)
 
-private theorem Bound.congr (ha : Bound u c x) (he : ∀ᶠ n in atTop, |x n| = |y n|) :
+theorem Bound.congr (ha : Bound u c x) (he : ∀ᶠ n in atTop, |x n| = |y n|) :
     Bound u c y := by
   obtain ⟨k,hk⟩ := ha
   refine ⟨k, ?_⟩
   filter_upwards [hk,he] with n hn hm
   rwa [← hm]
 
-private theorem Small.decay (ha : Small u x) (hu : Tendsto u atTop atTop) :
+theorem Small.decay (ha : Small u x) (hu : Tendsto u atTop atTop) :
     Tendsto (fun n => |x n|) atTop (𝓝 0) := by
   obtain ⟨k,hk⟩ := ha
   have h := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero k).comp hu
   apply squeeze_zero' (Eventually.of_forall fun n => abs_nonneg (x n)) _ h
   simpa only [Function.comp_apply, abs_of_pos (Real.exp_pos _)] using hk
 
-private theorem Close.right (ha : Close u x y) (hu : Tendsto u atTop atTop) : Poly u y := by
+theorem Close.right (ha : Close u x y) (hu : Tendsto u atTop atTop) : Poly u y := by
   have h : Poly u (y-x) := by
     refine ⟨0, ?_⟩
     filter_upwards [(Small.decay ha.2 hu).eventually_lt_const zero_lt_one] with n hn
@@ -164,14 +164,14 @@ def Safe (u : Seq) (x : ℕ → Seq) : Expr → Prop
   | .plus a b | .times a b => Safe u x a ∧ Safe u x b
   | .inverse a => Safe u x a ∧ Divisor u (eval x a)
 
-private theorem safe_defined {x : ℕ → Seq} {e : Expr} (h : Safe u x e) :
+theorem safe_defined {x : ℕ → Seq} {e : Expr} (h : Safe u x e) :
     ∀ᶠ n in atTop, Defined x n e := by
   induction e with
   | scalar _ | jet _ => exact Eventually.of_forall fun _ => trivial
   | plus a b ia ib | times a b ia ib => exact (ia h.1).and (ib h.2)
   | inverse a ia => exact (ia h.1).and h.2.1
 
-private theorem uses_mono {d m : ℕ} (hd : d ≤ m) {e : Expr} (h : Uses d e) : Uses m e := by
+theorem uses_mono {d m : ℕ} (hd : d ≤ m) {e : Expr} (h : Uses d e) : Uses m e := by
   induction e with
   | scalar _ => trivial
   | jet i => exact lt_of_lt_of_le h hd
@@ -258,7 +258,7 @@ theorem q_uses (j : ℕ) : Uses (j+1) (q j) := by
   | zero => exact Nat.zero_lt_succ 0
   | succ j ih => exact ⟨uses_D ih,uses_mono (Nat.le_succ _) ih⟩
 
-private theorem q_safe {x : ℕ → Seq} (h₀ : Divisor u (x 0)) (j : ℕ)
+theorem q_safe {x : ℕ → Seq} (h₀ : Divisor u (x 0)) (j : ℕ)
     (hq : ∀ i < j, Divisor u (eval x (q i))) : Safe u x (q j) := by
   induction j with
   | zero => exact ⟨trivial,h₀⟩
@@ -281,7 +281,7 @@ theorem Band.grows {U : Seq} (h : Band U x) : Tendsto x atTop atTop := by
   filter_upwards [he,hU.eventually_ge_atTop (b/c)] with n hn hm
   exact ((div_le_iff₀ hc).mp hm).trans (by rw [mul_comm]; exact hn.1)
 
-private theorem Band.divisor {U : Seq} (h : Band U x) : Divisor u x := by
+theorem Band.divisor {U : Seq} (h : Band U x) : Divisor u x := by
   have hx := h.grows.eventually_ge_atTop 1
   refine ⟨hx.mono (fun _ hn => ne_of_gt (zero_lt_one.trans_le hn)), 0, ?_⟩
   filter_upwards [hx] with n hn

@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import tomllib
 import unittest
@@ -216,6 +217,24 @@ class ReplayTests(unittest.TestCase):
                 self.assertEqual(cfg.parent, Path(".lake"))
                 self.assertTrue(all("--fresh" not in cmd for cmd in commands))
 
+    def test_mathematical_supplement_targets(self):
+        for entry, name, typ in [
+            ("EndpointExpansion", "DulacOmin.EndpointExpansion.verified",
+             "DulacOmin.EndpointExpansion.Statement"),
+            ("LeafCosts", "SharpLN.Rolle.positive", "SharpLN.Rolle.PositiveLeafCosts"),
+            ("KneserFinite", "KneserFinite.verified", "KneserFinite.FiniteDepth"),
+        ]:
+            with self.subTest(entry=entry):
+                project, _, config, commands = check_modules.plan(entry, replay=True)
+                self.assertEqual(len(commands), 2)
+                targets = checks.read_targets(project / commands[1][-1])
+                self.assertEqual(targets[name], typ)
+                if entry == "KneserFinite":
+                    libs = tomllib.loads(config)["lean_lib"]
+                    self.assertEqual(libs[-2]["roots"], ["Simultaneous.Height"])
+                    self.assertTrue((project / libs[-2]["srcDir"] /
+                                     "Simultaneous/Height.lean").is_file())
+
     def test_oval_replay(self):
         root, cfg, _, commands = check_modules.plan("OvalBound", replay=True)
         self.assertEqual(len(commands), 2)  # build, then audit
@@ -244,25 +263,58 @@ class ReplayTests(unittest.TestCase):
         root = checks.ROOT / "papers" / "speissegger"
         files = [root / "main.tex", *(root / "anc").glob("*.lean"),
                  *(root / "anc").glob("*.py"), root / "anc" / "README.txt"]
+        paths = {p.relative_to(root).as_posix(): p for p in files}
+        paths["anc/audit/AuditAdditions.lean"] = checks.ROOT / "scripts/AuditAdditions.lean"
+        for folder, _, _ in checks.SPHERE_SUPPLEMENTS.values():
+            for p in [*(root / folder).glob("*.lean"), root / folder / "targets.txt"]:
+                paths[f"anc/{folder}/{p.name}"] = p
         with ZipFile(root / "speissegger-arxiv.zip") as archive:
             import hashlib
             frozen = "anc/lean-sources.json"
             self.assertEqual(hashlib.sha256(archive.read(frozen)).hexdigest(), checks.SPEISSEGGER_SHA)
-            self.assertCountEqual(archive.namelist(), [frozen] +
-                                  [p.relative_to(root).as_posix() for p in files])
-            for p in files:
-                with self.subTest(file=p.name):
-                    self.assertEqual(archive.read(p.relative_to(root).as_posix()), p.read_bytes())
+            self.assertCountEqual(archive.namelist(), [frozen, *paths])
+            for name, p in paths.items():
+                with self.subTest(file=name):
+                    self.assertEqual(archive.read(name), p.read_bytes())
+            with tempfile.TemporaryDirectory() as tmp:
+                archive.extractall(tmp)
+                anc = Path(tmp) / "anc"
+                subprocess.run([sys.executable, "extract.py", "test"], cwd=anc,
+                               capture_output=True, check=True)
+                project = anc / "test" / "lean"
+                command = [sys.executable, "../../check_sphere.py", "--dry-run"]
+                plan = subprocess.check_output(command, cwd=project, text=True)
+                for folder, _, entry in checks.SPHERE_SUPPLEMENTS.values():
+                    for thm, prop in checks.read_targets(root / folder / "targets.txt").items():
+                        self.assertIn(f"{entry}: {thm} : {prop}", plan)
+                for name in ("analytic-lines/LineQuestion.lean", "cyclicity/targets.txt"):
+                    path = anc / name
+                    data = path.read_bytes()
+                    path.write_bytes(data + b"\n")
+                    bad = subprocess.run(command, cwd=project, capture_output=True, text=True)
+                    self.assertNotEqual(bad.returncode, 0)
+                    self.assertIn("checksum mismatch", bad.stderr)
+                    path.write_bytes(data)
         tex = (root / "main.tex").read_text(encoding="utf-8")
         abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
         meta = (root / "metadata.txt").read_text(encoding="utf-8")
-        title = re.search(r"(\d+ \w+ \d{4}) .* (Review edition \d+)", tex)
+        title = re.search(r"(\d+ \w+ \d{4}) [^\n]*(?:(Review edition \d+)|"
+                          r"Lean \\texttt\{([a-f0-9]{7,40})\})", tex)
         self.assertIsNotNone(title)
-        date, edition = title.groups()
-        self.assertIn(f"{edition}, {date}.", meta.split("Comments\n")[1])
-        url = re.search(r"https://github\.com/agerko1729/o-minimality/tree/review-[^}]+", tex)
-        self.assertIsNotNone(url)
-        self.assertIn(url.group(), (root / "anc/README.txt").read_text(encoding="utf-8"))
+        date, edition, short = title.groups()
+        comments = meta.split("Comments\n")[1]
+        self.assertIn(date, comments)
+        links = re.findall(r"https://github\.com/agerko1729/o-minimality/"
+                           r"(?:tree|blob)/([^/]+)/papers/speissegger", tex)
+        if short:
+            self.assertIn(short, comments)
+            self.assertTrue(any(re.fullmatch(r"[a-f0-9]{40}", ref) and ref.startswith(short)
+                                for ref in links))
+        else:
+            self.assertIn(f"{edition}, {date}.", comments)
+            self.assertTrue(any(ref.startswith("review-") for ref in links))
+        self.assertIn("python ../../check_sphere.py",
+                      (root / "anc/README.txt").read_text(encoding="utf-8"))
         self.assertEqual(" ".join(abstract.replace("~", " ").split()),
                          meta.split("Abstract\n")[1].split("\n\n")[0])
 

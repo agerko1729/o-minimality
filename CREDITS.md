@@ -75,8 +75,12 @@ source archive. Appendix B describes the use of OpenAI Codex.
 
 The [Global Finiteness Conjecture](https://www.wisdom.weizmann.ac.il/~yakov/ftpapers/Book/intro.pdf#page=6)
 in Ilyashenko and Yakovenko concerns line fields with singularities.
-[Kaloshin](https://arxiv.org/pdf/math/0111053#page=5) attributes it to
-Roussarie. Corollary 1.1 treats vector fields as in
+[Kaloshin, §1.1.2](https://arxiv.org/pdf/math/0111053#page=5) attributes
+both the global and [local finiteness conjectures](https://arxiv.org/pdf/math/0111053#page=7) to
+[Roussarie](https://link.springer.com/chapter/10.1007/BFb0083072).
+Theorem D treats the global question. Theorem E implies local
+finiteness for vector fields near a limit periodic set.
+Corollary 1.1 treats vector fields as in
 [Problem V](https://www.fieldsinstitute.ca/programs/scientific/08-09/o-minimal/geometry/Yakovenko.pdf#page=90).
 [Gulkanov, Theorem B](https://arxiv.org/pdf/2612.11525#page=5) gives
 a perturbation-stable bound on an open dense class of smooth families.
@@ -101,6 +105,11 @@ credits all three and identifies a private manuscript as the source.
 [Padgett's 2022 Fields Institute slides](https://www.fields.utoronto.ca/talk-media/1/51/88/slides.pdf#page=2)
 state the goal of o-minimality with Kneser's function, restricted analytic
 functions and the exponential explicitly.
+[Padgett’s seminar abstract](https://logic.leeds.ac.uk/events/adele-padgett-mcmaster-university/)
+describes an approach via Lion’s criterion with Vincent Bagayoko and
+Elliot Kaplan. [Bagayoko’s research statement, §4.1](https://vincentbagayoko.neocities.org/research/research_statement)
+identifies Kneser’s solution as a candidate and gives related embedding
+conjectures. The extent of overlap with the joint work is unresolved.
 The [standalone Lean project](papers/kneser/README.md) adapts the
 [public formalization at an earlier revision](https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6).
 It has its own copy of the supporting library
@@ -109,7 +118,11 @@ and the [discussion of prior work and the review](https://github.com/agerko1729/
 The finite proof in §6.2 uses
 [Michael Boshernitzan's estimates for iterated logarithmic derivatives](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0030/LOG_0031.pdf#page=11).
 Its [algebraic height count](papers/kneser/checks/Simultaneous/Height.lean)
-adapts the saturation argument of the Abel project. The counterexample
+adapts the saturation argument of the Abel project. The
+[finite-depth theorem](papers/kneser/jets/KneserFinite.lean) uses
+[exact growth estimates](papers/kneser/jets/KneserGrowth.lean) and
+[polynomial relations for reciprocals](papers/kneser/jets/KneserGraphHeight.lean).
+The counterexample
 in §A.1 uses [Carleman approximation with interpolation by Manne, Wold and Øvrelid](https://doi.org/10.1007/s00208-010-0605-4).
 The uniqueness argument in §A.2 uses [Shimizu's spherical-area method](https://doi.org/10.3792/pia/1195581551)
 and compares the growth test for periodic functions in [Mejdi, Theorem 3.5](https://zenodo.org/records/21994940).
@@ -138,7 +151,10 @@ Section 9.4 uses [McCallum, Parusiński and Păunescu's proof of Lazard's method
 and the [iteration method of Davenport and Heintz](https://doi.org/10.1016/S0747-7171%2888%2980004-X)
 to bound the number of components sharply in the polynomial case.
 [Grimm, Appendix A.2](https://arxiv.org/html/2612.15655v1#A1.SS2) discusses the conjecture and its consequences.
-Corollary 10.3 uses [Jones and Speissegger's generation theorem](https://math.hawaii.edu/home/jla/140-431-1-PB.pdf#page=2).
+The [leaf cost proof](docs/SharpPfaffian.md#individual-rolle-leaves)
+quantifies [Speissegger’s induction, Theorem 2.6](https://arxiv.org/pdf/math/9710220#page=8).
+Corollary 10.3 identifies the closure using [Lion and Speissegger, Proposition 3.6](https://arxiv.org/pdf/math/0602196#page=18)
+and [Jones and Speissegger's generation theorem](https://math.hawaii.edu/home/jla/140-431-1-PB.pdf#page=2).
 For the earlier component and recursive topological bounds on Rolle leaves,
 see [Fratarcangeli](https://doi.org/10.4064/fm198-3-3) and
 [Fornasiero and Servi](https://doi.org/10.1215/ijm/1369841803).

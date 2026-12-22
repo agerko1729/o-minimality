@@ -6,7 +6,7 @@
         "name": "DulacOmin.physical_maps",
         "link": "../DulacOmin/Theorems.lean",
         "run": "root-dulac",
-        "limit": "Read `dulac_transition` for existence and `Common.firstReturns` for the trace. A separate [check of the five equations](../papers/dulac/README.md#five-endpoint-equations) compares the pointwise fields and proves endpoint agreement on valid inputs. The [interpretation on common domains](Proofs.md#which-endpoint-language) remains written. Lean bounds [cut times](../DulacOmin/Cuts.lean) by twice the number of edges."
+        "limit": "Read `dulac_transition` for existence and `Common.firstReturns` for the trace. Lean bounds [cut times](../DulacOmin/Cuts.lean) by twice the number of edges. The count of closed segments in Lemma 7.2 is a different, written result."
       },
       {
         "result": "Proposition 7.4. Disconnected targets",
@@ -21,9 +21,16 @@
         "link": "../papers/dulac/formal/SaddleCheck.lean",
         "run": "speissegger",
         "limit": "This route requires an orbital chart and, for actual sector hits, admissible gates. It bypasses the resolution hypothesis in the root proof."
+      },
+      {
+        "result": "Appendix A.1. Interpretation of all five endpoint models",
+        "name": "DulacOmin.EndpointExpansion.verified",
+        "link": "../papers/dulac/endpoints/EndpointLanguage.lean",
+        "run": "EndpointExpansion",
+        "limit": "The [closed theorem](../papers/dulac/endpoints/EndpointExpansion.lean) chooses common smaller domains for all rules, proves existence and endpoint uniqueness there, and interprets the total pullbacks and formulas with parameters. Read the [direction and domain restrictions](Proofs.md#which-endpoint-language)."
       }
     ],
-    "Correspondence maps and almost regular germs": [
+    "Global finiteness, correspondence maps and almost regular germs": [
       {
         "result": "Corollary 1.1. Global finiteness on the sphere",
         "name": "Speissegger.CompactFamily.global_finiteness",
@@ -32,14 +39,14 @@
         "limit": "Joint analyticity in local chart coordinates. The parameter set need only be compact. The [proof](../papers/speissegger/compact/CompactProof.lean) also treats an ambient analytic extension and planar cycles contained in a compact set. The [extension to parameter manifolds](../papers/speissegger/speissegger-arxiv.pdf#page=38) is written."
       },
       {
-        "result": "Global Finiteness Conjecture for analytic singular line fields (§10.1)",
+        "result": "Theorem D. Global Finiteness Conjecture for analytic singular line fields",
         "name": "Speissegger.AnalyticLines.global_finiteness",
         "link": "../papers/speissegger/analytic-lines/LineQuestion.lean",
         "run": "lines-speissegger",
         "limit": "Any compact parameter set in real coordinate space and any open cover of its product with the sphere. Each local generator is tangent and jointly analytic in charts. On each sphere, transition factors are continuous and nonzero on entire overlaps, even at common zeros. The [proof](../papers/speissegger/analytic-lines/LineProof.lean) constructs all the inputs to the two reductions below. It counts isolated regular periodic images without multiplicity. No bound stable under perturbation of the family is asserted."
       },
       {
-        "result": "Local finite cyclicity for vector fields (§10.1)",
+        "result": "Theorem E. Local finite cyclicity in the plane and on the sphere",
         "name": "Speissegger.Cyclicity.sphere_cyclicity",
         "link": "../papers/speissegger/cyclicity/CyclicityQuestion.lean",
         "run": "cyclicity-speissegger",
@@ -136,7 +143,21 @@
         "name": "KneserScope.BoundedEval.localized_scales_height",
         "link": "../papers/kneser/checks/Simultaneous/Height.lean",
         "run": "review-kneser",
-        "limit": "This target takes localization and growth data. [Two steps of the shorter proof](../papers/kneser/README.md#finite-depths-and-perturbed-jets) use growth estimates on exact jets to control perturbations and reduce the power-gap tests to pairs with a maximal depth. Obtaining the estimates and the common localization remains on paper. The optimality example is written. See [Simultaneous](../papers/kneser/checks/Simultaneous.lean) for the incompatibility theorem."
+        "limit": "The height count here takes growth and localization data. See [Simultaneous](../papers/kneser/checks/Simultaneous.lean) for the incompatibility theorem. The optimality example is written."
+      },
+      {
+        "result": "§6.2. Finite height from the Abel hypotheses",
+        "name": "KneserFinite.verified",
+        "link": "../papers/kneser/jets/KneserFinite.lean",
+        "run": "KneserFinite",
+        "limit": "Uses [exact growth](../papers/kneser/jets/KneserGrowth.lean), stability under perturbation and a single ring of polynomial relations. The [proof guide](../papers/kneser/README.md#finite-depths-and-perturbed-jets) explains how to compare this argument with the one in the paper."
+      },
+      {
+        "result": "Proposition 8.1. Exact logarithmic limit",
+        "name": "KneserVertex.verified",
+        "link": "../papers/kneser/supplement/KneserVertex.lean",
+        "run": "KneserVertex",
+        "limit": "Uses the fixed point and approach conditions in the [vertex guide](../papers/kneser/README.md#exact-vertex-limit)."
       }
     ],
     "Log-Noetherian and Pfaffian structures": [
@@ -152,7 +173,7 @@
         "name": "SharpLN.Pfaffian.sharp_ln_pfaffian_original",
         "link": "../SharpPfaffian/Pfaffian/Original.lean",
         "run": "pfaffian",
-        "limit": "See [the cost conditions](SharpPfaffian.md). The theorem on all stages of the Pfaffian closure by Rolle leaves has a written proof only."
+        "limit": "See [the cost conditions](SharpPfaffian.md) for the prefix convention. The leaf costs in Corollary 10.3 have separate targets below."
       },
       {
         "result": "Mixed row conventions",
@@ -162,11 +183,25 @@
         "limit": "Check the partial graphs and domains supplied in each row. The [charge obstruction](../papers/sharp-ln/formal/PfaffianCharge.lean) in `sharp-ln` tests a different local-cost claim."
       },
       {
-        "result": "Relative sharpness and the boundary of Corollary 10.3",
+        "result": "Theorem 10.1. Relative sharpness for chains",
         "name": "SharpLN.Pfaffian.relative_extension",
         "run": "pfaffian",
         "link": "../SharpPfaffian/Pfaffian/Main.lean",
-        "limit": "Lean starts from a sharp base with cells, and treats chains. [Corollary 10.3](../papers/sharp-ln/paper.pdf#page=54) gives a different written argument for individual Rolle leaves. The optimal exponent in Proposition 9.1 is also written."
+        "limit": "Lean starts from a sharp base with cell estimates. The component-to-cell reduction and the optimal exponent in Proposition 9.1 remain written."
+      },
+      {
+        "result": "Conjecture 25. Extension by the exponential graph",
+        "name": "SharpLN.GeneratedExp.verified",
+        "link": "../papers/sharp-ln/exponential/GeneratedExp.lean",
+        "run": "GeneratedExp",
+        "limit": "Requires cell estimates and trivial degree zero. The reductions to this case are in §1.5."
+      },
+      {
+        "result": "Corollary 10.3. Individual Rolle leaves at every stage",
+        "name": "SharpLN.Rolle.positive",
+        "link": "../papers/sharp-ln/leaves/LeafStatement.lean",
+        "run": "LeafCosts",
+        "limit": "Starting with cell estimates, one filtration retains positive base costs and gives each leaf cost $(F+1,D)$ when its domain and incidence relation cost $(F,D)$ and $D>0$. The other target retains degree-zero costs when trivial. See the [proof and two written steps](SharpPfaffian.md#individual-rolle-leaves) for the link to the Pfaffian closure. No family of chosen leaves is named."
       }
     ],
     "Algebraic periods": [
@@ -196,7 +231,14 @@
         "name": "SharpPeriods.Review.legendre_zero_bound",
         "run": "review-sharp-periods",
         "link": "../papers/sharp-periods/checks/ScopeCheck.lean",
-        "limit": "Lean gives one exponent for all substitutions, weights and tests on the full domain. The separate [statement for Theorem 2.4](../papers/sharp-periods/oval-rolle/OvalStatement.lean) specifies the explicit bound. [LegendreBound.upper](../papers/sharp-periods/oval-rolle/OvalBound.lean) proves it including the curve decomposition and exceptional cases. For degrees 5 and 2, `example107` and `period107` give 107 for the complete integral and the two-sheet period. [Replay these results](../papers/sharp-periods/formal/README.md#the-elliptic-integral) with `python scripts/check_modules.py OvalBound --replay`. The lower examples and the Pfaffian comparison are written arguments."
+        "limit": "Lean gives one exponent for all substitutions, weights and tests on the full domain. See the next target for the explicit constants. The lower examples and the Pfaffian comparison are written arguments."
+      },
+      {
+        "result": "Theorem 2.4. Explicit upper bound for the Legendre oval",
+        "name": "LegendreBound.upper",
+        "link": "../papers/sharp-periods/oval-rolle/OvalStatement.lean",
+        "run": "OvalBound",
+        "limit": "The [proof](../papers/sharp-periods/oval-rolle/OvalBound.lean) constructs and counts graphs and includes degenerate inputs. The targets `example107` and `period107` give 107 for degree bounds 5 and 2. The argument for optimal order is written."
       }
     ]
   },

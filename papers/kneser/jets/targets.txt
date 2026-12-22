@@ -1,3 +1,6 @@
 KneserJets.verified KneserJets.Statement
 KneserJets.boundary_suffices KneserJets.BoundaryTest
 KneserJets.Expr.derivative
+KneserJets.growth KneserJets.Growth
+KneserRates.rational_height
+KneserFinite.verified KneserFinite.FiniteDepth

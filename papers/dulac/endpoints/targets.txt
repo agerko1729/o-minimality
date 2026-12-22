@@ -4,3 +4,4 @@ DulacOmin.EndpointRules.two_rule DulacOmin.EndpointRules.TwoRule
 DulacOmin.EndpointRules.root_rule DulacOmin.EndpointRules.RootRule
 DulacOmin.EndpointRules.annulus_rule DulacOmin.EndpointRules.AnnulusRule
 DulacOmin.EndpointRules.endpoint_agreement DulacOmin.EndpointRules.EndpointAgreement
+DulacOmin.EndpointExpansion.verified DulacOmin.EndpointExpansion.Statement

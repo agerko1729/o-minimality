@@ -7,11 +7,9 @@ on the paper's reading of (146)–(148). See [§1.1](../papers/sharp-ln/paper.pd
 [Theorem 1.2](SharpLN.md) supplies the LN base. It has a separate
 proof and verification record.
 
-[Corollary 10.3 of the paper](../papers/sharp-ln/paper.pdf#page=54)
-adds a written argument for the full Pfaffian closure with costs
-for individual Rolle leaves. The formal scalar tower is relevant to
-the structural conclusion. The identification with the full closure
-and the distribution and leaf estimates are outside the Lean statement.
+For [Corollary 10.3](../papers/sharp-ln/paper.pdf#page=54), see
+[Individual Rolle leaves](#individual-rolle-leaves). Its Lean proofs
+use a separate sequence of extensions.
 
 ## What the theorem says
 
@@ -117,6 +115,63 @@ Source comments label the [branch theorem](../papers/sharp-ln/paper.pdf#page=62)
    and [identify definability of the cells and walls](../SharpPfaffian/Extension/Language.lean).
    The [filtration fields](../SharpPfaffian/Pfaffian/Claims.lean)
    specify both polynomial bounds and their coefficient lists.
+
+## Individual Rolle leaves
+
+The [statements](../papers/sharp-ln/leaves/LeafStatement.lean)
+use an open $U\subseteq\mathbb R^n$ and a field of hyperplanes $d$.
+The two predicates charged are $U$ and $I_d=\{(x,v):x\in U,\ v\in d(x)\}$.
+The field has local $C^1$ nonzero normal covectors and need not be
+globally oriented. A leaf is connected, relatively closed in $U$ and
+locally a $C^1$ coordinate graph tangent to $d$. These conditions
+imply maximality by local uniqueness, as explained in the paper.
+Every $C^1$ path in $U$ with both ends in the leaf must be tangent
+to $d$ somewhere, even if the endpoints coincide. The tangency
+may occur at an endpoint, as in [Speissegger, Definition 1.1](https://arxiv.org/pdf/math/9710220#page=3).
+
+Both [proofs](../papers/sharp-ln/leaves/LeafCosts.lean) start with
+primitive-recursive bounds for compatible cylindrical decomposition.
+They give a sharp filtration of the **least expansion closed under
+these leaves**, with primitive-recursive cell bounds. In this same
+filtration, if the two predicates cost $(F,D)$ with $D>0$, each
+individual leaf costs $(F+1,D)$. There is no joint definability
+assertion for a family of choices.
+
+- `SharpLN.Rolle.positive` retains every positive base cost and all
+  base sets. It allows nontrivial degree-zero sets in the input.
+- `SharpLN.Rolle.verified` retains every cost when degree zero in the
+  input is reserved for empty and full sets.
+
+Two steps of Corollary 10.3 are on paper. Section 9 constructs a base
+with cell estimates from sharp unary bounds. Section 10 identifies
+the expansion by these leaves with the full Pfaffian closure using
+[Lion and Speissegger, Proposition 3.6](https://arxiv.org/pdf/math/0602196#page=18)
+and [Jones and Speissegger, Theorem 1](https://math.hawaii.edu/home/jla/140-431-1-PB.pdf#page=2).
+
+The Lean proof can be read in four steps.
+
+1. [Local equations](../papers/sharp-ln/leaves/LeafCharts.lean) give
+   the error estimate for [clean intersections](../papers/sharp-ln/leaves/LeafProduct.lean).
+   The [rank tests](../papers/sharp-ln/leaves/LeafGeometry.lean)
+   use only $I_d$, so there is no charge for choosing charts.
+2. [Remove one leaf](../papers/sharp-ln/leaves/LeafDescent.lean)
+   at a transverse extremum. Two hits in the same one-dimensional
+   component would violate Rolle along a regular arc. This quantifies
+   [Speissegger’s induction, Theorem 2.6](https://arxiv.org/pdf/math/9710220#page=8)
+   and bounds [compact component counts](../papers/sharp-ln/leaves/LeafSources.lean).
+3. [Projection walls](../papers/sharp-ln/leaves/LeafWalls.lean)
+   and [compact exhaustions](../papers/sharp-ln/leaves/LeafTables.lean)
+   give the inputs to the [cell theorem](../SharpPfaffian/Geometry/CompactTransfer.lean).
+4. At format $F$ use stage $F$ of the sequence. The leaf is admitted
+   at stage $F+1$. Earlier costs persist, so all sharp operations
+   can be performed at the output stage.
+
+From the repository root, compile this supplement and replay the
+[two targets](../papers/sharp-ln/leaves/targets.txt) with their dependencies.
+
+~~~sh
+python -B scripts/check_modules.py LeafCosts --replay
+~~~
 
 ## Verification
 
