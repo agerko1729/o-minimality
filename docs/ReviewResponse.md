@@ -67,7 +67,9 @@ The proof starts with effective base cell estimates. Deriving these from unary b
 | KneserFinite | 6 | 453 | 44,413 | 292,605,296 |
 | LeafCosts | 2 | 367 | 46,474 | 312,435,264 |
 
-The SHA-256 digests in target-list order were
+[Fresh Ubuntu builds of these three entries](https://github.com/agerko1729/o-minimality/actions/runs/51119444895) at [e5028ee](https://github.com/agerko1729/o-minimality/tree/e5028ee2b14641385ccbfe56d1bf356981001a0a) used the repository commands with the Lake and Mathlib caches disabled. All three kernel replays passed. Each audit count, byte length and SHA-256 digest agreed with Windows. No proof input changed between this run and the cited manuscript commits.
+
+Both platforms gave these SHA-256 digests in target-list order.
 
 ~~~text
 fa71390f2c706e790736b65796dbdfb7f9e6d44c93de898769bdeb7f7a4ea899  EndpointExpansion.ndjson
@@ -75,7 +77,15 @@ cd776d376e443b378630b508dd0afd1be85141894c3fe129e9bb8cbf3edb7424  KneserFinite.n
 37e3c03196701425be80db6764818c231cb253e8956b2380253269473ff1ace1  LeafCosts.ndjson
 ~~~
 
-**Clean Linux build (pp. 16, 22–23).** [Run 51113330678](https://github.com/agerko1729/o-minimality/actions/runs/51113330678) selects only the sphere supplements and scalar window. Revision [628b16b](https://github.com/agerko1729/o-minimality/tree/628b16be31f2685d933d029f3b9135426172ff9d) adds the workflow selection. The sphere proof sources, dependency pins, target order and audit are identical to those at the assessed revision. No library theorem is replaced with an assumption. See the run for the results.
+**Clean Linux build (pp. 16, 22–23).** [Run 51113330678](https://github.com/agerko1729/o-minimality/actions/runs/51113330678) selected only the sphere supplements and scalar window. Revision [628b16b](https://github.com/agerko1729/o-minimality/tree/628b16be31f2685d933d029f3b9135426172ff9d) added the workflow selection. The sphere proof sources, dependency pins, target order and audit are identical to those at the assessed revision. The [line-field job](https://github.com/agerko1729/o-minimality/actions/runs/51113330678/job/157839244246) compiled the proofs of `Speissegger.Appendix.bounded` and `GlobalSections.sphere_mask` from source. It used no substitute axioms. The official kernel accepted all six targets across the three groups. All three digests matched the [Windows records](receipts/2026-12-22-r3/exports.sha256).
+
+| Group | Targets | Visited in audit | SHA-256 prefix |
+| --- | ---: | ---: | --- |
+| `lines-speissegger` | 1 | 117,850 | `547b964e4f2f` |
+| `orientation-speissegger` | 2 | 39,356 | `57fb7bb58a65` |
+| `cyclicity-speissegger` | 3 | 117,567 | `30c4e313eb2a` |
+
+These replays used the repository driver. The [package test](../scripts/test_check_extensions.py) separately extracted the submission and checked its sources, target lists and driver in dry-run mode. The three compact-family targets retain their [prior clean replay](CompactExport.md). The other headline proofs were outside the selected builds.
 
 **Scalar-window comparison.** The [clean Ubuntu job](https://github.com/agerko1729/o-minimality/actions/runs/51113330678/job/157839243055) built the three targets in manifest order, passed the kernel replay and reproduced the published digest. Recompiling the example on Windows against the pinned imports gave the same stream. Both have 155,092,523 bytes and 2,878,026 lines. The two SHA-256 values below allow a reader to distinguish a change confined to the first line (exporter metadata) from a change in the proof records.
 
