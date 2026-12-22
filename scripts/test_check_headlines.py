@@ -79,6 +79,7 @@ class Headlines(unittest.TestCase):
                 patch.object(h.checks, "ROOT", Path.cwd()), \
                 patch.object(h, "prepare", return_value="test"), \
                 patch.object(h, "revision", return_value="test"), \
+                patch.object(h.platform, "platform", return_value="test"), \
                 patch.object(subprocess, "run", side_effect=fake):
             Path("docs").mkdir()
             Path("docs/targets.txt").write_text("\n".join(h.REQUIRED["DulacOmin"]), encoding="utf-8")
