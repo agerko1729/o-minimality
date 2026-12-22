@@ -51,24 +51,28 @@ Four links explain the quantifiers in the closed theorem.
    this period. A single $e$ works for all $d\ge1$, both
    polynomials $p,q$ of degree at most $d$, and all tests and $r$.
    The [commands below](#verification) also check these examples.
-   The separate [arithmetic proof](../papers/sharp-periods/oval/Oval.lean)
-   checks the degree and factor totals in Theorem 2.4 and computes 107 and
-   2,358,251. Its `Inputs` must still be proved for the actual polynomial
-   test curve. The [one-interval comparison](../papers/sharp-periods/oval-rolle/RolleComparison.lean)
-   uses the actual integral, its Picard–Fuchs equation and Rolle's theorem.
-   It gives at most two more intersections than zeros of the residual
-   when those zeros are finite. For a residual that vanishes throughout,
-   the intersection set is the whole interval or has at most one point.
-   [Affine Bézout](../papers/sharp-periods/oval-rolle/PlaneBezout.lean)
-   and `LegendreComparison.critical` bound the points $Q=Q_y=0$ of
-   a nonvertical irreducible factor $Q$. `certificate` proves the
-   numerator formula and its degree. `pieces` bounds the total
-   across supplied disjoint regular graphs of $Q$ by
-   $m(5d+3m-5)+2k$ for $k$ graphs when $Q$ does not divide that
-   numerator. In the divisible case each graph gives at most one component.
-   Constructing and counting the graphs, assembling the global count,
-   optimality and the Pfaffian comparison remain on paper.
-   See the [hypotheses and check command](../papers/sharp-periods/formal/README.md#the-elliptic-integral).
+   For a sharper estimate see [Theorem 2.4](../papers/sharp-periods/paper.pdf#page=9).
+
+### Explicit bound for the real Legendre oval
+
+The [closed statements](../papers/sharp-periods/oval-rolle/OvalStatement.lean)
+quantify over real polynomials $p,q$ of degree at most $d$ and a bivariate
+test $P$ of total degree at most $r$. For $d,r\ge 1$,
+[LegendreBound.upper](../papers/sharp-periods/oval-rolle/OvalBound.lean)
+proves finiteness and bounds the number of distinct connected components
+of the test set on $0<p<1$ by $6r^2+(9d-8)r+2d-1$. The theorem
+`constant_bound` gives the upper bound $d$ for tests of degree zero.
+At $d=5$, $r=2$, `example107` uses the complete elliptic integral and
+`period107` uses the two oriented sheets of the oval. Both give **107**
+with just the degree bounds as hypotheses.
+
+The [proof and replay guide](../papers/sharp-periods/formal/README.md#the-elliptic-integral)
+traces the construction of the graphs, their count, the comparison on
+each graph and the treatment of exceptional parameters. The lower examples
+establishing optimal order and the comparison with the Pfaffian estimate
+are written arguments.
+
+### General period graphs
 
 The [comparison on a geometric stratum](#geometric-periods) constructs
 the regular algebraic differential module used by the scalar theorem.

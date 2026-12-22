@@ -16,8 +16,8 @@ u and f never vanish. Theorem 2.4 uses g = y/q on one branch of the
 algebraic test curve. The results here apply to *every* real level c.
 After the one-interval proof, we differentiate along the polynomial
 curve. Bézout bounds the total number of residual zeros on any supplied
-finite family of disjoint regular graphs. Constructing those graphs
-and bounding their number are still separate tasks.
+finite family of disjoint regular graphs. ImplicitGraphs and GraphCount
+construct the family and bound its size.
 -/
 
 namespace LegendreComparison
@@ -314,6 +314,12 @@ private theorem pd (h : Deg P a) (i : Fin 2) : Deg (pderiv i P) (a-1) := by
 
 end Deg
 
+/-- A nonzero vertical derivative has strictly smaller total degree. -/
+theorem degree_vertical {Q : Poly} (h : pderiv 1 Q ≠ 0) :
+    (pderiv 1 Q).totalDegree < Q.totalDegree := by
+  have hd := (Deg.pd (show Deg Q Q.totalDegree from Or.inr le_rfl) 1).resolve_left h
+  omega
+
 /-- Critical points of the abscissa include the singular points.
 For a nonvertical factor the y-derivative is nonzero. -/
 def Critical : Prop :=
@@ -322,7 +328,7 @@ def Critical : Prop :=
 
 theorem critical : Critical := by
   intro Q m hQ hirr h
-  have hd := (Deg.pd (show Deg Q Q.totalDegree from Or.inr le_rfl) 1).resolve_left h
+  have hd := degree_vertical h
   have hn : ¬ Q ∣ pderiv 1 Q := by
     rintro ⟨a,ha⟩
     have h₀ : a ≠ 0 := by rintro rfl; simp [ha] at h

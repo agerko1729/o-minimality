@@ -13,7 +13,7 @@ INTRO = """# Which proof should I check?
 
 To build and replay all five, run `python scripts/check_headlines.py` at the root. See [requirements, paper selection and fresh builds](HeadlineBuild.md).
 
-For the endpoint equations, two tetration supplements, generated exponential filtration and oval geometry, see [module-only rechecks](HeadlineBuild.md#rechecking-individual-supplements).
+For the endpoint equations, two tetration supplements, generated exponential filtration and Legendre oval, see [individual checks and kernel replay](HeadlineBuild.md#rechecking-individual-supplements).
 
 Choose a claim below. Its link opens the formal statement or the guide to the exact archive entry. This page gives the [supplement commands](#supplement-commands) and the [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) distinguishes written deductions from formal results.
 

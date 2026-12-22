@@ -2,7 +2,7 @@
 
 To build and replay all five, run `python scripts/check_headlines.py` at the root. See [requirements, paper selection and fresh builds](HeadlineBuild.md).
 
-For the endpoint equations, two tetration supplements, generated exponential filtration and oval geometry, see [module-only rechecks](HeadlineBuild.md#rechecking-individual-supplements).
+For the endpoint equations, two tetration supplements, generated exponential filtration and Legendre oval, see [individual checks and kernel replay](HeadlineBuild.md#rechecking-individual-supplements).
 
 Choose a claim below. Its link opens the formal statement or the guide to the exact archive entry. This page gives the [supplement commands](#supplement-commands) and the [root and standalone commands](#root-and-standalone-commands). The [review response](ReviewResponse.md) distinguishes written deductions from formal results.
 
@@ -176,7 +176,7 @@ The example checks the real-integral route in the geometric filtration. Identifi
 
 [`SharpPeriods.Review.legendre_zero_bound`](../papers/sharp-periods/checks/ScopeCheck.lean) · [`review-sharp-periods`](#supplement-commands) · name
 
-Lean gives one exponent for all substitutions, weights and tests on the full domain. [Theorem 2.4](../papers/sharp-periods/paper.pdf#page=9) proves the explicit bound of 107 for degrees 5 and 2. The [arithmetic](../papers/sharp-periods/oval/Oval.lean) replays with `python scripts/check_oval.py`. It assumes the geometric and analytic inequalities. For disjoint regular graph pieces of one irreducible factor, [the comparison theorem](../papers/sharp-periods/oval-rolle/RolleComparison.lean) uses the actual elliptic integral, a polynomial residual, two applications of Rolle and [affine Bézout](../papers/sharp-periods/oval-rolle/PlaneBezout.lean). The number and existence of those pieces, the global assembly and optimality still require the text.
+Lean gives one exponent for all substitutions, weights and tests on the full domain. The separate [statement for Theorem 2.4](../papers/sharp-periods/oval-rolle/OvalStatement.lean) specifies the explicit bound. [LegendreBound.upper](../papers/sharp-periods/oval-rolle/OvalBound.lean) proves it including the curve decomposition and exceptional cases. For degrees 5 and 2, `example107` and `period107` give 107 for the complete integral and the two-sheet period. [Replay these results](../papers/sharp-periods/formal/README.md#the-elliptic-integral) with `python scripts/check_modules.py OvalBound --replay`. The lower examples and the Pfaffian comparison are written arguments.
 
 ## Supplement commands
 
