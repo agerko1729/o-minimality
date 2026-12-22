@@ -68,11 +68,13 @@ class Headlines(unittest.TestCase):
     def test_receipt_after_success_only(self):
         def fake(cmd, **kwargs):
             if "leanexport" in cmd:
-                kwargs["stdout"].write(
-                    b'{"in":1,"str":{"pre":0,"str":"DulacOmin"}}\n'
-                    b'{"in":2,"str":{"pre":1,"str":"physical_maps"}}\n'
-                    b'{"in":3,"str":{"pre":1,"str":"dulac_transition"}}\n'
-                    b'{"thm":{"name":2,"value":1}}\n{"thm":{"name":3,"value":1}}\n')
+                stream = kwargs["stdout"]
+                stream.write(b'{"in":1,"str":{"pre":0,"str":"DulacOmin"}}\n')
+                for i, name in enumerate(h.REQUIRED["DulacOmin"], start=2):
+                    node = {"in": i, "str": {"pre": 1, "str": name.split(".")[1]}}
+                    theorem = {"thm": {"name": i, "value": 1}}
+                    for data in (node, theorem):
+                        stream.write(json.dumps(data).encode() + b"\n")
             if "leanchecker" in cmd and fail:
                 raise subprocess.CalledProcessError(1, cmd)
         with TemporaryDirectory() as d, chdir(d), redirect_stdout(StringIO()), \

@@ -31,14 +31,18 @@ STANDALONE = {"sphere": "papers/speissegger/lean", "tetration": "papers/kneser/l
 # Refuse a reduced selection even if the remaining theorems passed their audit.
 # The two root audits test the APIs separately and export theorems by name.
 REQUIRED = {
-    "DulacOmin": {"DulacOmin.physical_maps": None, "DulacOmin.dulac_transition": None},
+    "DulacOmin": {"DulacOmin.physical_maps": None, "DulacOmin.dulac_transition": None,
+                  "DulacOmin.families": None, "DulacOmin.first_returns": None,
+                  "DulacOmin.periodic_orbits": None, "DulacOmin.limit_cycle_bound": None},
     "SharpLN": {"SharpLN.sharp_ln_exp_original": None},
     "pfaffian": {
         "SharpLN.Pfaffian.sharp_ln_pfaffian_original": "SharpLN.Pfaffian.OriginalClaims",
         "SharpLN.Pfaffian.all_choices": "SharpLN.Pfaffian.AllChoices",
         "SharpLN.Pfaffian.input_comparison": "SharpLN.Pfaffian.InputComparison",
     },
-    "sphere": {"Speissegger.Methods.verified": "Speissegger.Methods.Claims",
+    "sphere": {"Speissegger.two_conjectures": "Speissegger.Plain.TwoConjectures",
+               "Speissegger.initial_value_answer": "Speissegger.InitialValue.Conjecture",
+               "Speissegger.Methods.verified": "Speissegger.Methods.Claims",
                "Speissegger.Appendix.bounded": "Speissegger.Bounds.Claim"},
     "compact-speissegger": {
         "Speissegger.CompactFamily.global_finiteness": "Speissegger.CompactFamily.GlobalFiniteness",

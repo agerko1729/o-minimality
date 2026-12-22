@@ -96,6 +96,6 @@ or [look up a module](papers/sharp-periods/formal/guides/modules.md).
 ## Builds, sources and licenses
 
 - [Build the root Lean project](docs/Verification.md) or [run the checks for individual papers](docs/Extensions.md). Kneser’s tetration and the correspondence theorems use separate Lean projects.
-- [Read this edition’s verification record](docs/receipts/2026-12-21-r2/checks.md) and the [response to the technical assessment](docs/ReviewResponse.md).
+- [Tagged edition](https://github.com/agerko1729/o-minimality/tree/review-2026-12-21-r2) · [Verification record](docs/receipts/2026-12-21-r2/checks.md) and the [response to the technical assessment](docs/ReviewResponse.md).
 - [See credits and licenses](CREDITS.md) for mathematical sources, software dependencies and the role of OpenAI Codex. The software licenses do not cover the manuscripts.
 - [Cite the papers or software](CITATION.bib) and [report a correction](CONTRIBUTING.md).
